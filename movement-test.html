@@ -26,7 +26,7 @@ const cases={
  straight:[[230,300],[430,300],[650,300]],
  gentle:[[230,300],[350,300],[470,260],[590,200],[720,170]],
  sharp:[[230,300],[330,300],[350,210],[430,120],[560,100]],
- turn:[[230,300],[330,300],[360,260],[330,210],[250,190]]
+ turn:[[230,300],[330,300],[360,290],[385,265],[400,230],[400,195],[385,165],[360,140],[330,130],[280,130],[230,145],[195,175]]
 };
 function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);reset(false)}
 function rotate(x,y,a){return{x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a)}}
@@ -36,11 +36,36 @@ function say(s){$('status').textContent=s}
 function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function clean(a){const o=[];for(const p of a)if(!o.length||dist(o[o.length-1],p)>5)o.push({...p});return o}
 function tangent(){if(route.length<2)return{x:Math.cos(heading),y:Math.sin(heading)};const p=route[Math.min(routeIndex,route.length-1)]||route[route.length-1];const dx=p.x-leader.x,dy=p.y-leader.y,l=Math.hypot(dx,dy)||1;return{x:dx/l,y:dy/l}}
-function step(dt){if(!running||route.length<2)return;const t=tangent(),desired=Math.atan2(t.y,t.x);let da=Math.atan2(Math.sin(desired-heading),Math.cos(desired-heading));const turnRate=2.5;heading+=Math.max(-turnRate*dt,Math.min(turnRate*dt,da));
-const target=route[routeIndex];if(!target){running=false;return}const dx=target.x-leader.x,dy=target.y-leader.y,d=Math.hypot(dx,dy);const v=+$('speed').value;const move=Math.min(d,v*dt);leader.x+=dx/(d||1)*move;leader.y+=dy/(d||1)*move;if(d<Math.max(4,move+1)){routeIndex++;if(routeIndex>=route.length){running=false;say('ルート終点。後方の再形成を観察してください。')}}
-const fv=+$('follow').value;
-for(const s of soldiers){const r=rotate(s.ox,s.oy,heading),goal={x:leader.x+r.x,y:leader.y+r.y};const vx=goal.x-s.x,vy=goal.y-s.y,dd=Math.hypot(vx,vy);const step=Math.min(dd,fv*dt);if(dd>0){s.x+=vx/dd*step;s.y+=vy/dd*step}s.lag=dd}
-elapsed+=dt}
+function step(dt){
+if(!running)return;
+const fv=+$('follow').value,baseV=+$('speed').value;
+const rotated=()=>soldiers.map(s=>{const r=rotate(s.ox,s.oy,heading);return{x:leader.x+r.x,y:leader.y+r.y}});
+let goals=rotated(),lags=soldiers.map((s,i)=>dist(s,goals[i])),maxLag=Math.max(...lags);
+if(routeIndex<route.length){
+ const target=route[routeIndex],dx=target.x-leader.x,dy=target.y-leader.y,d=Math.hypot(dx,dy);
+ if(d<12){routeIndex++}
+ else{
+  const desired=Math.atan2(dy,dx),da=Math.atan2(Math.sin(desired-heading),Math.cos(desired-heading));
+  const turnRate=1.5;heading+=Math.max(-turnRate*dt,Math.min(turnRate*dt,da));
+  // Turn toward the route and slow the leader when the formation stretches.
+  const turnFactor=Math.max(.25,Math.pow(Math.max(0,Math.cos(Math.min(Math.abs(da),Math.PI/2))),1.5));
+  const lagFactor=Math.max(.2,Math.min(1,(60-maxLag)/25));
+  const v=baseV*turnFactor*lagFactor;
+  leader.x+=Math.cos(heading)*v*dt;leader.y+=Math.sin(heading)*v*dt;
+ }
+}else{
+ // Keep updating followers after the leader reaches the endpoint; this is the reform phase.
+ goals=rotated();lags=soldiers.map((s,i)=>dist(s,goals[i]));maxLag=Math.max(...lags);
+}
+goals=rotated();
+for(let i=0;i<soldiers.length;i++){
+ const s=soldiers[i],goal=goals[i],vx=goal.x-s.x,vy=goal.y-s.y,dd=Math.hypot(vx,vy),move=Math.min(dd,fv*dt);
+ if(dd>0){s.x+=vx/dd*move;s.y+=vy/dd*move}s.lag=dd;
+}
+elapsed+=dt;
+const remaining=Math.max(...soldiers.map((s,i)=>dist(s,goals[i])));
+if(routeIndex>=route.length&&remaining<6){running=false;say('移動完了・陣形再形成。所要 '+elapsed.toFixed(1)+' 秒');$('play').textContent='再生'}
+}
 function draw(){ctx.clearRect(0,0,w,h);ctx.fillStyle='#26372f';ctx.fillRect(0,0,w,h);ctx.strokeStyle='rgba(230,245,235,.07)';for(let x=0;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
 if(route.length){ctx.beginPath();route.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#ffe18a';ctx.lineWidth=3;ctx.setLineDash([7,6]);ctx.stroke();ctx.setLineDash([])}
 const t={x:Math.cos(heading),y:Math.sin(heading)};ctx.beginPath();ctx.moveTo(leader.x,leader.y);ctx.lineTo(leader.x+t.x*38,leader.y+t.y*38);ctx.strokeStyle='#ffe18a';ctx.lineWidth=4;ctx.stroke();
