@@ -42,6 +42,25 @@ function applyPressure(attacker,defender,dt,factor=1){
   defender.hp[i]=Math.max(0,defender.hp[i]-dmg);
  }
 }
+function resolveAttacks(attackerSide,defenderSide,dt){
+ const groups=new Map();
+ for(const attacker of units.filter(u=>u.side===attackerSide&&!u.routed)){
+  const targets=units.filter(u=>u.side===defenderSide&&!u.routed&&dist(attacker,u)<82);
+  if(!targets.length)continue;
+  const target=targets.reduce((x,y)=>dist(attacker,x)<dist(attacker,y)?x:y);
+  if(!groups.has(target))groups.set(target,[]);
+  groups.get(target).push(attacker);
+ }
+ for(const [target,attackers] of groups){
+  const crowdFactor=1/(1+0.45*(attackers.length-1));
+  let supportFactor=1;
+  if(defenderSide==='blue'){
+   const c=units.find(s=>s.id==='C'&&s.side==='blue'&&!s.routed);
+   if(c&&c!==target&&dist(c,target)<105&&Math.cos(Math.atan2(c.y-target.y,c.x-target.x)-target.angle)<-.25)supportFactor=0.55;
+  }
+  for(const attacker of attackers)applyPressure(attacker,target,dt,crowdFactor*supportFactor);
+ }
+}
 function update(dt){
  if(!running)return;elapsed+=dt;aiClock+=dt;
  // Enemy keeps assigned targets, but one extra unit may focus a badly weakened frontline.
@@ -56,19 +75,9 @@ function update(dt){
   }
  }
  for(const u of units){if(u.routed)continue;for(let i=0;i<5;i++){const rate=0.6/(1+Math.abs(i-2)*.2);u.sectionAngles[i]=turnAngle(u.sectionAngles[i],u.angle,rate*dt)}if(u.side==='red'){const nearby=units.filter(t=>t.side==='blue'&&!t.routed&&dist(u,t)<82);if(nearby.length){const threat=nearby.reduce((a,b)=>dist(u,a)<dist(u,b)?a:b);u.angle=turnAngle(u.angle,Math.atan2(threat.y-u.y,threat.x-u.x),.55*dt);continue}}if(!u.target)continue;const dx=u.target.x-u.x,dy=u.target.y-u.y,d=Math.hypot(dx,dy);if(d<14){u.target=null;continue}const desired=Math.atan2(dy,dx);u.angle=turnAngle(u.angle,desired,0.65*dt);const v=42*Math.max(.35,Math.cos(Math.min(Math.abs(Math.atan2(Math.sin(desired-u.angle),Math.cos(desired-u.angle))),Math.PI/2)));u.x+=Math.cos(u.angle)*Math.min(d,v*dt);u.y+=Math.sin(u.angle)*Math.min(d,v*dt)}
- // Contact and local front pressure.
- for(const attacker of units.filter(u=>u.side==='red'&&!u.routed)){
-  const targets=units.filter(u=>u.side==='blue'&&!u.routed&&dist(attacker,u)<82);if(!targets.length)continue;
-  const target=targets.reduce((x,y)=>dist(attacker,x)<dist(attacker,y)?x:y);
-  const c=units.find(s=>s.id==='C'&&s.side==='blue'&&!s.routed);
-  const supported=!!(c&&c!==target&&dist(c,target)<105&&Math.cos(Math.atan2(c.y-target.y,c.x-target.x)-target.angle)<-.25);
-  applyPressure(attacker,target,dt,supported?0.55:1);
- }
- for(const attacker of units.filter(u=>u.side==='blue'&&!u.routed)){
-  const targets=units.filter(u=>u.side==='red'&&!u.routed&&dist(attacker,u)<82);if(!targets.length)continue;
-  const target=targets.reduce((x,y)=>dist(attacker,x)<dist(attacker,y)?x:y);
-  applyPressure(attacker,target,dt,1);
- }
+ // Contact and local front pressure. Multiple attackers add pressure with diminishing returns.
+ resolveAttacks('red','blue',dt);
+ resolveAttacks('blue','red',dt);
  for(const u of units){if(u.routed)continue;if(u.hp.filter(v=>v<=0).length>=3){u.routed=true;u.target=null}}
  const blueRouted=units.filter(u=>u.side==='blue'&&u.routed).length,redRouted=units.filter(u=>u.side==='red'&&u.routed).length;if(blueRouted>=2||redRouted>=2){running=false;$('play').textContent='再生';say(blueRouted>=2?'味方2部隊が敗走。前線維持不能として敗北です。':'敵2部隊が敗走。前線維持不能として勝利です。')}
 }
