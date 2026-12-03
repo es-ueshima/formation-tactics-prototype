@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>再投入後の前線復帰テスト</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui}header,.panel,footer{padding:10px 14px;background:#202c37;display:flex;gap:10px;align-items:center;flex-wrap:wrap}h1{font-size:16px;margin:0 8px 0 0}input{accent-color:#70bce8}main{max-width:1000px;margin:auto;padding:12px}.map{height:270px;background:#26372f;border:1px solid #526879;border-radius:7px;position:relative;margin-bottom:12px}.point{position:absolute;transform:translate(-50%,-50%);padding:8px 10px;border-radius:50%;font-weight:bold}.blue{background:#68bdf0;color:#10232a}.red{background:#c64f4f}.yellow{background:#e6c56e;color:#17232b}.card{border:1px solid #526879;border-radius:7px;padding:10px;margin:8px 0}.metric{padding:5px 8px;border:1px solid #526879;border-radius:5px}#status{color:#ffdc86}small{color:#b8c7d2}
+</style></head><body>
+<header><h1>再投入後の前線復帰</h1><label>部隊移動速度 <input id="speed" type="range" min="25" max="100" step="5" value="55"><b id="sv">55</b>px/s</label><label>敵の侵入速度 <input id="enemy" type="range" min="20" max="70" step="5" value="42"><b id="ev">42</b>px/s</label><label>敵までの侵入猶予 <input id="window" type="range" min="1" max="8" step=".5" value="3"><b id="wv">3.0</b>秒</label></header>
+<main><div class="map"><div class="point blue" style="left:24%;top:42%">A</div><div class="point blue" style="left:48%;top:42%">B</div><div class="point red" style="left:72%;top:42%">敵</div><div class="point yellow" style="left:24%;top:72%">再編C</div><div class="point" style="left:24%;top:16%;background:#fff;color:#15212a">指揮位置</div></div>
+<div class="card"><b>復帰先① 穴を塞ぐ</b><div id="gap"></div></div><div class="card"><b>復帰先② 後方支援へ戻る</b><div id="support"></div></div><div class="card"><b>復帰先③ 敵の側面へ回る</b><div id="flank"></div></div><div class="card" id="conclusion"></div></main>
+<footer><span id="status">再編した部隊をどこへ戻すかで、戦線回復・支援・側面攻撃のどれを優先するかを比較します。</span><small>移動距離: 穴塞ぎ70px／後方支援120px／側面迂回220px。効果は到着時間による仮判定。</small></footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+function render(){const speed=+$('speed').value,enemy=+$('enemy').value,window=+$('window').value,distances={gap:70,support:120,flank:220},times={};for(const k in distances)times[k]=distances[k]/speed;
+const breach=window,enemyDistance=enemy*breach;
+$('sv').textContent=speed;$('ev').textContent=enemy;$('wv').textContent=window.toFixed(1);
+const safe=times.gap<breach, supportSafe=times.support<breach, flankSafe=times.flank<breach;
+$('gap').textContent='到着 '+times.gap.toFixed(2)+'秒。'+(safe?'敵が突破する前に穴を塞げる。':'敵の突破に間に合わない可能性。');
+$('support').textContent='到着 '+times.support.toFixed(2)+'秒。'+(supportSafe?'後方支援を再接続できる。':'支援接続前に敵が指揮位置へ近づく。');
+$('flank').textContent='到着 '+times.flank.toFixed(2)+'秒。'+(flankSafe?'敵の侵入前に側面へ到達できる。':'侵入後の反撃になる。前線を先に守る必要。');
+let best=safe?'穴塞ぎ':supportSafe?'後方支援':'即時復帰は間に合わない';$('conclusion').innerHTML='<b>優先候補：</b>'+best+'<br>敵が '+enemyDistance.toFixed(0)+'px 侵入する猶予の間に、部隊が到着できる復帰先は '+Object.keys(times).filter(k=>times[k]<breach).length+' / 3。'+(safe?'まず穴を塞ぎ、戦線が安定してから別の役割へ移るのが安全。':'隣接部隊で時間を稼ぐか、守備部隊を先に置く必要がある。');
+$('status').textContent='復帰先は固定ではなく、戦線の状態と敵の侵入猶予で変わります。'}
+for(const id of ['speed','enemy','window'])$(id).addEventListener('input',render);render();
+})();
+</script></body></html>
