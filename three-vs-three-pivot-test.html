@@ -22,7 +22,25 @@ function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixe
 function sectionCenter(u,i){const p=rotate(sectionLocal[i],u.angle),a=u.sectionAngles[i],retreat=u.hp[i]<=30?((30-u.hp[i])/30)*18:0;return{x:u.x+p.x-Math.cos(a)*retreat,y:u.y+p.y-Math.sin(a)*retreat}}
 function soldierSlots(u){const slots=[];for(let i=0;i<5;i++){if(u.hp[i]<=0)continue;const c=sectionCenter(u,i),a=u.sectionAngles[i];for(let row=0;row<3;row++){const depth=10-row*11;slots.push({x:c.x+Math.cos(a)*depth,y:c.y+Math.sin(a)*depth,section:i,row})}}return slots}
 function contactSections(a,d){const as=soldierSlots(a),ds=soldierSlots(d),counts=[0,0,0,0,0];for(const x of as)for(const y of ds)if(Math.hypot(x.x-y.x,x.y-y.y)<14)counts[y.section]++;return counts}
-function resolveAttacks(attackerSide,defenderSide,dt){for(const a of units.filter(u=>u.side===attackerSide&&!u.routed)){const targets=units.filter(u=>u.side===defenderSide&&!u.routed).map(u=>({u,c:contactSections(a,u)})).filter(x=>x.c.some(n=>n>0));if(!targets.length)continue;const hit=targets.reduce((p,q)=>dist(a,p.u)<dist(a,q.u)?p:q),n=targets.filter(x=>x.u===hit.u).length;const factor=1/(1+.45*Math.max(0,n-1));for(let i=0;i<5;i++)if(hit.c[i]>0){const facing=hit.u.sectionAngles[i],center=sectionCenter(hit.u,i),rel=Math.atan2(a.y-center.y,a.x-center.x)-facing,flank=Math.abs(Math.atan2(Math.sin(rel),Math.cos(rel)))>Math.PI*.28;hit.u.hp[i]=Math.max(0,hit.u.hp[i]-(flank?8:5.9)*factor*dt)}}}
+function resolveAttacks(attackerSide,defenderSide,dt){
+ const groups=new Map();
+ for(const attacker of units.filter(u=>u.side===attackerSide&&!u.routed)){
+  const targets=units.filter(u=>u.side===defenderSide&&!u.routed).map(target=>({target,contacts:contactSections(attacker,target)})).filter(x=>x.contacts.some(n=>n>0));
+  if(!targets.length)continue;
+  const hit=targets.reduce((a,b)=>dist(attacker,a.target)<dist(attacker,b.target)?a:b);
+  if(!groups.has(hit.target))groups.set(hit.target,[]);
+  groups.get(hit.target).push({attacker,contacts:hit.contacts});
+ }
+ for(const [target,attacks] of groups){
+  const crowdFactor=1/(1+.45*(attacks.length-1));let supportFactor=1;
+  if(defenderSide==='blue'){const c=units.find(s=>s.id==='C'&&s.side==='blue'&&!s.routed);if(c&&c!==target&&dist(c,target)<105&&Math.cos(Math.atan2(c.y-target.y,c.x-target.x)-target.angle)<-.25)supportFactor=.55}
+  const pressure=[0,0,0,0,0];
+  for(const attack of attacks)for(let i=0;i<5;i++)if(attack.contacts[i]>0){const facing=target.sectionAngles[i],center=sectionCenter(target,i),rel=Math.atan2(attack.attacker.y-center.y,attack.attacker.x-center.x)-facing,flank=Math.abs(Math.atan2(Math.sin(rel),Math.cos(rel)))>Math.PI*.28;pressure[i]+=(flank?8:5.9)*crowdFactor*supportFactor}
+  const spread=pressure.slice();
+  for(let i=0;i<5;i++)if(pressure[i]>0){if(i>0&&pressure[i-1]===0)spread[i-1]+=pressure[i]*.32;if(i<4&&pressure[i+1]===0)spread[i+1]+=pressure[i]*.32}
+  for(let i=0;i<5;i++)target.hp[i]=Math.max(0,target.hp[i]-spread[i]*dt);
+ }
+}
 function moveBlue(u,dt){const m=u.route;if(!m)return;const localAngle=Math.atan2(m.anchor.y,m.anchor.x);if(m.settling){u.angle=turnAngle(u.angle,m.finalAngle,.85*dt);const off=rotate(m.anchor,u.angle);u.x=m.pivot.x-off.x;u.y=m.pivot.y-off.y;if(Math.abs(Math.atan2(Math.sin(m.finalAngle-u.angle),Math.cos(m.finalAngle-u.angle)))<.025)u.route=null;return}if(m.index>=m.points.length){m.settling=true;return}const target=m.points[m.index],dx=target.x-m.pivot.x,dy=target.y-m.pivot.y,d=Math.hypot(dx,dy);if(d<4){m.index++;if(m.index>=m.points.length)m.settling=true;return}const desired=Math.atan2(dy,dx)-localAngle;u.angle=turnAngle(u.angle,desired,.85*dt);const step=Math.min(d,72*dt),r=step/d;m.pivot.x+=dx*r;m.pivot.y+=dy*r;const off=rotate(m.anchor,u.angle);u.x=m.pivot.x-off.x;u.y=m.pivot.y-off.y}
 function update(dt){if(!running)return;elapsed+=dt;for(const u of units){if(u.routed)continue;for(let i=0;i<5;i++){const rate=.6/(1+Math.abs(i-2)*.2);u.sectionAngles[i]=turnAngle(u.sectionAngles[i],u.angle,rate*dt)}if(u.side==='blue'){moveBlue(u,dt);continue}const assigned=units.find(t=>t.id===u.targetId&&t.side==='blue'&&!t.routed);if(!assigned){const live=units.filter(t=>t.side==='blue'&&!t.routed);if(!live.length)continue;const t=live.reduce((p,q)=>dist(u,p)<dist(u,q)?p:q);u.targetId=t.id}const t=units.find(x=>x.id===u.targetId&&x.side==='blue'&&!x.routed);if(!t)continue;const d=dist(u,t),desired=Math.atan2(t.y-u.y,t.x-u.x);if(d<82&&contactSections(u,t).some(n=>n>0)){u.angle=turnAngle(u.angle,desired,.55*dt);continue}u.angle=turnAngle(u.angle,desired,.65*dt);const step=Math.min(Math.max(0,d-24),42*dt);u.x+=Math.cos(u.angle)*step;u.y+=Math.sin(u.angle)*step}
 resolveAttacks('red','blue',dt);resolveAttacks('blue','red',dt);for(const u of units)if(!u.routed&&u.hp.filter(v=>v<=0).length>=3)u.routed=true;const br=units.filter(u=>u.side==='blue'&&u.routed).length,rr=units.filter(u=>u.side==='red'&&u.routed).length;if(br>=2||rr>=2){running=false;$('play').textContent='再生';say(br>=2?'味方2部隊が敗走。前線維持不能です。':'敵2部隊が敗走。前線を維持しました。')}}
