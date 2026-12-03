@@ -5,14 +5,14 @@
 </style></head><body>
 <header><h1>複数戦線・予備部隊の優先判断</h1><button id="play">再生</button><button id="reset">リセット</button></header>
 <div class="panel"><label>予備移動速度 <input id="reserveSpeed" type="range" min="30" max="120" step="5" value="60"><b id="rsv">60</b>px/s</label><label>敵増援の集中開始HP <input id="focusHP" type="range" min="40" max="85" step="5" value="65"><b id="fhv">65</b></label><span class="metric" id="supportA">A支援：なし</span><span class="metric" id="supportB">B支援：なし</span><span class="metric" id="focus">敵Z目標：なし</span><span class="metric" id="clock">0.0秒</span><span class="metric" id="result">戦線：未開始</span></div>
-<main><canvas id="field"></canvas></main><footer><span id="status">CをドラッグしてA/Bの後方、または両戦線の中間へ移動させてください。敵Zは弱った戦線へ集中します。</span><small>青=A/B前線 / 水色=C予備部隊 / 赤=X/Y/Z敵 / 黄破線=支援接続・敵Zの目標</small></footer>
+<main><canvas id="field"></canvas></main><footer><span id="status">CをドラッグしてA/Bの後方、または両戦線の中間へ移動させてください。中央で両方を支援する場合は、支援効果が分散します。敵Zは弱った戦線へ集中します。</span><small>青=A/B前線 / 水色=C予備部隊 / 赤=X/Y/Z敵 / 黄破線=支援接続・敵Zの目標</small></footer>
 <script>
 (()=>{
 const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);let w=900,h=500,dpr=1,running=false,last=0,t=0,done=false,drag=false,preview=null,zTarget=null;
-const A={id:'A',x:0,y:0,hp:100},B={id:'B',x:0,y:0,hp:100},C={x:0,y:0,target:null},Z={x:0,y:0};
+const A={id:'A',x:0,y:0,hp:100},B={id:'B',x:0,y:0,hp:100},C={x:0,y:0,target:null},X={x:0,y:0},Y={x:0,y:0},Z={x:0,y:0};
 function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function support(){const sa=dist(C,A)<115&&C.x<A.x,sb=dist(C,B)<115&&C.x<B.x;return{sa,sb,both:sa&&sb}}
-function reset(){running=false;t=0;done=false;drag=false;preview=null;zTarget=null;A.x=w*.34;A.y=h*.34;A.hp=100;B.x=w*.34;B.y=h*.68;B.hp=100;C.x=w*.22;C.y=h*.50;C.target=null;Z.x=w*.76;Z.y=h*.50;$('play').textContent='再生';$('clock').textContent='0.0秒';$('result').textContent='戦線：未開始';say('CをドラッグしてA/Bの後方、または両戦線の中間へ移動させてください。');draw()}
+function reset(){running=false;t=0;done=false;drag=false;preview=null;zTarget=null;A.x=w*.34;A.y=h*.34;A.hp=100;B.x=w*.34;B.y=h*.68;B.hp=100;C.x=w*.22;C.y=h*.50;C.target=null;X.x=w*.76;X.y=A.y;Y.x=w*.76;Y.y=B.y;Z.x=w*.76;Z.y=h*.50;$('play').textContent='再生';$('clock').textContent='0.0秒';$('result').textContent='戦線：未開始';say('CをドラッグしてA/Bの後方、または両戦線の中間へ移動させてください。');draw()}
 function say(s){$('status').textContent=s}
 function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);reset()}
 function chooseFocus(){if(zTarget&&((zTarget==='A'?A:B).hp<=0)){zTarget=(zTarget==='A'?'B':'A');if((zTarget==='A'?A:B).hp<=0)zTarget=null;return}if(!zTarget&&(A.hp<=+$('focusHP').value||B.hp<=+$('focusHP').value)){zTarget=A.hp<=B.hp?'A':'B';say('敵Zが弱った戦線'+zTarget+'へ集中します。')}else if(zTarget){const other=zTarget==='A'?B:A,cur=zTarget==='A'?A:B;if(other.hp<cur.hp-15){zTarget=other.id;say('敵Zがより弱った戦線'+zTarget+'へ目標を変更しました。')}}}
@@ -27,7 +27,7 @@ for(const u of [A,B]){ctx.strokeStyle=u.hp>30?'#68bdf0':'#e8b75d';ctx.lineWidth=
 const s=support();if(s.sa){ctx.setLineDash([5,5]);ctx.strokeStyle='#ffe18a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(C.x,C.y);ctx.lineTo(A.x,A.y);ctx.stroke();ctx.setLineDash([])}if(s.sb){ctx.setLineDash([5,5]);ctx.strokeStyle='#ffe18a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(C.x,C.y);ctx.lineTo(B.x,B.y);ctx.stroke();ctx.setLineDash([])}
 if(C.target){ctx.setLineDash([6,5]);ctx.strokeStyle='#8ed8e7';ctx.beginPath();ctx.moveTo(C.x,C.y);ctx.lineTo(C.target.x,C.target.y);ctx.stroke();ctx.setLineDash([])}
 ctx.beginPath();ctx.arc(C.x,C.y,13,0,Math.PI*2);ctx.fillStyle='#64c5d8';ctx.fill();ctx.fillStyle='#fff';ctx.fillText('C',C.x-4,C.y+4);
-ctx.beginPath();ctx.arc(Z.x,Z.y,13,0,Math.PI*2);ctx.fillStyle='#c64f4f';ctx.fill();ctx.fillStyle='#fff';ctx.fillText('Z',Z.x-4,Z.y+4);if(zTarget){const target=zTarget==='A'?A:B;ctx.setLineDash([4,5]);ctx.strokeStyle='#ffbd77';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(Z.x,Z.y);ctx.lineTo(target.x,target.y);ctx.stroke();ctx.setLineDash([])}
+for(const e of [X,Y]){ctx.beginPath();ctx.arc(e.x,e.y,11,0,Math.PI*2);ctx.fillStyle='#a94242';ctx.fill();ctx.fillStyle='#fff';ctx.fillText(e===X?'X':'Y',e.x-4,e.y+4)}ctx.beginPath();ctx.arc(Z.x,Z.y,13,0,Math.PI*2);ctx.fillStyle='#c64f4f';ctx.fill();ctx.fillStyle='#fff';ctx.fillText('Z',Z.x-4,Z.y+4);if(zTarget){const target=zTarget==='A'?A:B;ctx.setLineDash([4,5]);ctx.strokeStyle='#ffbd77';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(Z.x,Z.y);ctx.lineTo(target.x,target.y);ctx.stroke();ctx.setLineDash([])}
 if(preview){ctx.beginPath();ctx.arc(preview.x,preview.y,8,0,Math.PI*2);ctx.strokeStyle='#8ed8e7';ctx.lineWidth=2;ctx.stroke()}
 $('supportA').textContent='A支援：'+(s.sa?'接続中':'なし');$('supportB').textContent='B支援：'+(s.sb?'接続中':'なし');$('focus').textContent='敵Z目標：'+(zTarget||'なし')}
 function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*w/r.width,y:(e.clientY-r.top)*h/r.height}}
