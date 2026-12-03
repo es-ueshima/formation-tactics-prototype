@@ -19,6 +19,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証001：v0.4 基本戦闘ロジック](docs/verification/001-v0.4-basic-battle.md)
 - [検証002：正面拘束＋側面迂回＋予備部隊](docs/verification/002-front-fix-flank-reserve.md)
 - [検証003：迂回経路・接触中の移動・経路編集](docs/verification/003-flank-route-movement.md)
+- [検証004：穴の通過と突破後の効果](docs/verification/004-breakthrough-effect.md)
 
 検証ページの実装・操作説明はこのREADMEに記載し、実施した検証の詳細は `docs/verification/` に時系列で蓄積します。検証を追加するときは既存レポートを上書きせず、次の番号のレポートを追加してください。
 
