@@ -21,7 +21,7 @@ const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>
 let w=900,h=600,dpr=1,running=false,last=0,elapsed=0,selected='A',aiClock=0,units=[];
 const blueDefs=[['A',.25,.34],['B',.23,.67],['C',.13,.50]],redDefs=[['X',.72,.34],['Y',.75,.67],['Z',.86,.50]];
 function make(defs,side){return defs.map(([id,x,y])=>({id,side,x,y,angle:side==='blue'?0:Math.PI,sectionAngles:Array(5).fill(side==='blue'?0:Math.PI),target:null,hp:[100,100,100,100,100],routed:false}))}
-function reset(){units=[...make(blueDefs,'blue'),...make(redDefs,'red')];for(const u of units){u.x*=w;u.y*=h}units.filter(u=>u.side==='red').forEach((e,i)=>e.targetId=['A','B','C'][i]);running=false;elapsed=0;aiClock=0;$('play').textContent='再生';say('味方Aを選択し、戦場をクリックして移動指示。再生すると敵が接近します。');draw()}
+function reset(){units=[...make(blueDefs,'blue'),...make(redDefs,'red')];for(const u of units){u.x*=w;u.y*=h}units.filter(u=>u.side==='red').forEach((e,i)=>{e.baseTargetId=['A','B','C'][i];e.targetId=e.baseTargetId});running=false;elapsed=0;aiClock=0;$('play').textContent='再生';say('味方Aを選択し、戦場をクリックして移動指示。再生すると敵が接近します。');draw()}
 function say(s){$('status').textContent=s}
 function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);reset()}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -38,8 +38,17 @@ function applyPressure(attacker,defender,dt,factor=1){
 }
 function update(dt){
  if(!running)return;elapsed+=dt;aiClock+=dt;
- // Enemy chooses and keeps a target until a meaningful state change.
- if(aiClock>=1.2){aiClock=0;for(const e of units.filter(u=>u.side==='red'&&!u.routed)){const live=units.filter(u=>u.side==='blue'&&!u.routed);if(!live.length)continue;let target=live.find(u=>u.id===e.targetId);if(!target){target=live.reduce((a,b)=>dist(e,a)<dist(e,b)?a:b);e.targetId=target.id}e.target={id:target.id,x:target.x,y:target.y}}}
+ // Enemy keeps assigned targets, but one extra unit may focus a badly weakened frontline.
+ if(aiClock>=1.2){
+  aiClock=0;
+  const reds=units.filter(u=>u.side==='red'&&!u.routed),live=units.filter(u=>u.side==='blue'&&!u.routed);
+  if(live.length){
+   for(const e of reds){if(e.focusTargetId){const focused=live.find(u=>u.id===e.focusTargetId);if(!focused||Math.min(...focused.hp)>60){e.focusTargetId=null;e.targetId=e.baseTargetId}}}
+   const weak=live.filter(u=>Math.min(...u.hp)<=30).sort((a,b)=>Math.min(...a.hp)-Math.min(...b.hp))[0];
+   if(weak){const count=reds.filter(e=>e.targetId===weak.id).length;if(count<2){const candidate=reds.filter(e=>e.targetId!==weak.id&&!e.focusTargetId).reduce((best,e)=>!best||dist(e,weak)<dist(best,weak)?e:best,null);if(candidate){candidate.focusTargetId=weak.id;candidate.targetId=weak.id}}}
+   for(const e of reds){let target=live.find(u=>u.id===e.targetId);if(!target){target=live.reduce((a,b)=>dist(e,a)<dist(e,b)?a:b);e.targetId=target.id;e.baseTargetId=target.id;e.focusTargetId=null}e.target={id:target.id,x:target.x,y:target.y}}
+  }
+ }
  for(const u of units){if(u.routed)continue;for(let i=0;i<5;i++){const rate=0.8/(1+Math.abs(i-2)*.7);u.sectionAngles[i]=turnAngle(u.sectionAngles[i],u.angle,rate*dt)}if(u.side==='red'){const nearby=units.filter(t=>t.side==='blue'&&!t.routed&&dist(u,t)<82);if(nearby.length){const threat=nearby.reduce((a,b)=>dist(u,a)<dist(u,b)?a:b);u.angle=turnAngle(u.angle,Math.atan2(threat.y-u.y,threat.x-u.x),.55*dt);continue}}if(!u.target)continue;const dx=u.target.x-u.x,dy=u.target.y-u.y,d=Math.hypot(dx,dy);if(d<14){u.target=null;continue}const desired=Math.atan2(dy,dx);u.angle=turnAngle(u.angle,desired,1.3*dt);const v=42*Math.max(.35,Math.cos(Math.min(Math.abs(Math.atan2(Math.sin(desired-u.angle),Math.cos(desired-u.angle))),Math.PI/2)));u.x+=Math.cos(u.angle)*Math.min(d,v*dt);u.y+=Math.sin(u.angle)*Math.min(d,v*dt)}
  // Contact and local front pressure.
  for(const attacker of units.filter(u=>u.side==='red'&&!u.routed)){
