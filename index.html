@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>陣形ゲーム 操作検証 v0.2</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>陣形ゲーム 操作検証 v0.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui,sans-serif}header,footer{padding:12px 16px;background:#202c37;display:flex;gap:10px;align-items:center;flex-wrap:wrap}h1{font-size:17px;margin:0}button{background:#34495a;color:#fff;border:1px solid #607487;border-radius:7px;padding:8px 12px;cursor:pointer}button.active{background:#17618a;border-color:#83ceff}main{height:calc(100vh - 112px);min-height:430px}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}footer{font-size:12px;color:#c5d2dc}#status{color:#ffdb86;font-weight:600;min-width:230px}input{vertical-align:middle}
 </style></head><body>
-<header><h1>陣形ゲーム・操作検証 v0.2</h1><button id="formation" class="active">B：陣形を描く</button><button id="move">移動経路</button><button id="pause">一時停止</button><button id="reset">リセット</button></header>
+<header><h1>陣形ゲーム・操作検証 v0.3</h1><button id="formation" class="active">B：陣形を描く</button><button id="move">移動経路</button><button id="pause">一時停止</button><button id="reset">リセット</button></header>
 <main><canvas id="field"></canvas></main>
-<footer><span id="status">自軍Aを選択中。戦場をドラッグして陣形を描けます。</span><label>幅 C <input id="width" type="range" min="60" max="260" value="130"><b id="widthVal">130</b></label><span>部隊の丸をクリックして選択。ドラッグで陣形/経路を指定。経路上の黄色い点をドラッグして編集。</span></footer>
+<footer><span id="status">自軍Aを選択中。戦場をドラッグして陣形を描けます。</span><label>幅 C <input id="width" type="range" min="60" max="260" value="130"><b id="widthVal">130</b></label><span>部隊の丸をクリックして選択。部隊をクリックして選択。空いている戦場をドラッグして陣形/経路を指定。黄色い点で経路を編集。</span></footer>
 <script>
 (()=> {
 const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
@@ -31,10 +31,10 @@ units.forEach((u,i)=>{const color=u.side==='blue'?colors[i]: '#ed827b';ctx.begin
 if(u.route.length>1){ctx.beginPath();u.route.forEach((p,j)=>j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.stroke();ctx.setLineDash([]);u.route.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fillStyle='#ffdc78';ctx.fill()})}
 slots(u).forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,3.7,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()});ctx.beginPath();ctx.arc(u.x,u.y,11,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.lineWidth=i===selected?3:1;ctx.strokeStyle=i===selected?'white':'#17212a';ctx.stroke();ctx.fillStyle='#101820';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 11px system-ui';ctx.fillText(u.id,u.x,u.y)});
 if(drag&&drag.points){ctx.beginPath();drag.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#fff2a8';ctx.lineWidth=3;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([])}ctx.textAlign='left';ctx.textBaseline='alphabetic';if(paused){ctx.fillStyle='#fff';ctx.fillText('一時停止中',12,h-12)}}
-function onDown(e){const p=pnt(e),hit=nearestUnit(p);canvas.setPointerCapture(e.pointerId);
-if(hit>=0){selected=hit;updateUI();if(mode==='move'){drag={type:'route',points:[{x:units[selected].x,y:units[selected].y}]};drag.points.push(p)}else{drag={type:'formation',points:[p]}}say('部隊'+units[selected].id+'を選択。ドラッグして指示を描いてください。');draw();return}
-const u=units[selected];if(mode==='move'){const idx=nearestHandle(u,p);if(idx>=0){drag={type:'edit',index:idx,points:u.route.map(q=>({...q}))};return}}
-drag={type:mode,points:[p]};draw()}
+function onDown(e){const p=pnt(e);canvas.setPointerCapture(e.pointerId);const u=units[selected];
+if(mode==='move'){const idx=nearestHandle(u,p);if(idx>=0){drag={type:'edit',index:idx,points:u.route.map(q=>({...q}))};return}}
+const hit=nearestUnit(p);if(hit>=0){selected=hit;updateUI();say('部隊'+units[selected].id+'を選択しました。空いている戦場をドラッグして指示してください。');draw();return}
+if(mode==='move'){drag={type:'move',points:[{x:u.x,y:u.y},p]}}else{drag={type:'formation',points:[p]}}draw()}
 function onMove(e){if(!drag)return;const p=pnt(e);if(drag.type==='edit'){drag.points[drag.index]=p;units[selected].route=drag.points.map(q=>({...q}))}else{const a=drag.points[drag.points.length-1];if(d(a,p)>4)drag.points.push(p)}draw()}
 function onUp(){if(!drag)return;const q=drag;drag=null;const u=units[selected];if(q.type==='formation'){const pts=clean(q.points);if(pts.length>=2){u.line=pts;u.width=Math.max(60,Math.min(260,pathLen(pts)));u.x=(pts[0].x+pts[pts.length-1].x)/2;u.y=(pts[0].y+pts[pts.length-1].y)/2;u.route=[];say('陣形を更新しました。線の形に沿って兵士が並びます。')}}else if(q.type==='move'||q.type==='route'){const pts=clean(q.points);if(pts.length>=2){u.route=pts;u.routeIndex=1;say('移動経路を設定しました。部隊が経路を進みます。')}}draw()}
 canvas.addEventListener('pointerdown',onDown);canvas.addEventListener('pointermove',onMove);canvas.addEventListener('pointerup',onUp);canvas.addEventListener('pointercancel',onUp);
@@ -42,7 +42,7 @@ $('formation').onclick=()=>{mode='formation';updateUI();say('陣形モード：�
 $('move').onclick=()=>{mode='move';updateUI();say('移動モード：部隊を選んで経路を描くか、黄色い点をドラッグして編集。')};
 $('pause').onclick=()=>{paused=!paused;updateUI();draw()};
 $('reset').onclick=()=>{reset();draw()};
-$('width').oninput=e=>{const u=units[selected],v=+e.target.value,mid=at(u.line,.5),a=at(u.line,0),b=at(u.line,1),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;u.line=[{x:mid.x-dx/len*v/2,y:mid.y-dy/len*v/2},{x:mid.x+dx/len*v/2,y:mid.y+dy/len*v/2}];u.width=v;$('widthVal').textContent=v;draw()};
+$('width').oninput=e=>{const u=units[selected],v=+e.target.value,oldLen=pathLen(u.line)||1,mid=at(u.line,.5),scale=v/oldLen;u.line=u.line.map(p=>({x:mid.x+(p.x-mid.x)*scale,y:mid.y+(p.y-mid.y)*scale}));u.width=v;$('widthVal').textContent=v;draw()};
 function tick(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;if(!paused){for(const u of units){if(!u.route.length)continue;const target=u.route[u.routeIndex];if(!target)continue;const dx=target.x-u.x,dy=target.y-u.y,dist=Math.hypot(dx,dy);if(dist<5){u.routeIndex++;if(u.routeIndex>=u.route.length){u.route=[];u.routeIndex=1}}else{const step=Math.min(dist,55*dt),mx=dx/dist*step,my=dy/dist*step;u.x+=mx;u.y+=my;u.line=u.line.map(p=>({x:p.x+mx,y:p.y+my}));u.route=u.route.map(p=>({...p}));}}}draw();requestAnimationFrame(tick)}
 reset();window.addEventListener('resize',resize);resize();requestAnimationFrame(tick);
 })();
