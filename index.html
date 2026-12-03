@@ -14,7 +14,7 @@ const colors=['#68bdf0','#8bd4bc','#f2c66d'];
 let units=[];
 function mk(id,side,x,y){const angle=side==='blue'?0:Math.PI;return{id,side,x,y,angle,width:130,line:[{x,y:y-65},{x,y:y+65}],route:[],routeIndex:0,soldiers:[]}}
 function reset(){units=[mk('A','blue',210,190),mk('B','blue',210,330),mk('C','blue',210,470),mk('X','red',w-210,190),mk('Y','red',w-210,330),mk('Z','red',w-210,470)];selected=0;paused=false;updateUI();say('自軍Aを選択中。戦場をドラッグして陣形を描けます。')}
-function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function resize(){const r=canvas.getBoundingClientRect(),oldW=w,oldH=h;dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;if(units.length&&oldW>0&&oldH>0){const sx=w/oldW,sy=h/oldH;for(const u of units){u.x*=sx;u.y*=sy;u.line=u.line.map(p=>({x:p.x*sx,y:p.y*sy}));u.route=u.route.map(p=>({x:p.x*sx,y:p.y*sy}));u.width*=Math.sqrt(sx*sy)}}canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
 function say(s){$('status').textContent=s}
 function updateUI(){$('formation').classList.toggle('active',mode==='formation');$('move').classList.toggle('active',mode==='move');$('pause').textContent=paused?'再開':'一時停止';$('width').value=units[selected].width;$('widthVal').textContent=units[selected].width}
 function pnt(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
@@ -44,6 +44,6 @@ $('pause').onclick=()=>{paused=!paused;updateUI();draw()};
 $('reset').onclick=()=>{reset();draw()};
 $('width').oninput=e=>{const u=units[selected],v=+e.target.value,oldLen=pathLen(u.line)||1,mid=at(u.line,.5),scale=v/oldLen;u.line=u.line.map(p=>({x:mid.x+(p.x-mid.x)*scale,y:mid.y+(p.y-mid.y)*scale}));u.width=v;$('widthVal').textContent=v;draw()};
 function tick(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;if(!paused){for(const u of units){if(!u.route.length)continue;const target=u.route[u.routeIndex];if(!target)continue;const dx=target.x-u.x,dy=target.y-u.y,dist=Math.hypot(dx,dy);if(dist<5){u.routeIndex++;if(u.routeIndex>=u.route.length){u.route=[];u.routeIndex=1}}else{const step=Math.min(dist,55*dt),mx=dx/dist*step,my=dy/dist*step;u.x+=mx;u.y+=my;u.line=u.line.map(p=>({x:p.x+mx,y:p.y+my}));u.route=u.route.map(p=>({...p}));}}}draw();requestAnimationFrame(tick)}
-reset();window.addEventListener('resize',resize);resize();requestAnimationFrame(tick);
+window.addEventListener('resize',resize);resize();reset();requestAnimationFrame(tick);
 })();
 </script></body></html>
