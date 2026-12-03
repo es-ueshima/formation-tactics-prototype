@@ -28,8 +28,14 @@ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function turnAngle(a,b,max){let d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+Math.max(-max,Math.min(max,d))}
 function applyPressure(attacker,defender,dt,factor=1){
  for(const i of [1,2,3]){
+  if(defender.hp[i]<=0)continue;
   const facing=defender.sectionAngles?defender.sectionAngles[i]:defender.angle;
-  const rel=Math.atan2(attacker.y-defender.y,attacker.x-defender.x)-facing;
+  const perp={x:-Math.sin(facing),y:Math.cos(facing)};
+  const offset=(i-2)*16,retreat=defender.hp[i]<=30?((30-defender.hp[i])/30)*18:0;
+  const sx=defender.x+perp.x*offset-Math.cos(facing)*retreat;
+  const sy=defender.y+perp.y*offset-Math.sin(facing)*retreat;
+  if(dist(attacker,{x:sx,y:sy})>=82)continue;
+  const rel=Math.atan2(attacker.y-sy,attacker.x-sx)-facing;
   const flank=Math.abs(Math.atan2(Math.sin(rel),Math.cos(rel)))>Math.PI*.28;
   const share=i===2?1:.32;
   const dmg=(flank?8.0:5.9)*dt*share*factor;
