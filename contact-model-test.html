@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>局所接触・前線圧力モデル検証</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui,sans-serif}
+header,footer{padding:12px 16px;background:#202c37;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:17px;margin:0 10px 0 0}main{height:calc(100vh - 140px);min-height:460px}
+canvas{width:100%;height:100%;display:block}label{display:flex;gap:7px;align-items:center}input{width:150px}select,button{background:#34495a;color:#fff;border:1px solid #607487;border-radius:7px;padding:7px 10px}
+#metrics{color:#ffdc86;font-weight:600}small{color:#bac9d3}
+</style>
+</head>
+<body>
+<header>
+<h1>局所接触・前線圧力モデル</h1>
+<label>中央の膨らみ <input id="bulge" type="range" min="0" max="40" step="10" value="20"><b id="bulgeVal">20px</b></label>
+<label>圧力伝播 <select id="spread"><option value="local">局所集中 100/0/0</option><option value="standard" selected>標準 70/15/15</option><option value="strong">強い接続 50/25/25</option></select></label>
+<span id="metrics">接触 2ペア</span>
+</header>
+<main><canvas id="field"></canvas></main>
+<footer>
+<small>青=自軍前線 / 赤=敵前線 / 線=兵士同士の接触候補。5区間の圧力は10秒分の比較値。接触半径16px、圧力は1ペア/秒の仮定です。</small>
+</footer>
+<script>
+(()=> {
+const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+let w=900,h=600,dpr=1;
+const ys=Array.from({length:10},(_,j)=>-65+j*(130/9));
+function soldiers(side,bulge){
+ const out=[],base=side==='blue'?340:365;
+ for(let row=0;row<3;row++)for(let j=0;j<10;j++){
+  const y=h*.42+ys[j],curve=side==='blue'?bulge*Math.exp(-Math.pow(ys[j]/18,2)):0;
+  out.push({x:base+(side==='blue'?-1:1)*row*13+curve,y,j,row,side});
+ }
+ return out;
+}
+function calculate(){
+ const bulge=+$('bulge').value,A=soldiers('blue',bulge),B=soldiers('red',0),pairs=[],counts=[0,0,0,0,0];
+ for(const a of A)for(const b of B){const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<=16){pairs.push({a,b,d});const s=Math.min(4,Math.floor(b.j/2));counts[s]++}}
+ const modes={local:[1,0,0],standard:[.7,.15,.15],strong:[.5,.25,.25]},dist=modes[$('spread').value],pressure=[0,0,0,0,0];
+ counts.forEach((n,i)=>{pressure[i]+=n*dist[0]*10;if(i>0)pressure[i-1]+=n*dist[1]*10;if(i<4)pressure[i+1]+=n*dist[2]*10});
+ $('bulgeVal').textContent=bulge+'px';$('metrics').textContent='接触 '+pairs.length+'ペア　中央区間 '+pressure[2].toFixed(1)+'　最大圧力 '+Math.max(...pressure).toFixed(1);
+ return{A,B,pairs,counts,pressure};
+}
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function draw(){
+ const {A,B,pairs,counts,pressure}=calculate();ctx.clearRect(0,0,w,h);ctx.fillStyle='#26372f';ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='rgba(230,245,235,.07)';for(let x=0;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h*.76);ctx.stroke()}for(let y=0;y<h*.76;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ const xA=w*.38,xB=w*.38+25,y0=h*.42;
+ ctx.fillStyle='#dce8e1';ctx.font='12px system-ui';ctx.fillText('同じ部隊中心間距離：25px',16,24);ctx.fillText('自軍の前線だけ中央が膨らむ',16,43);
+ ctx.strokeStyle='#68bdf0';ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=40;i++){const y=y0-65+i*130/40,x=xA+(+$('bulge').value)*Math.exp(-Math.pow((y-y0)/18,2));i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+ ctx.strokeStyle='#ed827b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(xB,y0-65);ctx.lineTo(xB,y0+65);ctx.stroke();
+ for(const p of pairs){ctx.beginPath();ctx.moveTo(p.a.x,p.a.y);ctx.lineTo(p.b.x,p.b.y);ctx.strokeStyle='rgba(255,225,130,.8)';ctx.lineWidth=1.5;ctx.stroke()}
+ for(const p of A.concat(B)){ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fillStyle=p.side==='blue'?'#68bdf0':'#ed827b';ctx.fill()}
+ ctx.fillStyle='#edf3f7';ctx.font='12px system-ui';ctx.fillText('前線接触ペア：'+pairs.length,16,h*.76-14);
+ const left=16,gap=10,bw=(w-32-gap*4)/5,base=h*.91;
+ for(let i=0;i<5;i++){const x=left+i*(bw+gap),val=pressure[i],barH=Math.min(h*.19,val*1.1);ctx.fillStyle='rgba(255,255,255,.1)';ctx.fillRect(x,base-h*.19,bw,h*.19);ctx.fillStyle=i===2?'#e8b75d':'#6c9fbb';ctx.fillRect(x,base-barH,bw,barH);ctx.fillStyle='#edf3f7';ctx.font='12px system-ui';ctx.fillText('区間'+(i+1),x,base+17);ctx.fillText(val.toFixed(1),x,base-barH-7);ctx.fillStyle='#9fb0bb';ctx.fillText('接触 '+counts[i],x,base+32)}
+}
+$('bulge').addEventListener('input',draw);$('spread').addEventListener('change',draw);window.addEventListener('resize',resize);resize();
+})();
+</script>
+</body></html>
