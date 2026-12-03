@@ -22,7 +22,7 @@ small{color:#b8c7d2}footer{font-size:12px}
 <script>
 (()=>{
 const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
-let w=900,h=600,dpr=1,last=0,running=false,drag=false,route=[],routeIndex=1,leader={x:230,y:300},heading=0,caseName='straight',soldiers=[],elapsed=0,followMode='slot',trail=[];
+let w=900,h=600,dpr=1,last=0,running=false,drag=false,route=[],routeIndex=1,leader={x:230,y:300},heading=0,caseName='straight',soldiers=[],elapsed=0,followMode='slot',trail=[],reforming=false;
 const cases={
  straight:[[230,300],[430,300],[650,300]],
  gentle:[[230,300],[350,300],[470,260],[590,200],[720,170]],
@@ -32,7 +32,7 @@ const cases={
 function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);reset(false)}
 function rotate(x,y,a){return{x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a)}}
 function initSoldiers(){soldiers=[];for(let row=1;row<=5;row++){for(const side of [-1,1]){const off=rotate(-row*25,side*row*17,0);soldiers.push({x:leader.x+off.x,y:leader.y+off.y,ox:-row*25,oy:side*17,lag:0})}}}
-function reset(loadCase=true){running=false;drag=false;elapsed=0;leader={x:w*.25,y:h*.5};heading=0;trail=[];for(let x=leader.x-500;x<=leader.x;x+=10)trail.push({x,y:leader.y});route=loadCase?cases[caseName].map(([x,y])=>({x:w*x/900,y:h*y/600})):[];routeIndex=1;initSoldiers();$('play').textContent='再生';draw();say('黄色い先端をドラッグしてルートを描くか、上の比較パターンを選択。')}
+function reset(loadCase=true){running=false;drag=false;elapsed=0;leader={x:w*.25,y:h*.5};heading=0;reforming=false;trail=[];for(let x=leader.x-500;x<=leader.x;x+=10)trail.push({x,y:leader.y});route=loadCase?cases[caseName].map(([x,y])=>({x:w*x/900,y:h*y/600})):[];routeIndex=1;initSoldiers();$('play').textContent='再生';draw();say('黄色い先端をドラッグしてルートを描くか、上の比較パターンを選択。')}
 function say(s){$('status').textContent=s}
 function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function trailGoal(s){
@@ -44,7 +44,7 @@ function trailGoal(s){
  const a=trail[0],b=trail[1]||{x:a.x+1,y:a.y},L=dist(a,b)||1,nx=-(b.y-a.y)/L,ny=(b.x-a.x)/L;
  return{x:a.x+nx*side*17,y:a.y+ny*side*17};
 }
-function soldierGoal(s){if(followMode==='trail')return trailGoal(s);const r=rotate(s.ox,s.oy,heading);return{x:leader.x+r.x,y:leader.y+r.y};}
+function soldierGoal(s){if(followMode==='trail'&&!reforming)return trailGoal(s);const r=rotate(s.ox,s.oy,heading);return{x:leader.x+r.x,y:leader.y+r.y};}
 function clean(a){const o=[];for(const p of a)if(!o.length||dist(o[o.length-1],p)>5)o.push({...p});return o}
 function tangent(){if(route.length<2)return{x:Math.cos(heading),y:Math.sin(heading)};const p=route[Math.min(routeIndex,route.length-1)]||route[route.length-1];const dx=p.x-leader.x,dy=p.y-leader.y,l=Math.hypot(dx,dy)||1;return{x:dx/l,y:dy/l}}
 function step(dt){
