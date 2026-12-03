@@ -68,6 +68,7 @@ if(routeIndex<route.length){
  // Keep updating followers after the leader reaches the endpoint; this is the reform phase.
  goals=rotated();lags=soldiers.map((s,i)=>dist(s,goals[i]));maxLag=Math.max(...lags);
 }
+if(routeIndex>=route.length)reforming=true;
 goals=rotated();
 for(let i=0;i<soldiers.length;i++){
  const s=soldiers[i],goal=goals[i],vx=goal.x-s.x,vy=goal.y-s.y,dd=Math.hypot(vx,vy),move=Math.min(dd,fv*dt);
