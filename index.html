@@ -82,7 +82,7 @@ function onDown(e){const p=point(e);
 function onMove(e){if(!drag)return;const p=point(e);if(drag.type==='edit'){const arr=drag.points;arr[drag.index]=p;selected.path=arr.map(q=>({...q}));}else{const last=drag.points[drag.points.length-1];if(dist(last,p)>5)drag.points.push(p)}draw()}
 function onUp(){if(!drag)return;const d=drag;drag=null;if(!selected){draw();return}
  if(d.type==='formation'){const pts=simplify(d.points);if(pts.length>=2){selected.formation=pts;selected.width=Math.max(50,Math.min(240,dist(pts[0],pts[1])));selected.x=(pts[0].x+pts[1].x)/2;selected.y=(pts[0].y+pts[1].y)/2;selected.path=[]}}
- if(d.type==='move'||d.type==='route'){const pts=simplify(d.points);if(pts.length>=2){selected.path=pts;selected.tx=pts[pts.length-1].x;selected.ty=pts[pts.length-1].y}}
+ if(d.type==='move'||d.type==='route'){const pts=[];for(const p of d.points){if(!pts.length||dist(p,pts[pts.length-1])>10)pts.push(p)}if(pts.length>=2){selected.path=pts;selected.tx=pts[pts.length-1].x;selected.ty=pts[pts.length-1].y}}
  updateUI();draw()}
 canvas.addEventListener('pointerdown',onDown);canvas.addEventListener('pointermove',onMove);canvas.addEventListener('pointerup',onUp);canvas.addEventListener('pointercancel',onUp);
 $('formation').onclick=()=>{mode='formation';$('formation').classList.add('active');$('move').classList.remove('active');$('status').textContent='B：ドラッグして陣形の前列を描いてください';draw()};
