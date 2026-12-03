@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>勝敗条件・戦線の読みやすさテスト</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui}header,.panel,footer{padding:10px 14px;background:#202c37;display:flex;gap:8px;align-items:center;flex-wrap:wrap}h1{font-size:16px;margin:0 8px 0 0}button{background:#34495a;color:#fff;border:1px solid #607487;border-radius:7px;padding:7px 10px;cursor:pointer}button.active{background:#17618a;border-color:#83ceff}main{height:calc(100vh - 230px);min-height:360px}canvas{width:100%;height:100%;display:block}.metric{padding:5px 8px;border:1px solid #526879;border-radius:5px}#status{color:#ffdc86;font-weight:600}small{color:#b8c7d2}
+</style></head><body>
+<header><h1>勝敗条件・戦線の読みやすさ</h1><button data-case="local" class="active">局所的な穴</button><button data-case="one-rout">一部隊が敗走</button><button data-case="breakthrough">連続穴から突破</button><button id="play">再生</button><button id="step">+1秒</button><button id="reset">リセット</button></header>
+<div class="panel"><span class="metric" id="clock">0.0秒</span><span class="metric" id="front">戦線：安定</span><span class="metric" id="routed">敗走：0 / 3</span><span class="metric" id="penetration">敵の侵入：なし</span><span class="metric" id="outcome">勝敗：未決</span></div>
+<main><canvas id="field"></canvas></main><footer><span id="status">状況を選択し、時間を進めてください。敗走数だけでなく、戦線の連続性と敵の侵入位置を見て勝敗を判定します。</span><small>青=味方前線 / 水色=予備 / 赤=敵 / 黄=局所不安定 / 赤い侵入線=突破 / 白線=指揮位置</small></footer>
+<script>
+(()=>{
+const c=document.getElementById('field'),g=c.getContext('2d'),$=id=>document.getElementById(id);let w=900,h=500,dpr=1,scenario='local',t=0,running=false,last=0,done=false;
+const S=()=>({local:{name:'局所的な穴',events:[[4,'Aの中央区間が後退。隣接部隊はまだ維持'],[9,'CがAの後方へ接続。穴の拡大を抑える'],[16,'Aの区間が回復。戦線は維持']],routed:0,penetration:0},'one-rout':{name:'一部隊が敗走',events:[[5,'A部隊が敗走。戦線に大きな間隔が生じる'],[9,'Bが側面を内側へ向け、間隔を縮める'],[17,'Cが後方から接続。敵の侵入を阻止']],routed:1,penetration:0},breakthrough:{name:'連続穴から突破',events:[[4,'AとBの隣接区間が後退'],[8,'連続した穴が発生。敵が侵入を開始'],[15,'敵が予備線を越える'],[22,'敵が指揮位置へ到達。戦線維持不能']],routed:0,penetration:0}})[scenario];
+let eventIndex=0,log=[];
+function reset(){t=0;running=false;done=false;eventIndex=0;log=[];$('play').textContent='再生';$('clock').textContent='0.0秒';$('outcome').textContent='勝敗：未決';$('status').textContent=S().name+'。再生または+1秒で進行します。';render()}
+function resize(){const r=c.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);g.setTransform(dpr,0,0,dpr,0,0);render()}
+function state(){let broken=0,routed=0,depth=0;if(scenario==='local'){broken=t<16?1:0;routed=0;depth=0}else if(scenario==='one-rout'){broken=t<9?2:1;routed=t>=5?1:0;depth=t>=8&&t<17?18:0}else{broken=t<4?0:t<8?2:3;routed=t>=22?2:0;depth=t<8?0:t<15?Math.min(80,(t-8)*8):t<22?56+(t-15)*9:119}return{broken,routed,depth}}
+function advance(dt){if(done)return;t+=dt;const events=S().events;while(eventIndex<events.length&&t>=events[eventIndex][0]){const e=events[eventIndex++][1];log.push(e);$('status').textContent=e}
+const st=state();$('clock').textContent=t.toFixed(1)+'秒';$('routed').textContent='敗走：'+st.routed+' / 3';$('penetration').textContent=st.depth>0?'敵の侵入：'+Math.round(st.depth)+'px':'敵の侵入：なし';$('front').textContent=st.broken===0?'戦線：安定':st.broken===1?'戦線：局所不安定':'戦線：連続した穴';
+if(scenario==='breakthrough'&&t>=22){done=true;running=false;$('play').textContent='再生';$('outcome').textContent='勝敗：敗北';$('status').textContent='敵が指揮位置へ到達。部隊の全滅前でも戦線維持不能で敗北。'}
+else if(t>=28){done=true;running=false;$('play').textContent='再生';$('outcome').textContent='勝敗：継続';$('status').textContent='戦闘継続。局所損耗や一部隊の敗走だけでは敗北しません。'}
+render()}
+function render(){g.clearRect(0,0,w,h);g.fillStyle='#26372f';g.fillRect(0,0,w,h);g.strokeStyle='rgba(230,245,235,.07)';for(let x=0;x<w;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=0;y<h;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+const st=state(),frontY=h*.43,unitXs=[w*.23,w*.43,w*.63],labels=['A','B','C'];g.strokeStyle='#edf3f7';g.lineWidth=2;g.beginPath();g.moveTo(w*.13,h*.86);g.lineTo(w*.87,h*.86);g.stroke();g.fillStyle='#fff';g.fillText('指揮位置',w*.13,h*.83);
+for(let u=0;u<3;u++){const x=unitXs[u],isRouted=(scenario==='one-rout'&&u===0&&t>=5)||(scenario==='breakthrough'&&u<2&&t>=22);for(let j=0;j<5;j++){let broken=false;if(scenario==='local'&&u===0&&j===2&&t>=4&&t<16)broken=true;if(scenario==='one-rout'&&u===0&&t>=5)broken=true;if(scenario==='one-rout'&&u===1&&j===0&&t>=5&&t<9)broken=true;if(scenario==='breakthrough'&&t>=4&&u<2&&(j>=2||j===1&&t>=8))broken=true;g.fillStyle=isRouted?'#56616a':broken?'#d8a84f':u===2?'#68bdf0':'#4f9bc4';g.fillRect(x-42+j*17,frontY,14,18);g.strokeStyle='#18252d';g.strokeRect(x-42+j*17,frontY,14,18)}g.fillStyle='#fff';g.font='bold 12px system-ui';g.fillText(isRouted?'敗走 '+labels[u]:labels[u],x-18,frontY-12)}
+// Rear reserve and support links
+const reserveX=unitXs[2],reserveY=h*.66;g.beginPath();g.arc(reserveX,reserveY,18,0,Math.PI*2);g.fillStyle='#68bdf0';g.fill();g.fillStyle='#10232a';g.fillText('C',reserveX-4,reserveY+4);
+if(scenario!=='breakthrough'||t<22){g.setLineDash([5,5]);g.strokeStyle='#ffe18a';g.lineWidth=2;g.beginPath();g.moveTo(reserveX,reserveY-18);g.lineTo(unitXs[scenario==='one-rout'?1:0],frontY+18);g.stroke();g.setLineDash([])}
+// Enemy penetration path
+if(st.depth>0){const ex=unitXs[scenario==='breakthrough'?1:0],start=frontY+25,end=frontY+25+st.depth;g.strokeStyle='#ed827b';g.lineWidth=5;g.beginPath();g.moveTo(ex,start);g.lineTo(ex,end);g.stroke();g.beginPath();g.arc(ex,end,8,0,Math.PI*2);g.fillStyle='#ed827b';g.fill();g.fillStyle='#fff';g.fillText('敵',ex+14,end+4)}
+g.fillStyle='#edf3f7';g.font='12px system-ui';g.fillText('味方戦線',w*.12,frontY+12);g.fillText('予備',reserveX-13,reserveY+34);g.fillText('敵軍',w*.83,frontY+12);g.fillStyle='#d8a84f';g.fillText('黄：局所後退・不安定区間',14,24);g.fillStyle='#ed827b';g.fillText('赤：敵の侵入深度',14,44);
+}
+function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(running)advance(dt);requestAnimationFrame(frame)}
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{scenario=b.dataset.case;document.querySelectorAll('[data-case]').forEach(x=>x.classList.toggle('active',x===b));reset()});
+$('play').onclick=()=>{if(done)reset();running=!running;$('play').textContent=running?'停止':'再生';last=performance.now()};$('step').onclick=()=>advance(1);$('reset').onclick=reset;window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+})();
+</script></body></html>
