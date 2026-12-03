@@ -65,7 +65,8 @@ function update(dt){
    const angleDiff=Math.abs(Math.atan2(Math.sin(desired-heading),Math.cos(desired-heading)));
    const turnPenalty=Math.max(.45,1-.35*(angleDiff/(Math.PI/2)));
    const step=Math.min(d,base*turnPenalty*dt);
-   pivotPos.x+=Math.cos(heading)*step;pivotPos.y+=Math.sin(heading)*step;
+   // The grabbed point follows the drawn route exactly; the formation orientation catches up to the route tangent.
+   pivotPos.x+=dx/d*step;pivotPos.y+=dy/d*step;
   }
  }else if(!finished){finished=true}
  let sum=0,max=0,within=0;
