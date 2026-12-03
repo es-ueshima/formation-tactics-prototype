@@ -29,6 +29,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証011：操作の理解しやすさ・画面情報](docs/verification/011-ui-readability.md)
 - [検証012：兵種差](docs/verification/012-troop-types.md)
 - [検証013：地形](docs/verification/013-terrain.md)
+- [検証014：先端指定による陣形移動・旋回時の変形](docs/verification/014-leading-tip-formation-turning.md)
 
 検証ページの実装・操作説明はこのREADMEに記載し、実施した検証の詳細は `docs/verification/` に時系列で蓄積します。検証を追加するときは既存レポートを上書きせず、次の番号のレポートを追加してください。
 
@@ -66,3 +67,4 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 ## 検証について
 
 検証済み項目、結果、検証方法、未確認事項は[検証記録一覧](docs/verification/README.md)と各レポートに記録します。Canvas/DOMを模擬したロジック試験と、実ブラウザでの手動確認は区別して記録します。
+
