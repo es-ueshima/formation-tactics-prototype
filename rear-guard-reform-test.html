@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>後方守備による再整列保護テスト</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui}header,.panel,footer{padding:10px 14px;background:#202c37;display:flex;gap:10px;align-items:center;flex-wrap:wrap}h1{font-size:16px;margin:0 8px 0 0}button,select{background:#34495a;color:#fff;border:1px solid #607487;border-radius:7px;padding:7px 10px}input{accent-color:#70bce8}main{height:calc(100vh - 190px);min-height:360px}canvas{width:100%;height:100%;display:block}.metric{padding:5px 8px;border:1px solid #526879;border-radius:5px}#status{color:#ffdc86;font-weight:600}small{color:#b8c7d2}
+</style></head><body>
+<header><h1>後方守備・再整列保護</h1><button id="run">再生</button><button id="reset">リセット</button><label>配置 <select id="layout"><option value="none">後方部隊なし</option><option value="direct" selected>追撃線上に配置</option><option value="offset">横にずらす</option><option value="far">遠すぎる</option></select></label></header>
+<div class="panel"><label>敵追撃速度 <input id="speed" type="range" min="15" max="70" step="5" value="35"><b id="sv">35</b> px/s</label><label>守備耐久 <input id="hp" type="range" min="20" max="160" step="10" value="100"><b id="hv">100</b></label><label>再整列所要 <input id="reform" type="range" min="2" max="12" step="1" value="6"><b id="rv">6</b> 秒</label><span class="metric" id="clock">0.0秒</span><span class="metric" id="guardState">守備部隊：待機</span><span class="metric" id="result">保護判定：未開始</span></div>
+<main><canvas id="field"></canvas></main><footer><span id="status">赤い敵が追撃し、中央の味方部隊は再整列中。後方部隊が追撃線を遮れるかを比較します。</span><small>青=再整列中の部隊 / 水色=後方守備 / 赤=追撃敵 / 黄=再整列進捗</small></footer>
+<script>
+(()=>{
+const c=document.getElementById('field'),g=c.getContext('2d'),$=id=>document.getElementById(id);let w=900,h=500,dpr=1,running=false,last=0,t=0,enemy,guard,guardHP=100,guardMax=100,reformTime=6,done=false,contactTime=0;
+const target=()=>({x:w*.5,y:h*.43}),startEnemy=()=>({x:w*.5,y:h*.91});
+function layout(){const k=$('layout').value,cy=h*.66;return k==='none'?null:k==='direct'?{x:w*.5,y:cy}:k==='offset'?{x:w*.68,y:cy}:{x:w*.5,y:h*.80}}
+function reset(){running=false;t=0;enemy=startEnemy();guard=layout();guardMax=+$('hp').value;guardHP=guardMax;reformTime=+$('reform').value;done=false;contactTime=0;$('run').textContent='再生';$('clock').textContent='0.0秒';$('guardState').textContent=guard?'守備部隊：待機':'守備部隊：なし';$('result').textContent='保護判定：未開始';$('status').textContent='配置と速度を選び、再生してください。';draw()}
+function resize(){const r=c.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);g.setTransform(dpr,0,0,dpr,0,0);reset()}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function update(dt){if(!running||done)return;t+=dt;const goal=target(),speed=+$('speed').value,dx=goal.x-enemy.x,dy=goal.y-enemy.y,d=Math.hypot(dx,dy);
+if(guard&&guardHP>0&&dist(enemy,guard)<34){contactTime+=dt;guardHP=Math.max(0,guardHP-8*dt);$('guardState').textContent='守備部隊：交戦中 '+guardHP.toFixed(0)+'/'+guardMax;if(guardHP<=0)$('guardState').textContent='守備部隊：突破された'}
+else{enemy.x+=dx/d*speed*dt;enemy.y+=dy/d*speed*dt}
+const reached=dist(enemy,goal)<34,protected=t>=reformTime&&!reached;if(t>=reformTime||reached){done=true;running=false;$('run').textContent='再生';if(protected){$('result').textContent='保護判定：成功';$('status').textContent='再整列完了。敵の追撃は守備部隊に拘束されました。'}else{$('result').textContent='保護判定：失敗';$('status').textContent='再整列完了前に敵が到達。守備配置・耐久・距離を見直してください。'}}
+$('clock').textContent=t.toFixed(1)+'秒';if(guard&&guardHP>0&&dist(enemy,guard)>=34)$('guardState').textContent='守備部隊：待機';draw()}
+function draw(){g.clearRect(0,0,w,h);g.fillStyle='#26372f';g.fillRect(0,0,w,h);g.strokeStyle='rgba(230,245,235,.07)';for(let x=0;x<w;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=0;y<h;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+const goal=target();g.setLineDash([7,6]);g.strokeStyle='#ffe18a';g.lineWidth=3;g.beginPath();g.moveTo(goal.x,goal.y+22);g.lineTo(goal.x,h*.93);g.stroke();g.setLineDash([]);
+g.strokeStyle='#68bdf0';g.lineWidth=7;g.beginPath();g.moveTo(goal.x-58,goal.y);g.lineTo(goal.x+58,goal.y);g.stroke();for(let i=0;i<7;i++){g.beginPath();g.arc(goal.x-48+i*16,goal.y+18,4,0,Math.PI*2);g.fillStyle='#b8e6ff';g.fill()}g.fillStyle='#fff';g.font='bold 12px system-ui';g.fillText('再整列中',goal.x-28,goal.y-15);
+if(guard){g.beginPath();g.arc(guard.x,guard.y,22,0,Math.PI*2);g.fillStyle=guardHP>0?'#64c5d8':'#58656c';g.fill();g.strokeStyle='#e6faff';g.lineWidth=2;g.stroke();g.fillStyle='#10232a';g.fillText('守',guard.x-6,guard.y+4);g.fillStyle='#dff8ff';g.fillText(Math.ceil(guardHP),guard.x-10,guard.y+38);if(guardHP>0){g.strokeStyle='rgba(100,197,216,.35)';g.beginPath();g.arc(guard.x,guard.y,34,0,Math.PI*2);g.stroke()}}
+g.beginPath();g.arc(enemy.x,enemy.y,17,0,Math.PI*2);g.fillStyle='#c64f4f';g.fill();g.fillStyle='#fff';g.fillText('敵',enemy.x-6,enemy.y+4);g.fillText('追撃',enemy.x+22,enemy.y+4);
+const p=Math.min(1,t/reformTime);g.fillStyle='#354b5a';g.fillRect(14,14,150,9);g.fillStyle='#e7c66e';g.fillRect(14,14,150*p,9);g.fillStyle='#edf3f7';g.fillText('再整列 '+Math.round(p*100)+'%',14,39);g.fillText('敵と味方の距離 '+dist(enemy,goal).toFixed(0)+'px',14,58);g.fillText('守備交戦 '+contactTime.toFixed(1)+'秒',14,77)}
+function frame(now){const dt=Math.min(.04,(now-last)/1000||0);last=now;update(dt);requestAnimationFrame(frame)}
+$('run').onclick=()=>{if(done)reset();running=!running;$('run').textContent=running?'停止':'再生';last=performance.now();$('status').textContent=running?'追撃と守備のシミュレーション中':'一時停止中'};$('reset').onclick=reset;
+for(const id of ['speed','hp','reform'])$(id).oninput=()=>{const out={speed:'sv',hp:'hv',reform:'rv'}[id];$(out).textContent=$(id).value;if(id!=='speed')reset()};$('layout').onchange=reset;window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+})();
+</script></body></html>
