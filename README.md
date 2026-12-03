@@ -27,6 +27,8 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証009：陣形の幅・形状・兵数密度](docs/verification/009-formation-width-shape.md)
 - [検証010：敗走・回復・再編](docs/verification/010-rout-recovery-reform.md)
 - [検証011：操作の理解しやすさ・画面情報](docs/verification/011-ui-readability.md)
+- [検証012：兵種差](docs/verification/012-troop-types.md)
+- [検証013：地形](docs/verification/013-terrain.md)
 
 検証ページの実装・操作説明はこのREADMEに記載し、実施した検証の詳細は `docs/verification/` に時系列で蓄積します。検証を追加するときは既存レポートを上書きせず、次の番号のレポートを追加してください。
 
