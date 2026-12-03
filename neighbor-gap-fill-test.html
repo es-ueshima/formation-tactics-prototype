@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>隣接部隊による穴塞ぎと後列厚み</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui,sans-serif}header,.panel,footer{padding:10px 14px;background:#202c37;display:flex;gap:10px;align-items:center;flex-wrap:wrap}h1{font-size:16px;margin:0 8px 0 0}button{background:#34495a;color:#fff;border:1px solid #607487;border-radius:7px;padding:7px 10px;cursor:pointer}input{accent-color:#70bce8}main{height:calc(100vh - 190px);min-height:360px}canvas{width:100%;height:100%;display:block}.metric{padding:5px 8px;border:1px solid #526879;border-radius:5px}#status{color:#ffdc86;font-weight:600}small{color:#b8c7d2}
+</style></head><body>
+<header><h1>隣接部隊の穴塞ぎ</h1><button id="play">再生</button><button id="reset">リセット</button></header>
+<div class="panel"><label>穴塞ぎ幅 <input id="spread" type="range" min="0" max="56" step="4" value="36"><b id="spv">36</b>px</label><label>敵速度 <input id="speed" type="range" min="40" max="120" step="5" value="80"><b id="sv">80</b>px/s</label><label>B外側区間耐久 <input id="hp" type="range" min="20" max="100" step="10" value="100"><b id="hv">100</b></label><span class="metric" id="coverage">穴の状態：未判定</span><span class="metric" id="depth">B後列：2列</span><span class="metric" id="clock">0.0秒</span><span class="metric" id="result">突破：未開始</span></div>
+<main><canvas id="field"></canvas></main><footer><span id="status">Aの外側前線区間が崩壊。隣接するBが外側区間を穴へ広げると、後列の厚みが減ります。</span><small>青=A/Bの前線 / 赤輪=Aの穴 / 水色=Bの拡張区間 / 赤=突破を狙う敵</small></footer>
+<script>
+(()=>{
+const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);let w=900,h=500,dpr=1,running=false,last=0,t=0,enemy={x:0,y:0},bHP=100,done=false,spread=36,rows=2,covered=false,breakTime=0;
+const A={x:.29,y:.38},B={x:.29,y:.62},hole={x:0,y:0};
+function params(){spread=+$('spread').value;rows=spread>=44?1:spread>=24?2:3;hole.x=w*A.x-4;hole.y=h*A.y+32;const by=h*B.y-32+0-spread;covered=Math.abs(by-hole.y)<=20;bHP=+$('hp').value}
+function reset(){running=false;t=0;enemy={x:w*.94,y:hole.y};done=false;breakTime=0;params();$('play').textContent='再生';$('clock').textContent='0.0秒';$('coverage').textContent='穴の状態：'+(covered?'塞がれている':'開いている');$('depth').textContent='B後列：'+rows+'列';$('result').textContent='突破：未開始';say('穴塞ぎ幅を変えて、敵が穴を通過できるか比較してください。');draw()}
+function say(s){$('status').textContent=s}
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);reset()}
+function unit(u,brokenIndex,expand){const cx=w*u.x,cy=h*u.y;const offsets=[-32,-16,0,16,32];for(let i=0;i<5;i++){const y=cy+offsets[i]+(i===0?expand:0);if(u===A&&i===brokenIndex){ctx.beginPath();ctx.arc(cx-4,y,8,0,Math.PI*2);ctx.strokeStyle='#ff796f';ctx.lineWidth=2;ctx.stroke();continue}ctx.strokeStyle=u===A?'#68bdf0':(i===0?'#64c5d8':'#68bdf0');ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(cx-10,y);ctx.lineTo(cx+10,y);ctx.stroke();if(u===B&&i===0){for(let r=0;r<rows;r++){ctx.beginPath();ctx.arc(cx-5-r*9,y,3,0,Math.PI*2);ctx.fillStyle='#dff8ff';ctx.fill()}}}}
+function update(dt){if(!running||done)return;t+=dt;const targetX=covered&&bHP>0?hole.x+22:130;const d=enemy.x-targetX,step=Math.min(Math.abs(d),+$('speed').value*dt);enemy.x-=step;if(covered&&bHP>0&&enemy.x<=hole.x+24){const dps=8*(3/rows);bHP=Math.max(0,bHP-dps*dt);enemy.x=hole.x+24;if(bHP<=0){breakTime=t;say('Bの外側区間が崩壊。穴が再び開きました。')}}if(enemy.x<150){done=true;running=false;$('play').textContent='再生';$('result').textContent='突破：成功';say('敵が穴を通過。Bの拡張は時間を稼ぎましたが、後列が薄く突破されました。')}else if(t>=25){done=true;running=false;$('play').textContent='再生';$('result').textContent='突破：阻止';say('25秒経過しても敵は突破できませんでした。穴塞ぎが機能しています。')}$('clock').textContent=t.toFixed(1)+'秒';draw()}
+function draw(){ctx.clearRect(0,0,w,h);ctx.fillStyle='#26372f';ctx.fillRect(0,0,w,h);ctx.strokeStyle='rgba(230,245,235,.07)';for(let x=0;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+const ax=w*A.x,ay=h*A.y,bx=w*B.x,by=h*B.y;unit(A,4,0);unit(B,-1,-spread);ctx.fillStyle='#fff';ctx.font='bold 12px system-ui';ctx.fillText('A',ax-5,ay-48);ctx.fillText('B',bx-5,by+58);
+ctx.setLineDash([6,5]);ctx.strokeStyle='#ff796f';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hole.x,hole.y);ctx.lineTo(hole.x+110,hole.y);ctx.stroke();ctx.setLineDash([]);
+ctx.beginPath();ctx.arc(enemy.x,enemy.y,13,0,Math.PI*2);ctx.fillStyle='#c64f4f';ctx.fill();ctx.fillStyle='#fff';ctx.fillText('敵',enemy.x-5,enemy.y+4);
+ctx.fillStyle='#edf3f7';ctx.fillText('Aの穴位置',hole.x-26,hole.y-17);ctx.fillText('B外側区間HP '+bHP.toFixed(0),bx-35,by+78);ctx.fillText('敵が突破するまで '+Math.max(0,(enemy.x-150)/+$('speed').value).toFixed(1)+'秒（現在速度）',14,h-14);
+$('coverage').textContent='穴の状態：'+(covered&&bHP>0?'塞がれている': '開いている');$('depth').textContent='B後列：'+rows+'列';}
+$('play').onclick=()=>{if(done)reset();running=!running;$('play').textContent=running?'停止':'再生';last=performance.now();say(running?'敵が穴へ向かっています。':'一時停止中。幅と後列の厚みを調整できます。')};$('reset').onclick=reset;
+$('spread').oninput=()=>{$('spv').textContent=$('spread').value;reset()};$('speed').oninput=()=>{$('sv').textContent=$('speed').value};$('hp').oninput=()=>{$('hv').textContent=$('hp').value;reset()};
+function frame(now){const dt=Math.min(.04,(now-last)/1000||0);last=now;update(dt);requestAnimationFrame(frame)}
+window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+})();
+</script></body></html>
