@@ -13,7 +13,7 @@ let w=900,h=600,dpr=1,mode='formation',selected=0,paused=false,drag=null,last=0;
 const colors=['#68bdf0','#8bd4bc','#f2c66d'];
 let units=[];
 function mk(id,side,x,y){const angle=side==='blue'?0:Math.PI;return{id,side,x,y,angle,width:130,line:[{x,y:y-65},{x,y:y+65}],route:[],routeIndex:0,soldiers:[]}}
-function reset(){units=[mk('A','blue',210,190),mk('B','blue',210,330),mk('C','blue',210,470),mk('X','red',w-210,190),mk('Y','red',w-210,330),mk('Z','red',w-210,470)];selected=0;paused=false;updateUI();say('自軍Aを選択中。戦場をドラッグして陣形を描けます。')}
+function reset(){const left=w*.22,right=w*.78,ys=[h*.3,h*.5,h*.7];units=[mk('A','blue',left,ys[0]),mk('B','blue',left,ys[1]),mk('C','blue',left,ys[2]),mk('X','red',right,ys[0]),mk('Y','red',right,ys[1]),mk('Z','red',right,ys[2])];selected=0;paused=false;updateUI();say('自軍Aを選択中。戦場をドラッグして陣形を描けます。')}
 function resize(){const r=canvas.getBoundingClientRect(),oldW=w,oldH=h;dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;if(units.length&&oldW>0&&oldH>0){const sx=w/oldW,sy=h/oldH;for(const u of units){u.x*=sx;u.y*=sy;u.line=u.line.map(p=>({x:p.x*sx,y:p.y*sy}));u.route=u.route.map(p=>({x:p.x*sx,y:p.y*sy}));u.width*=Math.sqrt(sx*sy)}}canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
 function say(s){$('status').textContent=s}
 function updateUI(){$('formation').classList.toggle('active',mode==='formation');$('move').classList.toggle('active',mode==='move');$('pause').textContent=paused?'再開':'一時停止';$('width').value=units[selected].width;$('widthVal').textContent=units[selected].width}
