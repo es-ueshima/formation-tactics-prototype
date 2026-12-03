@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>予備部隊による再整列保護・任意点移動</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui,sans-serif}header,.panel,footer{padding:10px 14px;background:#202c37;display:flex;gap:9px;align-items:center;flex-wrap:wrap}h1{font-size:16px;margin:0 8px 0 0}button,select{background:#34495a;color:#fff;border:1px solid #607487;border-radius:7px;padding:7px 10px;cursor:pointer}button.active{background:#17618a;border-color:#83ceff}input{accent-color:#70bce8}main{height:calc(100vh - 210px);min-height:360px}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}.metric{padding:5px 8px;border:1px solid #526879;border-radius:5px}#status{color:#ffdc86;font-weight:600}small{color:#b8c7d2}
+</style></head><body>
+<header><h1>予備部隊・再整列保護</h1><button id="play">再生</button><button id="reset">リセット</button><button id="bypass" class="active">敵の迂回：OFF</button><button id="reserve" class="active">予備部隊：ON</button></header>
+<div class="panel"><label>敵速度 <input id="enemySpeed" type="range" min="25" max="90" step="5" value="60"><b id="esv">60</b></label><label>予備移動速度 <input id="moveSpeed" type="range" min="35" max="120" step="5" value="120"><b id="msv">120</b></label><label>予備耐久 <input id="guardHP" type="range" min="20" max="160" step="10" value="100"><b id="ghv">100</b></label><label>再整列時間 <input id="reform" type="range" min="2" max="12" step="1" value="6"><b id="rv">6</b></label><span class="metric" id="clock">0.0秒</span><span class="metric" id="guardState">予備：待機</span><span class="metric" id="result">保護判定：未開始</span></div>
+<main><canvas id="field"></canvas></main>
+<footer><span id="status">味方Aは再整列中。味方Cをつかんで敵の追撃線へ移動させ、再整列時間を作ってください。</span><small>青=A再整列中 / 水色=C予備部隊 / 赤=追撃敵 / 黄=Cの移動起点・経路</small></footer>
+<script>
+(()=>{
+const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+let w=900,h=500,dpr=1,running=false,last=0,t=0,A={x:0,y:0},enemy={x:0,y:0},C={x:0,y:0,angle:0,sectionAngles:[],hp:100,route:null},reserveOn=true,bypassOn=false,bypassed=false,bypassWaypoint=null,engaged=false,enemyReached=false,done=false,reformTime=6,drag=null;
+const localSections=[{x:-4,y:-32},{x:10,y:-16},{x:18,y:0},{x:10,y:16},{x:-4,y:32}];
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const rotate=(p,a)=>({x:p.x*Math.cos(a)-p.y*Math.sin(a),y:p.x*Math.sin(a)+p.y*Math.cos(a)});
+function reset(){running=false;t=0;A={x:w*.5,y:h*.32};enemy={x:w*.5,y:h*.98};C={x:w*.61,y:h*.72,angle:0,sectionAngles:Array(5).fill(0),hp:+$('guardHP').value,route:null};reserveOn=true;bypassOn=false;bypassed=false;bypassWaypoint=null;engaged=false;enemyReached=false;done=false;reformTime=+$('reform').value;drag=null;$('play').textContent='再生';$('bypass').textContent='敵の迂回：OFF';$('bypass').classList.add('active');$('reserve').textContent='予備部隊：ON';$('reserve').classList.add('active');$('clock').textContent='0.0秒';$('guardState').textContent='予備：待機';$('result').textContent='保護判定：未開始';say('味方Cの兵士をつかんで、敵の追撃線へドラッグしてください。');draw()}
+function say(s){$('status').textContent=s}
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);reset()}
+function center(i){const p=rotate(localSections[i],C.angle),a=C.sectionAngles[i];return{x:C.x+p.x-Math.cos(a)*(C.hp<=20?0:0),y:C.y+p.y-Math.sin(a)*(C.hp<=20?0:0)}}
+function slots(){const out=[];for(let i=0;i<5;i++){const c=center(i),a=C.sectionAngles[i];for(let row=0;row<3;row++){const depth=10-row*11;out.push({x:c.x+Math.cos(a)*depth,y:c.y+Math.sin(a)*depth,section:i,row})}}return out}
+function moveReserve(dt){const m=C.route;if(!m)return;const localAngle=Math.atan2(m.anchor.y,m.anchor.x);if(m.settling){C.angle=turn(C.angle,m.finalAngle,1.1*dt);C.sectionAngles[m.anchorSection]=C.angle;const off=rotate(m.anchor,C.angle);C.x=m.pivot.x-off.x;C.y=m.pivot.y-off.y;if(Math.abs(Math.atan2(Math.sin(m.finalAngle-C.angle),Math.cos(m.finalAngle-C.angle)))<.025)C.route=null;return}if(m.index>=m.points.length){m.settling=true;return}const p=m.points[m.index],dx=p.x-m.pivot.x,dy=p.y-m.pivot.y,d=Math.hypot(dx,dy);if(d<4){m.index++;if(m.index>=m.points.length)m.settling=true;return}const desired=Math.atan2(dy,dx)-localAngle;C.angle=turn(C.angle,desired,1.1*dt);C.sectionAngles[m.anchorSection]=C.angle;const step=Math.min(d,+$('moveSpeed').value*dt),r=step/d;m.pivot.x+=dx*r;m.pivot.y+=dy*r;const off=rotate(m.anchor,C.angle);C.x=m.pivot.x-off.x;C.y=m.pivot.y-off.y}
+function turn(a,b,max){const d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+Math.max(-max,Math.min(max,d))}
+function distanceToSegment(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy;if(!l)return dist(p,a);const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/l));return dist(p,{x:a.x+t*dx,y:a.y+t*dy})}
+function update(dt){if(!running||done)return;t+=dt;if(reserveOn&&C.route)moveReserve(dt);
+const speed=+$('enemySpeed').value,goal=A;
+if(reserveOn&&bypassOn&&!bypassed&&!bypassWaypoint&&distanceToSegment(C,enemy,goal)<54){bypassWaypoint={x:C.x+90,y:C.y+12};say('敵が予備部隊を認識し、右側へ迂回を開始しました。')}
+if(engaged&&reserveOn&&C.hp>0){C.hp=Math.max(0,C.hp-8*dt);$('guardState').textContent='予備：交戦中 '+C.hp.toFixed(0);if(C.hp<=0){engaged=false;$('guardState').textContent='予備：突破された'}}
+else{
+ let target=goal;if(bypassWaypoint&&!bypassed)target=bypassWaypoint;
+ const dx=target.x-enemy.x,dy=target.y-enemy.y,d=Math.hypot(dx,dy);
+ if(bypassWaypoint&&!bypassed&&d<18){bypassed=true;bypassWaypoint=null;say('敵が予備部隊の横を抜け、再整列中の部隊へ向かっています。')}
+ else if(d>0){enemy.x+=dx/d*Math.min(d,speed*dt);enemy.y+=dy/d*Math.min(d,speed*dt)}
+ if(reserveOn&&C.hp>0&&!bypassed&&slots().some(s=>dist(s,enemy)<20)){engaged=true;$('guardState').textContent='予備：追撃を遮断';say('敵が予備部隊に接触。予備部隊が追撃を受け止めています。')}
+}
+enemyReached=dist(enemy,goal)<28;
+if(enemyReached||t>=reformTime){done=true;running=false;$('play').textContent='再生';if(!enemyReached){$('result').textContent='保護判定：成功';say('再整列完了。敵は味方Aへ到達できませんでした。')}else{$('result').textContent='保護判定：失敗';say('再整列完了前に敵が到達しました。予備部隊の配置・移動時刻・耐久を見直してください.')}}
+$('clock').textContent=t.toFixed(1)+'秒';draw()}
+function draw(){ctx.clearRect(0,0,w,h);ctx.fillStyle='#26372f';ctx.fillRect(0,0,w,h);ctx.strokeStyle='rgba(230,245,235,.07)';for(let x=0;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ctx.setLineDash([7,6]);ctx.strokeStyle='rgba(255,225,138,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(enemy.x,enemy.y);ctx.lineTo(A.x,A.y);ctx.stroke();ctx.setLineDash([]);
+ctx.strokeStyle='#68bdf0';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(A.x-42,A.y);ctx.lineTo(A.x+42,A.y);ctx.stroke();for(let i=0;i<7;i++){ctx.beginPath();ctx.arc(A.x-34+i*11,A.y+15,3.5,0,Math.PI*2);ctx.fillStyle='#b8e6ff';ctx.fill()}ctx.fillStyle='#fff';ctx.font='bold 12px system-ui';ctx.fillText('A 再整列中',A.x-35,A.y-14);
+if(reserveOn){if(C.route){ctx.setLineDash([6,5]);ctx.strokeStyle='#ffe18a';ctx.lineWidth=2;ctx.beginPath();C.route.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(C.route.pivot.x,C.route.pivot.y));ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(C.route.pivot.x,C.route.pivot.y,6,0,Math.PI*2);ctx.fillStyle='#ffe18a';ctx.fill()}
+for(let i=0;i<5;i++){const c=center(i),a=C.sectionAngles[i];ctx.strokeStyle=C.hp<=30?'#e8b75d':'#64c5d8';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(c.x-Math.cos(a)*7,c.y-Math.sin(a)*7);ctx.lineTo(c.x+Math.cos(a)*7,c.y+Math.sin(a)*7);ctx.stroke()}
+for(const s of slots()){ctx.beginPath();ctx.arc(s.x,s.y,s.row===0?3:2.2,0,Math.PI*2);ctx.fillStyle=s.row===0?'#dff8ff':'#438fa4';ctx.fill()}
+ctx.beginPath();ctx.arc(C.x,C.y,8,0,Math.PI*2);ctx.fillStyle='#64c5d8';ctx.fill();ctx.fillStyle='#fff';ctx.fillText('C',C.x-4,C.y+4);ctx.fillText('耐久 '+C.hp.toFixed(0),C.x-22,C.y+38)}
+if(bypassWaypoint){ctx.beginPath();ctx.arc(bypassWaypoint.x,bypassWaypoint.y,9,0,Math.PI*2);ctx.fillStyle='#bd91e8';ctx.fill();ctx.fillStyle='#fff';ctx.fillText('迂回点',bypassWaypoint.x+12,bypassWaypoint.y+4)}
+ctx.beginPath();ctx.arc(enemy.x,enemy.y,16,0,Math.PI*2);ctx.fillStyle='#c64f4f';ctx.fill();ctx.fillStyle='#fff';ctx.fillText('敵',enemy.x-6,enemy.y+4);
+const p=Math.min(1,t/reformTime);ctx.fillStyle='#354b5a';ctx.fillRect(14,14,160,9);ctx.fillStyle='#e7c66e';ctx.fillRect(14,14,160*p,9);ctx.fillStyle='#edf3f7';ctx.fillText('再整列 '+Math.round(p*100)+'%',14,39);ctx.fillText('敵とAの距離 '+dist(enemy,A).toFixed(0)+'px',14,58)}
+function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*w/r.width,y:(e.clientY-r.top)*h/r.height}}
+canvas.addEventListener('pointerdown',e=>{if(!reserveOn||C.hp<=0)return;const p=point(e);let hit=null,best=24;for(const s of slots()){const d=dist(s,p);if(d<best){best=d;hit=s}}if(!hit)return;const local=rotate({x:hit.x-C.x,y:hit.y-C.y},-C.angle);drag={anchor:local,anchorSection:hit.section,pivot:{x:hit.x,y:hit.y},points:[{x:hit.x,y:hit.y}]};canvas.setPointerCapture(e.pointerId);say('つかんだ兵士を敵の追撃線へドラッグしてください。')});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;const p=point(e),lastp=drag.points[drag.points.length-1];if(dist(p,lastp)>7)drag.points.push(p);draw()});
+canvas.addEventListener('pointerup',()=>{if(!drag)return;if(drag.points.length>1){const pts=drag.points.slice(1),last=drag.points[drag.points.length-1],prev=drag.points[drag.points.length-2],finalAngle=Math.atan2(last.y-prev.y,last.x-prev.x)-Math.atan2(drag.anchor.y,drag.anchor.x);C.route={anchor:drag.anchor,anchorSection:drag.anchorSection,pivot:{...drag.pivot},points:pts,index:0,finalAngle,settling:false};say('予備部隊へ移動指示。つかんだ点を起点に陣形が旋回します。')}drag=null;draw()});
+canvas.addEventListener('wheel',e=>{e.preventDefault();const s=$('moveSpeed');s.value=Math.max(+s.min,Math.min(+s.max,+s.value+(e.deltaY<0?5:-5)));$('msv').textContent=s.value;say('予備部隊の移動速度 '+s.value+'px/s');},{passive:false});
+$('play').onclick=()=>{running=!running;$('play').textContent=running?'停止':'再生';last=performance.now();say(running?'敵の追撃と予備部隊の迎撃をシミュレーション中。':'一時停止中。予備部隊の移動指示を変更できます。')};$('reset').onclick=reset;
+$('bypass').onclick=()=>{bypassOn=!bypassOn;$('bypass').textContent='敵の迂回：'+(bypassOn?'ON':'OFF');$('bypass').classList.toggle('active',bypassOn)};
+$('reserve').onclick=()=>{reserveOn=!reserveOn;$('reserve').textContent='予備部隊：'+(reserveOn?'ON':'OFF');$('reserve').classList.toggle('active',reserveOn);if(!reserveOn)engaged=false};
+for(const [id,out] of [['enemySpeed','esv'],['moveSpeed','msv'],['guardHP','ghv'],['reform','rv']])$(id).oninput=()=>{ $(out).textContent=$(id).value;if(id==='guardHP'&&C.hp>0)C.hp=+$('guardHP').value;if(id==='reform')reformTime=+$('reform').value};
+function frame(now){const dt=Math.min(.04,(now-last)/1000||0);last=now;update(dt);requestAnimationFrame(frame)}
+window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+})();
+</script></body></html>
