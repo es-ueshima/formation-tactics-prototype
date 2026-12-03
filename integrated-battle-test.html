@@ -36,11 +36,10 @@ function update(dt){
   enemyTarget=candidates.reduce((best,i)=>sections[i].hp<sections[best].hp?i:best,candidates[0]);
  } else enemyTarget=2;
  const pressure=flank?1.7:5.9;
- const spread=[.7,.15,.15];
  const p=Array(N).fill(0);
- p[enemyTarget]+=pressure*spread[0];
- if(enemyTarget>0)p[enemyTarget-1]+=pressure*spread[1];
- if(enemyTarget<N-1)p[enemyTarget+1]+=pressure*spread[2];
+ p[enemyTarget]+=pressure;
+ if(enemyTarget>0)p[enemyTarget-1]+=pressure*.32;
+ if(enemyTarget<N-1)p[enemyTarget+1]+=pressure*.32;
  if(widen){p[enemyTarget]=Math.max(0,p[enemyTarget]-1.2);if(enemyTarget>0)p[enemyTarget-1]+=.7;if(enemyTarget<N-1)p[enemyTarget+1]+=.7}
  if(reserve){const weakest=sections.reduce((best,s,i)=>s.hp<sections[best].hp?i:best,0);p[weakest]*=.55}
  for(let i=0;i<N;i++){
