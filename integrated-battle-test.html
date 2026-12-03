@@ -64,7 +64,7 @@ function draw(){
  for(let i=0;i<N;i++){
   const s=sections[i],y=lineTop+i*step,x=x0+s.x;
   const color=s.hp<=0?'#ed827b':s.hp<=30?'#e8b75d':'#68bdf0';
-  if(s.hp>0){ctx.strokeStyle=color;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x,y-step*.35);ctx.lineTo(x,y+step*.35);ctx.stroke()}
+  if(s.hp>0){ctx.strokeStyle=color;ctx.lineWidth=7;ctx.beginPath();const extra=widen&&Math.abs(i-enemyTarget)===1?step*.18:0;ctx.moveTo(x,y-step*.35-extra);ctx.lineTo(x,y+step*.35+extra);ctx.stroke()}
   // section integrity ring/bar
   ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(x0-12,y-8,94,8);ctx.fillStyle=color;ctx.fillRect(x0-12,y-8,94*s.hp/100,8);
   ctx.fillStyle='#edf3f7';ctx.font='11px system-ui';ctx.fillText('区間'+(i+1)+' '+Math.round(s.hp),x0-12,y+22);
