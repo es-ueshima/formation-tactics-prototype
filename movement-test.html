@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陣形移動検証 014A</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui,sans-serif}
+header,footer{padding:10px 14px;background:#202c37;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1{font-size:16px;margin:0 12px 0 0}button{background:#34495a;color:#fff;border:1px solid #607487;border-radius:7px;padding:7px 10px;cursor:pointer}button.active{background:#17618a;border-color:#83ceff}
+main{height:calc(100vh - 142px);min-height:420px}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#status{color:#ffdb86;min-width:230px}label{white-space:nowrap}input{vertical-align:middle;width:110px}
+small{color:#b8c7d2}footer{font-size:12px}
+</style></head><body>
+<header><h1>先端リーダー方式・移動検証</h1>
+<button data-case="straight" class="active">直進</button><button data-case="gentle">緩いカーブ</button><button data-case="sharp">急カーブ</button><button data-case="turn">方向転換</button>
+<button id="play">再生</button><button id="reset">リセット</button>
+</header>
+<main><canvas id="field"></canvas></main>
+<footer><span id="status">黄色い先端をドラッグしてルートを描いてください。</span>
+<label>先端速度 <input id="speed" type="range" min="35" max="130" value="85"><b id="speedv">85</b></label>
+<label>追従速度 <input id="follow" type="range" min="45" max="180" value="105"><b id="followv">105</b></label>
+<span>青点=兵士 / 黄=先端 / 赤い輪=追従遅れが大きい箇所</span></footer>
+<script>
+(()=>{
+const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+let w=900,h=600,dpr=1,last=0,running=false,drag=false,route=[],routeIndex=1,leader={x:230,y:300},heading=0,caseName='straight',soldiers=[],elapsed=0;
+const cases={
+ straight:[[230,300],[430,300],[650,300]],
+ gentle:[[230,300],[350,300],[470,260],[590,200],[720,170]],
+ sharp:[[230,300],[330,300],[350,210],[430,120],[560,100]],
+ turn:[[230,300],[330,300],[360,260],[330,210],[250,190]]
+};
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);reset(false)}
+function rotate(x,y,a){return{x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a)}}
+function initSoldiers(){soldiers=[];for(let row=1;row<=5;row++){for(const side of [-1,1]){const off=rotate(-row*25,side*row*17,0);soldiers.push({x:leader.x+off.x,y:leader.y+off.y,ox:-row*25,oy:side*row*17,lag:0})}}}
+function reset(loadCase=true){running=false;drag=false;elapsed=0;leader={x:w*.25,y:h*.5};heading=0;route=loadCase?cases[caseName].map(([x,y])=>({x:w*x/900,y:h*y/600})):[];routeIndex=1;initSoldiers();$('play').textContent='再生';draw();say('黄色い先端をドラッグしてルートを描くか、上の比較パターンを選択。')}
+function say(s){$('status').textContent=s}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clean(a){const o=[];for(const p of a)if(!o.length||dist(o[o.length-1],p)>5)o.push({...p});return o}
+function tangent(){if(route.length<2)return{x:Math.cos(heading),y:Math.sin(heading)};const p=route[Math.min(routeIndex,route.length-1)]||route[route.length-1];const dx=p.x-leader.x,dy=p.y-leader.y,l=Math.hypot(dx,dy)||1;return{x:dx/l,y:dy/l}}
+function step(dt){if(!running||route.length<2)return;const t=tangent(),desired=Math.atan2(t.y,t.x);let da=Math.atan2(Math.sin(desired-heading),Math.cos(desired-heading));const turnRate=2.5;heading+=Math.max(-turnRate*dt,Math.min(turnRate*dt,da));
+const target=route[routeIndex];if(!target){running=false;return}const dx=target.x-leader.x,dy=target.y-leader.y,d=Math.hypot(dx,dy);const v=+$('speed').value;const move=Math.min(d,v*dt);leader.x+=dx/(d||1)*move;leader.y+=dy/(d||1)*move;if(d<Math.max(4,move+1)){routeIndex++;if(routeIndex>=route.length){running=false;say('ルート終点。後方の再形成を観察してください。')}}
+const fv=+$('follow').value;
+for(const s of soldiers){const r=rotate(s.ox,s.oy,heading),goal={x:leader.x+r.x,y:leader.y+r.y};const vx=goal.x-s.x,vy=goal.y-s.y,dd=Math.hypot(vx,vy);const step=Math.min(dd,fv*dt);if(dd>0){s.x+=vx/dd*step;s.y+=vy/dd*step}s.lag=dd}
+elapsed+=dt}
+function draw(){ctx.clearRect(0,0,w,h);ctx.fillStyle='#26372f';ctx.fillRect(0,0,w,h);ctx.strokeStyle='rgba(230,245,235,.07)';for(let x=0;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+if(route.length){ctx.beginPath();route.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#ffe18a';ctx.lineWidth=3;ctx.setLineDash([7,6]);ctx.stroke();ctx.setLineDash([])}
+const t={x:Math.cos(heading),y:Math.sin(heading)};ctx.beginPath();ctx.moveTo(leader.x,leader.y);ctx.lineTo(leader.x+t.x*38,leader.y+t.y*38);ctx.strokeStyle='#ffe18a';ctx.lineWidth=4;ctx.stroke();
+for(const s of soldiers){const r=rotate(s.ox,s.oy,heading),gx=leader.x+r.x,gy=leader.y+r.y;const lag=dist(s,{x:gx,y:gy});if(lag>22){ctx.beginPath();ctx.arc(s.x,s.y,10,0,Math.PI*2);ctx.strokeStyle='rgba(255,105,95,.8)';ctx.lineWidth=2;ctx.stroke()}ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(s.x,s.y);ctx.strokeStyle='rgba(255,220,120,.18)';ctx.lineWidth=1;ctx.stroke();ctx.beginPath();ctx.arc(s.x,s.y,5,0,Math.PI*2);ctx.fillStyle=lag>22?'#ed827b':'#68bdf0';ctx.fill()}
+ctx.beginPath();ctx.arc(leader.x,leader.y,10,0,Math.PI*2);ctx.fillStyle='#ffe18a';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+const avg=soldiers.reduce((a,s)=>a+dist(s,{x:leader.x+rotate(s.ox,s.oy,heading).x,y:leader.y+rotate(s.ox,s.oy,heading).y}),0)/soldiers.length;const max=Math.max(...soldiers.map(s=>dist(s,{x:leader.x+rotate(s.ox,s.oy,heading).x,y:leader.y+rotate(s.ox,s.oy,heading).y})));
+ctx.fillStyle='rgba(10,18,22,.78)';ctx.fillRect(10,10,230,68);ctx.fillStyle='#fff';ctx.font='12px system-ui';ctx.fillText('経過 '+elapsed.toFixed(1)+' 秒',20,29);ctx.fillText('追従遅れ 平均 '+avg.toFixed(1)+' / 最大 '+max.toFixed(1),20,48);ctx.fillText('赤い輪：目標位置から22px以上の遅れ',20,67)}
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{const p=point(e);if(dist(p,leader)<24){drag=true;running=false;route=[{...leader},p];routeIndex=1;canvas.setPointerCapture(e.pointerId);say('先端からルートを描画中。') }});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;const p=point(e);if(dist(route[route.length-1],p)>5)route.push(p);draw()});
+canvas.addEventListener('pointerup',()=>{if(!drag)return;drag=false;route=clean(route);routeIndex=1;say('ルート設定。再生して旋回中の変形を確認してください。');draw()});
+$('play').onclick=()=>{running=!running;$('play').textContent=running?'停止':'再生';if(running)say('移動中。赤い輪が旋回中の弱点候補です。')};
+$('reset').onclick=()=>reset(false);
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{caseName=b.dataset.case;document.querySelectorAll('[data-case]').forEach(x=>x.classList.toggle('active',x===b));reset(true)});
+$('speed').oninput=e=>$('speedv').textContent=e.target.value;$('follow').oninput=e=>$('followv').textContent=e.target.value;
+function tick(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;step(dt);draw();requestAnimationFrame(tick)}
+window.addEventListener('resize',resize);resize();requestAnimationFrame(tick);
+})();
+</script></body></html>
