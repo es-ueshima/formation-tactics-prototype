@@ -12,7 +12,7 @@ const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>
 let w=900,h=600,dpr=1,mode='formation',selected=0,paused=false,drag=null,last=0;
 const colors=['#68bdf0','#8bd4bc','#f2c66d'];
 let units=[];
-function mk(id,side,x,y){const angle=side==='blue'?0:Math.PI;return{id,side,x,y,angle,width:130,line:[{x:x-65,y},{x:x+65,y}],route:[],routeIndex:0,soldiers:[]}}
+function mk(id,side,x,y){const angle=side==='blue'?0:Math.PI;return{id,side,x,y,angle,width:130,line:[{x,y:y-65},{x,y:y+65}],route:[],routeIndex:0,soldiers:[]}}
 function reset(){units=[mk('A','blue',210,190),mk('B','blue',210,330),mk('C','blue',210,470),mk('X','red',w-210,190),mk('Y','red',w-210,330),mk('Z','red',w-210,470)];selected=0;paused=false;updateUI();say('自軍Aを選択中。戦場をドラッグして陣形を描けます。')}
 function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
 function say(s){$('status').textContent=s}
