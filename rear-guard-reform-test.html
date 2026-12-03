@@ -10,7 +10,7 @@
 (()=>{
 const c=document.getElementById('field'),g=c.getContext('2d'),$=id=>document.getElementById(id);let w=900,h=500,dpr=1,running=false,last=0,t=0,enemy,guard,guardHP=100,guardMax=100,reformTime=6,done=false,contactTime=0;
 const target=()=>({x:w*.5,y:h*.43}),startEnemy=()=>({x:w*.5,y:h*.91});
-function layout(){const k=$('layout').value,cy=h*.66;return k==='none'?null:k==='direct'?{x:w*.5,y:cy}:k==='offset'?{x:w*.68,y:cy}:{x:w*.5,y:h*.80}}
+function layout(){const k=$('layout').value,cy=h*.66;return k==='none'?null:k==='direct'?{x:w*.5,y:cy}:k==='offset'?{x:w*.58,y:cy}:{x:w*.75,y:cy}}
 function reset(){running=false;t=0;enemy=startEnemy();guard=layout();guardMax=+$('hp').value;guardHP=guardMax;reformTime=+$('reform').value;done=false;contactTime=0;$('run').textContent='再生';$('clock').textContent='0.0秒';$('guardState').textContent=guard?'守備部隊：待機':'守備部隊：なし';$('result').textContent='保護判定：未開始';$('status').textContent='配置と速度を選び、再生してください。';draw()}
 function resize(){const r=c.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);g.setTransform(dpr,0,0,dpr,0,0);reset()}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
