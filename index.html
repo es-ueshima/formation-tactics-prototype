@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陣形ゲーム 操作検証 v0.1</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#151a20;color:#e8edf2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column}
+header{padding:12px 16px;background:#202832;border-bottom:1px solid #3a4653;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{font-size:17px;margin:0;font-weight:700}.tag{font-size:11px;color:#aebdca}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+button{background:#303c49;color:#e8edf2;border:1px solid #536273;border-radius:7px;padding:7px 11px;cursor:pointer;font:inherit;font-size:13px}
+button.active{background:#315d78;border-color:#72b8df}button:disabled{opacity:.35;cursor:not-allowed}
+main{display:flex;flex:1;min-height:480px;flex-direction:column}
+#field{width:100%;height:calc(100vh - 164px);min-height:420px;display:block;touch-action:none;background:#202a27}
+footer{background:#202832;border-top:1px solid #3a4653;padding:9px 14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12px;color:#b8c4ce}
+#status{color:#f1d28a;font-weight:600}.help{opacity:.8}
+input[type=range]{width:130px;vertical-align:middle}
+@media(max-width:650px){header{align-items:flex-start}.toolbar{margin-left:0}#field{height:65vh}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>陣形ゲーム・操作検証</h1><div class="tag">v0.1 / 操作プロトタイプ・戦闘なし</div></div>
+ <div class="toolbar">
+  <button id="formation" class="active">B：陣形を描く</button>
+  <button id="move">移動経路</button>
+  <button id="pause">一時停止</button>
+  <button id="reset">リセット</button>
+ </div>
+</header>
+<main><canvas id="field"></canvas></main>
+<footer>
+ <span id="status">自軍の部隊を選択してください</span>
+ <span>幅 C：<input id="width" type="range" min="50" max="240" value="130"><b id="widthVal">130</b></span>
+ <span class="help">操作：部隊をクリックして選択 → 戦場をドラッグして陣形/経路を指定。経路モードでは既存の線の点をドラッグして編集。</span>
+</footer>
+<script>
+(()=>{
+const canvas=document.getElementById('field'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+let W=1000,H=620,mode='formation',selected=null,paused=false,drag=null,clock=0,last=0;
+const colors={blue:'#69b9e8',red:'#e47d73'};
+const make=(id,side,x,y)=>({id,side,x,y,tx:x,ty:y,width:130,angle:side==='blue'?0:Math.PI,formation:[{x:x-65,y},{x:x+65,y}],route:[],path:[],soldiers:[],moving:false});
+let units=[];
+function reset(){units=[make('A','blue',250,245),make('B','blue',250,410),make('C','blue',105,325),make('X','red',740,245),make('Y','red',740,410),make('Z','red',875,325)];selected=units[0];paused=false;clock=0;updateUI()}
+function resize(){const dpr=window.devicePixelRatio||1;const r=canvas.getBoundingClientRect();W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function updateUI(){$('status').textContent=selected?'選択中：'+selected.id+'（'+(selected.side==='blue'?'自軍':'敵軍')+'）':'自軍の部隊を選択してください';$('pause').textContent=paused?'再開':'一時停止';$('width').value=selected?selected.width:130;$('widthVal').textContent=selected?selected.width:130}
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function nearestUnit(p){return units.filter(u=>u.side==='blue').map(u=>({u,d:dist(p,{x:u.x,y:u.y})})).sort((a,b)=>a.d-b.d)[0]}
+function getSoldiers(u){
+ const line=u.formation;if(!line||line.length<2)return [];
+ const len=dist(line[0],line[1]),n=Math.max(5,Math.round(u.width/13)),rows=3,arr=[];
+ for(let row=0;row<rows;row++)for(let i=0;i<n;i++){const t=n===1?.5:i/(n-1);arr.push({x:line[0].x+(line[1].x-line[0].x)*t+Math.cos(u.angle+Math.PI/2)*row*15,y:line[0].y+(line[1].y-line[0].y)*t+Math.sin(u.angle+Math.PI/2)*row*15})}
+ return arr
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle='#26352e';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='rgba(220,235,220,.07)';ctx.lineWidth=1;
+ for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+ for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ ctx.fillStyle='rgba(255,255,255,.18)';ctx.font='12px system-ui';ctx.fillText('自軍',22,28);ctx.fillText('敵軍',W-52,28);
+ for(const u of units){
+  if(u.path.length>1){ctx.beginPath();ctx.moveTo(u.path[0].x,u.path[0].y);for(let p of u.path.slice(1))ctx.lineTo(p.x,p.y);ctx.strokeStyle=u.side==='blue'?'#8ed2f5':'#f1a19a';ctx.lineWidth=2;ctx.setLineDash([7,6]);ctx.stroke();ctx.setLineDash([]);for(const p of u.path.slice(1,-1)){ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fillStyle='#f5d58a';ctx.fill()}}
+  const line=u.formation;ctx.beginPath();ctx.moveTo(line[0].x,line[0].y);ctx.lineTo(line[1].x,line[1].y);ctx.strokeStyle=u.side==='blue'?'rgba(105,185,232,.6)':'rgba(228,125,115,.6)';ctx.lineWidth=3;ctx.stroke();
+  const soldiers=getSoldiers(u);for(const s of soldiers){ctx.beginPath();ctx.arc(s.x,s.y,4.2,0,Math.PI*2);ctx.fillStyle=colors[u.side];ctx.fill();ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=1;ctx.stroke()}
+  ctx.beginPath();ctx.arc(u.x,u.y,12,0,Math.PI*2);ctx.fillStyle=colors[u.side];ctx.fill();ctx.strokeStyle=selected===u?'#fff':'#172027';ctx.lineWidth=selected===u?3:1.5;ctx.stroke();ctx.fillStyle='#101820';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(u.id,u.x,u.y);
+ }
+ if(drag&&drag.points.length){ctx.beginPath();ctx.moveTo(drag.points[0].x,drag.points[0].y);for(const p of drag.points.slice(1))ctx.lineTo(p.x,p.y);ctx.strokeStyle='#ffe08a';ctx.lineWidth=3;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([])}
+ ctx.textAlign='left';ctx.textBaseline='alphabetic';
+}
+function simplify(points){if(points.length<2)return points;const out=[points[0]];for(let i=1;i<points.length;i++)if(dist(points[i],out[out.length-1])>7)out.push(points[i]);if(out.length===1)out.push(points[points.length-1]);return [out[0],out[out.length-1]]}
+function onDown(e){const p=point(e);
+ if(mode==='move'&&selected){let best=null,bd=18;selected.path.slice(1,-1).forEach((q,i)=>{const d=dist(p,q);if(d<bd){bd=d;best=i+1}});if(best!==null){drag={type:'edit',index:best,points:selected.path.map(q=>({...q}))};canvas.setPointerCapture(e.pointerId);return}}
+ const hit=nearestUnit(p);if(hit&&hit.d<24){selected=hit.u;updateUI();draw();if(mode==='move'){drag={type:'route',points:[{x:selected.x,y:selected.y},p]};canvas.setPointerCapture(e.pointerId)}return}
+ if(!selected)return;
+ drag={type:mode,points:[p]};canvas.setPointerCapture(e.pointerId);draw()
+}
+function onMove(e){if(!drag)return;const p=point(e);if(drag.type==='edit'){const arr=drag.points;arr[drag.index]=p;selected.path=arr.map(q=>({...q}));}else{const last=drag.points[drag.points.length-1];if(dist(last,p)>5)drag.points.push(p)}draw()}
+function onUp(){if(!drag)return;const d=drag;drag=null;if(!selected){draw();return}
+ if(d.type==='formation'){const pts=simplify(d.points);if(pts.length>=2){selected.formation=pts;selected.width=Math.max(50,Math.min(240,dist(pts[0],pts[1])));selected.x=(pts[0].x+pts[1].x)/2;selected.y=(pts[0].y+pts[1].y)/2;selected.path=[]}}
+ if(d.type==='move'||d.type==='route'){const pts=simplify(d.points);if(pts.length>=2){selected.path=pts;selected.tx=pts[pts.length-1].x;selected.ty=pts[pts.length-1].y}}
+ updateUI();draw()}
+canvas.addEventListener('pointerdown',onDown);canvas.addEventListener('pointermove',onMove);canvas.addEventListener('pointerup',onUp);canvas.addEventListener('pointercancel',onUp);
+$('formation').onclick=()=>{mode='formation';$('formation').classList.add('active');$('move').classList.remove('active');$('status').textContent='B：ドラッグして陣形の前列を描いてください';draw()};
+$('move').onclick=()=>{mode='move';$('move').classList.add('active');$('formation').classList.remove('active');$('status').textContent='移動：部隊を選び、経路を描く/既存の点をドラッグ';draw()};
+$('pause').onclick=()=>{paused=!paused;updateUI()};
+$('reset').onclick=reset;
+$('width').oninput=e=>{if(!selected)return;selected.width=+e.target.value;$('widthVal').textContent=selected.width;draw()};
+function frame(t){if(!last)last=t;const dt=Math.min(.04,(t-last)/1000);last=t;if(!paused){clock+=dt;for(const u of units){if(u.side!=='blue'||!u.path.length)continue;const target=u.path[u.path.length-1],dx=target.x-u.x,dy=target.y-u.y,d=Math.hypot(dx,dy);if(d>3){const step=Math.min(d,48*dt);u.x+=dx/d*step;u.y+=dy/d*step;const cx=u.x-(u.formation[0].x+u.formation[1].x)/2,cy=u.y-(u.formation[0].y+u.formation[1].y)/2;u.formation=u.formation.map(p=>({x:p.x+cx,y:p.y+cy}));u.path[0]={x:u.x,y:u.y}}else{u.path=[]}}}draw()}requestAnimationFrame(frame)}
+reset();window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
