@@ -26,39 +26,57 @@ function say(s){$('status').textContent=s}
 function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);reset()}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function turnAngle(a,b,max){let d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+Math.max(-max,Math.min(max,d))}
-function applyPressure(attacker,defender,dt,factor=1){
- for(const i of [1,2,3]){
-  if(defender.hp[i]<=0)continue;
-  const facing=defender.sectionAngles?defender.sectionAngles[i]:defender.angle;
-  const perp={x:-Math.sin(facing),y:Math.cos(facing)};
-  const offset=(i-2)*16,retreat=defender.hp[i]<=30?((30-defender.hp[i])/30)*18:0;
-  const sx=defender.x+perp.x*offset-Math.cos(facing)*retreat;
-  const sy=defender.y+perp.y*offset-Math.sin(facing)*retreat;
-  if(dist(attacker,{x:sx,y:sy})>=82)continue;
-  const rel=Math.atan2(attacker.y-sy,attacker.x-sx)-facing;
-  const flank=Math.abs(Math.atan2(Math.sin(rel),Math.cos(rel)))>Math.PI*.28;
-  const share=i===2?1:.32;
-  const dmg=(flank?8.0:5.9)*dt*share*factor;
-  defender.hp[i]=Math.max(0,defender.hp[i]-dmg);
+function frontSlots(unit){
+ const slots=[];
+ for(let i=0;i<5;i++){
+  if(unit.hp[i]<=0)continue;
+  const angle=unit.sectionAngles?unit.sectionAngles[i]:unit.angle;
+  const perp={x:-Math.sin(angle),y:Math.cos(angle)};
+  const offset=(i-2)*16,retreat=unit.hp[i]<=30?((30-unit.hp[i])/30)*18:0;
+  const x=unit.x+perp.x*offset-Math.cos(angle)*retreat+Math.cos(angle)*12;
+  const y=unit.y+perp.y*offset-Math.sin(angle)*retreat+Math.sin(angle)*12;
+  slots.push({x,y,section:i});
  }
+ return slots;
+}
+function contactSections(attacker,defender){
+ const a=frontSlots(attacker),d=frontSlots(defender),counts=[0,0,0,0,0];
+ for(const as of a)for(const ds of d){if(Math.hypot(as.x-ds.x,as.y-ds.y)<14)counts[ds.section]++}
+ return counts;
 }
 function resolveAttacks(attackerSide,defenderSide,dt){
  const groups=new Map();
  for(const attacker of units.filter(u=>u.side===attackerSide&&!u.routed)){
-  const targets=units.filter(u=>u.side===defenderSide&&!u.routed&&dist(attacker,u)<82);
+  const targets=units.filter(u=>u.side===defenderSide&&!u.routed).map(target=>({target,contacts:contactSections(attacker,target)})).filter(x=>x.contacts.some(n=>n>0));
   if(!targets.length)continue;
-  const target=targets.reduce((x,y)=>dist(attacker,x)<dist(attacker,y)?x:y);
-  if(!groups.has(target))groups.set(target,[]);
-  groups.get(target).push(attacker);
+  const hit=targets.reduce((a,b)=>dist(attacker,a.target)<dist(attacker,b.target)?a:b);
+  if(!groups.has(hit.target))groups.set(hit.target,[]);
+  groups.get(hit.target).push({attacker,contacts:hit.contacts});
  }
- for(const [target,attackers] of groups){
-  const crowdFactor=1/(1+0.45*(attackers.length-1));
+ for(const [target,attacks] of groups){
+  const crowdFactor=1/(1+0.45*(attacks.length-1));
   let supportFactor=1;
   if(defenderSide==='blue'){
    const c=units.find(s=>s.id==='C'&&s.side==='blue'&&!s.routed);
    if(c&&c!==target&&dist(c,target)<105&&Math.cos(Math.atan2(c.y-target.y,c.x-target.x)-target.angle)<-.25)supportFactor=0.55;
   }
-  for(const attacker of attackers)applyPressure(attacker,target,dt,crowdFactor*supportFactor);
+  const pressure=[0,0,0,0,0];
+  for(const attack of attacks){
+   for(let i=0;i<5;i++){
+    if(attack.contacts[i]<=0)continue;
+    const facing=target.sectionAngles?target.sectionAngles[i]:target.angle;
+    const perp={x:-Math.sin(facing),y:Math.cos(facing)};
+    const offset=(i-2)*16,retreat=target.hp[i]<=30?((30-target.hp[i])/30)*18:0;
+    const sx=target.x+perp.x*offset-Math.cos(facing)*retreat;
+    const sy=target.y+perp.y*offset-Math.sin(facing)*retreat;
+    const rel=Math.atan2(attack.attacker.y-sy,attack.attacker.x-sx)-facing;
+    const flank=Math.abs(Math.atan2(Math.sin(rel),Math.cos(rel)))>Math.PI*.28;
+    pressure[i]+=(flank?8.0:5.9)*crowdFactor*supportFactor;
+   }
+  }
+  const spread=pressure.slice();
+  for(let i=0;i<5;i++)if(pressure[i]>0){if(i>0)spread[i-1]+=pressure[i]*.32;if(i<4)spread[i+1]+=pressure[i]*.32}
+  for(let i=0;i<5;i++)target.hp[i]=Math.max(0,target.hp[i]-spread[i]*dt);
  }
 }
 function update(dt){
@@ -74,7 +92,7 @@ function update(dt){
    for(const e of reds){let target=live.find(u=>u.id===e.targetId);if(!target){target=live.reduce((a,b)=>dist(e,a)<dist(e,b)?a:b);e.targetId=target.id;e.baseTargetId=target.id;e.focusTargetId=null}e.target={id:target.id,x:target.x,y:target.y}}
   }
  }
- for(const u of units){if(u.routed)continue;for(let i=0;i<5;i++){const rate=0.6/(1+Math.abs(i-2)*.2);u.sectionAngles[i]=turnAngle(u.sectionAngles[i],u.angle,rate*dt)}if(u.side==='red'){const nearby=units.filter(t=>t.side==='blue'&&!t.routed&&dist(u,t)<82);if(nearby.length){const threat=nearby.reduce((a,b)=>dist(u,a)<dist(u,b)?a:b);u.angle=turnAngle(u.angle,Math.atan2(threat.y-u.y,threat.x-u.x),.55*dt);continue}}if(!u.target)continue;const dx=u.target.x-u.x,dy=u.target.y-u.y,d=Math.hypot(dx,dy);if(d<14){u.target=null;continue}const desired=Math.atan2(dy,dx);u.angle=turnAngle(u.angle,desired,0.65*dt);const v=42*Math.max(.35,Math.cos(Math.min(Math.abs(Math.atan2(Math.sin(desired-u.angle),Math.cos(desired-u.angle))),Math.PI/2)));u.x+=Math.cos(u.angle)*Math.min(d,v*dt);u.y+=Math.sin(u.angle)*Math.min(d,v*dt)}
+ for(const u of units){if(u.routed)continue;for(let i=0;i<5;i++){const rate=0.6/(1+Math.abs(i-2)*.2);u.sectionAngles[i]=turnAngle(u.sectionAngles[i],u.angle,rate*dt)}if(u.side==='red'){const nearby=units.filter(t=>t.side==='blue'&&!t.routed&&dist(u,t)<82);if(nearby.length){const threat=nearby.reduce((a,b)=>dist(u,a)<dist(u,b)?a:b);u.angle=turnAngle(u.angle,Math.atan2(threat.y-u.y,threat.x-u.x),.55*dt);continue}}if(!u.target)continue;const dx=u.target.x-u.x,dy=u.target.y-u.y,d=Math.hypot(dx,dy);if(d<24){u.target=null;continue}const desired=Math.atan2(dy,dx);u.angle=turnAngle(u.angle,desired,0.65*dt);const v=42*Math.max(.35,Math.cos(Math.min(Math.abs(Math.atan2(Math.sin(desired-u.angle),Math.cos(desired-u.angle))),Math.PI/2)));u.x+=Math.cos(u.angle)*Math.min(d,v*dt);u.y+=Math.sin(u.angle)*Math.min(d,v*dt)}
  // Contact and local front pressure. Multiple attackers add pressure with diminishing returns.
  resolveAttacks('red','blue',dt);
  resolveAttacks('blue','red',dt);
@@ -86,6 +104,7 @@ function draw(){
  for(const u of units){if(u.routed)continue;const side=u.side==='blue'?-1:1,perp={x:-Math.sin(u.angle),y:Math.cos(u.angle)};
   if(u.target){ctx.setLineDash([5,5]);ctx.strokeStyle=u.side==='blue'?'rgba(104,189,240,.6)':'rgba(237,130,123,.4)';ctx.beginPath();ctx.moveTo(u.x,u.y);ctx.lineTo(u.target.x,u.target.y);ctx.stroke();ctx.setLineDash([])}
   for(let i=0;i<5;i++){const angle=u.sectionAngles[i],localPerp={x:-Math.sin(angle),y:Math.cos(angle)},offset=(i-2)*16,hp=u.hp[i],retreat=hp<=30?((30-hp)/30)*18:0,x=u.x+localPerp.x*offset-Math.cos(angle)*retreat,y=u.y+localPerp.y*offset-Math.sin(angle)*retreat,col=hp<=0?'#65717a':hp<=30?'#e8b75d':u.side==='blue'?'#68bdf0':'#ed827b';if(hp>0){ctx.strokeStyle=col;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x-Math.cos(angle)*8,y-Math.sin(angle)*8);ctx.lineTo(x+Math.cos(angle)*8,y+Math.sin(angle)*8);ctx.stroke()}}
+  for(const slot of frontSlots(u)){ctx.beginPath();ctx.arc(slot.x,slot.y,3,0,Math.PI*2);ctx.fillStyle=u.side==='blue'?'#b8e6ff':'#ffc0ba';ctx.fill()}
   ctx.beginPath();ctx.arc(u.x,u.y,9,0,Math.PI*2);ctx.fillStyle=u.side==='blue'?'#68bdf0':'#ed827b';ctx.fill();ctx.strokeStyle=u.id===selected&&u.side==='blue'?'#ffe18a':'#fff';ctx.lineWidth=u.id===selected&&u.side==='blue'?3:1;ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 11px system-ui';ctx.fillText(u.id,u.x-4,u.y+4);
  }
  const cSupport=units.find(s=>s.id==='C'&&s.side==='blue'&&!s.routed);
