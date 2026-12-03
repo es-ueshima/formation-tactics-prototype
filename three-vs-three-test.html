@@ -26,21 +26,25 @@ function say(s){$('status').textContent=s}
 function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);reset()}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function turnAngle(a,b,max){let d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+Math.max(-max,Math.min(max,d))}
-function frontSlots(unit){
+function soldierSlots(unit){
  const slots=[];
  for(let i=0;i<5;i++){
   if(unit.hp[i]<=0)continue;
   const angle=unit.sectionAngles?unit.sectionAngles[i]:unit.angle;
   const perp={x:-Math.sin(angle),y:Math.cos(angle)};
   const offset=(i-2)*16,retreat=unit.hp[i]<=30?((30-unit.hp[i])/30)*18:0;
-  const x=unit.x+perp.x*offset-Math.cos(angle)*retreat+Math.cos(angle)*12;
-  const y=unit.y+perp.y*offset-Math.sin(angle)*retreat+Math.sin(angle)*12;
-  slots.push({x,y,section:i});
+  const cx=unit.x+perp.x*offset-Math.cos(angle)*retreat;
+  const cy=unit.y+perp.y*offset-Math.sin(angle)*retreat;
+  for(let row=0;row<3;row++){
+   const depth=12-row*12;
+   slots.push({x:cx+Math.cos(angle)*depth,y:cy+Math.sin(angle)*depth,section:i,row});
+  }
  }
  return slots;
 }
+function frontSlots(unit){return soldierSlots(unit).filter(s=>s.row===0)}
 function contactSections(attacker,defender){
- const a=frontSlots(attacker),d=frontSlots(defender),counts=[0,0,0,0,0];
+ const a=soldierSlots(attacker),d=soldierSlots(defender),counts=[0,0,0,0,0];
  for(const as of a)for(const ds of d){if(Math.hypot(as.x-ds.x,as.y-ds.y)<14)counts[ds.section]++}
  return counts;
 }
