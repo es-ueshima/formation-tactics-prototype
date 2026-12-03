@@ -10,7 +10,7 @@
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-function render(){const bd=+$('bDist').value,bs=+$('bSpeed').value,cd=+$('cDist').value,cs=+$('cSpeed').value,ai=$('ai').value==='on',bArrival=bd/bs,cArrival=cd/cs,yContact=(497-82)/42,turnWindow=(115*Math.PI/180)/.55,enemySupportReaction=1.5+(Math.PI/2)/.55,bEarly=bArrival<yContact,cEarly=cArrival<yContact,pressureA=11.8*(cEarly?.55:1),bWindow=bEarly?turnWindow:Math.max(0,turnWindow-(bArrival-yContact)),supportExposure=ai?enemySupportReaction:Infinity;
+function render(){const bd=+$('bDist').value,bs=+$('bSpeed').value,cd=+$('cDist').value,cs=+$('cSpeed').value,ai=$('ai').value==='on',bArrival=bd/bs,cArrival=cd/cs,yContact=(497-82)/42,turnWindow=(115*Math.PI/180)/.55,enemySupportReaction=1.5+(Math.PI/2)/.55,bEarly=bArrival<yContact,cEarly=cArrival<yContact,pressureA=11.8*(cEarly?.55:1),bWindow=turnWindow,supportExposure=ai?enemySupportReaction:Infinity;
 $('bdv').textContent=bd;$('bsv').textContent=bs;$('cdv').textContent=cd;$('csv').textContent=cs;
 $('b').innerHTML='側面到着 '+bArrival.toFixed(2)+'秒<br>YがAへ接触 '+yContact.toFixed(2)+'秒<br><b>'+(bEarly?'YがAへ接触する前に到着':'YがAへ接触した後に到着')+'</b><br>Yの向き直りまでの攻撃猶予 '+bWindow.toFixed(2)+'秒';
 $('c').innerHTML='支援接続 '+cArrival.toFixed(2)+'秒<br><b>'+(cEarly?'Aへの接触前に支援':'Aへの接触後に支援')+'</b><br>Aが受ける圧力の目安 '+pressureA.toFixed(1)+' HP/s'+(ai?'<br>敵Xの支援狙い反応 '+supportExposure.toFixed(2)+'秒':'<br>敵Xは初期目標を維持');
