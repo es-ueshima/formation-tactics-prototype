@@ -22,7 +22,7 @@ small{color:#b8c7d2}footer{font-size:12px}
 <script>
 (()=>{
 const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
-let w=900,h=600,dpr=1,last=0,running=false,drag=false,route=[],routeIndex=1,leader={x:230,y:300},heading=0,caseName='straight',soldiers=[],elapsed=0,followMode='slot',trail=[],reforming=false;
+let w=900,h=600,dpr=1,last=0,running=false,drag=false,routeDrag=null,route=[],routeIndex=1,leader={x:230,y:300},heading=0,caseName='straight',soldiers=[],elapsed=0,followMode='slot',trail=[],reforming=false;
 const cases={
  straight:[[230,300],[430,300],[650,300]],
  gentle:[[230,300],[350,300],[470,260],[590,200],[720,170]],
@@ -32,7 +32,7 @@ const cases={
 function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);reset(false)}
 function rotate(x,y,a){return{x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a)}}
 function initSoldiers(){soldiers=[];for(let row=1;row<=5;row++){for(const side of [-1,1]){const off=rotate(-row*25,side*row*17,0);soldiers.push({x:leader.x+off.x,y:leader.y+off.y,ox:-row*25,oy:side*17,lag:0})}}}
-function reset(loadCase=true){running=false;drag=false;elapsed=0;leader={x:w*.25,y:h*.5};heading=0;reforming=false;trail=[];for(let x=leader.x-500;x<=leader.x;x+=10)trail.push({x,y:leader.y});route=loadCase?cases[caseName].map(([x,y])=>({x:w*x/900,y:h*y/600})):[];routeIndex=1;initSoldiers();$('play').textContent='再生';draw();say('黄色い先端をドラッグしてルートを描くか、上の比較パターンを選択。')}
+function reset(loadCase=true){running=false;drag=false;elapsed=0;leader={x:w*.25,y:h*.5};heading=0;reforming=false;trail=[];for(let x=leader.x-500;x<=leader.x;x+=10)trail.push({x,y:leader.y});route=loadCase?cases[caseName].map(([x,y])=>({x:w*x/900,y:h*y/600})):[];routeIndex=1;initSoldiers();$('play').textContent='再生';draw();say('黄色い先端をドラッグしてルート作成。移動線上をドラッグすると途中の経路を編集できます。')}
 function say(s){$('status').textContent=s}
 function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function trailGoal(s){
@@ -86,9 +86,39 @@ ctx.beginPath();ctx.arc(leader.x,leader.y,10,0,Math.PI*2);ctx.fillStyle='#ffe18a
 const avg=soldiers.reduce((a,s)=>a+dist(s,soldierGoal(s)),0)/soldiers.length;const max=Math.max(...soldiers.map(s=>dist(s,soldierGoal(s))));
 ctx.fillStyle='rgba(10,18,22,.78)';ctx.fillRect(10,10,230,68);ctx.fillStyle='#fff';ctx.font='12px system-ui';ctx.fillText('経過 '+elapsed.toFixed(1)+' 秒',20,29);ctx.fillText('追従遅れ 平均 '+avg.toFixed(1)+' / 最大 '+max.toFixed(1),20,48);ctx.fillText('赤い輪：目標位置から22px以上の遅れ / '+(followMode==='slot'?'相対スロット':'通過位置'),20,67)}
 function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-canvas.addEventListener('pointerdown',e=>{const p=point(e);if(dist(p,leader)<24){drag=true;running=false;route=[{...leader},p];routeIndex=1;canvas.setPointerCapture(e.pointerId);say('先端からルートを描画中。') }});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;const p=point(e);if(dist(route[route.length-1],p)>5)route.push(p);draw()});
-canvas.addEventListener('pointerup',()=>{if(!drag)return;drag=false;route=clean(route);routeIndex=1;say('ルート設定。再生して旋回中の変形を確認してください。');draw()});
+canvas.addEventListener('pointerdown',e=>{
+ const p=point(e);
+ if(dist(p,leader)<24){drag=true;running=false;route=[{...leader},p];routeIndex=1;canvas.setPointerCapture(e.pointerId);say('先端からルートを描画中。');return}
+ // Grab any reachable segment ahead of the leader; insert a control point at the hit location.
+ let best=null;
+ for(let i=Math.max(0,routeIndex-1);i<route.length-1;i++){
+  const a=route[i],b=route[i+1],dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy||1;
+  const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/l2));
+  const q={x:a.x+t*dx,y:a.y+t*dy},d=dist(p,q);
+  if(!best||d<best.d)best={i,q,d};
+ }
+ if(best&&best.d<22){
+  const insert=best.i+1,wasRunning=running,prev={...route[best.i]},next={...route[best.i+1]};
+  route.splice(insert,0,{...best.q});routeDrag={index:insert,start:p,origin:{...best.q},prev,next,wasRunning};
+  running=false;canvas.setPointerCapture(e.pointerId);say('経路を編集中。周辺の線も一緒に変形します。');draw();
+ }
+});
+canvas.addEventListener('pointermove',e=>{
+ const p=point(e);
+ if(routeDrag){
+  const dx=p.x-routeDrag.start.x,dy=p.y-routeDrag.start.y,k=routeDrag.index;
+  route[k]={x:routeDrag.origin.x+dx,y:routeDrag.origin.y+dy};
+  route[k-1]={x:routeDrag.prev.x+dx*.22,y:routeDrag.prev.y+dy*.22};
+  route[k+1]={x:routeDrag.next.x+dx*.22,y:routeDrag.next.y+dy*.22};
+  draw();return;
+ }
+ if(!drag)return;if(dist(route[route.length-1],p)>5)route.push(p);draw()
+});
+function finishPointer(){
+ if(routeDrag){const resume=routeDrag.wasRunning;routeDrag=null;if(resume){running=true;$('play').textContent='停止'}say('経路を更新しました。');draw();return}
+ if(!drag)return;drag=false;route=clean(route);routeIndex=1;say('ルート設定。再生して旋回中の変形を確認してください。');draw()
+}
+canvas.addEventListener('pointerup',finishPointer);canvas.addEventListener('pointercancel',finishPointer);
 $('slotMode').onclick=()=>{followMode='slot';$('slotMode').classList.add('active');$('trailMode').classList.remove('active');reset(true)};$('trailMode').onclick=()=>{followMode='trail';$('trailMode').classList.add('active');$('slotMode').classList.remove('active');reset(true)};
 $('play').onclick=()=>{running=!running;$('play').textContent=running?'停止':'再生';if(running)say('移動中。赤い輪が旋回中の弱点候補です。')};
 $('reset').onclick=()=>reset(false);
