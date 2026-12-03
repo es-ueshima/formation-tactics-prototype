@@ -5,7 +5,7 @@
 </style></head><body>
 <header><h1>陣形ゲーム・操作検証 v0.3</h1><button id="formation" class="active">B：陣形を描く</button><button id="move">移動経路</button><button id="pause">一時停止</button><button id="reset">リセット</button></header>
 <main><canvas id="field"></canvas></main>
-<footer><span id="status">自軍Aを選択中。戦場をドラッグして陣形を描けます。</span><label>幅 C <input id="width" type="range" min="60" max="260" value="130"><b id="widthVal">130</b></label><span>部隊の丸をクリックして選択。部隊をクリックして選択。空いている戦場をドラッグして陣形/経路を指定。黄色い点で経路を編集。</span></footer>
+<footer><span id="status">自軍Aを選択中。戦場をドラッグして陣形を描けます。</span><label>幅 C <input id="width" type="range" min="60" max="260" value="130"><b id="widthVal">130</b></label><span>部隊の丸をクリックして選択。部隊をクリックして選択。空いている戦場をドラッグして陣形/経路を指定。経路線上の任意の場所をドラッグして編集。</span></footer>
 <script>
 (()=> {
 const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
@@ -14,7 +14,7 @@ const colors=['#68bdf0','#8bd4bc','#f2c66d'];
 let units=[];
 function mk(id,side,x,y){const angle=side==='blue'?0:Math.PI;return{id,side,x,y,angle,width:130,line:[{x,y:y-65},{x,y:y+65}],route:[],routeIndex:0,soldiers:[]}}
 function reset(){const left=w*.22,right=w*.78,ys=[h*.3,h*.5,h*.7];units=[mk('A','blue',left,ys[0]),mk('B','blue',left,ys[1]),mk('C','blue',left,ys[2]),mk('X','red',right,ys[0]),mk('Y','red',right,ys[1]),mk('Z','red',right,ys[2])];selected=0;paused=false;updateUI();say('自軍Aを選択中。戦場をドラッグして陣形を描けます。')}
-function resize(){const r=canvas.getBoundingClientRect(),oldW=w,oldH=h;dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;if(units.length&&oldW>0&&oldH>0){const sx=w/oldW,sy=h/oldH;for(const u of units){u.x*=sx;u.y*=sy;u.line=u.line.map(p=>({x:p.x*sx,y:p.y*sy}));u.route=u.route.map(p=>({x:p.x*sx,y:p.y*sy}));u.width*=Math.sqrt(sx*sy)}}canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function resize(){const r=canvas.getBoundingClientRect(),oldW=w,oldH=h;dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;if(units.length&&oldW>0&&oldH>0){const sx=w/oldW,sy=h/oldH;for(const u of units){u.x*=sx;u.y*=sy;u.line=u.line.map(p=>({x:p.x*sx,y:p.y*sy}));u.route=u.route.map(p=>({x:p.x*sx,y:p.y*sy}));u.width=pathLen(u.line)}}canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
 function say(s){$('status').textContent=s}
 function updateUI(){$('formation').classList.toggle('active',mode==='formation');$('move').classList.toggle('active',mode==='move');$('pause').textContent=paused?'再開':'一時停止';$('width').value=units[selected].width;$('widthVal').textContent=units[selected].width}
 function pnt(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
