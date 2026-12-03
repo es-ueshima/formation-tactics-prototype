@@ -5,7 +5,7 @@
 <main><canvas id="field"></canvas></main><footer><span id="status">L字経路の旋回中に敵と接触する条件を比較します。</span><small>青=味方兵士、赤=敵、黄=経路、緑=目標位置</small></footer>
 <script>
 (()=>{
-const c=document.getElementById('field'),g=c.getContext('2d'),$=id=>document.getElementById(id);let w=900,h=500,dpr=1,running=false,last=0,t=0,x=100,y=290,a=0,seg=1,paused=false,buff=true,avg=0,dmg=0,ct=0,stops=0;const route=[{x:100,y:290},{x:280,y:290},{x:280,y:110}],enemy={x:280,y:220},slots=[];
+const c=document.getElementById('field'),g=c.getContext('2d'),$=id=>document.getElementById(id);let w=900,h=500,dpr=1,running=false,last=0,t=0,x=100,y=290,a=0,seg=1,paused=false,buff=true,avg=0,dmg=0,ct=0,stops=0;const route=[{x:100,y:290},{x:280,y:290},{x:280,y:110}],slots=[];let enemy={x:280,y:220},dragEnemy=false;
 for(let i=0;i<5;i++){let q=(i+1)/5;slots.push({x:-48+110*q,y:-38+38*q},{x:-48+110*q,y:38-38*q})}for(let i=1;i<=4;i++){let q=i/5;slots.push({x:-58+95*q,y:-23+23*q},{x:-58+95*q,y:23-23*q})}
 let soldiers=[];const dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
 function goals(){let co=Math.cos(a),si=Math.sin(a);return slots.map(p=>({x:x+p.x*co-p.y*si,y:y+p.x*si+p.y*co}))}
@@ -20,6 +20,7 @@ if(d<3&&seg<2)seg++;if(contact){ct+=dt;dmg+=(buff?2.5:5.9)*dt}
 $('buff').textContent='陣形効果：'+(buff?'有効':'無効');$('buff').style.color=buff?'#9be3b0':'#ff9b91';$('lag').textContent='平均ずれ：'+avg.toFixed(1)+'px';$('clock').textContent=t.toFixed(1)+'秒';$('dmg').textContent='損害：'+dmg.toFixed(1);
 if(seg===2&&dist({x,y},route[2])<4&&avg<5){running=false;$('run').textContent='再生';$('status').textContent='到着。接触 '+ct.toFixed(1)+' 秒、停止 '+stops+' 回。'}}
 function draw(){g.clearRect(0,0,w,h);g.fillStyle='#26372f';g.fillRect(0,0,w,h);g.strokeStyle='rgba(230,245,235,.07)';for(let xx=0;xx<w;xx+=40){g.beginPath();g.moveTo(xx,0);g.lineTo(xx,h);g.stroke()}for(let yy=0;yy<h;yy+=40){g.beginPath();g.moveTo(0,yy);g.lineTo(w,yy);g.stroke()}g.setLineDash([7,6]);g.strokeStyle='#ffe18a';g.beginPath();route.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.stroke();g.setLineDash([]);g.beginPath();g.arc(enemy.x,enemy.y,18,0,Math.PI*2);g.fillStyle='#b84e4e';g.fill();g.fillStyle='white';g.fillText('敵',enemy.x-7,enemy.y+4);let gs=goals();for(let i=0;i<soldiers.length;i++){let s=soldiers[i],q=gs[i];g.beginPath();g.moveTo(q.x,q.y);g.lineTo(s.x,s.y);g.strokeStyle='rgba(255,220,120,.25)';g.stroke();g.beginPath();g.arc(q.x,q.y,2,0,Math.PI*2);g.fillStyle='#8bcf9b';g.fill();g.beginPath();g.arc(s.x,s.y,5,0,Math.PI*2);g.fillStyle=dist(s,q)>24?'#ed827b':'#68bdf0';g.fill()}g.beginPath();g.arc(x,y,8,0,Math.PI*2);g.fillStyle='white';g.fill()}
+c.addEventListener('pointerdown',e=>{let r=c.getBoundingClientRect(),p={x:e.clientX-r.left,y:e.clientY-r.top};if(dist(p,enemy)<28){dragEnemy=true;c.setPointerCapture(e.pointerId)}});c.addEventListener('pointermove',e=>{if(!dragEnemy)return;let r=c.getBoundingClientRect();enemy={x:e.clientX-r.left,y:e.clientY-r.top};draw()});c.addEventListener('pointerup',()=>{dragEnemy=false});
 function frame(now){let dt=Math.min(.04,(now-last)/1000||0);last=now;update(dt);draw();requestAnimationFrame(frame)}
 $('run').onclick=()=>{running=!running;$('run').textContent=running?'停止':'再生';last=performance.now();$('status').textContent=running?'シミュレーション中':'一時停止'};$('reset').onclick=reset;
 for(let id of ['speed','follow'])$(id).oninput=()=>$(id==='speed'?'sv':'fv').textContent=$(id).value;
