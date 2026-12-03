@@ -12,7 +12,7 @@ small{color:#b8c7d2}.panel{background:#18232d;font-size:12px}.good{color:#9be3b0
 <header><h1>任意点起点・陣形回転移動</h1>
 <button data-pivot="tip" class="active">右の頂点をつかむ</button><button data-pivot="top">上の頂点をつかむ</button><button data-pivot="bottom">下の頂点をつかむ</button><button data-pivot="center">中央をつかむ</button>
 <button data-route="straight" class="active">直進</button><button data-route="gentle">緩旋回</button><button data-route="sharp">急旋回</button><button data-route="reverse">折り返し</button>
-<button id="play">再生</button><button id="reset">リセット</button>
+<button id="play">再生</button><button id="reset">リセット</button><button id="policy" class="active">崩れたら自動停止・再整列</button>
 </header>
 <div class="panel">
  <span class="metric" id="buff">陣形効果：有効</span>
@@ -22,11 +22,11 @@ small{color:#b8c7d2}.panel{background:#18232d;font-size:12px}.good{color:#9be3b0
  <label>追従速度 <input id="follow" type="range" min="45" max="180" value="110"> <b id="followv">110</b></label>
 </div>
 <main><canvas id="field"></canvas></main>
-<footer><span id="status">起点にする頂点と経路を選び、再生してください。</span><small>黄=移動起点 / 青=兵士 / 赤=追従遅れ / 緑=目標位置 / 陣形効果は部隊全体で一括判定</small></footer>
+<footer><span id="status">起点と経路を選択。キャンバス上でドラッグすると経路を描けます。ホイールで速度調整。</span><small>黄=移動起点 / 青=兵士 / 赤=追従遅れ / 緑=目標位置 / 陣形効果は部隊全体で一括判定</small></footer>
 <script>
 (()=>{
 const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
-let w=900,h=600,dpr=1,last=0,running=false,elapsed=0,routeIndex=1,pivot='tip',routeName='straight',pivotPos={x:250,y:300},heading=0,route=[],soldiers=[],buff=true,buffLost=0,finished=false;
+let w=900,h=600,dpr=1,last=0,running=false,waitingReform=false,autoStop=true,drawing=false,elapsed=0,routeIndex=1,pivot='tip',routeName='straight',pivotPos={x:250,y:300},heading=0,route=[],soldiers=[],buff=true,buffLost=0,finished=false;
 const local={top:{x:-48,y:-38},tip:{x:62,y:0},bottom:{x:-48,y:38},center:{x:-5,y:0}};
 const paths={
  straight:[[250,300],[430,300],[650,300],[760,300]],
@@ -46,17 +46,17 @@ function makeSoldiers(){
 }
 function goal(s){const rel={x:s.local.x-local[pivot].x,y:s.local.y-local[pivot].y},r=rotate(rel,heading);return{x:pivotPos.x+r.x,y:pivotPos.y+r.y}}
 function reset(){
- running=false;elapsed=0;buffLost=0;finished=false;buff=true;heading=0;routeIndex=1;
+ running=false;waitingReform=false;drawing=false;elapsed=0;buffLost=0;finished=false;buff=true;heading=0;routeIndex=1;
  const p=paths[routeName];route=p.map(([x,y])=>({x:w*x/900,y:h*y/600}));
  pivotPos={...route[0]};soldiers=makeSoldiers();
  for(const s of soldiers){const g=goal(s);s.x=g.x;s.y=g.y}
- $('play').textContent='再生';$('status').textContent='選択した頂点を起点に、陣形全体が向きを変えて移動します。';draw();
+ $('play').textContent='再生';$('status').textContent='選択した頂点を起点に、陣形全体が向きを変えて移動します。';updateWarning();draw();
 }
 function turn(a,b,max){let d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+Math.max(-max,Math.min(max,d))}
 function update(dt){
- if(!running)return;
+ if(!running&&!waitingReform)return;
  const base=+$('speed').value,follow=+$('follow').value;
- if(routeIndex<route.length){
+ if(running&&routeIndex<route.length){
   const target=route[routeIndex],dx=target.x-pivotPos.x,dy=target.y-pivotPos.y,d=Math.hypot(dx,dy);
   if(d<5){routeIndex++}
   else{
@@ -68,7 +68,7 @@ function update(dt){
    // The grabbed point follows the drawn route exactly; the formation orientation catches up to the route tangent.
    pivotPos.x+=dx/d*step;pivotPos.y+=dy/d*step;
   }
- }else if(!finished){finished=true}
+ }else if(running&&!finished){finished=true}
  let sum=0,max=0,within=0;
  for(const s of soldiers){
   const g=goal(s),dx=g.x-s.x,dy=g.y-s.y,d=Math.hypot(dx,dy),move=Math.min(d,follow*dt);
@@ -78,10 +78,11 @@ function update(dt){
  const avg=sum/soldiers.length;
  // One simple unit-wide formation-bonus rule; no per-soldier or per-section combat penalties.
  const nextBuff=avg<=16&&within/soldiers.length>=.85;
- if(buff&&!nextBuff)buffLost+=dt;
+ if(buff&&!nextBuff){buffLost+=dt;if(autoStop&&running){running=false;waitingReform=true;$('play').textContent='再整列中';$('status').textContent='警告：陣形効果を喪失。自動停止して再整列しています。'}}
  buff=nextBuff;
+ if(waitingReform&&buff){waitingReform=false;if(routeIndex<route.length){running=true;$('play').textContent='停止';$('status').textContent='再整列完了。残りの経路を再開します。'}else{$('status').textContent='移動後の再整列完了。陣形効果が戻りました。'}}
  elapsed+=dt;
- if(finished&&max<5){running=false;$('play').textContent='再生';$('status').textContent='移動後の再形成完了。陣形効果が戻りました。'}
+ if(finished&&max<5&&!waitingReform){running=false;$('play').textContent='再生';$('status').textContent='移動後の再形成完了。陣形効果が戻りました。'}
 }
 function draw(){
  ctx.clearRect(0,0,w,h);ctx.fillStyle='#26372f';ctx.fillRect(0,0,w,h);
@@ -99,7 +100,14 @@ function draw(){
 function frame(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;update(dt);draw();requestAnimationFrame(frame)}
 document.querySelectorAll('[data-pivot]').forEach(b=>b.onclick=()=>{pivot=b.dataset.pivot;document.querySelectorAll('[data-pivot]').forEach(x=>x.classList.toggle('active',x===b));reset()});
 document.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{routeName=b.dataset.route;document.querySelectorAll('[data-route]').forEach(x=>x.classList.toggle('active',x===b));reset()});
-$('play').onclick=()=>{running=!running;$('play').textContent=running?'停止':'再生';$('status').textContent=running?'移動・旋回中。陣形効果の切り替わりを確認してください。':'一時停止中。'};
+$('play').onclick=()=>{if(waitingReform){$('status').textContent='再整列中は移動を再開できません。陣形効果の復帰を待ちます。';return}running=!running;$('play').textContent=running?'停止':'再生';$('status').textContent=running?'移動・旋回中。陣形効果の切り替わりを確認してください。':'一時停止中。'};
+$('policy').onclick=()=>{autoStop=!autoStop;$('policy').textContent=autoStop?'崩れたら自動停止・再整列':'崩れても移動を継続';$('policy').classList.toggle('active',autoStop)};
+canvas.addEventListener('wheel',e=>{e.preventDefault();const s=$('speed');s.value=Math.max(+s.min,Math.min(+s.max,+s.value+(e.deltaY<0?5:-5)));$('speedv').textContent=s.value;updateWarning()}, {passive:false});
+function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*w/r.width,y:(e.clientY-r.top)*h/r.height}}
+canvas.addEventListener('pointerdown',e=>{if(running||waitingReform)return;drawing=true;route=[pivotPos={...point(e)}];routeIndex=1;finished=false;canvas.setPointerCapture(e.pointerId);$('status').textContent='経路を描画中。ホイールで速度を調整できます。'});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=point(e),lastp=route[route.length-1];if(dist(p,lastp)>8)route.push(p);updateWarning();draw()});
+canvas.addEventListener('pointerup',()=>{if(!drawing)return;drawing=false;if(route.length<2)route.push({x:route[0].x+100,y:route[0].y});$('status').textContent='経路を設定しました。速度警告を確認して再生してください。';updateWarning();draw()});
+function updateWarning(){const speed=+$('speed').value;let maxTurn=0;for(let i=1;i<route.length-1;i++){const a=Math.atan2(route[i].y-route[i-1].y,route[i].x-route[i-1].x),b=Math.atan2(route[i+1].y-route[i].y,route[i+1].x-route[i].x);maxTurn=Math.max(maxTurn,Math.abs(Math.atan2(Math.sin(b-a),Math.cos(b-a))))}const risk=speed*(maxTurn/Math.PI);$('status').textContent=risk>28?'⚠ この速度では陣形が崩れる可能性があります。速度を下げるか、停止・再整列を見込んでください。': '速度警告なし。経路と速度を設定して再生できます。'}
 $('reset').onclick=reset;$('speed').oninput=e=>$('speedv').textContent=e.target.value;$('follow').oninput=e=>$('followv').textContent=e.target.value;
 function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);reset()}
 window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
