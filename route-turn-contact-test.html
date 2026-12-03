@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>経路変更・旋回変形・接触損害テスト</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui}header,.panel,footer{padding:10px 14px;background:#202c37;display:flex;gap:10px;align-items:center;flex-wrap:wrap}h1{font-size:16px;margin:0 8px 0 0}input{accent-color:#70bce8}main{padding:12px;max-width:1000px;margin:auto}canvas{width:100%;height:280px;display:block;background:#26372f;border-radius:7px}.metric{padding:5px 8px;border:1px solid #526879;border-radius:5px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}.stat{padding:10px;border:1px solid #526879;border-radius:7px}small{color:#b8c7d2}#status{color:#ffdc86}
+</style></head><body>
+<header><h1>経路変更・旋回変形・接触損害</h1></header>
+<div class="panel"><label>旋回角度 <input id="angle" type="range" min="0" max="180" step="5" value="90"><b id="av">90°</b></label><label>部隊旋回速度 <input id="turn" type="range" min=".4" max="1.5" step=".05" value="1.25"><b id="tv">1.25 rad/s</b></label><label>敵の圧力 <input id="pressure" type="range" min="3" max="9" step=".1" value="5.9"><b id="pv">5.9 HP/s</b></label></div>
+<main><canvas id="chart" width="1000" height="280"></canvas><div class="stats"><div class="stat" id="loss">陣形効果喪失：—</div><div class="stat" id="recover">陣形効果回復：—</div><div class="stat" id="duration">効果喪失時間：—</div><div class="stat" id="damage">追加損害：—</div></div><div class="stat" id="conclusion"></div></main>
+<footer><span id="status">直線・緩旋回・急旋回を比較。区間ごとの向きの遅れから、部隊単位の陣形効果を判定します。</span><small>5区間×3列の簡易モデル。効果喪失は平均ずれ16px超または85%未満が閾値。数値は仮設定。</small></footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),c=$('chart'),g=c.getContext('2d'),dt=.01,local=[[-4,-32],[10,-16],[18,0],[10,16],[-4,32]],rates=[.428571,.5,.6,.5,.428571];
+const rot=(p,a)=>({x:p[0]*Math.cos(a)-p[1]*Math.sin(a),y:p[0]*Math.sin(a)+p[1]*Math.cos(a)});
+const turn=(a,b,max)=>{const d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+Math.max(-max,Math.min(max,d))};
+function run(){const deg=+$('angle').value,turnRate=+$('turn').value,pressure=+$('pressure').value,target=deg*Math.PI/180;let unit=0,sections=[0,0,0,0,0],buff=true,loss=null,recovery=null,maxAvg=0,series=[],duration=0;
+for(let t=0;t<10;t+=dt){unit=turn(unit,target,turnRate*dt);for(let i=0;i<5;i++)sections[i]=turn(sections[i],unit,rates[i]*dt);let lags=[];for(let i=0;i<5;i++){const a=rot(local[i],sections[i]),ideal=rot(local[i],unit);for(let row=0;row<3;row++){const depth=10-row*11,actual={x:a.x+Math.cos(sections[i])*depth,y:a.y+Math.sin(sections[i])*depth},wanted={x:ideal.x+Math.cos(unit)*depth,y:ideal.y+Math.sin(unit)*depth};lags.push(Math.hypot(actual.x-wanted.x,actual.y-wanted.y))}}
+const avg=lags.reduce((a,b)=>a+b,0)/lags.length,n24=lags.filter(v=>v<=24).length/lags.length,n16=lags.filter(v=>v<=16).length/lags.length;maxAvg=Math.max(maxAvg,avg);const next=buff?(avg<=16&&n24>=.85):(avg<=8&&n16>=.95);if(buff&&!next)loss=t;if(!buff&&next&&recovery===null)recovery=t;buff=next;series.push({t,avg,sections:sections.slice()})}
+if(loss!==null&&recovery!==null)duration=recovery-loss;else if(loss!==null)duration=10-loss;
+const extra=duration*pressure*.2;
+$('av').textContent=deg+'°';$('tv').textContent=turnRate.toFixed(2)+' rad/s';$('pv').textContent=pressure.toFixed(1)+' HP/s';
+$('loss').textContent='陣形効果喪失：'+(loss===null?'なし':loss.toFixed(2)+'秒');
+$('recover').textContent='陣形効果回復：'+(recovery===null?'なし':recovery.toFixed(2)+'秒');
+$('duration').textContent='効果喪失時間：'+(loss===null?'0.00秒':duration.toFixed(2)+'秒');
+$('damage').textContent='追加損害：'+extra.toFixed(1)+' HP/区間';
+$('conclusion').innerHTML=loss===null?'<b>判定：</b>この旋回角度・速度では陣形効果を維持。': '<b>判定：</b>旋回中に陣形効果を失い、再整列まで敵の圧力が増加。'+(duration>3?'長い旋回・折り返しとして注意が必要。':'短時間の一時的な弱点として利用・対処できる範囲。');
+draw(series,deg)}
+function draw(series,deg){const W=c.width,H=c.height,pad={l:42,r:18,t:18,b:30};g.clearRect(0,0,W,H);g.fillStyle='#26372f';g.fillRect(0,0,W,H);const max=50;g.strokeStyle='rgba(230,245,235,.18)';g.fillStyle='#dbe5e9';g.font='12px system-ui';for(let v=0;v<=max;v+=10){const y=H-pad.b-(v/max)*(H-pad.t-pad.b);g.beginPath();g.moveTo(pad.l,y);g.lineTo(W-pad.r,y);g.stroke();g.fillText(v+'px',4,y+4)}for(let t=0;t<=10;t+=2){const x=pad.l+t/10*(W-pad.l-pad.r);g.fillText(t+'s',x-8,H-7)}const labels=['外側上','内側上','中央','内側下','外側下'];const colors=['#8ac8f0','#9bd5b0','#f0d17b','#d5a1e8','#ef9a8e'];for(let i=0;i<5;i++){g.beginPath();series.forEach((p,j)=>{const x=pad.l+p.t/10*(W-pad.l-pad.r),lag=Math.abs(Math.atan2(Math.sin(p.sections[i]-p.sections[2]),Math.cos(p.sections[i]-p.sections[2])))*36;if(j)g.lineTo(x,H-pad.b-(lag/max)*(H-pad.t-pad.b));else g.moveTo(x,H-pad.b-(lag/max)*(H-pad.t-pad.b))});g.strokeStyle=colors[i];g.lineWidth=2;g.stroke()}g.fillStyle='#fff';g.fillText('区間向きの遅れ（中央区間との差）',pad.l,12);let x=pad.l;for(let i=0;i<5;i++){g.fillStyle=colors[i];g.fillRect(x,H-24,8,8);g.fillStyle='#dbe5e9';g.fillText(labels[i],x+12,H-16);x+=100}}
+for(const id of ['angle','turn','pressure'])$(id).addEventListener('input',run);run();
+})();
+</script></body></html>
