@@ -89,7 +89,7 @@ $('formation').onclick=()=>{mode='formation';$('formation').classList.add('activ
 $('move').onclick=()=>{mode='move';$('move').classList.add('active');$('formation').classList.remove('active');$('status').textContent='移動：部隊を選び、経路を描く/既存の点をドラッグ';draw()};
 $('pause').onclick=()=>{paused=!paused;updateUI()};
 $('reset').onclick=reset;
-$('width').oninput=e=>{if(!selected)return;selected.width=+e.target.value;$('widthVal').textContent=selected.width;draw()};
+$('width').oninput=e=>{if(!selected)return;const next=+e.target.value,mid={x:(selected.formation[0].x+selected.formation[1].x)/2,y:(selected.formation[0].y+selected.formation[1].y)/2},dx=selected.formation[1].x-selected.formation[0].x,dy=selected.formation[1].y-selected.formation[0].y,len=Math.hypot(dx,dy)||1;selected.formation=[{x:mid.x-dx/len*next/2,y:mid.y-dy/len*next/2},{x:mid.x+dx/len*next/2,y:mid.y+dy/len*next/2}];selected.width=next;$('widthVal').textContent=next;draw()};
 function frame(t){if(!last)last=t;const dt=Math.min(.04,(t-last)/1000);last=t;if(!paused){clock+=dt;for(const u of units){if(u.side!=='blue'||!u.path.length)continue;const target=u.path[u.path.length-1],dx=target.x-u.x,dy=target.y-u.y,d=Math.hypot(dx,dy);if(d>3){const step=Math.min(d,48*dt);u.x+=dx/d*step;u.y+=dy/d*step;const cx=u.x-(u.formation[0].x+u.formation[1].x)/2,cy=u.y-(u.formation[0].y+u.formation[1].y)/2;u.formation=u.formation.map(p=>({x:p.x+cx,y:p.y+cy}));u.path[0]={x:u.x,y:u.y}}else{u.path=[]}}}draw()}requestAnimationFrame(frame)}
 reset();window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 })();
