@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3対3戦術分岐テスト</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui}header,.panel,footer{padding:10px 14px;background:#202c37;display:flex;gap:10px;align-items:center;flex-wrap:wrap}h1{font-size:16px;margin:0 8px 0 0}input,select{accent-color:#70bce8}main{max-width:1000px;margin:auto;padding:12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.card{border:1px solid #526879;border-radius:7px;padding:12px}.card h3{margin:0 0 8px;font-size:15px}.metric{padding:5px 8px;border:1px solid #526879;border-radius:5px}#status{color:#ffdc86}small{color:#b8c7d2}
+</style></head><body>
+<header><h1>3対3・戦術分岐</h1><label>敵AIの支援狙い <select id="ai"><option value="off">OFF</option><option value="on" selected>ON</option></select></label></header>
+<div class="panel"><label>B迂回距離 <input id="bDist" type="range" min="250" max="650" step="10" value="428"><b id="bdv">428</b>px</label><label>B移動速度 <input id="bSpeed" type="range" min="35" max="120" step="5" value="72"><b id="bsv">72</b>px/s</label><label>C支援距離 <input id="cDist" type="range" min="60" max="220" step="10" value="90"><b id="cdv">90</b>px</label><label>C移動速度 <input id="cSpeed" type="range" min="35" max="100" step="5" value="55"><b id="csv">55</b>px/s</label></div>
+<main><div class="cards"><div class="card"><h3>Bの側面攻撃</h3><div id="b"></div></div><div class="card"><h3>Cの後方支援</h3><div id="c"></div></div><div class="card"><h3>敵AIの対抗反応</h3><div id="airesult"></div></div></div><div class="card" style="margin-top:10px" id="conclusion"></div></main>
+<footer><span id="status">Bの到着、Cの支援接続、敵の目標変更が同じ時間軸で成立するか比較します。</span><small>YのA到達9.9秒、Yの向き直り速度0.55rad/s、Bの接触角115°、敵の目標変更遅延1.5秒を仮定。</small></footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+function render(){const bd=+$('bDist').value,bs=+$('bSpeed').value,cd=+$('cDist').value,cs=+$('cSpeed').value,ai=$('ai').value==='on',bArrival=bd/bs,cArrival=cd/cs,yContact=(497-82)/42,turnWindow=(115*Math.PI/180)/.55,enemySupportReaction=1.5+(Math.PI/2)/.55,bEarly=bArrival<yContact,cEarly=cArrival<yContact,pressureA=11.8*(cEarly?.55:1),bWindow=bEarly?turnWindow:Math.max(0,turnWindow-(bArrival-yContact)),supportExposure=ai?enemySupportReaction:Infinity;
+$('bdv').textContent=bd;$('bsv').textContent=bs;$('cdv').textContent=cd;$('csv').textContent=cs;
+$('b').innerHTML='側面到着 '+bArrival.toFixed(2)+'秒<br>YがAへ接触 '+yContact.toFixed(2)+'秒<br><b>'+(bEarly?'YがAへ接触する前に到着':'YがAへ接触した後に到着')+'</b><br>Yの向き直りまでの攻撃猶予 '+bWindow.toFixed(2)+'秒';
+$('c').innerHTML='支援接続 '+cArrival.toFixed(2)+'秒<br><b>'+(cEarly?'Aへの接触前に支援':'Aへの接触後に支援')+'</b><br>Aが受ける圧力の目安 '+pressureA.toFixed(1)+' HP/s'+(ai?'<br>敵Xの支援狙い反応 '+supportExposure.toFixed(2)+'秒':'<br>敵Xは初期目標を維持');
+$('airesult').innerHTML=ai?'XがCを狙うまでの目安 '+supportExposure.toFixed(2)+'秒<br>'+(cEarly?'Cの支援が先に成立し、その後に支援切断の危機。':'支援が成立する前に敵の圧力が続く。'):'XはCへ目標変更しない。Cの支援を維持しやすいが、敵の対抗が弱い。';
+let risks=[];if(!bEarly)risks.push('Bの側面攻撃が遅い');if(!cEarly)risks.push('Cの支援接続が遅い');if(ai)risks.push('Cが敵の目標になる');const balanced=bEarly&&cEarly;
+$('conclusion').innerHTML='<b>局面評価：</b>'+(balanced?'正面接触前にB/Cの配置が成立。最も安定した開幕候補。':'必要な配置が接触前に揃わない。')+'<br>注意点：'+(risks.length?risks.join('／'):'大きな遅れはない')+'。'+(ai?'BがYを振り向かせられれば、Cへの敵圧力を受ける時間を作れる。':'敵の支援狙いをOFFにするとCの役割は安定するが、対抗AIの検証にはならない。');
+$('status').textContent=balanced?'Bの側面到着とCの支援接続が、正面接触より前に成立する。':'移動速度・経路長・支援距離を調整して、接触前にどこまで準備できるか確認してください。'}
+for(const id of ['ai','bDist','bSpeed','cDist','cSpeed'])$(id).addEventListener('input',render);render();
+})();
+</script></body></html>
