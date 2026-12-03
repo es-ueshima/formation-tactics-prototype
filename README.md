@@ -21,6 +21,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証003：迂回経路・接触中の移動・経路編集](docs/verification/003-flank-route-movement.md)
 - [検証004：穴の通過と突破後の効果](docs/verification/004-breakthrough-effect.md)
 - [検証005：敵の対抗反応](docs/verification/005-enemy-response.md)
+- [検証006：前線変形の戦術的意味](docs/verification/006-frontline-deformation.md)
 
 検証ページの実装・操作説明はこのREADMEに記載し、実施した検証の詳細は `docs/verification/` に時系列で蓄積します。検証を追加するときは既存レポートを上書きせず、次の番号のレポートを追加してください。
 
