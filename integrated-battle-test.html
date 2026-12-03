@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>統合戦闘モデル検証 061</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui,sans-serif}
+header,footer{padding:10px 14px;background:#202c37;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+h1{font-size:16px;margin:0 10px 0 0}button,select{background:#34495a;color:#fff;border:1px solid #607487;border-radius:7px;padding:7px 10px;cursor:pointer}
+button.active{background:#17618a;border-color:#83ceff}button:disabled{opacity:.45;cursor:default}
+main{height:calc(100vh - 165px);min-height:430px}canvas{width:100%;height:100%;display:block}
+#status{color:#ffdc86;font-weight:600}label{display:flex;gap:6px;align-items:center}input{width:110px}
+small{color:#b8c7d2}
+</style></head><body>
+<header><h1>統合戦闘モデル 061</h1>
+<button id="play">再生</button><button id="reset">リセット</button>
+<button id="reserve">予備部隊を接続</button><button id="widen">隣接部隊で穴を塞ぐ</button><button id="flank">側面攻撃</button>
+<label>敵の行動 <select id="ai"><option value="pressure">中央を圧迫</option><option value="edge">穴の縁を圧迫</option><option value="switch">弱い区間へ切替</option></select></label>
+<label>時間倍率 <select id="speed"><option value="1">1x</option><option value="2">2x</option><option value="4">4x</option></select></label>
+</header>
+<main><canvas id="field"></canvas></main>
+<footer><span id="status">停止中。再生して局所前線の変化を確認してください。</span><small>青=自軍前線 / 赤=敵 / 黄=予備部隊 / 点線=支援 / 線の後退=局所崩れ / 切れ目=穴</small></footer>
+<script>
+(()=>{
+const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+let w=900,h=600,dpr=1,running=false,last=0,elapsed=0,sections=[],reserve=false,widen=false,flank=false,enemyTarget=2,enemyAction='pressure',message='';
+const N=5,baseX=.43;
+function init(){sections=Array.from({length:N},(_,i)=>({hp:100,x:0,pressure:0}));reserve=false;widen=false;flank=false;enemyTarget=2;elapsed=0;running=false;message='停止中。再生して局所前線の変化を確認してください。';$('reserve').classList.remove('active');$('widen').classList.remove('active');$('flank').classList.remove('active');$('play').textContent='再生';draw()}
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function update(dt){
+ if(!running)return;
+ elapsed+=dt;
+ enemyAction=$('ai').value;
+ if(enemyAction==='switch'){enemyTarget=sections.reduce((best,s,i)=>s.hp<sections[best].hp?i:best,0)}
+ else if(enemyAction==='edge'){
+  const candidates=[Math.max(0,enemyTarget-1),Math.min(N-1,enemyTarget+1)];
+  enemyTarget=candidates.reduce((best,i)=>sections[i].hp<sections[best].hp?i:best,candidates[0]);
+ } else enemyTarget=2;
+ const pressure=flank?1.7:5.9;
+ const spread=[.7,.15,.15];
+ const p=Array(N).fill(0);
+ p[enemyTarget]+=pressure*spread[0];
+ if(enemyTarget>0)p[enemyTarget-1]+=pressure*spread[1];
+ if(enemyTarget<N-1)p[enemyTarget+1]+=pressure*spread[2];
+ if(widen){p[enemyTarget]=Math.max(0,p[enemyTarget]-1.2);if(enemyTarget>0)p[enemyTarget-1]+=.7;if(enemyTarget<N-1)p[enemyTarget+1]+=.7}
+ if(reserve){const weakest=sections.reduce((best,s,i)=>s.hp<sections[best].hp?i:best,0);p[weakest]*=.55}
+ for(let i=0;i<N;i++){
+  const s=sections[i];
+  if(p[i]>0)s.hp=Math.max(0,s.hp-p[i]*dt);
+  else s.hp=Math.min(100,s.hp+(reserve?2.2:1.1)*dt);
+  s.pressure=p[i];
+  const retreat=s.hp<=30?((30-s.hp)/30)*26:0;
+  s.x=retreat;
+ }
+ const broken=sections.filter(s=>s.hp<=0).length;
+ if(broken>=3){running=false;message='3区間が崩壊。幅60px相当の突破口が成立した状態です。';$('play').textContent='再生'}
+ else if(sections.every(s=>s.hp>=100)&&elapsed>2){message='前線は維持されています。'}
+}
+function draw(){
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='#26372f';ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='rgba(230,245,235,.07)';for(let x=0;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ const x0=w*baseX,y0=h*.5,step=Math.min(70,h*.11),lineTop=y0-(N-1)*step/2;
+ ctx.fillStyle='#dce8e1';ctx.font='12px system-ui';ctx.fillText('自軍前線',x0-30,30);ctx.fillText('敵の圧力',w*.72,30);
+ // enemy
+ ctx.strokeStyle='#ed827b';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(w*.74,lineTop-8);ctx.lineTo(w*.74,lineTop+(N-1)*step+8);ctx.stroke();
+ for(let i=0;i<N;i++){
+  const s=sections[i],y=lineTop+i*step,x=x0+s.x;
+  const color=s.hp<=0?'#ed827b':s.hp<=30?'#e8b75d':'#68bdf0';
+  if(s.hp>0){ctx.strokeStyle=color;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x,y-step*.35);ctx.lineTo(x,y+step*.35);ctx.stroke()}
+  // section integrity ring/bar
+  ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(x0-12,y-8,94,8);ctx.fillStyle=color;ctx.fillRect(x0-12,y-8,94*s.hp/100,8);
+  ctx.fillStyle='#edf3f7';ctx.font='11px system-ui';ctx.fillText('区間'+(i+1)+' '+Math.round(s.hp),x0-12,y+22);
+  if(s.pressure>0){ctx.strokeStyle='rgba(255,225,130,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+8,y);ctx.lineTo(w*.74-12,y);ctx.stroke()}
+ }
+ // reserve
+ const rx=w*.19,ry=y0;
+ ctx.beginPath();ctx.arc(rx,ry,18,0,Math.PI*2);ctx.fillStyle=reserve?'#ffe18a':'#9daab3';ctx.fill();
+ ctx.fillStyle='#17232b';ctx.font='bold 11px system-ui';ctx.fillText('予',rx-6,ry+4);
+ ctx.fillStyle='#edf3f7';ctx.font='12px system-ui';ctx.fillText(reserve?'予備接続中':'予備部隊',rx-30,ry+36);
+ if(reserve){ctx.setLineDash([5,5]);ctx.strokeStyle='#ffe18a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(rx+20,ry);ctx.lineTo(x0-20,ry);ctx.stroke();ctx.setLineDash([])}
+ // flank unit
+ if(flank){const fx=w*.61,fy=lineTop+N*step*.8;ctx.beginPath();ctx.arc(fx,fy,13,0,Math.PI*2);ctx.fillStyle='#68bdf0';ctx.fill();ctx.fillStyle='#fff';ctx.fillText('側',fx-6,fy+4);ctx.strokeStyle='#68bdf0';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(fx,fy-14);ctx.lineTo(w*.73,fy-14);ctx.stroke()}
+ ctx.fillStyle='#edf3f7';ctx.font='13px system-ui';ctx.fillText('経過 '+elapsed.toFixed(1)+' 秒',16,h-52);
+ ctx.fillText('崩壊区間 '+sections.filter(s=>s.hp<=0).length+' / '+N,16,h-30);
+ ctx.fillStyle='#ffdc86';ctx.fillText(message,220,h-30);
+}
+function frame(t){const dt=Math.min(.05,(t-last)/1000||0)*+$('speed').value;last=t;update(dt);draw();requestAnimationFrame(frame)}
+$('play').onclick=()=>{running=!running;$('play').textContent=running?'停止':'再生';message=running?'戦闘中。局所区間の後退と穴を確認してください。':'一時停止中。指示を変更できます。'};
+$('reset').onclick=init;
+$('reserve').onclick=()=>{reserve=!reserve;$('reserve').classList.toggle('active',reserve);message=reserve?'予備部隊を前線へ接続しました。':'予備部隊の接続を解除しました。'};
+$('widen').onclick=()=>{widen=!widen;$('widen').classList.toggle('active',widen);message=widen?'隣接区間が幅を広げて穴を塞ごうとします。':'幅拡張を解除しました。'};
+$('flank').onclick=()=>{flank=!flank;$('flank').classList.toggle('active',flank);message=flank?'側面攻撃中。敵の圧力が低下します。':'側面攻撃を解除しました。'};
+$('ai').onchange=()=>{message='敵の攻撃目標を変更しました。';};
+window.addEventListener('resize',resize);init();resize();requestAnimationFrame(frame);
+})();
+</script></body></html>
