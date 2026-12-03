@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陣形の任意点を起点にした移動検証</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui,sans-serif}
+header,footer,.panel{padding:10px 14px;background:#202c37;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1{font-size:16px;margin:0 12px 0 0}button{background:#34495a;color:#fff;border:1px solid #607487;border-radius:7px;padding:7px 10px;cursor:pointer}button.active{background:#17618a;border-color:#83ceff}
+main{height:calc(100vh - 210px);min-height:400px}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#status{color:#ffdb86;min-width:240px}.metric{padding:5px 9px;border:1px solid #526879;border-radius:6px}
+small{color:#b8c7d2}.panel{background:#18232d;font-size:12px}.good{color:#9be3b0}.bad{color:#ff9b91}
+</style></head><body>
+<header><h1>任意点起点・陣形回転移動</h1>
+<button data-pivot="tip" class="active">右の頂点をつかむ</button><button data-pivot="top">上の頂点をつかむ</button><button data-pivot="bottom">下の頂点をつかむ</button><button data-pivot="center">中央をつかむ</button>
+<button data-route="straight" class="active">直進</button><button data-route="gentle">緩旋回</button><button data-route="sharp">急旋回</button><button data-route="reverse">折り返し</button>
+<button id="play">再生</button><button id="reset">リセット</button>
+</header>
+<div class="panel">
+ <span class="metric" id="buff">陣形効果：有効</span>
+ <span class="metric" id="avg">平均ずれ：0px</span><span class="metric" id="max">最大ずれ：0px</span>
+ <span class="metric" id="time">移動時間：0.0秒</span>
+ <label>移動速度 <input id="speed" type="range" min="35" max="120" value="75"> <b id="speedv">75</b></label>
+ <label>追従速度 <input id="follow" type="range" min="45" max="180" value="110"> <b id="followv">110</b></label>
+</div>
+<main><canvas id="field"></canvas></main>
+<footer><span id="status">起点にする頂点と経路を選び、再生してください。</span><small>黄=移動起点 / 青=兵士 / 赤=追従遅れ / 緑=目標位置 / 陣形効果は部隊全体で一括判定</small></footer>
+<script>
+(()=>{
+const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+let w=900,h=600,dpr=1,last=0,running=false,elapsed=0,routeIndex=1,pivot='tip',routeName='straight',pivotPos={x:250,y:300},heading=0,route=[],soldiers=[],buff=true,buffLost=0,finished=false;
+const local={top:{x:-48,y:-38},tip:{x:62,y:0},bottom:{x:-48,y:38},center:{x:-5,y:0}};
+const paths={
+ straight:[[250,300],[430,300],[650,300],[760,300]],
+ gentle:[[250,300],[390,300],[510,270],[620,205],[720,180]],
+ sharp:[[250,300],[390,300],[405,190],[510,105],[650,105]],
+ reverse:[[250,300],[390,300],[490,300],[530,300],[470,300],[360,300],[250,300]]
+};
+function rotate(p,a){return{x:p.x*Math.cos(a)-p.y*Math.sin(a),y:p.x*Math.sin(a)+p.y*Math.cos(a)}}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function makeSoldiers(){
+ const pts=[];
+ // two chevron arms: rows of soldiers distributed along each arm
+ for(let i=1;i<=5;i++){const t=i/5;pts.push({x:-48+110*t,y:-38+38*t});pts.push({x:-48+110*t,y:38-38*t})}
+ // inner rank, slightly behind the front arms
+ for(let i=1;i<=4;i++){const t=i/5;pts.push({x:-58+95*t,y:-23+23*t});pts.push({x:-58+95*t,y:23-23*t})}
+ return pts.map((p,i)=>({local:p,x:0,y:0,index:i,lag:0}));
+}
+function goal(s){const rel={x:s.local.x-local[pivot].x,y:s.local.y-local[pivot].y},r=rotate(rel,heading);return{x:pivotPos.x+r.x,y:pivotPos.y+r.y}}
+function reset(){
+ running=false;elapsed=0;buffLost=0;finished=false;buff=true;heading=0;routeIndex=1;
+ const p=paths[routeName];route=p.map(([x,y])=>({x:w*x/900,y:h*y/600}));
+ pivotPos={...route[0]};soldiers=makeSoldiers();
+ for(const s of soldiers){const g=goal(s);s.x=g.x;s.y=g.y}
+ $('play').textContent='再生';$('status').textContent='選択した頂点を起点に、陣形全体が向きを変えて移動します。';draw();
+}
+function turn(a,b,max){let d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+Math.max(-max,Math.min(max,d))}
+function update(dt){
+ if(!running)return;
+ const base=+$('speed').value,follow=+$('follow').value;
+ if(routeIndex<route.length){
+  const target=route[routeIndex],dx=target.x-pivotPos.x,dy=target.y-pivotPos.y,d=Math.hypot(dx,dy);
+  if(d<5){routeIndex++}
+  else{
+   const desired=Math.atan2(dy,dx);
+   heading=turn(heading,desired,1.25*dt);
+   const angleDiff=Math.abs(Math.atan2(Math.sin(desired-heading),Math.cos(desired-heading)));
+   const turnPenalty=Math.max(.45,1-.35*(angleDiff/(Math.PI/2)));
+   const step=Math.min(d,base*turnPenalty*dt);
+   pivotPos.x+=Math.cos(heading)*step;pivotPos.y+=Math.sin(heading)*step;
+  }
+ }else if(!finished){finished=true}
+ let sum=0,max=0,within=0;
+ for(const s of soldiers){
+  const g=goal(s),dx=g.x-s.x,dy=g.y-s.y,d=Math.hypot(dx,dy),move=Math.min(d,follow*dt);
+  if(d>0){s.x+=dx/d*move;s.y+=dy/d*move}
+  s.lag=dist(s,g);sum+=s.lag;max=Math.max(max,s.lag);if(s.lag<=24)within++;
+ }
+ const avg=sum/soldiers.length;
+ // One simple unit-wide formation-bonus rule; no per-soldier or per-section combat penalties.
+ const nextBuff=avg<=16&&within/soldiers.length>=.85;
+ if(buff&&!nextBuff)buffLost+=dt;
+ buff=nextBuff;
+ elapsed+=dt;
+ if(finished&&max<5){running=false;$('play').textContent='再生';$('status').textContent='移動後の再形成完了。陣形効果が戻りました。'}
+}
+function draw(){
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='#26372f';ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='rgba(230,245,235,.07)';for(let x=0;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ if(route.length){ctx.beginPath();route.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#ffe18a';ctx.lineWidth=2;ctx.setLineDash([7,6]);ctx.stroke();ctx.setLineDash([])}
+ const colors=['#ffe18a','#ed827b','#68bdf0'];
+ for(const s of soldiers){const g=goal(s);ctx.beginPath();ctx.moveTo(g.x,g.y);ctx.lineTo(s.x,s.y);ctx.strokeStyle='rgba(255,220,120,.16)';ctx.stroke();ctx.beginPath();ctx.arc(g.x,g.y,2.5,0,Math.PI*2);ctx.fillStyle='#8bcf9b';ctx.fill();ctx.beginPath();ctx.arc(s.x,s.y,5,0,Math.PI*2);ctx.fillStyle=s.lag>24?colors[1]:colors[2];ctx.fill()}
+ // Draw transformed vertices and mark which local point is being held.
+ for(const key of ['top','tip','bottom']){const r=rotate({x:local[key].x-local[pivot].x,y:local[key].y-local[pivot].y},heading),p={x:pivotPos.x+r.x,y:pivotPos.y+r.y};ctx.beginPath();ctx.arc(p.x,p.y,key===pivot?10:7,0,Math.PI*2);ctx.fillStyle=key===pivot?'#ffe18a':'#dce8ed';ctx.fill();ctx.strokeStyle='#17232b';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#17232b';ctx.font='bold 10px system-ui';ctx.fillText(key==='top'?'上':key==='tip'?'右':'下',p.x-3,p.y+3)}
+ const avg=soldiers.reduce((a,s)=>a+s.lag,0)/soldiers.length,max=Math.max(...soldiers.map(s=>s.lag));
+ $('buff').textContent='陣形効果：'+(buff?'有効':'無効');$('buff').className='metric '+(buff?'good':'bad');
+ $('avg').textContent='平均ずれ：'+avg.toFixed(1)+'px';$('max').textContent='最大ずれ：'+max.toFixed(1)+'px';$('time').textContent='移動時間：'+elapsed.toFixed(1)+'秒';
+ ctx.fillStyle='#fff';ctx.font='12px system-ui';ctx.fillText('起点 '+({top:'上の頂点',tip:'右の頂点',bottom:'下の頂点',center:'中央'}[pivot]),14,22);ctx.fillText('陣形効果が無効だった時間 '+buffLost.toFixed(1)+'秒',14,42);
+}
+function frame(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;update(dt);draw();requestAnimationFrame(frame)}
+document.querySelectorAll('[data-pivot]').forEach(b=>b.onclick=()=>{pivot=b.dataset.pivot;document.querySelectorAll('[data-pivot]').forEach(x=>x.classList.toggle('active',x===b));reset()});
+document.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{routeName=b.dataset.route;document.querySelectorAll('[data-route]').forEach(x=>x.classList.toggle('active',x===b));reset()});
+$('play').onclick=()=>{running=!running;$('play').textContent=running?'停止':'再生';$('status').textContent=running?'移動・旋回中。陣形効果の切り替わりを確認してください。':'一時停止中。'};
+$('reset').onclick=reset;$('speed').oninput=e=>$('speedv').textContent=e.target.value;$('follow').oninput=e=>$('followv').textContent=e.target.value;
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);reset()}
+window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+})();
+</script></body></html>
