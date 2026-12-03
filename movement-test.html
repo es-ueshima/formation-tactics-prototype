@@ -11,6 +11,7 @@ small{color:#b8c7d2}footer{font-size:12px}
 </style></head><body>
 <header><h1>先端リーダー方式・移動検証</h1>
 <button data-case="straight" class="active">直進</button><button data-case="gentle">緩いカーブ</button><button data-case="sharp">急カーブ</button><button data-case="turn">方向転換</button>
+<button id="slotMode" class="active">相対スロット追従</button><button id="trailMode">通過位置追従</button>
 <button id="play">再生</button><button id="reset">リセット</button>
 </header>
 <main><canvas id="field"></canvas></main>
@@ -21,7 +22,7 @@ small{color:#b8c7d2}footer{font-size:12px}
 <script>
 (()=>{
 const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
-let w=900,h=600,dpr=1,last=0,running=false,drag=false,route=[],routeIndex=1,leader={x:230,y:300},heading=0,caseName='straight',soldiers=[],elapsed=0;
+let w=900,h=600,dpr=1,last=0,running=false,drag=false,route=[],routeIndex=1,leader={x:230,y:300},heading=0,caseName='straight',soldiers=[],elapsed=0,followMode='slot',trail=[];
 const cases={
  straight:[[230,300],[430,300],[650,300]],
  gentle:[[230,300],[350,300],[470,260],[590,200],[720,170]],
@@ -31,15 +32,25 @@ const cases={
 function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);reset(false)}
 function rotate(x,y,a){return{x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a)}}
 function initSoldiers(){soldiers=[];for(let row=1;row<=5;row++){for(const side of [-1,1]){const off=rotate(-row*25,side*row*17,0);soldiers.push({x:leader.x+off.x,y:leader.y+off.y,ox:-row*25,oy:side*row*17,lag:0})}}}
-function reset(loadCase=true){running=false;drag=false;elapsed=0;leader={x:w*.25,y:h*.5};heading=0;route=loadCase?cases[caseName].map(([x,y])=>({x:w*x/900,y:h*y/600})):[];routeIndex=1;initSoldiers();$('play').textContent='再生';draw();say('黄色い先端をドラッグしてルートを描くか、上の比較パターンを選択。')}
+function reset(loadCase=true){running=false;drag=false;elapsed=0;leader={x:w*.25,y:h*.5};heading=0;trail=[];for(let x=leader.x-500;x<=leader.x;x+=10)trail.push({x,y:leader.y});route=loadCase?cases[caseName].map(([x,y])=>({x:w*x/900,y:h*y/600})):[];routeIndex=1;initSoldiers();$('play').textContent='再生';draw();say('黄色い先端をドラッグしてルートを描くか、上の比較パターンを選択。')}
 function say(s){$('status').textContent=s}
 function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function trailGoal(s){
+ const back=-s.ox,side=s.oy<0?-1:1;let rem=back;
+ for(let i=trail.length-1;i>0;i--){const a=trail[i-1],b=trail[i],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(L<1e-6)continue;
+  if(rem<=L){const t=(L-rem)/L,px=a.x+dx*t,py=a.y+dy*t,nx=-dy/L,ny=dx/L;return{x:px+nx*side*17,y:py+ny*side*17}}
+  rem-=L;
+ }
+ const a=trail[0],b=trail[1]||{x:a.x+1,y:a.y},L=dist(a,b)||1,nx=-(b.y-a.y)/L,ny=(b.x-a.x)/L;
+ return{x:a.x+nx*side*17,y:a.y+ny*side*17};
+}
+function soldierGoal(s){if(followMode==='trail')return trailGoal(s);const r=rotate(s.ox,s.oy,heading);return{x:leader.x+r.x,y:leader.y+r.y};}
 function clean(a){const o=[];for(const p of a)if(!o.length||dist(o[o.length-1],p)>5)o.push({...p});return o}
 function tangent(){if(route.length<2)return{x:Math.cos(heading),y:Math.sin(heading)};const p=route[Math.min(routeIndex,route.length-1)]||route[route.length-1];const dx=p.x-leader.x,dy=p.y-leader.y,l=Math.hypot(dx,dy)||1;return{x:dx/l,y:dy/l}}
 function step(dt){
 if(!running)return;
 const fv=+$('follow').value,baseV=+$('speed').value;
-const rotated=()=>soldiers.map(s=>{const r=rotate(s.ox,s.oy,heading);return{x:leader.x+r.x,y:leader.y+r.y}});
+const rotated=()=>soldiers.map(s=>soldierGoal(s));
 let goals=rotated(),lags=soldiers.map((s,i)=>dist(s,goals[i])),maxLag=Math.max(...lags);
 if(routeIndex<route.length){
  const target=route[routeIndex],dx=target.x-leader.x,dy=target.y-leader.y,d=Math.hypot(dx,dy);
@@ -51,7 +62,7 @@ if(routeIndex<route.length){
   const turnFactor=Math.max(.25,Math.pow(Math.max(0,Math.cos(Math.min(Math.abs(da),Math.PI/2))),1.5));
   const lagFactor=Math.max(.2,Math.min(1,(60-maxLag)/25));
   const v=baseV*turnFactor*lagFactor;
-  leader.x+=Math.cos(heading)*v*dt;leader.y+=Math.sin(heading)*v*dt;
+  leader.x+=Math.cos(heading)*v*dt;leader.y+=Math.sin(heading)*v*dt;trail.push({x:leader.x,y:leader.y});if(trail.length>1200)trail.shift();
  }
 }else{
  // Keep updating followers after the leader reaches the endpoint; this is the reform phase.
@@ -69,14 +80,15 @@ if(routeIndex>=route.length&&remaining<6){running=false;say('移動完了・陣�
 function draw(){ctx.clearRect(0,0,w,h);ctx.fillStyle='#26372f';ctx.fillRect(0,0,w,h);ctx.strokeStyle='rgba(230,245,235,.07)';for(let x=0;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
 if(route.length){ctx.beginPath();route.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#ffe18a';ctx.lineWidth=3;ctx.setLineDash([7,6]);ctx.stroke();ctx.setLineDash([])}
 const t={x:Math.cos(heading),y:Math.sin(heading)};ctx.beginPath();ctx.moveTo(leader.x,leader.y);ctx.lineTo(leader.x+t.x*38,leader.y+t.y*38);ctx.strokeStyle='#ffe18a';ctx.lineWidth=4;ctx.stroke();
-for(const s of soldiers){const r=rotate(s.ox,s.oy,heading),gx=leader.x+r.x,gy=leader.y+r.y;const lag=dist(s,{x:gx,y:gy});if(lag>22){ctx.beginPath();ctx.arc(s.x,s.y,10,0,Math.PI*2);ctx.strokeStyle='rgba(255,105,95,.8)';ctx.lineWidth=2;ctx.stroke()}ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(s.x,s.y);ctx.strokeStyle='rgba(255,220,120,.18)';ctx.lineWidth=1;ctx.stroke();ctx.beginPath();ctx.arc(s.x,s.y,5,0,Math.PI*2);ctx.fillStyle=lag>22?'#ed827b':'#68bdf0';ctx.fill()}
+for(const s of soldiers){const goal=soldierGoal(s),gx=goal.x,gy=goal.y;const lag=dist(s,goal);if(lag>22){ctx.beginPath();ctx.arc(s.x,s.y,10,0,Math.PI*2);ctx.strokeStyle='rgba(255,105,95,.8)';ctx.lineWidth=2;ctx.stroke()}ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(s.x,s.y);ctx.strokeStyle='rgba(255,220,120,.18)';ctx.lineWidth=1;ctx.stroke();ctx.beginPath();ctx.arc(s.x,s.y,5,0,Math.PI*2);ctx.fillStyle=lag>22?'#ed827b':'#68bdf0';ctx.fill()}
 ctx.beginPath();ctx.arc(leader.x,leader.y,10,0,Math.PI*2);ctx.fillStyle='#ffe18a';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
 const avg=soldiers.reduce((a,s)=>a+dist(s,{x:leader.x+rotate(s.ox,s.oy,heading).x,y:leader.y+rotate(s.ox,s.oy,heading).y}),0)/soldiers.length;const max=Math.max(...soldiers.map(s=>dist(s,{x:leader.x+rotate(s.ox,s.oy,heading).x,y:leader.y+rotate(s.ox,s.oy,heading).y})));
-ctx.fillStyle='rgba(10,18,22,.78)';ctx.fillRect(10,10,230,68);ctx.fillStyle='#fff';ctx.font='12px system-ui';ctx.fillText('経過 '+elapsed.toFixed(1)+' 秒',20,29);ctx.fillText('追従遅れ 平均 '+avg.toFixed(1)+' / 最大 '+max.toFixed(1),20,48);ctx.fillText('赤い輪：目標位置から22px以上の遅れ',20,67)}
+ctx.fillStyle='rgba(10,18,22,.78)';ctx.fillRect(10,10,230,68);ctx.fillStyle='#fff';ctx.font='12px system-ui';ctx.fillText('経過 '+elapsed.toFixed(1)+' 秒',20,29);ctx.fillText('追従遅れ 平均 '+avg.toFixed(1)+' / 最大 '+max.toFixed(1),20,48);ctx.fillText('赤い輪：目標位置から22px以上の遅れ / '+(followMode==='slot'?'相対スロット':'通過位置'),20,67)}
 function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 canvas.addEventListener('pointerdown',e=>{const p=point(e);if(dist(p,leader)<24){drag=true;running=false;route=[{...leader},p];routeIndex=1;canvas.setPointerCapture(e.pointerId);say('先端からルートを描画中。') }});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;const p=point(e);if(dist(route[route.length-1],p)>5)route.push(p);draw()});
 canvas.addEventListener('pointerup',()=>{if(!drag)return;drag=false;route=clean(route);routeIndex=1;say('ルート設定。再生して旋回中の変形を確認してください。');draw()});
+$('slotMode').onclick=()=>{followMode='slot';$('slotMode').classList.add('active');$('trailMode').classList.remove('active');reset(true)};$('trailMode').onclick=()=>{followMode='trail';$('trailMode').classList.add('active');$('slotMode').classList.remove('active');reset(true)};
 $('play').onclick=()=>{running=!running;$('play').textContent=running?'停止':'再生';if(running)say('移動中。赤い輪が旋回中の弱点候補です。')};
 $('reset').onclick=()=>reset(false);
 document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{caseName=b.dataset.case;document.querySelectorAll('[data-case]').forEach(x=>x.classList.toggle('active',x===b));reset(true)});
