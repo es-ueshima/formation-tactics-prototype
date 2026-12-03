@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>再投入後の敵AI反応テスト</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui}header,.panel,footer{padding:10px 14px;background:#202c37;display:flex;gap:10px;align-items:center;flex-wrap:wrap}h1{font-size:16px;margin:0 8px 0 0}input,select{accent-color:#70bce8}main{max-width:1000px;margin:auto;padding:12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.card{border:1px solid #526879;border-radius:7px;padding:12px}.card h3{margin:0 0 8px;font-size:15px}.metric{padding:5px 8px;border:1px solid #526879;border-radius:5px}#status{color:#ffdc86}small{color:#b8c7d2}.bar{height:12px;background:#263742;border-radius:8px;overflow:hidden;margin:8px 0}.bar>i{display:block;height:100%;background:#e7c66e}
+</style></head><body>
+<header><h1>再投入後の敵AI反応</h1><label>敵旋回速度 <input id="turn" type="range" min=".3" max="1" step=".05" value=".55"><b id="tv">0.55</b>rad/s</label><label>目標変更の判断遅延 <input id="delay" type="range" min=".5" max="4" step=".5" value="1.5"><b id="dv">1.5</b>秒</label><label>再投入部隊速度 <input id="speed" type="range" min="25" max="100" step="5" value="55"><b id="sv">55</b>px/s</label></header>
+<main><div class="cards"><div class="card"><h3>① 穴塞ぎ</h3><div id="gap"></div><div class="bar"><i id="gapbar"></i></div></div><div class="card"><h3>② 後方支援</h3><div id="support"></div><div class="bar"><i id="supportbar"></i></div></div><div class="card"><h3>③ 側面再投入</h3><div id="flank"></div><div class="bar"><i id="flankbar"></i></div></div></div><div class="card" style="margin-top:10px" id="conclusion"></div></main>
+<footer><span id="status">敵は即座に反応せず、目標変更の判断遅延と旋回時間を使って反応します。</span><small>必要旋回角: 穴塞ぎ45°／後方支援90°／側面再投入135°。単純な敵反応モデル。</small></footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),items=[{id:'gap',label:'穴塞ぎ',distance:70,angle:45,bar:'gapbar',effect:'敵の侵入路を閉じる。敵は前線の別の弱点へ目標を変える。'},{id:'support',label:'後方支援',distance:120,angle:90,bar:'supportbar',effect:'敵が支援部隊を狙う。元の前線から圧力が一時的に外れる。'},{id:'flank',label:'側面再投入',distance:220,angle:135,bar:'flankbar',effect:'敵が向き直るまで側面攻撃の猶予が生まれる。'}];
+function render(){const turn=+$('turn').value,delay=+$('delay').value,speed=+$('speed').value;let rows=[];for(const x of items){const arrival=x.distance/speed,reaction=delay+(x.angle*Math.PI/180)/turn,window=reaction-arrival,exposed=window>0;rows.push({...x,arrival,reaction,window,exposed});$(x.id).innerHTML='到着 '+arrival.toFixed(2)+'秒<br>敵の反応完了 '+reaction.toFixed(2)+'秒<br><b>'+(exposed?'反応前に到着':'敵の反応後に到着')+'</b><br>'+x.effect;$ (x.bar).style.width=Math.max(0,Math.min(100,window/reaction*100))+'%'}
+$('tv').textContent=turn.toFixed(2);$('dv').textContent=delay.toFixed(1);$('sv').textContent=speed;const best=rows.filter(x=>x.exposed).sort((a,b)=>b.window-a.window)[0];$('conclusion').innerHTML=best?'<b>反応の隙が最も大きい：</b>'+best.label+'（敵の反応前に約'+best.window.toFixed(1)+'秒の猶予）<br>この間に別の前線を押す、または接触を作って敵の再旋回を強いる選択が可能。':'<b>敵が先に反応する：</b>どの再投入先も到着前に敵の向き直りが完了。敵の反応を誘う囮や、別部隊との同時攻撃が必要。';
+$('status').textContent='敵の反応遅延は固定の隙ではなく、再投入距離・必要旋回角・敵の旋回速度で変化します。'}
+for(const id of ['turn','delay','speed'])$(id).addEventListener('input',render);render();
+})();
+</script></body></html>
