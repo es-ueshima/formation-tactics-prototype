@@ -75,7 +75,7 @@ function resolveAttacks(attackerSide,defenderSide,dt){
    }
   }
   const spread=pressure.slice();
-  for(let i=0;i<5;i++)if(pressure[i]>0){if(i>0)spread[i-1]+=pressure[i]*.32;if(i<4)spread[i+1]+=pressure[i]*.32}
+  for(let i=0;i<5;i++)if(pressure[i]>0){if(i>0&&pressure[i-1]===0)spread[i-1]+=pressure[i]*.32;if(i<4&&pressure[i+1]===0)spread[i+1]+=pressure[i]*.32}
   for(let i=0;i<5;i++)target.hp[i]=Math.max(0,target.hp[i]-spread[i]*dt);
  }
 }
