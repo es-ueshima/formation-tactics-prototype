@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>複数部隊の同時再投入・指示負荷</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui}header,.panel,footer{padding:10px 14px;background:#202c37;display:flex;gap:10px;align-items:center;flex-wrap:wrap}h1{font-size:16px;margin:0 8px 0 0}input,select{accent-color:#70bce8}main{max-width:1000px;margin:auto;padding:12px}.metric{padding:5px 8px;border:1px solid #526879;border-radius:5px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.card{border:1px solid #526879;border-radius:7px;padding:12px}.card h3{margin:0 0 8px;font-size:15px}.bar{height:12px;background:#263742;border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#e7c66e}#status{color:#ffdc86}small{color:#b8c7d2}
+</style></head><body>
+<header><h1>複数部隊の同時再投入・指示負荷</h1><label>戦場規模 <select id="count"><option value="3">3対3</option><option value="4">4対4</option><option value="6" selected>6対6</option></select></label><label>1命令にかかる操作時間 <input id="cmd" type="range" min=".3" max="2" step=".1" value="1.2"><b id="cv">1.2</b>秒</label><label>計画中に一時停止 <select id="pause"><option value="yes" selected>使う</option><option value="no">使わない</option></select></label></header>
+<div class="panel"><span class="metric" id="orders">必要命令：—</span><span class="metric" id="total">合計操作時間：—</span><span class="metric" id="risk">敵の反応：—</span><span class="metric" id="result">判定：—</span></div>
+<main><div class="cards" id="cards"></div><div class="card" id="conclusion" style="margin-top:10px"></div></main>
+<footer><span id="status">複数の部隊に別々の命令を出す場合、一時停止で判断時間を確保できるか比較します。</span><small>命令時間は選択・経路指定・確定をまとめた仮値。実際の操作速度を計測した値ではありません。</small></footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+function render(){const n=+$('count').value,cmd=+$('cmd').value,pause=$('pause').value==='yes',front=n-(n===6?2:1),actions=Math.min(front+1,n),total=actions*cmd,windows=[1.66,2.18,1.78,2.4,2.6,3.0],rows=[];for(let i=0;i<actions;i++){const window=windows[i]??2.5,elapsed=pause?0:(i+1)*cmd;rows.push({i,window,elapsed,ok:elapsed<=window})}
+$('cv').textContent=cmd.toFixed(1);$('orders').textContent='必要命令：'+actions+'件';$('total').textContent='合計操作時間：'+total.toFixed(1)+'秒';$('risk').textContent='猶予超過：'+rows.filter(x=>!x.ok).length+'件';$('result').textContent='判定：'+(rows.every(x=>x.ok)?'全命令が猶予内':'一部命令が敵の反応後');
+$('cards').innerHTML=rows.map(x=>'<div class="card"><h3>命令 '+(x.i+1)+'</h3><div>敵の反応猶予 '+x.window.toFixed(1)+'秒</div><div>命令完了 '+x.elapsed.toFixed(1)+'秒</div><div class="bar"><i style="width:'+Math.min(100,x.elapsed/x.window*100)+'%;background:'+(x.ok?'#70c5a3':'#e07b72')+'"></i></div><b>'+(x.ok?'反応前に命令完了':'敵が先に反応')+'</b></div>').join('');
+$('conclusion').innerHTML=pause?'<b>一時停止あり：</b>命令入力中は戦闘時間が進まないため、全'+actions+'件の命令を出してから再開できる。操作負荷を判断の時間へ変換できる。':'<b>一時停止なし：</b>命令を順番に出す間も敵が反応する。'+rows.filter(x=>!x.ok).length+'件の命令が反応猶予を超える。先に危機の大きい戦線へ命令を出す必要がある。';
+$('status').textContent=pause?'Pauseを使えば複数の命令を落ち着いて組み立てられる。':'Pauseを使わない場合、命令の順番そのものが戦術上の優先順位になる。'}
+for(const id of ['count','cmd','pause'])$(id).addEventListener('input',render);render();
+})();
+</script></body></html>
