@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>戦闘テンポ・介入猶予テスト</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui}header,.panel,footer{padding:10px 14px;background:#202c37;display:flex;gap:10px;align-items:center;flex-wrap:wrap}h1{font-size:16px;margin:0 8px 0 0}button,select{background:#34495a;color:#fff;border:1px solid #607487;border-radius:7px;padding:7px 10px}input{accent-color:#70bce8}main{padding:12px;max-width:1000px;margin:auto}.metric{padding:5px 8px;border:1px solid #526879;border-radius:5px}.lane{display:grid;grid-template-columns:70px 1fr 90px;gap:10px;align-items:center;margin:14px 0}.track{height:28px;background:#263742;border:1px solid #526879;border-radius:5px;position:relative;overflow:hidden}.mark{position:absolute;top:0;bottom:0;width:3px}.mark.contact{background:#68bdf0}.mark.warning{background:#e7c66e}.mark.hole{background:#ed827b}.mark.rout{background:#bd75d8}.legend{display:flex;gap:12px;flex-wrap:wrap}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}#status{color:#ffdc86;font-weight:600}small{color:#b8c7d2}.summary{margin-top:14px;padding:10px;border:1px solid #526879;border-radius:7px}
+</style></head><body>
+<header><h1>戦闘テンポ・介入猶予</h1><label>規模 <select id="count"><option value="3">3対3（前線2＋予備1）</option><option value="4">4対4（前線3＋予備1）</option><option value="6" selected>6対6（前線4＋予備2）</option></select></label><label>戦闘速度 <select id="mult"><option value="1">1x</option><option value="2">2x</option><option value="4">4x</option></select></label></header>
+<div class="panel"><label>移動速度 <input id="move" type="range" min="25" max="70" step="1" value="42"><b id="mv">42</b> px/s</label><label>前線圧力 <input id="pressure" type="range" min="3" max="9" step=".1" value="5.9"><b id="pv">5.9</b> HP/s</label><span class="metric" id="first">初接触：—</span><span class="metric" id="warning">最初の後退：—</span><span class="metric" id="hole">最初の穴：—</span></div>
+<main><div class="legend"><span><i class="dot" style="background:#68bdf0"></i>接触</span><span><i class="dot" style="background:#e7c66e"></i>後退予兆</span><span><i class="dot" style="background:#ed827b"></i>区間崩壊</span><span><i class="dot" style="background:#bd75d8"></i>部隊敗走目安</span></div><div id="lanes"></div><div class="summary" id="summary"></div></main>
+<footer><span id="status">各戦線の接触時刻と、局所区間が後退・崩壊する時刻を同じ時間軸で比較します。</span><small>接触距離24px、区間HP100、後退開始HP30、部隊敗走は5区間中3区間崩壊を仮定。数値は仮設定。</small></footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),distances=[423,468,657,390,540,720],names=['A戦線','B戦線','C戦線','D戦線','E戦線','F戦線'];
+function calculate(){const n=+$('count').value,front=n-(n===6?2:1),speed=+$('move').value,mult=+$('mult').value,p=+$('pressure').value,warning=(100-30)/p/mult,hole=100/p/mult,rout=hole;const lanes=[];
+for(let i=0;i<front;i++){const contact=Math.max(0,(distances[i]-24)/speed/mult);lanes.push({name:names[i],contact,warning:contact+warning,hole:contact+hole,rout:contact+rout})}
+return{n,front,speed,mult,p,warning,hole,lanes}}
+function fmt(v){return v.toFixed(1)+'秒'}
+function render(){const d=calculate(),max=Math.max(...d.lanes.map(x=>x.rout))+2,scale=100/max;
+$('mv').textContent=d.speed;$('pv').textContent=d.p.toFixed(1);$('first').textContent='初接触：'+fmt(Math.min(...d.lanes.map(x=>x.contact)));$('warning').textContent='最初の後退：'+fmt(Math.min(...d.lanes.map(x=>x.warning)));$('hole').textContent='最初の穴：'+fmt(Math.min(...d.lanes.map(x=>x.hole)));
+$('lanes').innerHTML=d.lanes.map(l=>'<div class="lane"><b>'+l.name+'</b><div class="track"><i class="mark contact" style="left:'+l.contact*scale+'%"></i><i class="mark warning" style="left:'+l.warning*scale+'%"></i><i class="mark hole" style="left:'+l.hole*scale+'%"></i><i class="mark rout" style="left:'+l.rout*scale+'%"></i></div><small>接触 '+fmt(l.contact)+'</small></div>').join('');
+const first=Math.min(...d.lanes.map(x=>x.contact)),firstWarn=Math.min(...d.lanes.map(x=>x.warning)),firstHole=Math.min(...d.lanes.map(x=>x.hole)),overlap=d.lanes.filter(x=>x.contact<=firstWarn).length,arrival=150/65/d.mult,windowAfterWarn=d.hole-d.warning;
+const canReach=arrival<windowAfterWarn;
+$('summary').innerHTML='<b>'+d.n+'対'+d.n+'：</b>前線'+d.front+'部隊・予備'+(d.n-d.front)+'部隊<br>最初の接触から後退予兆まで '+fmt(firstWarn-first)+'。後退予兆から区間崩壊まで '+fmt(windowAfterWarn)+'。<br>最初の後退予兆が出るまでに接触する前線は '+overlap+'部隊。予備が150px移動する仮定では '+fmt(arrival)+' で到着し、'+(canReach?'区間崩壊前に間に合う':'区間崩壊に間に合わない')+'。<br><br><b>読み取り：</b>'+(overlap>=3?'複数戦線の危機が重なり、予備の優先順位が重要。':'危機は段階的に発生し、先行する戦線への予備投入を判断しやすい。')+' '+(canReach?'予備投入の猶予はあるが、移動先の選択が必要。':'この条件では予備の移動だけでは遅く、早めの命令か隣接部隊の応援が必要。');
+$('status').textContent='接触から後退・穴・敗走の時刻を比較中。戦闘速度を上げると、実時間の介入猶予は短くなります。'}
+for(const id of ['count','mult','move','pressure'])$(id).addEventListener('input',render);render();
+})();
+</script></body></html>
