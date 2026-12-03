@@ -10,7 +10,7 @@
 (()=>{
 const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
 let w=900,h=600,dpr=1,running=false,last=0,elapsed=0,selected='A',units=[],drag=null;
-const sectionLocal=[{x:-30,y:-24},{x:-8,y:-12},{x:18,y:0},{x:-8,y:12},{x:-30,y:24}];
+const sectionLocal=[{x:-4,y:-32},{x:10,y:-16},{x:18,y:0},{x:10,y:16},{x:-4,y:32}];
 const blueDefs=[['A',.22,.34],['B',.22,.68],['C',.12,.51]],redDefs=[['X',.76,.34],['Y',.77,.68],['Z',.87,.51]];
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function rotate(p,a){return{x:p.x*Math.cos(a)-p.y*Math.sin(a),y:p.x*Math.sin(a)+p.y*Math.cos(a)}}
