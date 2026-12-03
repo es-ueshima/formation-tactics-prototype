@@ -44,6 +44,8 @@ function draw(){
   for(let i=0;i<5;i++){const offset=(i-2)*16,hp=u.hp[i],retreat=hp<=30?((30-hp)/30)*18:0,x=u.x+perp.x*offset-Math.cos(u.angle)*retreat,y=u.y+perp.y*offset-Math.sin(u.angle)*retreat,col=hp<=0?'#65717a':hp<=30?'#e8b75d':u.side==='blue'?'#68bdf0':'#ed827b';if(hp>0){ctx.strokeStyle=col;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x-Math.cos(u.angle)*8,y-Math.sin(u.angle)*8);ctx.lineTo(x+Math.cos(u.angle)*8,y+Math.sin(u.angle)*8);ctx.stroke()}}
   ctx.beginPath();ctx.arc(u.x,u.y,9,0,Math.PI*2);ctx.fillStyle=u.side==='blue'?'#68bdf0':'#ed827b';ctx.fill();ctx.strokeStyle=u.id===selected&&u.side==='blue'?'#ffe18a':'#fff';ctx.lineWidth=u.id===selected&&u.side==='blue'?3:1;ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 11px system-ui';ctx.fillText(u.id,u.x-4,u.y+4);
  }
+ const cSupport=units.find(s=>s.id==='C'&&s.side==='blue'&&!s.routed);
+ if(cSupport){for(const t of units.filter(s=>s.side==='blue'&&s!==cSupport&&!s.routed)){if(dist(cSupport,t)<105&&Math.cos(Math.atan2(cSupport.y-t.y,cSupport.x-t.x)-t.angle)<-.25){ctx.setLineDash([4,4]);ctx.strokeStyle='#ffe18a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cSupport.x,cSupport.y);ctx.lineTo(t.x,t.y);ctx.stroke();ctx.setLineDash([])}}}
  ctx.fillStyle='#edf3f7';ctx.font='12px system-ui';ctx.fillText('経過 '+elapsed.toFixed(1)+' 秒',14,22);ctx.fillText('選択中：味方'+selected,14,42);ctx.fillText('味方残存 '+units.filter(u=>u.side==='blue'&&!u.routed).length+' / 3',14,62);ctx.fillText('敵残存 '+units.filter(u=>u.side==='red'&&!u.routed).length+' / 3',14,82)
 }
 function frame(t){const dt=Math.min(.04,(t-last)/1000||0)*+$('speed').value;last=t;update(dt);draw();requestAnimationFrame(frame)}
