@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formation Operation UI Test</title>
+<style>
+:root{color-scheme:dark;--bg:#111827;--panel:#1f2937;--line:#475569;--text:#e5e7eb;--muted:#9ca3af;--blue:#60a5fa;--amber:#fbbf24;--red:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,sans-serif}
+header{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:17px;margin:0}header small{color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;padding:12px;max-width:1440px;margin:auto}
+.stage{min-width:0;background:#0b1220;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.group{border-bottom:1px solid var(--line);padding-bottom:10px}.group:last-child{border:0}
+h2{font-size:13px;color:#cbd5e1;margin:0 0 8px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#334155;color:var(--text);border:1px solid #64748b;border-radius:6px;padding:7px 9px;cursor:pointer}
+button.active{background:#1d4ed8;border-color:#93c5fd}button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:#166534;border-color:#4ade80}
+button.danger{background:#7f1d1d;border-color:#f87171}
+label{display:flex;align-items:center;gap:8px;color:#cbd5e1}
+input[type=range]{width:100%}
+#status{min-height:42px;padding:9px;background:#111827;border-radius:6px;color:#cbd5e1}
+#counts{font-variant-numeric:tabular-nums;color:#cbd5e1}
+.note{font-size:12px;color:var(--muted)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+@media(max-width:800px){main{grid-template-columns:1fr}aside{order:-1}.stage{min-height:280px}}
+</style>
+</head>
+<body>
+<header><h1>陣形操作 UI 試験ページ</h1><small>独立した操作モック。戦闘ロジック・統合ページには接続していません。</small></header>
+<main>
+<section class="stage"><canvas id="field" width="900" height="600" aria-label="陣形操作フィールド"></canvas></section>
+<aside>
+ <div class="group">
+  <h2>操作状況</h2>
+  <div class="tools" id="modes">
+   <button data-mode="add" class="active">ライン追加</button>
+   <button data-mode="edit">ライン修正</button>
+   <button data-mode="resize">サイズ変更</button>
+   <button data-mode="move">移動</button>
+  </div>
+  <div class="note">操作の意味をモードで固定。同じドラッグを追加・修正・移動に兼用しません。</div>
+ </div>
+ <div class="group">
+  <h2>陣形の兵数</h2>
+  <label>兵士数 <strong id="soldierValue">30</strong></label>
+  <input id="soldierCount" type="range" min="4" max="60" value="30">
+  <div id="counts">配置予定 30 / 30</div>
+ </div>
+ <div class="group">
+  <h2>配置プレビュー</h2>
+  <div class="tools">
+   <button id="confirm" class="primary">配置を確定</button>
+   <button id="reset">初期化</button>
+  </div>
+  <div class="note">ライン長の比率で人数を配分し、各ライン上へ等間隔に配置。短い線に最低1人を強制しません。</div>
+ </div>
+ <div class="group">
+  <h2>移動経路</h2>
+  <div class="tools">
+   <button id="clearRoute" class="danger">経路を取消</button>
+   <button id="finishMove">移動指示を確定</button>
+  </div>
+  <div class="note">移動モード：兵士をドラッグしてピボット経路を作成。既存経路の線分・点をドラッグすると編集します。経路は確定前にプレビューされます。</div>
+ </div>
+ <div class="group">
+  <h2>状態</h2>
+  <div id="status" role="status">ライン追加：フィールドをドラッグして最初のラインを描いてください。</div>
+ </div>
+ <div class="group">
+  <h2>表示</h2>
+  <div class="legend"><span><i class="dot" style="background:#60a5fa"></i>配置予定兵士</span><span><i class="dot" style="background:#fbbf24"></i>警告</span><span><i class="dot" style="background:#f87171"></i>配置不能</span><span><i class="dot" style="background:#34d399"></i>移動ピボット</span></div>
+ </div>
+</aside>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('field'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const state={mode:'add',lines:[],soldiers:30,ghosts:[],invalid:[],warnings:[],confirmed:false,drag:null,selectedLine:-1,route:[],routePreview:[],routeCommitted:false,pivot:null};
+const MIN_GAP=17, HANDLE=9;
+const status=s=>$('status').textContent=s;
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const pos=e=>{const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}};
+const lineLength=pts=>pts.slice(1).reduce((n,p,i)=>n+dist(pts[i],p),0);
+function pointAt(pts,t){const total=lineLength(pts);if(!total)return {...pts[0]};let d=t*total;for(let i=1;i<pts.length;i++){const seg=dist(pts[i-1],pts[i]);if(d<=seg){const q=seg?d/seg:0;return{x:pts[i-1].x+(pts[i].x-pts[i-1].x)*q,y:pts[i-1].y+(pts[i].y-pts[i-1].y)*q}}d-=seg}return {...pts[pts.length-1]}}
+function allocate(){
+ const lengths=state.lines.map(l=>lineLength(l.pts)),total=lengths.reduce((a,b)=>a+b,0);
+ const raw=lengths.map(v=>total?v/total*state.soldiers:0),counts=raw.map(Math.floor);
+ let remain=state.soldiers-counts.reduce((a,b)=>a+b,0);
+ raw.map((v,i)=>({i,frac:v-Math.floor(v)})).sort((a,b)=>b.frac-a.frac).slice(0,remain).forEach(x=>counts[x.i]++);
+ state.ghosts=[];state.invalid=[];state.warnings=[];
+ state.lines.forEach((line,i)=>{
+  const n=counts[i];if(n===0){state.warnings.push({line:i,msg:'0人'});return}
+  const spacing=n>1?lengths[i]/(n-1):Infinity;
+  if(n>1&&spacing<MIN_GAP)state.warnings.push({line:i,msg:'間隔不足'});
+  for(let j=0;j<n;j++)state.ghosts.push({ ...pointAt(line.pts,n===1?.5:j/(n-1)),line:i});
+ });
+ for(let i=0;i<state.ghosts.length;i++)for(let j=i+1;j<state.ghosts.length;j++){
+  if(dist(state.ghosts[i],state.ghosts[j])<MIN_GAP){
+   state.invalid.push([i,j]);break;
+  }
+ }
+ $('counts').textContent='配置予定 '+state.ghosts.length+' / '+state.soldiers+'　ライン別 '+counts.join(' / ');
+ $('confirm').disabled=!state.lines.length||state.invalid.length>0||state.ghosts.length!==state.soldiers;
+}
+function drawGrid(){ctx.strokeStyle='#1e293b';ctx.lineWidth=1;for(let x=30;x<900;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,600);ctx.stroke()}for(let y=30;y<600;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(900,y);ctx.stroke()}}
+function draw(){
+ ctx.clearRect(0,0,900,600);drawGrid();
+ state.lines.forEach((l,i)=>{
+  ctx.beginPath();l.pts.forEach((p,j)=>j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+  ctx.strokeStyle=i===state.selectedLine?'#fbbf24':'#64748b';ctx.lineWidth=i===state.selectedLine?4:3;ctx.stroke();
+  l.pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fillStyle='#e2e8f0';ctx.fill()});
+ });
+ state.ghosts.forEach((p,i)=>{
+  const bad=state.invalid.some(pair=>pair.includes(i));ctx.beginPath();ctx.arc(p.x,p.y,6,0,Math.PI*2);
+  ctx.fillStyle=bad?'#f87171':'#60a5fa';ctx.globalAlpha=.55;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle='#dbeafe';ctx.stroke();
+ });
+ if(state.mode==='resize'&&state.lines.length){const b=bounds();if(b){ctx.strokeStyle='#fbbf24';ctx.setLineDash([6,5]);ctx.strokeRect(b.x,b.y,b.w,b.h);ctx.setLineDash([]);corners(b).forEach(p=>{ctx.fillStyle='#fbbf24';ctx.fillRect(p.x-HANDLE,p.y-HANDLE,HANDLE*2,HANDLE*2)})}}
+ const route=state.routePreview.length?state.routePreview:state.route;
+ if(route.length){ctx.beginPath();route.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#34d399';ctx.lineWidth=4;ctx.setLineDash([9,5]);ctx.stroke();ctx.setLineDash([]);route.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fillStyle='#34d399';ctx.fill()})}
+ if(state.pivot){ctx.beginPath();ctx.arc(state.pivot.x,state.pivot.y,11,0,Math.PI*2);ctx.strokeStyle='#34d399';ctx.lineWidth=2;ctx.stroke()}
+ ctx.fillStyle='#94a3b8';ctx.font='12px system-ui';ctx.fillText('900 × 600 / 操作モック',14,20);
+ if(state.invalid.length){ctx.fillStyle='#f87171';ctx.fillText('配置不能：兵士同士の最小間隔を満たしていません',14,582)}
+ else if(state.warnings.length){ctx.fillStyle='#fbbf24';ctx.fillText('警告：'+state.warnings.map(w=>'L'+(w.line+1)+' '+w.msg).join('、'),14,582)}
+}
+function bounds(){const ps=state.lines.flatMap(l=>l.pts);if(!ps.length)return null;const xs=ps.map(p=>p.x),ys=ps.map(p=>p.y),x=Math.min(...xs),y=Math.min(...ys);return{x,y,w:Math.max(1,Math.max(...xs)-x),h:Math.max(1,Math.max(...ys)-y)}}
+function corners(b){return[{x:b.x,y:b.y},{x:b.x+b.w,y:b.y},{x:b.x,y:b.y+b.h},{x:b.x+b.w,y:b.y+b.h}]}
+function nearestLine(p){let best={d:18,i:-1};state.lines.forEach((l,i)=>{for(let j=1;j<l.pts.length;j++){const a=l.pts[j-1],b=l.pts[j],dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1),q={x:a.x+t*dx,y:a.y+t*dy},d=dist(p,q);if(d<best.d)best={d,i,seg:j-1,t}}});return best}
+function nearestGhost(p){let best={d:15,i:-1};state.ghosts.forEach((g,i)=>{const d=dist(p,g);if(d<best.d)best={d,i}});return best}
+function routeHit(p){let best={d:13,i:-1,point:false};state.route.forEach((q,i)=>{const d=dist(p,q);if(d<best.d)best={d,i,point:true}});for(let i=1;i<state.route.length;i++){const a=state.route[i-1],b=state.route[i],dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1),q={x:a.x+t*dx,y:a.y+t*dy},d=dist(p,q);if(d<best.d)best={d,i:i-1,point:false,t}}return best}
+function setMode(mode){state.mode=mode;state.drag=null;state.routePreview=[];document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));const msgs={add:'ライン追加：空いている場所からドラッグしてラインを追加。',edit:'ライン修正：既存ラインの点をドラッグして形を修正。',resize:'サイズ変更：角ハンドルをドラッグして全体を一様拡大・縮小。',move:'移動：兵士ゴーストをつかんで経路を作成。経路上の点・線分も編集可能。'};status(msgs[mode]);draw()}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$('soldierCount').addEventListener('input',e=>{state.soldiers=+e.target.value;$('soldierValue').textContent=state.soldiers;allocate();draw()});
+$('confirm').addEventListener('click',()=>{if($('confirm').disabled)return;state.confirmed=true;status('配置を確定しました（このページではゴーストを実配置相当として表示）。');draw()});
+$('reset').addEventListener('click',()=>{state.lines=[];state.route=[];state.routePreview=[];state.pivot=null;state.confirmed=false;state.selectedLine=-1;allocate();status('初期化しました。ライン追加から始めてください。');draw()});
+$('clearRoute').addEventListener('click',()=>{state.route=[];state.routePreview=[];state.pivot=null;status('移動経路を取り消しました。');draw()});
+$('finishMove').addEventListener('click',()=>{if(state.routePreview.length){state.route=state.routePreview.map(p=>({...p}));state.routePreview=[];state.routeCommitted=true;status('移動経路を確定しました。');draw()}});
+canvas.addEventListener('pointerdown',e=>{
+ const p=pos(e);canvas.setPointerCapture(e.pointerId);
+ if(state.mode==='add'){state.drag={kind:'newLine',start:p};return}
+ if(state.mode==='edit'){const hit=nearestLine(p);if(hit.i<0){status('ライン上を選んでください。追加する場合はライン追加へ切り替え。');return}state.selectedLine=hit.i;const pts=state.lines[hit.i].pts;let nearest=0;pts.forEach((q,i)=>{if(dist(p,q)<dist(p,pts[nearest]))nearest=i});if(dist(p,pts[nearest])<20)state.drag={kind:'linePoint',line:hit.i,index:nearest};else state.drag={kind:'lineMove',line:hit.i,last:p};draw();return}
+ if(state.mode==='resize'){const b=bounds();if(!b){status('先にラインを作成してください。');return}const cs=corners(b),idx=cs.findIndex(q=>dist(p,q)<18);if(idx<0){status('角のハンドルをドラッグしてください。');return}state.drag={kind:'resize',corner:idx,original:state.lines.map(l=>l.pts.map(q=>({...q}))),box:b};return}
+ if(state.mode==='move'){const rh=routeHit(p);if(rh.i>=0){if(rh.point)state.drag={kind:'routePoint',index:rh.i};else{const insert=rh.i+1;state.route.splice(insert,0,{...p});state.drag={kind:'routePoint',index:insert}}state.routePreview=state.route.map(q=>({...q}));draw();return}
+ const gh=nearestGhost(p);if(gh.i<0){status('兵士ゴーストを起点にしてください。');return}state.pivot={...state.ghosts[gh.i]};state.drag={kind:'newRoute',start:{...state.pivot}};state.routePreview=[{...state.pivot},p];draw()}
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!state.drag)return;const p=pos(e),d=state.drag;
+ if(d.kind==='newLine'){state.tempLine=[d.start,p];}
+ if(d.kind==='linePoint'){state.lines[d.line].pts[d.index]=p;allocate()}
+ if(d.kind==='lineMove'){const dx=p.x-d.last.x,dy=p.y-d.last.y;state.lines[d.line].pts=state.lines[d.line].pts.map(q=>({x:q.x+dx,y:q.y+dy}));d.last=p;allocate()}
+ if(d.kind==='resize'){const b=d.box,corner=corners(b)[d.corner],opposite=corners(b)[3-d.corner],factor=clamp(dist(p,opposite)/(dist(corner,opposite)||1),.25,3);state.lines= d.original.map(l=>l.map(q=>({x:opposite.x+(q.x-opposite.x)*factor,y:opposite.y+(q.y-opposite.y)*factor})));allocate()}
+ if(d.kind==='newRoute'){state.routePreview=[d.start,p]}
+ if(d.kind==='routePoint'){state.routePreview=state.route.map(q=>({...q}));state.routePreview[d.index]=p}
+ draw();
+});
+function endDrag(){if(!state.drag)return;const d=state.drag;
+ if(d.kind==='newLine'&&state.tempLine){const [a,b]=state.tempLine;if(dist(a,b)>18){state.lines.push({pts:[a,b]});state.selectedLine=state.lines.length-1;allocate();status('ラインを追加。長さ比率で兵数を再配分しました。')}delete state.tempLine}
+ if(d.kind==='newRoute'){if(state.routePreview.length>1){state.route=state.routePreview.map(p=>({...p}));status('経路プレビューを作成。確定ボタンで反映します。'});}}
+ if(d.kind==='routePoint'){status('経路を編集中。確定ボタンで反映します。')}
+ state.drag=null;draw()
+}
+canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',()=>{state.drag=null;state.tempLine=null;state.routePreview=[];allocate();status('操作をキャンセルし、確定前の変更を破棄しました。');draw()});
+const oldDraw=draw;
+function draw(){oldDraw();if(state.tempLine){ctx.beginPath();ctx.moveTo(state.tempLine[0].x,state.tempLine[0].y);ctx.lineTo(state.tempLine[1].x,state.tempLine[1].y);ctx.strokeStyle='#93c5fd';ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])}}
+allocate();draw();
+})();
+</script>
+</body>
+</html>
