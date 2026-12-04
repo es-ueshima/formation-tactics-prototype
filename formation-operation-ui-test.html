@@ -134,7 +134,8 @@ function corners(b){return[{x:b.x,y:b.y},{x:b.x+b.w,y:b.y},{x:b.x,y:b.y+b.h},{x:
 function nearestLine(p){let best={d:18,i:-1};state.lines.forEach((l,i)=>{for(let j=1;j<l.pts.length;j++){const a=l.pts[j-1],b=l.pts[j],dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1),q={x:a.x+t*dx,y:a.y+t*dy},d=dist(p,q);if(d<best.d)best={d,i,seg:j-1,t}}});return best}
 function nearestGhost(p){let best={d:15,i:-1};state.ghosts.forEach((g,i)=>{const d=dist(p,g);if(d<best.d)best={d,i}});return best}
 function routeHit(p){let best={d:13,i:-1,point:false};state.route.forEach((q,i)=>{const d=dist(p,q);if(d<best.d)best={d,i,point:true}});for(let i=1;i<state.route.length;i++){const a=state.route[i-1],b=state.route[i],dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1),q={x:a.x+t*dx,y:a.y+t*dy},d=dist(p,q);if(d<best.d)best={d,i:i-1,point:false,t}}return best}
-function cancelDrag(){if(state.drag&&(state.drag.originalLines||state.drag.kind==='resize'))state.lines=(state.drag.originalLines||state.drag.original).map(l=>l.map(p=>({...p})));state.drag=null;state.tempLine=null;state.routePreview=[];allocate();draw()}
+function restoreLines(snapshot){state.lines=snapshot.map(pts=>({pts:pts.map(p=>({...p}))}))}
+function cancelDrag(){if(state.drag&&(state.drag.originalLines||state.drag.kind==='resize'))restoreLines(state.drag.originalLines||state.drag.original);state.drag=null;state.tempLine=null;state.routePreview=[];allocate();draw()}
 function setMode(mode){cancelDrag();state.mode=mode;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));const msgs={add:'ライン追加：空いている場所からドラッグしてラインを追加。',edit:'ライン修正：既存ラインの点をドラッグして形を修正。',resize:'サイズ変更：角ハンドルをドラッグして全体を一様拡大・縮小。',move:'移動：兵士ゴーストをつかんで経路を作成。経路上の点・線分も編集可能。'};status(msgs[mode]);draw()}
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 $('soldierCount').addEventListener('input',e=>{state.soldiers=+e.target.value;$('soldierValue').textContent=state.soldiers;allocate();draw()});
@@ -155,7 +156,7 @@ canvas.addEventListener('pointermove',e=>{
  if(d.kind==='newLine'){state.tempLine=[d.start,p];}
  if(d.kind==='linePoint'){state.lines[d.line].pts[d.index]=p;allocate()}
  if(d.kind==='lineMove'){const dx=p.x-d.last.x,dy=p.y-d.last.y;state.lines[d.line].pts=state.lines[d.line].pts.map(q=>({x:q.x+dx,y:q.y+dy}));d.last=p;allocate()}
- if(d.kind==='resize'){const b=d.box,corner=corners(b)[d.corner],opposite=corners(b)[3-d.corner],factor=clamp(dist(p,opposite)/(dist(corner,opposite)||1),.25,3);state.lines= d.original.map(l=>l.map(q=>({x:opposite.x+(q.x-opposite.x)*factor,y:opposite.y+(q.y-opposite.y)*factor})));allocate()}
+ if(d.kind==='resize'){const b=d.box,corner=corners(b)[d.corner],opposite=corners(b)[3-d.corner],factor=clamp(dist(p,opposite)/(dist(corner,opposite)||1),.25,3);state.lines= d.original.map(pts=>({pts:pts.map(q=>({x:opposite.x+(q.x-opposite.x)*factor,y:opposite.y+(q.y-opposite.y)*factor}))}));allocate()}
  if(d.kind==='newRoute'){state.routePreview=[d.start,p]}
  if(d.kind==='routePoint'){state.routePreview=d.base.map(q=>({...q}));state.routePreview[d.index]=p}
  draw();
@@ -166,7 +167,7 @@ function endDrag(){if(!state.drag)return;const d=state.drag;
  if(d.kind==='routePoint'){status('経路を編集中。確定ボタンで反映します。')}
  state.drag=null;draw()
 }
-canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',()=>{if(state.drag&&(state.drag.originalLines||state.drag.kind==='resize'))state.lines=(state.drag.originalLines||state.drag.original).map(l=>l.map(p=>({...p})));state.drag=null;state.tempLine=null;state.routePreview=[];allocate();status('操作をキャンセルし、確定前の変更を破棄しました。');draw()});
+canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',()=>{if(state.drag&&(state.drag.originalLines||state.drag.kind==='resize'))restoreLines(state.drag.originalLines||state.drag.original);state.drag=null;state.tempLine=null;state.routePreview=[];allocate();status('操作をキャンセルし、確定前の変更を破棄しました。');draw()});
 function draw(){drawBase();if(state.tempLine){ctx.beginPath();ctx.moveTo(state.tempLine[0].x,state.tempLine[0].y);ctx.lineTo(state.tempLine[1].x,state.tempLine[1].y);ctx.strokeStyle='#93c5fd';ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])}}
 allocate();draw();
 })();
