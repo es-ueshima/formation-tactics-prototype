@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No.191 陣形状態と戦闘効果</title>
+<style>
+body{font:15px system-ui,sans-serif;margin:24px;max-width:1100px;color:#202833}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border:1px solid #ccd2d8;padding:7px;text-align:right}td:first-child,th:first-child{text-align:left}th{background:#edf1f5}pre{white-space:pre-wrap;background:#f4f6f8;padding:12px}
+</style>
+<h1>No.191 陣形状態と戦闘効果</h1>
+<p>独立した数値モデル。5区間前線の状態別に、押し合い耐性・被害・支援伝播を比較する。パラメータは設計候補であり、統合ゲームの確定値ではない。</p>
+<div id="out"></div>
+<script>
+const states=['整然','圧迫','乱れ','崩壊'];
+const cfg={整然:{push:1,damage:.8,support:1},圧迫:{push:.88,damage:1,support:.85},乱れ:{push:.68,damage:1.25,support:.55},崩壊:{push:.35,damage:1.7,support:.1}};
+function run(state,pressure,support){
+ const s=cfg[state];let damage=0,retreat=0,transfer=0,breach=false;
+ for(let i=0;i<120;i++){const p=pressure;damage+=p*s.damage*(1-support*s.support*.35)*.1;
+ retreat+=Math.max(0,p-s.push*(1+support*.25))*.1;
+ transfer+=p*support*s.support*.2*.1;if(retreat>2.8)breach=true;}
+ return {state,pressure,support,damage:+damage.toFixed(2),retreat:+retreat.toFixed(2),transfer:+transfer.toFixed(2),breach};
+}
+const rows=[];for(const st of states)for(const p of [1,1.5,2,3])for(const sup of [0,.5,1])rows.push(run(st,p,sup));
+let h='<table><thead><tr><th>状態</th><th>圧力</th><th>支援</th><th>被害累計</th><th>後退蓄積</th><th>隣接支援伝播</th><th>穴発生</th></tr></thead><tbody>';
+for(const r of rows)h+=`<tr><td>${r.state}</td><td>${r.pressure}</td><td>${r.support}</td><td>${r.damage}</td><td>${r.retreat}</td><td>${r.transfer}</td><td>${r.breach?'あり':'なし'}</td></tr>`;
+document.querySelector('#out').innerHTML=h+'</tbody></table>';
+window.RESULTS=rows;
+</script></html>
