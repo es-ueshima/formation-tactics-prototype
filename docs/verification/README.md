@@ -349,3 +349,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 | 193 | 回復安定時間と再接触 | 安定待ち0／0.25／0.5／1.0／1.5秒と再接触時刻4種を比較 | Chromium独立シミュレータ20条件。安定待ちが長いほど短い接触解除中に回復できず、1.0〜1.5秒固定は立て直しを阻害 | [193-回復安定時間と再接触](193-reformation-recontact-window.md)・[テストページ](../no193-reformation-recontact-window-test.html) |
 | 194 | 局所崩壊の隣接・後列波及 | 隣接結合・後列伝播・継続時間の27条件 | Chromium独立シミュレータ27条件。隣接結合が強すぎると3秒で波及、弱い結合では6秒以上かけて広がる。後列波及には時間差が必要 | [194-局所崩壊の波及](194-local-break-propagation.md)・[テストページ](../no194-local-break-propagation-test.html) |
+
+| 195 | 予備投入による崩壊波及の阻止 | 予備到着0〜4秒・介入強度0.3／0.6／1.0の15条件 | Chromium実行。即時・最大強度では隣接／後列の閾値到達を防止。1秒到着でも強度1.0は閾値未到達、遅い到着は波及後となり阻止困難 | [195-予備投入による波及阻止](195-reserve-intervention-propagation.md)・[テストページ](../no195-reserve-intervention-propagation-test.html) |
+| 196 | 対応策3種の機会費用 | 隣接支援・予備投入・側面反撃を同じ初期局面から比較 | Chromium実行。隣接支援は前線乱れ0.36、予備投入は後列乱れ0.11、側面反撃は敵圧力0.28まで低下。それぞれ別の弱点を伴う | [196-対応策の機会費用](196-response-opportunity-cost.md)・[テストページ](../no196-response-opportunity-cost-test.html) |
