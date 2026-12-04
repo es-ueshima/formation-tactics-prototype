@@ -15,7 +15,8 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [検証ページを開く](https://es-ueshima.github.io/formation-tactics-prototype/)
 - [検証記録一覧](docs/verification/README.md)
-- [検証205：3対3の一連試合](docs/verification/205-3vs3-match-flow.md)
+- [検証205：独立3対3の一連試合](docs/verification/205-3vs3-match-flow.md)
+- [検証206：既存統合3対3の一連試合・8条件比較](docs/verification/206-integrated-3v3-batch.md)
 - [3対3試合シミュレータ](no205-3vs3-match-flow-test.html)
 - [今後の検証計画・優先順位](docs/verification/ROADMAP.md)
 - [検証001：v0.4 基本戦闘ロジック](docs/verification/001-v0.4-basic-battle.md)
