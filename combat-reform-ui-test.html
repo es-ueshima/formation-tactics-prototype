@@ -23,7 +23,7 @@ let soldiers=[],shape='encircle',previousShape='line',anchorPattern='front',phas
 function targetSlots(kind,anchors,n){
  const xs=anchors.map(p=>p.x),cx=xs.reduce((v,x)=>v+x,0)/xs.length,cy=anchors.reduce((v,p)=>v+p.y,0)/anchors.length;
  const minX=Math.min(...xs),maxX=Math.max(...xs),out=[],add=(x,y)=>out.push({x,y});
- if(kind==='line'){for(let i=0;i<n;i++)add(cx-(n-1)*27/2+i*27,cy+38);}
+ if(kind==='line'){for(let i=0;i<n;i++)add(cx-(n-1)*27/2+i*27,cy+60);}
  if(kind==='depth'){for(let i=0;i<n;i++)add(cx-27+(i%3)*27,cy+55+Math.floor(i/3)*32);}
  if(kind==='wings'){const left=Math.ceil(n/2),right=n-left;for(let i=0;i<left;i++)add(minX-55-Math.floor(i/3)*28,cy-25+(i%3)*32);for(let i=0;i<right;i++)add(maxX+55+Math.floor(i/3)*28,cy-25+(i%3)*32);}
  if(kind==='funnel'){
@@ -44,7 +44,7 @@ function targetSlots(kind,anchors,n){
  if(kind==='encircle'){
   if(!n)return out;
   let best=null;
-  for(let radius=120;radius<=240;radius+=10){
+  for(let radius=140;radius<=260;radius+=10){
    for(let start=15;start<=45;start+=5){
     const span=180-2*start;
     const candidate=Array.from({length:n},(_,i)=>{const a=(start+(n===1?span/2:i*span/(n-1)))*Math.PI/180;return{x:cx+Math.cos(a)*radius,y:cy-30+Math.sin(a)*radius};});
