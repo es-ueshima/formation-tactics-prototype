@@ -1,0 +1,16 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No.201 陣形形状と側面接触</title><style>body{font:15px system-ui;margin:24px;max-width:1100px;color:#222}canvas{width:100%;max-width:900px;border:1px solid #bbb;background:#f7f7f7}table{border-collapse:collapse;margin:16px 0;width:100%}td,th{border:1px solid #bbb;padding:6px;text-align:right}td:first-child,th:first-child{text-align:left}button{padding:8px 14px}</style><h1>No.201 陣形形状・正面接触・側面露出</h1><p>15人の兵士を個別エージェントとして配置。隊列位置への復元力、兵士間の反発、敵との接触反発を毎フレーム計算し、正面・側面からの敵接近で比較する独立モデル。</p><button id="run">再実行</button><canvas id="cv" width="900" height="420"></canvas><div id="out"></div><script>
+const cv=document.querySelector('#cv'),ctx=cv.getContext('2d');
+const forms=[{name:'横陣 15×1',c:15,r:1},{name:'方陣 5×3',c:5,r:3},{name:'縦陣 1×15',c:1,r:15}];
+function slots(f){let a=[];for(let r=0;r<f.r;r++)for(let c=0;c<f.c;c++)a.push({x:450+(c-(f.c-1)/2)*18,y:235+(r-(f.r-1)/2)*18});return a;}
+function runCase(fi,side){let f=forms[fi],s=slots(f),p=s.map(v=>({...v,vx:0,vy:0}));let enemies=[];for(let i=0;i<9;i++){let t=(i-4)*20;enemies.push(side==='front'?{x:450+t,y:220}:{x:450+(f.c-1)*9+15,y:235+t});}
+let contactFrames=0,maxContact=0,sumContact=0,sumErr=0,minGap=999,enemyContactSet=new Set();
+for(let frame=0;frame<600;frame++){let contacts=0;for(let i=0;i<p.length;i++){let a=p[i],ax=(s[i].x-a.x)*2.6,ay=(s[i].y-a.y)*2.6,sepX=0,sepY=0,ex=0,ey=0;
+for(let j=0;j<p.length;j++)if(i!==j){let dx=a.x-p[j].x,dy=a.y-p[j].y,d=Math.hypot(dx,dy)||.01;if(d<18){sepX+=dx/d*(18-d)*5;sepY+=dy/d*(18-d)*5;}}
+for(let j=0;j<enemies.length;j++){let e=enemies[j],dx=a.x-e.x,dy=a.y-e.y,d=Math.hypot(dx,dy)||.01;if(d<23){contacts++;enemyContactSet.add(j);ex+=dx/d*(23-d)*8;ey+=dy/d*(23-d)*8;minGap=Math.min(minGap,d);}}
+a.vx=(a.vx+(ax+sepX+ex)*.016)*.91;a.vy=(a.vy+(ay+sepY+ey)*.016)*.91;a.x+=a.vx;a.y+=a.vy;
+}if(contacts){contactFrames++;maxContact=Math.max(maxContact,contacts);}sumContact+=contacts;for(let i=0;i<p.length;i++)sumErr+=Math.hypot(p[i].x-s[i].x,p[i].y-s[i].y);}
+return {formation:f.name,attack:side==='front'?'正面':'側面',avgContact:+(sumContact/600).toFixed(2),peakContact:maxContact,contactFrames,enemyTouched:enemyContactSet.size,meanSlotDeviation:+(sumErr/(600*15)).toFixed(2),minGap:+minGap.toFixed(2),final:p};}
+let results=[];function execute(){results=[];for(let i=0;i<3;i++)for(let side of ['front','flank'])results.push(runCase(i,side));draw(results[1].final);let h='<table><tr><th>陣形</th><th>攻撃方向</th><th>平均接触人数/フレーム</th><th>最大同時接触</th><th>接触敵数/9</th><th>平均スロット偏差(px)</th></tr>';for(let r of results)h+=`<tr><td>${r.formation}</td><td>${r.attack}</td><td>${r.avgContact}</td><td>${r.peakContact}</td><td>${r.enemyTouched}</td><td>${r.meanSlotDeviation}</td></tr>`;document.querySelector('#out').innerHTML=h+'</table><p>接触反発・隊列復元・兵士間反発を用いた独立モデル。敵は9人の固定配置で、敵自身の移動・攻撃・包囲判断は行わない。</p>';window.RESULTS=results.map(({final,...x})=>x);}
+function draw(p){ctx.clearRect(0,0,900,420);ctx.fillStyle='#2672c8';for(let a of p){ctx.beginPath();ctx.arc(a.x,a.y,5,0,Math.PI*2);ctx.fill();}ctx.fillStyle='#c44';for(let i=0;i<9;i++){let x=450+(i-4)*20,y=220;ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fill();}ctx.fillStyle='#222';ctx.fillText('青：味方兵士（方陣・正面接触後） 赤：敵兵士（初期位置）',15,20);}
+document.querySelector('#run').onclick=execute;execute();
+</script></html>
