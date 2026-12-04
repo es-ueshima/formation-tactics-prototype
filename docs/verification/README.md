@@ -352,3 +352,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 | 195 | 予備投入による崩壊波及の阻止 | 予備到着0〜4秒・介入強度0.3／0.6／1.0の15条件 | Chromium実行。即時・最大強度では隣接／後列の閾値到達を防止。1秒到着でも強度1.0は閾値未到達、遅い到着は波及後となり阻止困難 | [195-予備投入による波及阻止](195-reserve-intervention-propagation.md)・[テストページ](../no195-reserve-intervention-propagation-test.html) |
 | 196 | 対応策3種の機会費用 | 隣接支援・予備投入・側面反撃を同じ初期局面から比較 | Chromium実行。隣接支援は前線乱れ0.36、予備投入は後列乱れ0.11、側面反撃は敵圧力0.28まで低下。それぞれ別の弱点を伴う | [196-対応策の機会費用](196-response-opportunity-cost.md)・[テストページ](../no196-response-opportunity-cost-test.html) |
+
+| 197 | 予備部隊の到着時間 | 配置距離60〜240px・速度30〜90px/sの16条件 | Chromium実行。距離60pxなら速度60px/s以上で1秒以内、遠距離では早期介入窓を逃す | [197-予備部隊の到着時間](197-reserve-arrival-time.md)・[テストページ](../no197-reserve-arrival-time-test.html) |
+| 198 | 後列枚数と圧力耐性 | 1〜4列・圧力0.6〜1.5の16条件 | Chromium実行。同じ圧力でも後列支援で変形蓄積を抑制。ただし高圧力では4列でも変形が蓄積 | [198-後列枚数と圧力耐性](198-rank-depth-pressure-resistance.md)・[テストページ](../no198-rank-depth-pressure-resistance-test.html) |
