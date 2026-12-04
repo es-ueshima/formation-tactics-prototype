@@ -24,7 +24,21 @@ function targetSlots(kind,anchors,n){
  if(kind==='line'){for(let i=0;i<n;i++)add(cx-(n-1)*27/2+i*27,cy+38);}
  if(kind==='depth'){for(let i=0;i<n;i++)add(cx-27+(i%3)*27,cy+35+Math.floor(i/3)*32);}
  if(kind==='wings'){const left=Math.ceil(n/2),right=n-left;for(let i=0;i<left;i++)add(minX-35-Math.floor(i/3)*28,cy-25+(i%3)*32);for(let i=0;i<right;i++)add(maxX+35+Math.floor(i/3)*28,cy-25+(i%3)*32);}
- if(kind==='funnel'){for(let i=0;i<n;i++){const t=n===1?.5:i/(n-1);add(cx-(maxX-minX)/2-65+t*((maxX-minX)+130),cy+35+Math.abs(t-.5)*80);}}
+ if(kind==='funnel'){
+  if(!n)return out;
+  let best=null;
+  for(let base=35;base<=180;base+=5){
+   for(let width=.7;width<=2.5;width+=.1){
+    const candidate=Array.from({length:n},(_,i)=>{const t=n===1?.5:i/(n-1);return{x:cx-(maxX-minX)/2*width-65*width+t*((maxX-minX)*width+130*width),y:cy+base+Math.abs(t-.5)*80*width};});
+    const anchorGap=Math.min(...candidate.flatMap(p=>anchors.map(a=>dist(p,a))));
+    const slotGap=n>1?Math.min(...candidate.flatMap((p,i)=>candidate.slice(i+1).map(q=>dist(p,q)))):Infinity;
+    const clearance=Math.min(anchorGap,slotGap);
+    if(!best||clearance>best.clearance)best={candidate,clearance};
+    if(clearance>=MIN)return candidate;
+   }
+  }
+  return best?best.candidate:out;
+ }
  if(kind==='encircle'){
   if(!n)return out;
   let best=null;
