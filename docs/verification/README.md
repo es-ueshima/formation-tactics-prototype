@@ -360,3 +360,5 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 | 200 | 陣形形状と旋回性能 | 15人を4形状・旋回速度3種で比較 | Chromium実行。横幅が広いほど旋回歪み指標が増加、奥行きが長いほど整列時間指標が増加 | [200-陣形形状と旋回性能](200-formation-shape-turn-performance.md)・[テストページ](../no200-formation-shape-turn-performance-test.html) |
 
 | 201 | 陣形形状と正面・側面接触 | 15人の横陣・方陣・縦陣を個別兵士モデルで比較。横陣は正面接触、縦陣は側面露出が大きく、方陣は多方向接触と隊列偏差が増加 | Chromium独立HTML・6条件。敵は固定配置で包囲行動なし | [201-陣形形状と接触](201-formation-shape-contact.md)・[テストページ](../no201-formation-shape-contact-test.html) |
+
+| 202 | 移動中の陣形変更と隊列維持 | 5×3↔1×15を個別兵士モデルで直接／二段階変更。直接は短時間・衝突なし、二段階は偏差を抑えるが接近フレーム発生 | Chromium独立HTML・12条件。敵接触なし | [202-移動中の陣形変更](202-moving-formation-resize.md)・[テストページ](../no202-moving-formation-resize-test.html) |
