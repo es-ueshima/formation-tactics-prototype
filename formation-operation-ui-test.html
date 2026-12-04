@@ -161,8 +161,8 @@ canvas.addEventListener('pointermove',e=>{
  if(!state.drag)return;const p=pos(e),d=state.drag;
  if(d.kind==='newLine'){state.tempLine=[d.start,p];}
  if(d.kind==='linePoint'){state.lines[d.line].pts[d.index]=p;allocate()}
- if(d.kind==='lineMove'){const dx=p.x-d.last.x,dy=p.y-d.last.y;state.lines[d.line].pts=state.lines[d.line].pts.map(q=>({x:q.x+dx,y:q.y+dy}));d.last=p;allocate()}
- if(d.kind==='resize'){const b=d.box,corner=corners(b)[d.corner],opposite=corners(b)[3-d.corner],factor=clamp(dist(p,opposite)/(dist(corner,opposite)||1),.25,3);state.lines= d.original.map(pts=>({pts:pts.map(q=>({x:opposite.x+(q.x-opposite.x)*factor,y:opposite.y+(q.y-opposite.y)*factor}))}));allocate()}
+ if(d.kind==='lineMove'){const pts=state.lines[d.line].pts,xs=pts.map(q=>q.x),ys=pts.map(q=>q.y),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),dx=clamp(p.x-d.last.x,-minX,canvas.width-maxX),dy=clamp(p.y-d.last.y,-minY,canvas.height-maxY);state.lines[d.line].pts=pts.map(q=>({x:q.x+dx,y:q.y+dy}));d.last=p;allocate()}
+ if(d.kind==='resize'){const b=d.box,corner=corners(b)[d.corner],opposite=corners(b)[3-d.corner];let maxFactor=3;d.original.flat().forEach(q=>{const dx=q.x-opposite.x,dy=q.y-opposite.y;if(dx>0)maxFactor=Math.min(maxFactor,(canvas.width-opposite.x)/dx);else if(dx<0)maxFactor=Math.min(maxFactor,(0-opposite.x)/dx);if(dy>0)maxFactor=Math.min(maxFactor,(canvas.height-opposite.y)/dy);else if(dy<0)maxFactor=Math.min(maxFactor,(0-opposite.y)/dy)});const factor=clamp(dist(p,opposite)/(dist(corner,opposite)||1),.25,maxFactor);state.lines=d.original.map(pts=>({pts:pts.map(q=>({x:opposite.x+(q.x-opposite.x)*factor,y:opposite.y+(q.y-opposite.y)*factor}))}));allocate()}
  if(d.kind==='newRoute'){state.routePreview=[d.start,p]}
  if(d.kind==='routePoint'){state.routePreview=d.base.map(q=>({...q}));state.routePreview[d.index]=p}
  draw();
