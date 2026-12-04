@@ -24,8 +24,8 @@ function targetSlots(kind,anchors,n){
  const xs=anchors.map(p=>p.x),cx=xs.reduce((v,x)=>v+x,0)/xs.length,cy=anchors.reduce((v,p)=>v+p.y,0)/anchors.length;
  const minX=Math.min(...xs),maxX=Math.max(...xs),out=[],add=(x,y)=>out.push({x,y});
  if(kind==='line'){for(let i=0;i<n;i++)add(cx-(n-1)*27/2+i*27,cy+38);}
- if(kind==='depth'){for(let i=0;i<n;i++)add(cx-27+(i%3)*27,cy+35+Math.floor(i/3)*32);}
- if(kind==='wings'){const left=Math.ceil(n/2),right=n-left;for(let i=0;i<left;i++)add(minX-35-Math.floor(i/3)*28,cy-25+(i%3)*32);for(let i=0;i<right;i++)add(maxX+35+Math.floor(i/3)*28,cy-25+(i%3)*32);}
+ if(kind==='depth'){for(let i=0;i<n;i++)add(cx-27+(i%3)*27,cy+55+Math.floor(i/3)*32);}
+ if(kind==='wings'){const left=Math.ceil(n/2),right=n-left;for(let i=0;i<left;i++)add(minX-55-Math.floor(i/3)*28,cy-25+(i%3)*32);for(let i=0;i<right;i++)add(maxX+55+Math.floor(i/3)*28,cy-25+(i%3)*32);}
  if(kind==='funnel'){
   if(!n)return out;
   let best=null;
@@ -67,32 +67,44 @@ function initialAnchors(pattern){let xs=[];
  return xs.map(x=>({x,y:270}));}
 function centerOfAnchors(){const a=soldiers.filter(s=>s.anchor);if(!a.length)return{x:450,y:280};return{x:a.reduce((v,s)=>v+s.x,0)/a.length,y:a.reduce((v,s)=>v+s.y,0)/a.length};}
 function replan(){
- const anchors=soldiers.filter(s=>s.anchor),movers=soldiers.filter(s=>!s.anchor),slots=targetSlots(shape,anchors,movers.length);routePhase=0;routeProgress=0;routeStart=null;routeDuration=0;
+ const anchors=soldiers.filter(s=>s.anchor),movers=soldiers.filter(s=>!s.anchor),slots=targetSlots(shape,anchors,movers.length);
+ routePhase=0;routeProgress=0;routeStart=null;routeDuration=0;
  const safeSlots=slots.filter(p=>!anchors.some(a=>dist(a,p)<MIN)).filter((p,i,arr)=>arr.slice(0,i).every(q=>dist(p,q)>=MIN));
- const orderedMovers=[...movers].sort((a,b)=>a.x-b.x),orderedSlots=[...safeSlots].sort((a,b)=>a.x-b.x||a.y-b.y),stageXs=[];
- for(let i=0;i<orderedSlots.length;i++)stageXs.push(i===0?orderedSlots[i].x:Math.max(orderedSlots[i].x,stageXs[i-1]+55));
  let bestValid=null,bestAny=null;
- for(let stagingY=450;stagingY<=530;stagingY+=10)for(let shift=-300;shift<=300;shift+=5){
-  if(stageXs.length&&(stageXs[0]+shift<20||stageXs[stageXs.length-1]+shift>880))continue;
-  const stages=stageXs.map(x=>({x:x+shift,y:stagingY}));let clearance=Infinity,cost=0;
-  for(let i=0;i<orderedMovers.length;i++){
-   const start=orderedMovers[i],stage=stages[i],target=orderedSlots[i];
-   cost+=dist(start,stage)+dist(stage,target);
-   for(const a of anchors)clearance=Math.min(clearance,pointSegmentDistance(a,start,stage),pointSegmentDistance(a,stage,target));
-   for(let j=i+1;j<orderedMovers.length;j++)clearance=Math.min(clearance,synchronizedPathDistance(start,stage,orderedMovers[j],stages[j]),synchronizedPathDistance(stage,target,stages[j],orderedSlots[j]));
+ for(let angle=0;angle<180;angle+=10){
+  const rad=angle*Math.PI/180,ux=Math.cos(rad),uy=Math.sin(rad),vx=-uy,vy=ux;
+  const orderedMovers=[...movers].sort((a,b)=>(a.x*ux+a.y*uy)-(b.x*ux+b.y*uy));
+  const orderedSlots=[...safeSlots].sort((a,b)=>(a.x*ux+a.y*uy)-(b.x*ux+b.y*uy));
+  if(orderedSlots.length!==orderedMovers.length)continue;
+  for(let offset=-420;offset<=420;offset+=10){
+   const stages=orderedMovers.map((s,i)=>({x:450+vx*offset+ux*(i-(orderedMovers.length-1)/2)*55,y:280+vy*offset+uy*(i-(orderedMovers.length-1)/2)*55}));
+   if(stages.some(p=>p.x<20||p.x>880||p.y<20||p.y>540))continue;
+   let clearance=Infinity,cost=0;
+   for(let i=0;i<orderedMovers.length;i++){
+    const from=orderedMovers[i],stage=stages[i],target=orderedSlots[i];
+    cost+=dist(from,stage)+dist(stage,target);
+    for(const a of anchors)clearance=Math.min(clearance,pointSegmentDistance(a,from,stage),pointSegmentDistance(a,stage,target));
+    for(let j=i+1;j<orderedMovers.length;j++)clearance=Math.min(clearance,synchronizedPathDistance(from,stage,orderedMovers[j],stages[j]),synchronizedPathDistance(stage,target,stages[j],orderedSlots[j]));
+   }
+   const candidate={stages,clearance,cost,angle,offset};
+   if(!bestAny||clearance>bestAny.clearance)bestAny=candidate;
+   if(clearance>=MIN&&(!bestValid||cost<bestValid.cost))bestValid=candidate;
   }
-  const candidate={stages,stagingY,shift,clearance,cost};
-  if(!bestAny||clearance>bestAny.clearance)bestAny=candidate;
-  if(clearance>=MIN&&(!bestValid||cost<bestValid.cost))bestValid=candidate;
  }
- const chosen=bestValid||bestAny,assigned=new Set(),dest=[];
- for(let i=0;i<Math.min(orderedMovers.length,orderedSlots.length);i++){
-  const s=orderedMovers[i],p=orderedSlots[i],stage=chosen.stages[i];
-  s.target=clone(p);s.moving=!!bestValid;s.stageX=stage.x;s.stageY=stage.y;assigned.add(s.id);dest.push(p);
+ const chosen=bestValid||bestAny,assigned=new Set();
+ if(chosen){
+  const rad=chosen.angle*Math.PI/180,ux=Math.cos(rad),uy=Math.sin(rad);
+  const orderedMovers=[...movers].sort((a,b)=>(a.x*ux+a.y*uy)-(b.x*ux+b.y*uy));
+  const orderedSlots=[...safeSlots].sort((a,b)=>(a.x*ux+a.y*uy)-(b.x*ux+b.y*uy));
+  for(let i=0;i<Math.min(orderedMovers.length,orderedSlots.length);i++){
+   const s=orderedMovers[i],p=orderedSlots[i],stage=chosen.stages[i];
+   s.target=clone(p);s.moving=!!bestValid;s.stageX=stage.x;s.stageY=stage.y;assigned.add(s.id);
+  }
  }
  for(const s of movers)if(!assigned.has(s.id)){s.target=null;s.moving=false;}
  const unresolved=movers.filter(s=>!s.target).length,conflicts=anchors.reduce((n,a)=>n+anchors.filter(b=>b.id>a.id&&dist(a,b)<MIN).length,0),c=centerOfAnchors();
- plan={slots,unresolved,conflicts,assigned:assigned.size,anchorCount:anchors.length,center:c,routeClearance:chosen?chosen.clearance:0,routeBlocked:!bestValid};}
+ plan={slots,unresolved,conflicts,assigned:assigned.size,anchorCount:anchors.length,center:c,routeClearance:chosen?chosen.clearance:0,routeBlocked:!bestValid,routeAngle:chosen?chosen.angle:0};
+}
 function setup(){anchorPattern=$('anchors').value;shape=$('shape').value;elapsed=0;phase='idle';const a=initialAnchors(anchorPattern);
  soldiers=Array.from({length:N},(_,i)=>({id:i,x:i<6?a[i].x:220+(i-6)*58,y:i<6?a[i].y:385,anchor:i<6,engaged:i<6,moving:false,target:null}));
  replan();render();report('初期配置。再編を開始できます。','good');}
