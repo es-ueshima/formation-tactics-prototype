@@ -346,3 +346,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 | 191 | 陣形状態と戦闘効果 | 整然／圧迫／乱れ／崩壊を押し合い耐性・被害・支援伝播へ接続する48条件 | Chromium独立シミュレータ48条件。状態悪化で被害増・押し合い耐性低下・支援伝播低下。数値は仮値 | [191-陣形状態と戦闘効果](191-formation-state-combat-effects.md)・[テストページ](../no191-formation-state-combat-effects-test.html) |
 | 192 | 陣形状態遷移のヒステリシス | 単純閾値・進入退出閾値・0.5秒継続条件の切替回数を比較 | Chromium独立シミュレータ12条件。境界付近の613回切替がヒステリシスで0回、強い揺れも継続条件で最大3回へ低下 | [192-状態遷移ヒステリシス](192-formation-state-hysteresis.md)・[テストページ](../no192-formation-state-hysteresis-test.html) |
+
+| 193 | 回復安定時間と再接触 | 安定待ち0／0.25／0.5／1.0／1.5秒と再接触時刻4種を比較 | Chromium独立シミュレータ20条件。安定待ちが長いほど短い接触解除中に回復できず、1.0〜1.5秒固定は立て直しを阻害 | [193-回復安定時間と再接触](193-reformation-recontact-window.md)・[テストページ](../no193-reformation-recontact-window-test.html) |
+| 194 | 局所崩壊の隣接・後列波及 | 隣接結合・後列伝播・継続時間の27条件 | Chromium独立シミュレータ27条件。隣接結合が強すぎると3秒で波及、弱い結合では6秒以上かけて広がる。後列波及には時間差が必要 | [194-局所崩壊の波及](194-local-break-propagation.md)・[テストページ](../no194-local-break-propagation-test.html) |
