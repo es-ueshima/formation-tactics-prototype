@@ -163,7 +163,7 @@ canvas.addEventListener('pointermove',e=>{
 });
 function endDrag(){if(!state.drag)return;const d=state.drag;
  if(d.kind==='newLine'&&state.tempLine){const [a,b]=state.tempLine;if(dist(a,b)>18){state.lines.push({pts:[a,b]});state.selectedLine=state.lines.length-1;allocate();status('ラインを追加。長さ比率で兵数を再配分しました。')}delete state.tempLine}
- if(d.kind==='newRoute'){if(state.routePreview.length>1){state.route=state.routePreview.map(p=>({...p}));status('経路プレビューを作成。確定ボタンで反映します。'});}}
+ if(d.kind==='newRoute'){if(state.routePreview.length>1){status('経路プレビューを作成。確定ボタンで反映します。'});}}
  if(d.kind==='routePoint'){status('経路を編集中。確定ボタンで反映します。')}
  state.drag=null;draw()
 }
