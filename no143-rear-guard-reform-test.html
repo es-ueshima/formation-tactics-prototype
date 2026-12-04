@@ -1,12 +1,12 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No.143 後方守備・再整列</title><style>*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui}header,footer{padding:12px;background:#202c37;display:flex;gap:10px;align-items:center;flex-wrap:wrap}button,select{background:#34495a;color:white;border:1px solid #607487;border-radius:6px;padding:7px}main{height:calc(100vh - 130px);min-height:400px}canvas{width:100%;height:100%;display:block}#status{color:#ffdc86}</style><header><b>No.143 後方守備と再整列</b><label>C耐久 <select id="hp"><option value="100">100</option><option value="20">20</option></select></label><button id="run">開始</button><button id="reset">リセット</button><span id="clock">0.0秒</span></header><main><canvas id="field"></canvas></main><footer><span id="status">Aは後退して再整列。Cが敵Xを受け止める間に間に合うかを確認。</span><small>敵42px/s / A72px/s / 接触損害5.9/秒・3区間敗走</small></footer><script>
-(()=>{const c=document.querySelector('#field'),ctx=c.getContext('2d'),$=id=>document.getElementById(id);let w=900,h=500,dpr=1,running=false,last=0,t=0,simSpeed=2,A,C,X,reform=0,phase='retreat';
+(()=>{const c=document.querySelector('#field'),ctx=c.getContext('2d'),$=id=>document.getElementById(id);let w=900,h=500,dpr=1,running=false,last=0,t=0,simSpeed=2,A,C,X,reform=0,phase='retreat',cRoutedAt=null,aReformedAt=null;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-function reset(){running=false;last=0;t=0;A={x:250,y:250,angle:0,reformed:false};C={x:430,y:250,hp:Array(5).fill(+$('hp').value),routed:false};X={x:620,y:250,target:'A'};reform=0;phase='retreat';draw();$('run').textContent='開始';$('status').textContent='Aは後退して再整列。Cが敵Xを受け止める間に間に合うかを確認。'}
+function reset(){running=false;last=0;t=0;A={x:250,y:250,angle:0,reformed:false};C={x:430,y:250,hp:Array(5).fill(+$('hp').value),routed:false};X={x:620,y:250,target:'A'};reform=0;phase='retreat';cRoutedAt=null;aReformedAt=null;draw();$('run').textContent='開始';$('status').textContent='Aは後退して再整列。Cが敵Xを受け止める間に間に合うかを確認。'}
 function update(dt){if(phase==='retreat'){const step=Math.min(150,72*dt);A.x-=step;if(A.x<=100.01){A.x=100;phase='reform';reform=0}}
- if(phase==='reform'){const need=Math.PI/2,step=1.25*dt;A.angle=Math.min(need,A.angle+step);reform+=dt;if(A.angle>=need-.025){A.angle=need;phase='ready';A.reformed=true}}
+ if(phase==='reform'){const need=Math.PI/2,step=1.25*dt;A.angle=Math.min(need,A.angle+step);reform+=dt;if(A.angle>=need-.025){A.angle=need;phase='ready';A.reformed=true;aReformedAt=t}}
  const target=X.target==='C'&&!C.routed?C:A,d=dist(X,target);
  if(X.target==='A'&&dist(X,C)<24){X.target='C'}
- if(X.target==='C'&&!C.routed){if(d>24)X.x-=Math.min(d-24,42*dt);else{for(let i=0;i<3;i++)C.hp[i]=Math.max(0,C.hp[i]-5.9*dt);if(C.hp.filter(v=>v<=0).length>=3){C.routed=true;X.target='A'}}}
+ if(X.target==='C'&&!C.routed){if(d>24)X.x-=Math.min(d-24,42*dt);else{for(let i=0;i<3;i++)C.hp[i]=Math.max(0,C.hp[i]-5.9*dt);if(C.hp.filter(v=>v<=0).length>=3){C.routed=true;cRoutedAt=t;X.target='A'}}}
  else if(X.target==='A'&&d>24)X.x-=Math.min(d-24,42*dt);
 }
 function draw(){ctx.clearRect(0,0,w,h);ctx.fillStyle='#26372f';ctx.fillRect(0,0,w,h);ctx.strokeStyle='rgba(230,245,235,.08)';for(let x=0;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(const [u,col,id] of [[A,'#68bdf0','A'],[C,C.routed?'#59636b':'#68bdf0','C'],[X,'#ed827b','X']]){ctx.beginPath();ctx.arc(u.x,u.y,14,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();ctx.fillStyle='#fff';ctx.fillText(id,u.x-4,u.y+4)}ctx.fillStyle='#fff';ctx.font='13px system-ui';ctx.fillText('状態：'+phase,14,22);ctx.fillText('敵目標：'+X.target,14,42);ctx.fillText('C区間HP：'+C.hp.map(v=>v.toFixed(0)).join(' / '),14,62);ctx.fillText('A-X距離：'+dist(A,X).toFixed(1)+'px',14,82);ctx.fillText('経過：'+t.toFixed(1)+'秒（2倍速）',14,102)}
@@ -14,7 +14,7 @@ function frame(now){if(!running)return;const dt=Math.min(.04,(now-last)/1000||0)
 $('run').onclick=()=>{running=!running;$('run').textContent=running?'一時停止':'開始';if(running){last=0;requestAnimationFrame(frame)}};
 $('reset').onclick=reset;$('hp').onchange=reset;
 function resize(){const r=c.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
-window.state=()=>({time:t,phase,reformTime:reform,A:{...A},C:{...C,hp:[...C.hp]},X:{...X},distanceAX:dist(A,X)});
-window.addEventListener('resize',resize);resize();reset();
+window.state=()=>({time:t,phase,reformTime:reform,cRoutedAt,aReformedAt,A:{...A},C:{...C,hp:[...C.hp]},X:{...X},distanceAX:dist(A,X)});
+window.addEventListener('resize',resize);reset();resize();
 })();
 </script></html>
