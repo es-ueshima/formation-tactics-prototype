@@ -44,7 +44,7 @@ function targetSlots(kind,anchors,n){
  if(kind==='encircle'){
   if(!n)return out;
   let best=null;
-  for(let radius=100;radius<=240;radius+=10){
+  for(let radius=120;radius<=240;radius+=10){
    for(let start=15;start<=45;start+=5){
     const span=180-2*start;
     const candidate=Array.from({length:n},(_,i)=>{const a=(start+(n===1?span/2:i*span/(n-1)))*Math.PI/180;return{x:cx+Math.cos(a)*radius,y:cy-30+Math.sin(a)*radius};});
