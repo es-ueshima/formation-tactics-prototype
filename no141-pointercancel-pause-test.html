@@ -1,0 +1,19 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No.141 経路編集異常系ブラウザ検証</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui}header,footer{padding:12px;background:#202c37;display:flex;gap:10px;align-items:center;flex-wrap:wrap}button{background:#34495a;color:white;border:1px solid #607487;border-radius:6px;padding:7px}main{height:calc(100vh - 130px);min-height:400px}canvas{width:100%;height:100%;display:block;touch-action:none}#status{color:#ffdc86}</style>
+<header><b>No.141 経路編集の異常系</b><button id="pause">Pause</button><button id="reset">リセット</button><span id="clock">経過 0.0秒</span></header><main><canvas id="field"></canvas></main><footer><span id="status">黄色い経路線をドラッグして編集。途中でpointercancelも試します。</span></footer>
+<script>
+(()=>{const canvas=document.querySelector('#field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);let w=900,h=500,dpr=1,paused=false,elapsed=0,last=0,route=[{x:240,y:230},{x:420,y:230},{x:610,y:300}],routeEdit=null;const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);let unit={route};
+function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*w/r.width,y:(e.clientY-r.top)*h/r.height}}
+function draw(){ctx.clearRect(0,0,w,h);ctx.fillStyle='#26372f';ctx.fillRect(0,0,w,h);ctx.strokeStyle='rgba(230,245,235,.08)';for(let x=0;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}ctx.setLineDash([6,5]);ctx.strokeStyle='#ffe18a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(route[0].x,route[0].y);for(let i=1;i<route.length;i++)ctx.lineTo(route[i].x,route[i].y);ctx.stroke();ctx.setLineDash([]);route.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,9,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.fillStyle='#15202a';ctx.font='12px sans-serif';ctx.fillText(String(i),p.x+12,p.y-10)});$('clock').textContent='経過 '+elapsed.toFixed(1)+'秒'+(paused?'（停止中）':'（進行中）')}
+canvas.addEventListener('pointerdown',e=>{const p=point(e);let best=null,bestD=18;for(let i=0;i<route.length-1;i++){const a=route[i],b=route[i+1],vx=b.x-a.x,vy=b.y-a.y,len=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((p.x-a.x)*vx+(p.y-a.y)*vy)/len)),proj={x:a.x+vx*t,y:a.y+vy*t},d=dist(p,proj);if(d<bestD){bestD=d;best={index:i+1,point:proj,endpoint:dist(p,b)<18}}}if(best){let index=best.index,inserted=false,originalPoint={...route[index]};if(!best.endpoint){route.splice(index,0,{...best.point});inserted=true}routeEdit={index,inserted,originalPoint};canvas.setPointerCapture(e.pointerId);$('status').textContent='経路編集中。pointercancelなら元へ戻します。';draw()}});
+canvas.addEventListener('pointermove',e=>{if(!routeEdit)return;route[routeEdit.index]=point(e);draw()});
+canvas.addEventListener('pointercancel',()=>{if(routeEdit){if(routeEdit.inserted)route.splice(routeEdit.index,1);else route[routeEdit.index]=routeEdit.originalPoint;routeEdit=null}$('status').textContent='pointercancel：編集前の経路へ復元';draw()});
+canvas.addEventListener('pointerup',()=>{if(routeEdit){routeEdit=null;$('status').textContent='経路編集を確定';draw()}});
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'再開':'Pause';draw()};
+$('reset').onclick=()=>{route=[{x:240,y:230},{x:420,y:230},{x:610,y:300}];routeEdit=null;paused=false;elapsed=0;$('pause').textContent='Pause';$('status').textContent='初期状態へ戻しました';draw()};
+function resize(){const r=canvas.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function tick(t){if(last&&!paused)elapsed+=(t-last)/1000;last=t;draw();requestAnimationFrame(tick)}
+window.state=()=>({route:route.map(p=>({...p})),routeEdit:!!routeEdit,paused,elapsed});
+window.addEventListener('resize',resize);resize();requestAnimationFrame(tick);
+})();
+</script></html>
