@@ -70,7 +70,7 @@ function replan(){
  const orderedMovers=[...movers].sort((a,b)=>a.x-b.x),orderedSlots=[...safeSlots].sort((a,b)=>a.x-b.x||a.y-b.y),assigned=new Set(),dest=[];
  const stagingY=Math.max(460,Math.min(520,...movers.map(s=>s.y+60))),stageXs=[];
  for(let i=0;i<orderedSlots.length;i++)stageXs.push(i===0?orderedSlots[i].x:Math.max(orderedSlots[i].x,stageXs[i-1]+50));
- const shift=stageXs.length?Math.max(20,Math.min(880,stageXs[stageXs.length-1])-stageXs[stageXs.length-1]):0;
+ const shift=stageXs.length?Math.max(20-stageXs[0],Math.min(0,880-stageXs[stageXs.length-1])):0;
  for(let i=0;i<Math.min(orderedMovers.length,orderedSlots.length);i++){
   const s=orderedMovers[i],p=orderedSlots[i];
   s.target=clone(p);s.moving=true;s.stageX=stageXs[i]+shift;s.stageY=stagingY;assigned.add(s.id);dest.push(p);
