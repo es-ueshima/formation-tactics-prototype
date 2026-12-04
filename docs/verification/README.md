@@ -355,3 +355,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 | 197 | 予備部隊の到着時間 | 配置距離60〜240px・速度30〜90px/sの16条件 | Chromium実行。距離60pxなら速度60px/s以上で1秒以内、遠距離では早期介入窓を逃す | [197-予備部隊の到着時間](197-reserve-arrival-time.md)・[テストページ](../no197-reserve-arrival-time-test.html) |
 | 198 | 後列枚数と圧力耐性 | 1〜4列・圧力0.6〜1.5の16条件 | Chromium実行。同じ圧力でも後列支援で変形蓄積を抑制。ただし高圧力では4列でも変形が蓄積 | [198-後列枚数と圧力耐性](198-rank-depth-pressure-resistance.md)・[テストページ](../no198-rank-depth-pressure-resistance-test.html) |
+
+| 199 | 前線幅・区間数と崩壊波及 | 3／5／7／9区間・隣接結合0.12／0.24／0.36の12条件 | Chromium実行。結合率が高いほど波及が速く、広い前線は影響区間が増える。近傍結合の距離制限が必要 | [199-前線幅と崩壊波及](199-front-width-break-propagation.md)・[テストページ](../no199-front-width-break-propagation-test.html) |
+| 200 | 陣形形状と旋回性能 | 15人を4形状・旋回速度3種で比較 | Chromium実行。横幅が広いほど旋回歪み指標が増加、奥行きが長いほど整列時間指標が増加 | [200-陣形形状と旋回性能](200-formation-shape-turn-performance.md)・[テストページ](../no200-formation-shape-turn-performance-test.html) |
