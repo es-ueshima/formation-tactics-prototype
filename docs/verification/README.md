@@ -234,6 +234,8 @@
 | 152 | 追撃誘導中のB側面接触 | CがXを引きつけている間にBが接触できるか | Chromium独立ページでB速度72・即時移動なら約3.30秒でXがBへ目標変更。2秒遅延・速度35では6秒時点で未接触 | [152-追撃誘導中のB側面接触](152-pursuit-diversion-b-flank.md)・[テストページ](../no152-pursuit-diversion-b-flank-test.html) |
 
 | 153 | B接触後の敵の向き直り・側面圧力 | 敵本体と前線区間の旋回遅れが側面攻撃の猶予になるか | Chromium独立ページで接触角45/90/135/180°を比較。中央区間の側面判定は0/1.27/2.70/4.12秒 | [153-敵の向き直りと側面圧力](153-enemy-turn-flank-window.md)・[テストページ](../no153-enemy-turn-and-flank-window-test.html) |
+| 154 | 側面攻撃への別敵の介入 | BがXへ側面接触中にYがBへ介入。Cの後方支援を固定し、接触角・介入遅延・速度を比較 | Chromium独立シミュレータ54条件。B維持のままX敗走37件、B敗走17件。180°背面攻撃はY介入なしなら勝つが、Y介入あり全9条件でBが先に敗走 | [154-側面攻撃への別敵の介入](154-multi-enemy-flank-intervention.md)・[テストページ](../no154-multi-enemy-intervention-test.html) |
+
 
 ## 次に実施する検証
 
