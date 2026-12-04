@@ -90,7 +90,7 @@ const MIN_GAP=17, HANDLE=9;
 const status=s=>$('status').textContent=s;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const pos=e=>{const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}};
+const pos=e=>{const r=canvas.getBoundingClientRect();return{x:clamp((e.clientX-r.left)*canvas.width/r.width,0,canvas.width),y:clamp((e.clientY-r.top)*canvas.height/r.height,0,canvas.height)}};
 const lineLength=pts=>pts.slice(1).reduce((n,p,i)=>n+dist(pts[i],p),0);
 function pointAt(pts,t){const total=lineLength(pts);if(!total)return {...pts[0]};let d=t*total;for(let i=1;i<pts.length;i++){const seg=dist(pts[i-1],pts[i]);if(d<=seg){const q=seg?d/seg:0;return{x:pts[i-1].x+(pts[i].x-pts[i-1].x)*q,y:pts[i-1].y+(pts[i].y-pts[i-1].y)*q}}d-=seg}return {...pts[pts.length-1]}}
 function allocate(){
