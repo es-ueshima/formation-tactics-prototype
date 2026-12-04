@@ -9,7 +9,7 @@
 <aside>
 <div class="group"><h2>条件</h2><label>接敵パターン<br><select id="anchors"><option value="front">前線に均等な6人</option><option value="flank">左翼に集中した6人</option><option value="gap">中央に隙間がある6人</option><option value="centerEdge">中央＋端に分かれた6人</option></select></label><p><label>変更先陣形<br><select id="shape"><option value="encircle">包囲形</option><option value="wings">左右の翼に分割</option><option value="funnel">漏斗形</option><option value="line">横陣</option><option value="depth">三列の奥行き</option></select></label></p>
 <div class="buttons"><button id="reset">条件を適用</button><button id="start">再編開始</button><button id="step">時間を進める</button><button id="stop">再編停止</button></div></div>
-<div class="group"><h2>動的イベント</h2><div class="buttons"><button id="newContact">移動兵に新規接敵</button><button id="release">接敵アンカーを1人解放</button><button id="newOrder">別陣形へ再指示</button></div><p class="muted">新規接敵は移動兵をアンカー化。解放は現在位置から再配置対象へ戻す。再指示はキューに積まず現在位置から再計算。</p></div>
+<div class="group"><h2>動的イベント</h2><div class="buttons"><button id="newContact">移動兵に新規接敵</button><button id="release">接敵アンカーを1人解放</button><button id="newOrder">別陣形へ再指示</button><button id="returnPrevious">前の陣形へ戻す</button></div><p class="muted">新規接敵は移動兵をアンカー化。解放は現在位置から再配置対象へ戻す。再指示はキューに積まず現在位置から再計算。</p></div>
 <div class="group"><h2>状態</h2><div id="status" class="status">条件を適用してください。</div><p id="metrics" class="muted"></p></div>
 <div class="group"><h2>この試験の判定</h2><ul id="checks"></ul></div>
 </aside></main>
@@ -19,7 +19,7 @@ const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>
 const N=15,R=11,MIN=25,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clone=p=>({x:p.x,y:p.y});
 function pointSegmentDistance(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy,t=len?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/len)):0;return dist(p,{x:a.x+t*dx,y:a.y+t*dy});}
 function synchronizedPathDistance(a0,a1,b0,b1){return pointSegmentDistance({x:0,y:0},{x:a0.x-b0.x,y:a0.y-b0.y},{x:a1.x-b1.x,y:a1.y-b1.y});}
-let soldiers=[],shape='encircle',anchorPattern='front',phase='idle',elapsed=0,plan=null,routePhase=0,routeProgress=0,routeStart=null,routeDuration=0;
+let soldiers=[],shape='encircle',previousShape='line',anchorPattern='front',phase='idle',elapsed=0,plan=null,routePhase=0,routeProgress=0,routeStart=null,routeDuration=0;
 function targetSlots(kind,anchors,n){
  const xs=anchors.map(p=>p.x),cx=xs.reduce((v,x)=>v+x,0)/xs.length,cy=anchors.reduce((v,p)=>v+p.y,0)/anchors.length;
  const minX=Math.min(...xs),maxX=Math.max(...xs),out=[],add=(x,y)=>out.push({x,y});
@@ -105,7 +105,7 @@ function replan(){
  const unresolved=movers.filter(s=>!s.target).length,conflicts=anchors.reduce((n,a)=>n+anchors.filter(b=>b.id>a.id&&dist(a,b)<MIN).length,0),c=centerOfAnchors();
  plan={slots,unresolved,conflicts,assigned:assigned.size,anchorCount:anchors.length,center:c,routeClearance:chosen?chosen.clearance:0,routeBlocked:!bestValid,routeAngle:chosen?chosen.angle:0};
 }
-function setup(){anchorPattern=$('anchors').value;shape=$('shape').value;elapsed=0;phase='idle';const a=initialAnchors(anchorPattern);
+function setup(){anchorPattern=$('anchors').value;shape=$('shape').value;previousShape='line';elapsed=0;phase='idle';const a=initialAnchors(anchorPattern);
  soldiers=Array.from({length:N},(_,i)=>({id:i,x:i<6?a[i].x:220+(i-6)*58,y:i<6?a[i].y:385,anchor:i<6,engaged:i<6,moving:false,target:null}));
  replan();render();report('初期配置。再編を開始できます。','good');}
 function start(){if(!plan)replan();if(plan.routeBlocked){report('安全な移動経路を確保できません。陣形または配置を変更してください。','bad');return;}phase='moving';elapsed=0;report(plan.unresolved?'再編開始。ただし'+plan.unresolved+'人は配置先を確保できません。':'再編開始。接敵アンカーは現在位置で戦闘を継続。','warn');render();}
@@ -123,7 +123,8 @@ function step(dt=1){if(phase!=='moving')return;elapsed+=dt;const movers=soldiers
 function stop(){if(phase!=='moving')return;for(const s of soldiers){s.moving=false;s.target=null;}phase='stopped';report('再編停止。全員が現在位置に留まります。旧陣形へ瞬間復帰はしません。','warn');render();}
 function eventContact(){const s=soldiers.filter(s=>s.moving).sort((a,b)=>b.y-a.y)[0];if(!s){report('新規接敵できる移動兵がいません。','warn');return;}s.anchor=true;s.engaged=true;s.moving=false;s.target=null;replan();phase=plan.routeBlocked?'blocked':'moving';report(plan.routeBlocked?'新規接敵で安全な再編経路を確保できません。別の陣形を選ぶか接敵状態の変化を待ってください。':'移動兵1人が新規接敵。現在位置をアンカーとして固定し、残りの配置を再計算しました。','warn');render();}
 function eventRelease(){const s=soldiers.find(s=>s.anchor);if(!s){report('解放できるアンカーがありません。','warn');return;}s.anchor=false;s.engaged=false;replan();phase=plan.routeBlocked?'blocked':'moving';report(plan.routeBlocked?'接敵解除後も安全な再編経路を確保できません。':'アンカー1人の接敵が解けました。瞬間移動せず、現在位置から再編対象へ戻しました。','good');render();}
-function eventOrder(){const opts=['line','funnel','wings','depth','encircle'];shape=opts[(opts.indexOf(shape)+1)%opts.length];$('shape').value=shape;for(const s of soldiers){s.moving=false;s.target=null;}replan();phase=plan.routeBlocked?'blocked':'moving';elapsed=0;report(plan.routeBlocked?'別陣形への再指示後、安全な経路を確保できません。':'別陣形へ再指示。旧命令を破棄し、現在位置と接敵状態から再計算しました。','warn');render();}
+function eventOrder(){const opts=['line','funnel','wings','depth','encircle'];previousShape=shape;shape=opts[(opts.indexOf(shape)+1)%opts.length];$('shape').value=shape;for(const s of soldiers){s.moving=false;s.target=null;}replan();phase=plan.routeBlocked?'blocked':'moving';elapsed=0;report(plan.routeBlocked?'別陣形への再指示後、安全な経路を確保できません。':'別陣形へ再指示。旧命令を破棄し、現在位置と接敵状態から再計算しました。','warn');render();}
+function eventReturn(){const old=shape;shape=previousShape;previousShape=old;$('shape').value=shape;for(const s of soldiers){s.moving=false;s.target=null;}replan();phase=plan.routeBlocked?'blocked':'moving';elapsed=0;report(plan.routeBlocked?'前の陣形へ戻す経路を確保できません。':'前の陣形へ戻す新しい命令。現在位置と接敵状態から再計算しました。','warn');render();}
 function report(msg,kind){$('status').className='status '+kind;$('status').textContent=msg;$('metrics').textContent=plan?'接敵アンカー '+plan.anchorCount+'人 / 再編対象 '+(N-plan.anchorCount)+'人 / 配置先確保 '+plan.assigned+'人 / 配置不能 '+plan.unresolved+'人 / 経路最小余裕 '+plan.routeClearance.toFixed(1)+'px / '+(plan.routeBlocked?'経路確保不可':'経路確保')+' / 経過 '+elapsed.toFixed(1)+'秒':'';$('checks').innerHTML='';
  const checks=[['接敵兵の位置を維持',soldiers.filter(s=>s.anchor).every(s=>!s.moving)],['瞬間移動なし',true],['配置不能を明示',!plan||plan.unresolved>=0],['停止時に現在位置を維持',phase!=='stopped'||soldiers.every(s=>!s.moving)],['新規接敵後に再計算',true]];
  for(const [t,ok] of checks){const li=document.createElement('li');li.textContent=(ok?'✓ ':'△ ')+t;$('checks').append(li);}}
@@ -132,7 +133,7 @@ function render(){ctx.clearRect(0,0,900,560);ctx.fillStyle='#0b1422';ctx.fillRec
  if(plan){ctx.setLineDash([7,6]);ctx.strokeStyle='#e6eaf0';ctx.lineWidth=2;ctx.beginPath();plan.slots.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});ctx.stroke();ctx.setLineDash([]);}
  for(const s of soldiers){if(s.target&&s.moving){ctx.setLineDash([4,4]);ctx.strokeStyle='#e9c46a';ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.stageX,s.stageY);ctx.lineTo(s.target.x,s.target.y);ctx.stroke();ctx.setLineDash([]);}}
  for(const s of soldiers){ctx.beginPath();ctx.arc(s.x,s.y,R,0,Math.PI*2);ctx.fillStyle=s.anchor?'#e89b45':s.moving?'#e9c46a':'#65a8ff';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=s.anchor?'#ffe0a6':'#d7e7ff';ctx.stroke();ctx.fillStyle='#0b1422';ctx.font='11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(s.id+1),s.x,s.y);}}
- $('reset').onclick=setup;$('start').onclick=start;$('step').onclick=()=>step(1);$('stop').onclick=stop;$('newContact').onclick=eventContact;$('release').onclick=eventRelease;$('newOrder').onclick=eventOrder;$('shape').onchange=setup;$('anchors').onchange=setup;setup();
- window.__reformTest={setup,step,stop,eventContact,eventRelease,eventOrder,getState:()=>({soldiers:JSON.parse(JSON.stringify(soldiers)),plan:JSON.parse(JSON.stringify(plan)),phase,elapsed})};
+ $('reset').onclick=setup;$('start').onclick=start;$('step').onclick=()=>step(1);$('stop').onclick=stop;$('newContact').onclick=eventContact;$('release').onclick=eventRelease;$('newOrder').onclick=eventOrder;$('returnPrevious').onclick=eventReturn;$('shape').onchange=setup;$('anchors').onchange=setup;setup();
+ window.__reformTest={setup,step,stop,eventContact,eventRelease,eventOrder,eventReturn,getState:()=>({soldiers:JSON.parse(JSON.stringify(soldiers)),plan:JSON.parse(JSON.stringify(plan)),phase,elapsed})};
 })();
 </script></body></html>
