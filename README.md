@@ -19,6 +19,8 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証206：既存統合3対3の一連試合・8条件比較](docs/verification/206-integrated-3v3-batch.md)
 - [検証207：予備部隊Cの到着・支援遮断AI](docs/verification/207-reserve-support-arrival.md)
 - [検証225：面白さの講義フレーム適用・戦闘中陣形変更](docs/verification/225-fun-framework-and-combat-reform.md)
+- [検証226：戦闘中再編の安全経路探索改善](docs/verification/226-combat-reform-safe-route-search.md)
+- [検証227：再編停止・前の陣形への復帰・再指示](docs/verification/227-combat-reform-stop-return-reorder.md)
 - [戦闘中陣形変更テスト](combat-reform-ui-test.html)
 - [3対3試合シミュレータ](no205-3vs3-match-flow-test.html)
 - [今後の検証計画・優先順位](docs/verification/ROADMAP.md)
