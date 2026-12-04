@@ -140,7 +140,7 @@ function nearestGhost(p){let best={d:15,i:-1};state.ghosts.forEach((g,i)=>{const
 function routeHit(p){let best={d:13,i:-1,point:false};state.route.forEach((q,i)=>{const d=dist(p,q);if(d<best.d)best={d,i,point:true}});for(let i=1;i<state.route.length;i++){const a=state.route[i-1],b=state.route[i],dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1),q={x:a.x+t*dx,y:a.y+t*dy},d=dist(p,q);if(d<best.d)best={d,i:i-1,point:false,t}}return best}
 function restoreLines(snapshot){state.lines=snapshot.map(pts=>({pts:pts.map(p=>({...p}))}))}
 function cancelDrag(){if(state.drag&&(state.drag.originalLines||state.drag.kind==='resize'))restoreLines(state.drag.originalLines||state.drag.original);state.drag=null;state.tempLine=null;state.routePreview=[];allocate();draw()}
-function setMoveTool(tool){state.moveTool=tool;document.querySelectorAll('[data-move-tool]').forEach(b=>b.classList.toggle('active',b.dataset.moveTool===tool));status(tool==='new'?'新規経路：兵士ゴーストをつかんで新しい経路を作成。確定すると現在の経路を置き換えます。':'経路編集：既存経路の点または線分をつかんで編集。確定するまで元の経路は保持されます。');draw()}
+function setMoveTool(tool){cancelDrag();state.moveTool=tool;document.querySelectorAll('[data-move-tool]').forEach(b=>b.classList.toggle('active',b.dataset.moveTool===tool));status(tool==='new'?'新規経路：兵士ゴーストをつかんで新しい経路を作成。確定すると現在の経路を置き換えます。':'経路編集：既存経路の点または線分をつかんで編集。確定するまで元の経路は保持されます。');draw()}
 document.querySelectorAll('[data-move-tool]').forEach(b=>b.addEventListener('click',()=>setMoveTool(b.dataset.moveTool)));
 function setMode(mode){cancelDrag();state.mode=mode;if(mode==='move')setMoveTool('new');$('moveTools').style.display=mode==='move'?'flex':'none';document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));const msgs={add:'ライン追加：空いている場所からドラッグしてラインを追加。',edit:'ライン修正：既存ラインの点をドラッグして形を修正。',resize:'サイズ変更：角ハンドルをドラッグして全体を一様拡大・縮小。',move:'移動：兵士ゴーストをつかんで経路を作成。経路上の点・線分も編集可能。'};status(msgs[mode]);draw()}
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
@@ -174,7 +174,7 @@ function endDrag(){if(!state.drag)return;const d=state.drag;
  state.drag=null;draw()
 }
 canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',()=>{if(state.drag&&(state.drag.originalLines||state.drag.kind==='resize'))restoreLines(state.drag.originalLines||state.drag.original);state.drag=null;state.tempLine=null;state.routePreview=[];allocate();status('操作をキャンセルし、確定前の変更を破棄しました。');draw()});
-function draw(){drawBase();if(state.tempLine){ctx.beginPath();ctx.moveTo(state.tempLine[0].x,state.tempLine[0].y);ctx.lineTo(state.tempLine[1].x,state.tempLine[1].y);ctx.strokeStyle='#93c5fd';ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])}}
+function draw(){drawBase();$('finishMove').disabled=!state.routePreview.length;$('clearRoute').disabled=!state.route.length&&!state.routePreview.length;if(state.tempLine){ctx.beginPath();ctx.moveTo(state.tempLine[0].x,state.tempLine[0].y);ctx.lineTo(state.tempLine[1].x,state.tempLine[1].y);ctx.strokeStyle='#93c5fd';ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])}}
 allocate();draw();
 })();
 </script>
