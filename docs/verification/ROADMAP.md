@@ -325,4 +325,4 @@ No.001〜013で現行v0.4の機能と未実装項目を確認しました。No.0
 - [ ] 交差線・近接線・短線・兵数過不足のケースを操作して、警告と配置不能の表示を確認
 - [ ] 実兵士配置・戦闘中再編へ接続する前に、交戦兵を固定した残兵スロット再計算を検証
 
-詳細：[No.224レポート](224-standalone-mouse-operation-ui-prototype.md)・[独立操作UI](../formation-operation-ui-test.html)。JavaScript構文解析と模擬DOM・Canvasの14シナリオ＋配分40組（自由線描画・折れ線配分・境界制限・端数決定を確認）はPASS。実ブラウザ試験は未実施。
+詳細：[No.224レポート](224-standalone-mouse-operation-ui-prototype.md)・[独立操作UI](../formation-operation-ui-test.html)。JavaScript構文解析と模擬DOM・Canvasの19シナリオ＋配分40組（自由線描画・折れ線配分・境界制限・端数決定を確認）はPASS。実ブラウザ試験は未実施。
