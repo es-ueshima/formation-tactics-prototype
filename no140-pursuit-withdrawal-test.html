@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No.140 追撃速度・離脱ブラウザ検証</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d25;color:#edf3f7;font:14px system-ui,sans-serif}header,footer{padding:12px;background:#202c37;display:flex;gap:10px;align-items:center;flex-wrap:wrap}button,select,input{background:#34495a;color:white;border:1px solid #607487;border-radius:6px;padding:7px}main{height:calc(100vh - 130px);min-height:420px}canvas{width:100%;height:100%;display:block;touch-action:none}#status{color:#ffdc86;font-weight:600}small{color:#b8c7d2}
+</style>
+<header><b>No.140 追撃・離脱テスト</b><label>味方速度 <input id="blueSpeed" type="range" min="20" max="120" value="72"><output id="bv">72</output>px/s</label><button id="run">開始</button><button id="reset">リセット</button><button data-case="slow">35 vs 42</button><button data-case="equal">42 vs 42</button><button data-case="fast">72 vs 42</button><button data-case="fastest">120 vs 42</button></header>
+<main><canvas id="field"></canvas></main>
+<footer><span id="status">Aを左へ後退させ、敵Xが追いつくかを確認します。</span><small>敵速度42px/s / 敵旋回0.65rad/s / 接触停止距離82px</small></footer>
+<script>
+(()=>{
+const canvas=document.querySelector('#field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+let width=900,height=500,dpr=1,running=false,last=0,elapsed=0;
+let blue={x:400,y:250,speed:72},red={x:500,y:250,angle:Math.PI,target:'A'},history=[];
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const turnAngle=(a,b,max)=>{const d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+Math.max(-max,Math.min(max,d))};
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);width=r.width;height=r.height;canvas.width=width*dpr;canvas.height=height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function reset(){running=false;elapsed=0;last=0;blue={x:400,y:height/2,speed:+$('blueSpeed').value};red={x:500,y:height/2,angle:Math.PI,target:'A'};history=[];draw();$('run').textContent='開始';$('status').textContent='Aを左へ後退させ、敵Xが追いつくかを確認します。'}
+function update(dt){
+ // 味方の後退命令：元のmoveSpeedに相当する速度で、現在の進行方向へ移動
+ blue.x-=blue.speed*dt;
+ // 敵側：統合ページの敵移動処理と同じ速度・旋回上限・接触停止条件
+ const d=dist(red,blue),desired=Math.atan2(blue.y-red.y,blue.x-red.x);
+ if(d<82){red.angle=turnAngle(red.angle,desired,.55*dt);return}
+ red.angle=turnAngle(red.angle,desired,.65*dt);
+ const step=Math.min(Math.max(0,d-24),42*dt);
+ red.x+=Math.cos(red.angle)*step;red.y+=Math.sin(red.angle)*step;
+}
+function draw(){ctx.clearRect(0,0,width,height);ctx.fillStyle='#26372f';ctx.fillRect(0,0,width,height);ctx.strokeStyle='rgba(230,245,235,.08)';for(let x=0;x<width;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke()}for(let y=0;y<height;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke()}
+ ctx.setLineDash([5,5]);ctx.strokeStyle='#ffe18a';ctx.beginPath();ctx.moveTo(blue.x,blue.y);ctx.lineTo(blue.x-120,blue.y);ctx.stroke();ctx.setLineDash([]);
+ for(const [u,color,label] of [[blue,'#68bdf0','A'],[red,'#ed827b','X']]){ctx.beginPath();ctx.arc(u.x,u.y,11,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 12px system-ui';ctx.fillText(label,u.x+14,u.y+4)}
+ const gap=dist(blue,red);ctx.fillStyle='#edf3f7';ctx.font='13px system-ui';ctx.fillText('経過 '+elapsed.toFixed(1)+' 秒',14,22);ctx.fillText('A-X 距離 '+gap.toFixed(1)+' px',14,42);ctx.fillText('速度差 '+(blue.speed-42).toFixed(1)+' px/s',14,62);ctx.fillText(gap<82?'接触距離内：敵は旋回して停止':'追撃中：敵がAへ接近',14,82);
+}
+function frame(t){if(!running)return;const dt=Math.min(.04,(t-last)/1000||0);last=t;elapsed+=dt;update(dt);draw();if(elapsed>12){running=false;$('run').textContent='再実行';$('status').textContent='12秒経過。距離変化を確認してください。'}else requestAnimationFrame(frame)}
+$('run').onclick=()=>{if(running){running=false;$('run').textContent='再開';return}running=true;$('run').textContent='一時停止';last=0;requestAnimationFrame(frame)};
+$('reset').onclick=reset;
+$('blueSpeed').oninput=()=>{$('bv').textContent=$('blueSpeed').value;blue.speed=+$('blueSpeed').value};
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{const v={slow:35,equal:42,fast:72,fastest:120}[b.dataset.case];$('blueSpeed').value=v;$('bv').textContent=v;reset()});
+window.testState=()=>({elapsed,blue:{...blue},red:{...red},distance:dist(blue,red),running});
+window.setTestSpeed=v=>{$('blueSpeed').value=v;$('bv').textContent=v;reset()};
+window.addEventListener('resize',resize);resize();reset();
+})();
+</script></html>
