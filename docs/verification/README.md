@@ -358,3 +358,5 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 | 199 | 前線幅・区間数と崩壊波及 | 3／5／7／9区間・隣接結合0.12／0.24／0.36の12条件 | Chromium実行。結合率が高いほど波及が速く、広い前線は影響区間が増える。近傍結合の距離制限が必要 | [199-前線幅と崩壊波及](199-front-width-break-propagation.md)・[テストページ](../no199-front-width-break-propagation-test.html) |
 | 200 | 陣形形状と旋回性能 | 15人を4形状・旋回速度3種で比較 | Chromium実行。横幅が広いほど旋回歪み指標が増加、奥行きが長いほど整列時間指標が増加 | [200-陣形形状と旋回性能](200-formation-shape-turn-performance.md)・[テストページ](../no200-formation-shape-turn-performance-test.html) |
+
+| 201 | 陣形形状と正面・側面接触 | 15人の横陣・方陣・縦陣を個別兵士モデルで比較。横陣は正面接触、縦陣は側面露出が大きく、方陣は多方向接触と隊列偏差が増加 | Chromium独立HTML・6条件。敵は固定配置で包囲行動なし | [201-陣形形状と接触](201-formation-shape-contact.md)・[テストページ](../no201-formation-shape-contact-test.html) |
