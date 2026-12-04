@@ -1,0 +1,8 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No.194 局所崩壊の波及</title>
+<style>body{font:15px system-ui;margin:24px;max-width:950px;color:#202833}table{border-collapse:collapse}td,th{border:1px solid #ccd2d8;padding:7px}th{background:#edf1f5}</style>
+<h1>No.194 局所崩壊の波及</h1><p>中央区間が崩れた後、隣接区間と後列へ圧力が伝播する簡易モデル。結合率・後列伝播率・継続時間を比較する。</p><div id="out"></div>
+<script>
+function sim(coupling,reserveCoupling,duration){let neighbor=0,rearState=0,center=1;for(let i=0;i<duration*10;i++){neighbor=Math.max(0,Math.min(1,neighbor+(center>.6?coupling*.12:-.04)));rearState=Math.max(0,Math.min(1,rearState+(neighbor>.45?reserveCoupling*.12:-.025)));}return {coupling,reserveCoupling,duration,neighbor:+neighbor.toFixed(2),rear:+rearState.toFixed(2),neighborBreak:neighbor>=.7,rearBreak:rearState>=.7};}
+const rows=[];for(const c of [.1,.25,.45])for(const r of [0,.15,.35])for(const d of [3,6,10])rows.push(sim(c,r,d));window.RESULTS=rows;
+let h='<table><tr><th>隣接結合</th><th>後列伝播</th><th>継続秒</th><th>隣接崩れ量</th><th>後列崩れ量</th><th>隣接崩壊</th><th>後列崩壊</th></tr>';for(const x of rows)h+=`<tr><td>${x.coupling}</td><td>${x.reserveCoupling}</td><td>${x.duration}</td><td>${x.neighbor}</td><td>${x.rear}</td><td>${x.neighborBreak?'あり':'なし'}</td><td>${x.rearBreak?'あり':'なし'}</td></tr>`;document.querySelector('#out').innerHTML=h+'</table>';
+</script></html>
