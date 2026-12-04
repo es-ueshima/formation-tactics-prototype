@@ -172,6 +172,6 @@
 
 試験ページ：[formation-operation-ui-test.html](../formation-operation-ui-test.html)
 
-これは操作UIの試作であり、実ブラウザでの操作性確認、実際の兵士生成、戦闘中再編、敵AIとの連携は未実施。次は実ブラウザで通し操作を行い、ヒット判定・取消し・交差線や近接線の警告を確認する。
+JavaScript構文解析と模擬DOM・Canvasでの5シナリオ（複数ライン追加・24/6配分・経路確定・サイズ変更取消し・ライン編集取消し）は通過。ただし、実ブラウザでの操作性確認、実際の兵士生成、戦闘中再編、敵AIとの連携は未実施。次は実ブラウザで通し操作を行い、ヒット判定・取消し・交差線や近接線の警告を確認する。
 
 詳細：[No.224：独立マウス操作UI試作](../verification/224-standalone-mouse-operation-ui-prototype.md)
