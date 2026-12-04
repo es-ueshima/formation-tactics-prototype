@@ -18,13 +18,16 @@
 const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
 const N=15,R=11,MIN=25,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clone=p=>({x:p.x,y:p.y});
 let soldiers=[],shape='encircle',anchorPattern='front',phase='idle',elapsed=0,plan=null;
-function targetSlots(kind,cx,cy,n=N){const out=[],add=(x,y)=>out.push({x,y});
- if(kind==='line'){for(let i=0;i<n;i++)add(cx-(n-1)*24/2+i*24,cy);}
- if(kind==='depth'){for(let i=0;i<n;i++)add(cx-48+(i%5)*24,cy-30+Math.floor(i/5)*30);}
- if(kind==='wings'){for(let i=0;i<n;i++){const left=i<Math.ceil(n/2),k=left?i:i-Math.ceil(n/2);add(cx+(left?-1:1)*(95+k*5),cy-55+k*22);}}
- if(kind==='funnel'){for(let i=0;i<n;i++){const t=i/(n-1);add(cx-115+230*t,cy+Math.abs(t-.5)*105-50);}}
- if(kind==='encircle'){for(let i=0;i<n;i++){const a=-Math.PI*.9+i*2*Math.PI/n;add(cx+Math.cos(a)*78,cy+Math.sin(a)*78);}}
- return out;}
+function targetSlots(kind,anchors,n){
+ const xs=anchors.map(p=>p.x),cx=xs.reduce((v,x)=>v+x,0)/xs.length,cy=anchors.reduce((v,p)=>v+p.y,0)/anchors.length;
+ const minX=Math.min(...xs),maxX=Math.max(...xs),out=[],add=(x,y)=>out.push({x,y});
+ if(kind==='line'){for(let i=0;i<n;i++)add(cx-(n-1)*27/2+i*27,cy+38);}
+ if(kind==='depth'){for(let i=0;i<n;i++)add(cx-27+(i%3)*27,cy+35+Math.floor(i/3)*32);}
+ if(kind==='wings'){const left=Math.ceil(n/2),right=n-left;for(let i=0;i<left;i++)add(minX-35-Math.floor(i/3)*28,cy-25+(i%3)*32);for(let i=0;i<right;i++)add(maxX+35+Math.floor(i/3)*28,cy-25+(i%3)*32);}
+ if(kind==='funnel'){for(let i=0;i<n;i++){const t=n===1?.5:i/(n-1);add(cx-(maxX-minX)/2-65+t*((maxX-minX)+130),cy+35+Math.abs(t-.5)*80);}}
+ if(kind==='encircle'){for(let i=0;i<n;i++){const a=(-20+i*40)*Math.PI/180;add(cx+Math.cos(a)*120,cy-30+Math.sin(a)*120);}}
+ return out;
+}
 function initialAnchors(pattern){let xs=[];
  if(pattern==='front')for(let i=0;i<6;i++)xs.push(270+i*58);
  if(pattern==='flank')for(let i=0;i<6;i++)xs.push(170+i*28);
@@ -33,16 +36,14 @@ function initialAnchors(pattern){let xs=[];
  return xs.map(x=>({x,y:270}));}
 function centerOfAnchors(){const a=soldiers.filter(s=>s.anchor);if(!a.length)return{x:450,y:280};return{x:a.reduce((v,s)=>v+s.x,0)/a.length,y:a.reduce((v,s)=>v+s.y,0)/a.length};}
 function replan(){
- const c=centerOfAnchors(),slots=targetSlots(shape,c.x,c.y,N),reserved=new Set(),anchors=soldiers.filter(s=>s.anchor);
- for(const s of anchors){let best=-1,bd=Infinity;slots.forEach((p,i)=>{if(reserved.has(i))return;const d=dist(s,p);if(d<bd){bd=d;best=i;}});if(best>=0)reserved.add(best);}
- const free=slots.map((p,i)=>({p,i})).filter(o=>!reserved.has(o.i)),movers=soldiers.filter(s=>!s.anchor),pairs=[];
- movers.forEach(s=>free.forEach(o=>pairs.push({s,o,d:dist(s,o.p)})));pairs.sort((a,b)=>a.d-b.d);
+ const anchors=soldiers.filter(s=>s.anchor),movers=soldiers.filter(s=>!s.anchor),slots=targetSlots(shape,anchors,movers.length),pairs=[];
+ movers.forEach(s=>slots.forEach((p,i)=>pairs.push({s,p,i,d:dist(s,p)})));pairs.sort((a,b)=>a.d-b.d);
  const assigned=new Set(),used=new Set(),dest=[];
- for(const pair of pairs){if(assigned.has(pair.s.id)||used.has(pair.o.i))continue;
-  if(anchors.some(a=>dist(a,pair.o.p)<MIN))continue;if(dest.some(p=>dist(p,pair.o.p)<MIN))continue;
-  assigned.add(pair.s.id);used.add(pair.o.i);pair.s.target=clone(pair.o.p);pair.s.moving=true;dest.push(pair.o.p);}
+ for(const pair of pairs){if(assigned.has(pair.s.id)||used.has(pair.i))continue;
+  if(anchors.some(a=>dist(a,pair.p)<MIN)||dest.some(p=>dist(p,pair.p)<MIN))continue;
+  assigned.add(pair.s.id);used.add(pair.i);pair.s.target=clone(pair.p);pair.s.moving=true;dest.push(pair.p);}
  for(const s of movers)if(!assigned.has(s.id)){s.target=null;s.moving=false;}
- const unresolved=movers.filter(s=>!s.target).length,conflicts=anchors.reduce((n,a)=>n+anchors.filter(b=>b.id>a.id&&dist(a,b)<MIN).length,0);
+ const unresolved=movers.filter(s=>!s.target).length,conflicts=anchors.reduce((n,a)=>n+anchors.filter(b=>b.id>a.id&&dist(a,b)<MIN).length,0),c=centerOfAnchors();
  plan={slots,unresolved,conflicts,assigned:assigned.size,anchorCount:anchors.length,center:c};}
 function setup(){anchorPattern=$('anchors').value;shape=$('shape').value;elapsed=0;phase='idle';const a=initialAnchors(anchorPattern);
  soldiers=Array.from({length:N},(_,i)=>({id:i,x:i<6?a[i].x:220+(i-6)*58,y:i<6?a[i].y:385,anchor:i<6,engaged:i<6,moving:false,target:null}));
