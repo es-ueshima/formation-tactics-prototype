@@ -396,4 +396,4 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 - [x] No.224：既存統合ページから独立した操作UIを作成。ライン追加・ライン修正・角ハンドルによるサイズ変更・兵数比例配分・ゴースト配置・経路プレビュー／編集を実装
 - [ ] 実ブラウザでの通し操作、画面サイズ別表示、取消し・配置不能ケースの確認
 
-詳細：[No.224：独立マウス操作UI試作](224-standalone-mouse-operation-ui-prototype.md)・[試験ページ](../formation-operation-ui-test.html)。GitHubへの作成と再取得は確認済み。実ブラウザ操作は未実施。
+詳細：[No.224：独立マウス操作UI試作](224-standalone-mouse-operation-ui-prototype.md)・[試験ページ](../formation-operation-ui-test.html)。JavaScript構文解析と模擬DOM・Canvasの5シナリオはPASS。実ブラウザ操作は未実施。
