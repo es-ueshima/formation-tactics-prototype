@@ -1,0 +1,10 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No.192 状態遷移ヒステリシス</title>
+<style>body{font:15px system-ui;margin:24px;max-width:900px;color:#202833}table{border-collapse:collapse}td,th{border:1px solid #ccd2d8;padding:8px}th{background:#edf1f5}pre{white-space:pre-wrap;background:#f4f6f8;padding:12px}</style>
+<h1>No.192 状態遷移ヒステリシス</h1><p>圧力が状態境界付近で揺れた際の状態切替回数を比較。単純閾値、進入／退出閾値、退出閾値＋継続時間を比較する。</p><div id="out"></div>
+<script>
+function signal(base,amp,freq){return Array.from({length:1200},(_,i)=>base+amp*Math.sin(i*freq)+.025*Math.sin(i*1.7));}
+function simple(x){let s=0,flips=0;for(const v of x){let n=v>.8?1:0;if(n!==s)flips++;s=n;}return flips;}
+function hyst(x,enter=.9,exit=.7,hold=0){let s=0,flips=0,pending=0,elapsed=0;for(const v of x){let target=s===0?(v>enter?1:0):(v<exit?0:1);if(target!==s){if(target===pending)elapsed+=.1;else{pending=target;elapsed=.1;}if(elapsed>=hold){s=target;flips++;elapsed=0;}}else{pending=s;elapsed=0;}}return flips;}
+const cases=[];for(const base of [.76,.8,.84,.95])for(const amp of [.02,.06,.12]){const x=signal(base,amp,.19);cases.push({base,amp,simple:simple(x),hysteresis:hyst(x),hysteresisHold:hyst(x,.9,.7,.5)});}
+window.RESULTS=cases;let h='<table><tr><th>平均圧力</th><th>揺れ幅</th><th>単純閾値</th><th>進入0.9／退出0.7</th><th>同条件＋0.5秒</th></tr>';for(const r of cases)h+=`<tr><td>${r.base}</td><td>${r.amp}</td><td>${r.simple}</td><td>${r.hysteresis}</td><td>${r.hysteresisHold}</td></tr>`;document.querySelector('#out').innerHTML=h+'</table>';
+</script></html>
