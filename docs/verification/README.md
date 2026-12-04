@@ -315,8 +315,14 @@
 
 | 180 | 陣形衝突と波紋反応 | 「＞」対「｜」で接触のみ／押し返し／隣接区間の波紋反応を比較 | Chromium独立シミュレータ9条件。正面では接触のみで5pxまで重なり、前後逆転83フレーム。押し返しありは最短11.3px、逆転0 | [180-衝突と波紋反応](180-formation-collision-and-ripple.md)・[テストページ](../no180-formation-collision-ripple-test.html) |
 | 181 | 陣形維持と局所圧力 | 中央1区間への接触で隣接区間への反応範囲・強度を比較 | Chromium独立シミュレータ10条件。範囲1では隣接区間のみ最大8.7px移動、スロット内部平均ずれは全条件13.18pxで不変 | [181-陣形維持と局所圧力](181-formation-integrity-local-pressure.md)・[テストページ](../no181-formation-integrity-local-pressure-test.html) |
+| 182 | 陣形維持判定マトリクス | 直進速度・旋回・正面／斜め押し合いを比較 | Chromium独立シミュレータ16条件。押し合いの相対誤差は約1〜2px、旋回は最大18.7px。絶対移動量と崩れを分離 | [182-陣形維持判定](182-formation-integrity-matrix.md)・[テストページ](../no182-formation-integrity-matrix-test.html) |
+| 183 | 継続圧力と支援 | 圧力強度・継続時間・復元力の24条件を比較 | Chromium独立シミュレータ24条件。強い圧力×長時間×弱い支援で最大13.7pxの区間間隔偏差 | [183-継続圧力と支援](183-sustained-pressure-and-support.md)・[テストページ](../no183-sustained-pressure-support-test.html) |
+| 184 | 欠員と構造的な穴 | 押し出し・前列欠員・区間全欠員の接続性を比較 | Chromium独立シミュレータ6条件。前列1〜2人欠員は後列接続が残るが、中央区間全欠員では2分断 | [184-欠員と構造的な穴](184-casualty-gap-connectivity.md)・[テストページ](../no184-casualty-gap-connectivity-test.html) |
+| 181 | 陣形維持と局所圧力 | 中央1区間への接触で隣接区間への反応範囲・強度を比較 | Chromium独立シミュレータ10条件。範囲1では隣接区間のみ最大8.7px移動、スロット内部平均ずれは全条件13.18pxで不変 | [181-陣形維持と局所圧力](181-formation-integrity-local-pressure.md)・[テストページ](../no181-formation-integrity-local-pressure-test.html) |
 
 ## 次に実施する検証
+
+No.181〜184で、陣形維持を絶対座標ではなく相対配置・接続性で見る方針を検証しました。押し合いは局所変形として蓄積し、欠員による穴・分断は別指標で扱います。
 
 No.181では中央1区間への接触に対して、隣接区間への反応範囲と強度を比較しました。範囲1では隣接区間のみが寄り、スロット内部の相対配置は変化しませんでした。陣形維持は絶対座標ではなく相対配置・区間接続で判定する方向です。
 
