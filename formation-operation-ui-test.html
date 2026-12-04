@@ -110,7 +110,7 @@ function allocate(){
  $('confirm').disabled=!state.lines.length||state.invalid.length>0||state.ghosts.length!==state.soldiers;
 }
 function drawGrid(){ctx.strokeStyle='#1e293b';ctx.lineWidth=1;for(let x=30;x<900;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,600);ctx.stroke()}for(let y=30;y<600;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(900,y);ctx.stroke()}}
-function draw(){
+function drawBase(){
  ctx.clearRect(0,0,900,600);drawGrid();
  state.lines.forEach((l,i)=>{
   ctx.beginPath();l.pts.forEach((p,j)=>j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
@@ -166,8 +166,7 @@ function endDrag(){if(!state.drag)return;const d=state.drag;
  state.drag=null;draw()
 }
 canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',()=>{state.drag=null;state.tempLine=null;state.routePreview=[];allocate();status('操作をキャンセルし、確定前の変更を破棄しました。');draw()});
-const oldDraw=draw;
-function draw(){oldDraw();if(state.tempLine){ctx.beginPath();ctx.moveTo(state.tempLine[0].x,state.tempLine[0].y);ctx.lineTo(state.tempLine[1].x,state.tempLine[1].y);ctx.strokeStyle='#93c5fd';ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])}}
+function draw(){drawBase();if(state.tempLine){ctx.beginPath();ctx.moveTo(state.tempLine[0].x,state.tempLine[0].y);ctx.lineTo(state.tempLine[1].x,state.tempLine[1].y);ctx.strokeStyle='#93c5fd';ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])}}
 allocate();draw();
 })();
 </script>
