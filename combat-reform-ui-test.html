@@ -25,7 +25,7 @@ function targetSlots(kind,anchors,n){
  if(kind==='depth'){for(let i=0;i<n;i++)add(cx-27+(i%3)*27,cy+35+Math.floor(i/3)*32);}
  if(kind==='wings'){const left=Math.ceil(n/2),right=n-left;for(let i=0;i<left;i++)add(minX-35-Math.floor(i/3)*28,cy-25+(i%3)*32);for(let i=0;i<right;i++)add(maxX+35+Math.floor(i/3)*28,cy-25+(i%3)*32);}
  if(kind==='funnel'){for(let i=0;i<n;i++){const t=n===1?.5:i/(n-1);add(cx-(maxX-minX)/2-65+t*((maxX-minX)+130),cy+35+Math.abs(t-.5)*80);}}
- if(kind==='encircle'){for(let i=0;i<n;i++){const a=(-20+i*40)*Math.PI/180;add(cx+Math.cos(a)*120,cy-30+Math.sin(a)*120);}}
+ if(kind==='encircle'){for(let i=0;i<n;i++){const a=(-10+i*40)*Math.PI/180;add(cx+Math.cos(a)*120,cy-30+Math.sin(a)*120);}}
  return out;
 }
 function initialAnchors(pattern){let xs=[];
