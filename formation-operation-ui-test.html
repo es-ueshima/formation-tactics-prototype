@@ -61,6 +61,10 @@ input[type=range]{width:100%}
  </div>
  <div class="group">
   <h2>移動経路</h2>
+  <div class="tools" id="moveTools" style="display:none;margin-bottom:8px">
+   <button data-move-tool="new" class="active">新規経路</button>
+   <button data-move-tool="edit">経路編集</button>
+  </div>
   <div class="tools">
    <button id="clearRoute" class="danger">経路を取消</button>
    <button id="finishMove">移動指示を確定</button>
@@ -81,7 +85,7 @@ input[type=range]{width:100%}
 (()=>{
 const canvas=document.getElementById('field'),ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
-const state={mode:'add',lines:[],soldiers:30,ghosts:[],invalid:[],warnings:[],confirmed:false,drag:null,selectedLine:-1,route:[],routePreview:[],routeCommitted:false,pivot:null};
+const state={mode:'add',lines:[],soldiers:30,ghosts:[],invalid:[],warnings:[],confirmed:false,drag:null,selectedLine:-1,route:[],routePreview:[],routeCommitted:false,pivot:null,moveTool:'new'};
 const MIN_GAP=17, HANDLE=9;
 const status=s=>$('status').textContent=s;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -136,7 +140,9 @@ function nearestGhost(p){let best={d:15,i:-1};state.ghosts.forEach((g,i)=>{const
 function routeHit(p){let best={d:13,i:-1,point:false};state.route.forEach((q,i)=>{const d=dist(p,q);if(d<best.d)best={d,i,point:true}});for(let i=1;i<state.route.length;i++){const a=state.route[i-1],b=state.route[i],dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1),q={x:a.x+t*dx,y:a.y+t*dy},d=dist(p,q);if(d<best.d)best={d,i:i-1,point:false,t}}return best}
 function restoreLines(snapshot){state.lines=snapshot.map(pts=>({pts:pts.map(p=>({...p}))}))}
 function cancelDrag(){if(state.drag&&(state.drag.originalLines||state.drag.kind==='resize'))restoreLines(state.drag.originalLines||state.drag.original);state.drag=null;state.tempLine=null;state.routePreview=[];allocate();draw()}
-function setMode(mode){cancelDrag();state.mode=mode;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));const msgs={add:'ライン追加：空いている場所からドラッグしてラインを追加。',edit:'ライン修正：既存ラインの点をドラッグして形を修正。',resize:'サイズ変更：角ハンドルをドラッグして全体を一様拡大・縮小。',move:'移動：兵士ゴーストをつかんで経路を作成。経路上の点・線分も編集可能。'};status(msgs[mode]);draw()}
+function setMoveTool(tool){state.moveTool=tool;document.querySelectorAll('[data-move-tool]').forEach(b=>b.classList.toggle('active',b.dataset.moveTool===tool));status(tool==='new'?'新規経路：兵士ゴーストをつかんで新しい経路を作成。確定すると現在の経路を置き換えます。':'経路編集：既存経路の点または線分をつかんで編集。確定するまで元の経路は保持されます。');draw()}
+document.querySelectorAll('[data-move-tool]').forEach(b=>b.addEventListener('click',()=>setMoveTool(b.dataset.moveTool)));
+function setMode(mode){cancelDrag();state.mode=mode;if(mode==='move')setMoveTool('new');$('moveTools').style.display=mode==='move'?'flex':'none';document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));const msgs={add:'ライン追加：空いている場所からドラッグしてラインを追加。',edit:'ライン修正：既存ラインの点をドラッグして形を修正。',resize:'サイズ変更：角ハンドルをドラッグして全体を一様拡大・縮小。',move:'移動：兵士ゴーストをつかんで経路を作成。経路上の点・線分も編集可能。'};status(msgs[mode]);draw()}
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 $('soldierCount').addEventListener('input',e=>{state.soldiers=+e.target.value;$('soldierValue').textContent=state.soldiers;allocate();draw()});
 $('confirm').addEventListener('click',()=>{if($('confirm').disabled)return;state.confirmed=true;status('配置を確定しました（このページではゴーストを実配置相当として表示）。');draw()});
@@ -148,7 +154,7 @@ canvas.addEventListener('pointerdown',e=>{
  if(state.mode==='add'){state.drag={kind:'newLine',start:p};return}
  if(state.mode==='edit'){const hit=nearestLine(p);if(hit.i<0){status('ライン上を選んでください。追加する場合はライン追加へ切り替え。');return}state.selectedLine=hit.i;const pts=state.lines[hit.i].pts;let nearest=0;pts.forEach((q,i)=>{if(dist(p,q)<dist(p,pts[nearest]))nearest=i});if(dist(p,pts[nearest])<20)state.drag={kind:'linePoint',line:hit.i,index:nearest,originalLines:state.lines.map(l=>l.pts.map(q=>({...q})))};else state.drag={kind:'lineMove',line:hit.i,last:p,originalLines:state.lines.map(l=>l.pts.map(q=>({...q})))};draw();return}
  if(state.mode==='resize'){const b=bounds();if(!b){status('先にラインを作成してください。');return}const cs=corners(b),idx=cs.findIndex(q=>dist(p,q)<18);if(idx<0){status('角のハンドルをドラッグしてください。');return}state.drag={kind:'resize',corner:idx,original:state.lines.map(l=>l.pts.map(q=>({...q}))),box:b};return}
- if(state.mode==='move'){const rh=routeHit(p);if(rh.i>=0){state.routePreview=state.route.map(q=>({...q}));let index=rh.i;if(!rh.point){index=rh.i+1;state.routePreview.splice(index,0,{...p})}state.drag={kind:'routePoint',index,base:state.routePreview.map(q=>({...q}))};draw();return}
+ if(state.mode==='move'){if(state.moveTool==='edit'){const rh=routeHit(p);if(rh.i<0){status('既存経路上の点または線分を選んでください。新しい経路は「新規経路」に切り替え。');return}state.routePreview=state.route.map(q=>({...q}));let index=rh.i;if(!rh.point){index=rh.i+1;state.routePreview.splice(index,0,{...p})}state.drag={kind:'routePoint',index,base:state.routePreview.map(q=>({...q}))};draw();return}
  const gh=nearestGhost(p);if(gh.i<0){status('兵士ゴーストを起点にしてください。');return}state.pivot={...state.ghosts[gh.i]};state.drag={kind:'newRoute',start:{...state.pivot}};state.routePreview=[{...state.pivot},p];draw()}
 });
 canvas.addEventListener('pointermove',e=>{
