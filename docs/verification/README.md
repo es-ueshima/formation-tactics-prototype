@@ -387,3 +387,5 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 - [No.221：戦闘中再編の中止・再指示ルール](221-combat-reform-cancel-and-reorder.md)：再編停止と元の陣形への復帰を分離し、接敵状態に応じた再計算を整理。
 
 - [No.222：自動配置プレビューの説明力レビュー](222-formation-placement-preview-review.md)：複数ラインの人数・密度・重複・配置不能の8ケースを机上点検。
+
+- [No.223：ピボット移動・経路作成・経路編集レビュー](223-pivot-movement-and-route-editing-review.md)：現行mainの移動イベント処理を静的確認し、方式B・上書き・ヒット判定を整理。
