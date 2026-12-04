@@ -67,11 +67,13 @@ function centerOfAnchors(){const a=soldiers.filter(s=>s.anchor);if(!a.length)ret
 function replan(){
  const anchors=soldiers.filter(s=>s.anchor),movers=soldiers.filter(s=>!s.anchor),slots=targetSlots(shape,anchors,movers.length);routePhase=0;
  const safeSlots=slots.filter(p=>!anchors.some(a=>dist(a,p)<MIN)).filter((p,i,arr)=>arr.slice(0,i).every(q=>dist(p,q)>=MIN));
- const orderedMovers=[...movers].sort((a,b)=>a.x-b.x),orderedSlots=[...safeSlots].sort((a,b)=>a.x-b.x),assigned=new Set(),dest=[];
- const stagingY=Math.max(460,Math.min(520,...movers.map(s=>s.y+60)));
+ const orderedMovers=[...movers].sort((a,b)=>a.x-b.x),orderedSlots=[...safeSlots].sort((a,b)=>a.x-b.x||a.y-b.y),assigned=new Set(),dest=[];
+ const stagingY=Math.max(460,Math.min(520,...movers.map(s=>s.y+60))),stageXs=[];
+ for(let i=0;i<orderedSlots.length;i++)stageXs.push(i===0?orderedSlots[i].x:Math.max(orderedSlots[i].x,stageXs[i-1]+50));
+ const shift=stageXs.length?Math.max(20,Math.min(880,stageXs[stageXs.length-1])-stageXs[stageXs.length-1]):0;
  for(let i=0;i<Math.min(orderedMovers.length,orderedSlots.length);i++){
   const s=orderedMovers[i],p=orderedSlots[i];
-  s.target=clone(p);s.moving=true;s.stageY=stagingY;assigned.add(s.id);dest.push(p);
+  s.target=clone(p);s.moving=true;s.stageX=stageXs[i]+shift;s.stageY=stagingY;assigned.add(s.id);dest.push(p);
  }
  for(const s of movers)if(!assigned.has(s.id)){s.target=null;s.moving=false;}
  const unresolved=movers.filter(s=>!s.target).length,conflicts=anchors.reduce((n,a)=>n+anchors.filter(b=>b.id>a.id&&dist(a,b)<MIN).length,0),c=centerOfAnchors();
@@ -82,13 +84,13 @@ function setup(){anchorPattern=$('anchors').value;shape=$('shape').value;elapsed
 function start(){if(!plan)replan();phase='moving';elapsed=0;report(plan.unresolved?'再編開始。ただし'+plan.unresolved+'人は配置先を確保できません。':'再編開始。接敵アンカーは現在位置で戦闘を継続。','warn');render();}
 function step(dt=1){if(phase!=='moving')return;elapsed+=dt;const speed=55,movers=soldiers.filter(s=>s.moving&&s.target);
  for(const s of movers){
-  const waypoint=routePhase===0?{x:s.x,y:s.stageY}:routePhase===1?{x:s.target.x,y:s.stageY}:s.target;
+  const waypoint=routePhase===0?{x:s.stageX,y:s.stageY}:s.target;
   const d=dist(s,waypoint),move=Math.min(d,speed*dt);
   if(d>1){s.x+=(waypoint.x-s.x)/d*move;s.y+=(waypoint.y-s.y)/d*move;}
   else{s.x=waypoint.x;s.y=waypoint.y;}
  }
- const reached=movers.every(s=>dist(s,routePhase===0?{x:s.x,y:s.stageY}:routePhase===1?{x:s.target.x,y:s.stageY}:s.target)<=1);
- if(reached){routePhase++;if(routePhase>2)for(const s of movers)s.moving=false;}
+ const reached=movers.every(s=>dist(s,routePhase===0?{x:s.stageX,y:s.stageY}:s.target)<=1);
+ if(reached){routePhase++;if(routePhase>1)for(const s of movers)s.moving=false;}
  if(soldiers.every(s=>!s.moving))phase='complete';render();report(phase==='complete'?'再編完了。接敵兵はその場に残り、非接敵兵が配置先へ移動しました。':'再編中 '+elapsed.toFixed(1)+'秒。移動兵'+soldiers.filter(s=>s.moving).length+'人。','good');}
 function stop(){if(phase!=='moving')return;for(const s of soldiers){s.moving=false;s.target=null;}phase='stopped';report('再編停止。全員が現在位置に留まります。旧陣形へ瞬間復帰はしません。','warn');render();}
 function eventContact(){const s=soldiers.filter(s=>s.moving).sort((a,b)=>b.y-a.y)[0];if(!s){report('新規接敵できる移動兵がいません。','warn');return;}s.anchor=true;s.engaged=true;s.moving=false;s.target=null;replan();phase='moving';report('移動兵1人が新規接敵。現在位置をアンカーとして固定し、残りの配置を再計算しました。','warn');render();}
@@ -100,7 +102,7 @@ function report(msg,kind){$('status').className='status '+kind;$('status').textC
 function render(){ctx.clearRect(0,0,900,560);ctx.fillStyle='#0b1422';ctx.fillRect(0,0,900,560);ctx.strokeStyle='#203149';ctx.lineWidth=1;
  for(let x=30;x<900;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,560);ctx.stroke();}for(let y=20;y<560;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(900,y);ctx.stroke();}
  if(plan){ctx.setLineDash([7,6]);ctx.strokeStyle='#e6eaf0';ctx.lineWidth=2;ctx.beginPath();plan.slots.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});ctx.stroke();ctx.setLineDash([]);}
- for(const s of soldiers){if(s.target&&s.moving){ctx.setLineDash([4,4]);ctx.strokeStyle='#e9c46a';ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x,s.stageY);ctx.lineTo(s.target.x,s.stageY);ctx.lineTo(s.target.x,s.target.y);ctx.stroke();ctx.setLineDash([]);}}
+ for(const s of soldiers){if(s.target&&s.moving){ctx.setLineDash([4,4]);ctx.strokeStyle='#e9c46a';ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.stageX,s.stageY);ctx.lineTo(s.target.x,s.target.y);ctx.stroke();ctx.setLineDash([]);}}
  for(const s of soldiers){ctx.beginPath();ctx.arc(s.x,s.y,R,0,Math.PI*2);ctx.fillStyle=s.anchor?'#e89b45':s.moving?'#e9c46a':'#65a8ff';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=s.anchor?'#ffe0a6':'#d7e7ff';ctx.stroke();ctx.fillStyle='#0b1422';ctx.font='11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(s.id+1),s.x,s.y);}}
  $('reset').onclick=setup;$('start').onclick=start;$('step').onclick=()=>step(1);$('stop').onclick=stop;$('newContact').onclick=eventContact;$('release').onclick=eventRelease;$('newOrder').onclick=eventOrder;$('shape').onchange=setup;$('anchors').onchange=setup;setup();
  window.__reformTest={setup,step,stop,eventContact,eventRelease,eventOrder,getState:()=>({soldiers:JSON.parse(JSON.stringify(soldiers)),plan:JSON.parse(JSON.stringify(plan)),phase,elapsed})};
