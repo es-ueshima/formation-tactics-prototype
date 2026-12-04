@@ -71,12 +71,12 @@ function replan(){
  routePhase=0;routeProgress=0;routeStart=null;routeDuration=0;
  const safeSlots=slots.filter(p=>!anchors.some(a=>dist(a,p)<MIN)).filter((p,i,arr)=>arr.slice(0,i).every(q=>dist(p,q)>=MIN));
  let bestValid=null,bestAny=null;
- for(let angle=0;angle<180;angle+=10){
+ for(let angle=0;angle<180;angle+=5){
   const rad=angle*Math.PI/180,ux=Math.cos(rad),uy=Math.sin(rad),vx=-uy,vy=ux;
   const orderedMovers=[...movers].sort((a,b)=>(a.x*ux+a.y*uy)-(b.x*ux+b.y*uy));
   const orderedSlots=[...safeSlots].sort((a,b)=>(a.x*ux+a.y*uy)-(b.x*ux+b.y*uy));
   if(orderedSlots.length!==orderedMovers.length)continue;
-  for(let offset=-420;offset<=420;offset+=10){
+  for(let offset=-500;offset<=500;offset+=5){
    const stages=orderedMovers.map((s,i)=>({x:450+vx*offset+ux*(i-(orderedMovers.length-1)/2)*55,y:280+vy*offset+uy*(i-(orderedMovers.length-1)/2)*55}));
    if(stages.some(p=>p.x<20||p.x>880||p.y<20||p.y>540))continue;
    let clearance=Infinity,cost=0;
