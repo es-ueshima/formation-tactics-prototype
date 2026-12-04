@@ -98,7 +98,7 @@ function allocate(){
  const lengths=state.lines.map(l=>lineLength(l.pts)),total=lengths.reduce((a,b)=>a+b,0);
  const raw=lengths.map(v=>total?v/total*state.soldiers:0),counts=raw.map(Math.floor);
  let remain=state.soldiers-counts.reduce((a,b)=>a+b,0);
- raw.map((v,i)=>({i,frac:v-Math.floor(v)})).sort((a,b)=>b.frac-a.frac).slice(0,remain).forEach(x=>counts[x.i]++);
+ raw.map((v,i)=>({i,frac:v-Math.floor(v)})).sort((a,b)=>Math.abs(b.frac-a.frac)>1e-9?b.frac-a.frac:a.i-b.i).slice(0,remain).forEach(x=>counts[x.i]++);
  state.ghosts=[];state.invalid=[];state.warnings=[];
  state.lines.forEach((line,i)=>{
   const n=counts[i];if(n===0){state.warnings.push({line:i,msg:'0人'});return}
