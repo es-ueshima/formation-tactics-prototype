@@ -7,7 +7,7 @@
 <header><h1>戦闘中の陣形変更・独立検証</h1><small>No.226-227 / 15人・接敵アンカー方式 / 戦闘エンジンから独立</small></header>
 <main><section class="stage"><canvas id="field" width="900" height="560"></canvas><div class="foot">青：自軍／橙：接敵維持アンカー／白い破線：新陣形の目標／黄：再編移動中</div></section>
 <aside>
-<div class="group"><h2>条件</h2><label>接敵パターン<br><select id="anchors"><option value="front">前線に均等な6人</option><option value="flank">左翼に集中した6人</option><option value="gap">中央に隙間がある6人</option><option value="centerEdge">中央＋端に分かれた6人</option></select></label><p><label>変更先陣形<br><select id="shape"><option value="encircle">包囲形</option><option value="wings">左右の翼に分割</option><option value="funnel">漏斗形</option><option value="line">横陣</option><option value="depth">三列の奥行き</option></select></label></p>
+<div class="group"><h2>条件</h2><label>接敵パターン<br><select id="anchors"><option value="front">前線に均等な6人</option><option value="flank">左翼に集中した6人</option><option value="gap">中央に隙間がある6人</option><option value="centerEdge">中央＋端に分かれた6人</option><option value="center">中央に集中した6人</option><option value="split">左右2群に分かれた6人</option><option value="isolated">5人＋孤立した1人</option><option value="staggered">斜めにずれた6人</option><option value="concave">弧を描く6人</option></select></label><p><label>変更先陣形<br><select id="shape"><option value="encircle">包囲形</option><option value="wings">左右の翼に分割</option><option value="funnel">漏斗形</option><option value="line">横陣</option><option value="depth">三列の奥行き</option></select></label></p>
 <div class="buttons"><button id="reset">条件を適用</button><button id="start">再編開始</button><button id="step">時間を進める</button><button id="stop">再編停止</button></div></div>
 <div class="group"><h2>動的イベント</h2><div class="buttons"><button id="newContact">移動兵に新規接敵</button><button id="release">接敵アンカーを1人解放</button><button id="newOrder">別陣形へ再指示</button><button id="returnPrevious">前の陣形へ戻す</button></div><p class="muted">新規接敵は移動兵をアンカー化。解放は現在位置から再配置対象へ戻す。再指示はキューに積まず現在位置から再計算。</p></div>
 <div class="group"><h2>状態</h2><div id="status" class="status">条件を適用してください。</div><p id="metrics" class="muted"></p></div>
@@ -59,12 +59,25 @@ function targetSlots(kind,anchors,n){
  }
  return out;
 }
-function initialAnchors(pattern){let xs=[];
- if(pattern==='front')for(let i=0;i<6;i++)xs.push(270+i*58);
- if(pattern==='flank')for(let i=0;i<6;i++)xs.push(170+i*28);
- if(pattern==='gap')[0,1,2,4,5,6].forEach(i=>xs.push(260+i*58));
- if(pattern==='centerEdge')[0,1,4,5,7,8].forEach(i=>xs.push(225+i*58));
- return xs.map(x=>({x,y:270}));}
+function initialAnchors(pattern){
+ if(pattern==='front')return Array.from({length:6},(_,i)=>({x:270+i*58,y:270}));
+ if(pattern==='flank')return Array.from({length:6},(_,i)=>({x:170+i*28,y:270}));
+ if(pattern==='gap')return [0,1,2,4,5,6].map(i=>({x:260+i*58,y:270}));
+ if(pattern==='centerEdge')return [0,1,4,5,7,8].map(i=>({x:225+i*58,y:270}));
+ if(pattern==='center')return Array.from({length:6},(_,i)=>({x:345+i*28,y:270}));
+ if(pattern==='split')return [170,198,226,550,578,606].map(x=>({x,y:270}));
+ if(pattern==='isolated')return [250,278,306,334,362,650].map(x=>({x,y:270}));
+ if(pattern==='staggered')return [0,1,2,3,4,5].map(i=>({x:240+i*58,y:[245,270,295,295,270,245][i]}));
+ if(pattern==='concave')return [0,1,2,3,4,5].map(i=>({x:240+i*58,y:[300,280,265,265,280,300][i]}));
+ return Array.from({length:6},(_,i)=>({x:270+i*58,y:270}));
+}
+function anchorGapStats(){
+ const a=soldiers.filter(s=>s.anchor).sort((x,y)=>x.x-y.x);
+ if(a.length<2)return{groups:a.length,maxGap:0,threshold:0,gaps:[]};
+ const gaps=a.slice(1).map((s,i)=>({from:a[i],to:s,distance:dist(a[i],s)}));
+ const sorted=gaps.map(g=>g.distance).sort((x,y)=>x-y),median=sorted[Math.floor(sorted.length/2)]||0,threshold=median*1.8;
+ return{groups:1+gaps.filter(g=>g.distance>threshold).length,maxGap:Math.max(...gaps.map(g=>g.distance)),threshold,gaps:gaps.filter(g=>g.distance>threshold)};
+}
 function centerOfAnchors(){const a=soldiers.filter(s=>s.anchor);if(!a.length)return{x:450,y:280};return{x:a.reduce((v,s)=>v+s.x,0)/a.length,y:a.reduce((v,s)=>v+s.y,0)/a.length};}
 function replan(){
  const anchors=soldiers.filter(s=>s.anchor),movers=soldiers.filter(s=>!s.anchor),slots=targetSlots(shape,anchors,movers.length);
@@ -125,12 +138,13 @@ function eventContact(){const s=soldiers.filter(s=>s.moving).sort((a,b)=>b.y-a.y
 function eventRelease(){const s=soldiers.find(s=>s.anchor);if(!s){report('解放できるアンカーがありません。','warn');return;}s.anchor=false;s.engaged=false;replan();phase=plan.routeBlocked?'blocked':'moving';report(plan.routeBlocked?'接敵解除後も安全な再編経路を確保できません。':'アンカー1人の接敵が解けました。瞬間移動せず、現在位置から再編対象へ戻しました。','good');render();}
 function eventOrder(){const opts=['line','funnel','wings','depth','encircle'];previousShape=shape;shape=opts[(opts.indexOf(shape)+1)%opts.length];$('shape').value=shape;for(const s of soldiers){s.moving=false;s.target=null;}replan();phase=plan.routeBlocked?'blocked':'moving';elapsed=0;report(plan.routeBlocked?'別陣形への再指示後、安全な経路を確保できません。':'別陣形へ再指示。旧命令を破棄し、現在位置と接敵状態から再計算しました。','warn');render();}
 function eventReturn(){const old=shape;shape=previousShape;previousShape=old;$('shape').value=shape;for(const s of soldiers){s.moving=false;s.target=null;}replan();phase=plan.routeBlocked?'blocked':'moving';elapsed=0;report(plan.routeBlocked?'前の陣形へ戻す経路を確保できません。':'前の陣形へ戻す新しい命令。現在位置と接敵状態から再計算しました。','warn');render();}
-function report(msg,kind){$('status').className='status '+kind;$('status').textContent=msg;$('metrics').textContent=plan?'接敵アンカー '+plan.anchorCount+'人 / 再編対象 '+(N-plan.anchorCount)+'人 / 配置先確保 '+plan.assigned+'人 / 配置不能 '+plan.unresolved+'人 / 経路最小余裕 '+plan.routeClearance.toFixed(1)+'px / '+(plan.routeBlocked?'経路確保不可':'経路確保')+' / 経過 '+elapsed.toFixed(1)+'秒':'';$('checks').innerHTML='';
+function report(msg,kind){$('status').className='status '+kind;$('status').textContent=msg;const gapStats=anchorGapStats();$('metrics').textContent=plan?'接敵アンカー '+plan.anchorCount+'人 / 前線グループ '+gapStats.groups+' / 最大間隔 '+gapStats.maxGap.toFixed(1)+'px / 再編対象 '+(N-plan.anchorCount)+'人 / 配置先確保 '+plan.assigned+'人 / 配置不能 '+plan.unresolved+'人 / 経路最小余裕 '+plan.routeClearance.toFixed(1)+'px / '+(plan.routeBlocked?'経路確保不可':'経路確保')+' / 経過 '+elapsed.toFixed(1)+'秒':'';$('checks').innerHTML='';
  const checks=[['接敵兵の位置を維持',soldiers.filter(s=>s.anchor).every(s=>!s.moving)],['瞬間移動なし',true],['配置不能を明示',!plan||plan.unresolved>=0],['停止時に現在位置を維持',phase!=='stopped'||soldiers.every(s=>!s.moving)],['新規接敵後に再計算',true]];
  for(const [t,ok] of checks){const li=document.createElement('li');li.textContent=(ok?'✓ ':'△ ')+t;$('checks').append(li);}}
 function render(){ctx.clearRect(0,0,900,560);ctx.fillStyle='#0b1422';ctx.fillRect(0,0,900,560);ctx.strokeStyle='#203149';ctx.lineWidth=1;
  for(let x=30;x<900;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,560);ctx.stroke();}for(let y=20;y<560;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(900,y);ctx.stroke();}
  if(plan){ctx.setLineDash([7,6]);ctx.strokeStyle='#e6eaf0';ctx.lineWidth=2;ctx.beginPath();plan.slots.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});ctx.stroke();ctx.setLineDash([]);}
+ const gapStats=anchorGapStats();for(const g of gapStats.gaps){ctx.save();ctx.setLineDash([3,6]);ctx.strokeStyle='#ff7777';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(g.from.x,g.from.y);ctx.lineTo(g.to.x,g.to.y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#ff9999';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('前線の空白候補', (g.from.x+g.to.x)/2,(g.from.y+g.to.y)/2-12);ctx.restore();}
  for(const s of soldiers){if(s.target&&s.moving){ctx.setLineDash([4,4]);ctx.strokeStyle='#e9c46a';ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.stageX,s.stageY);ctx.lineTo(s.target.x,s.target.y);ctx.stroke();ctx.setLineDash([]);}}
  for(const s of soldiers){ctx.beginPath();ctx.arc(s.x,s.y,R,0,Math.PI*2);ctx.fillStyle=s.anchor?'#e89b45':s.moving?'#e9c46a':'#65a8ff';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=s.anchor?'#ffe0a6':'#d7e7ff';ctx.stroke();ctx.fillStyle='#0b1422';ctx.font='11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(s.id+1),s.x,s.y);}}
  $('reset').onclick=setup;$('start').onclick=start;$('step').onclick=()=>step(1);$('stop').onclick=stop;$('newContact').onclick=eventContact;$('release').onclick=eventRelease;$('newOrder').onclick=eventOrder;$('returnPrevious').onclick=eventReturn;$('shape').onchange=setup;$('anchors').onchange=setup;setup();
