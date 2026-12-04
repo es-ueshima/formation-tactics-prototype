@@ -142,7 +142,7 @@ $('soldierCount').addEventListener('input',e=>{state.soldiers=+e.target.value;$(
 $('confirm').addEventListener('click',()=>{if($('confirm').disabled)return;state.confirmed=true;status('配置を確定しました（このページではゴーストを実配置相当として表示）。');draw()});
 $('reset').addEventListener('click',()=>{state.lines=[];state.route=[];state.routePreview=[];state.pivot=null;state.confirmed=false;state.selectedLine=-1;allocate();status('初期化しました。ライン追加から始めてください。');draw()});
 $('clearRoute').addEventListener('click',()=>{state.route=[];state.routePreview=[];state.pivot=null;status('移動経路を取り消しました。');draw()});
-$('finishMove').addEventListener('click',()=>{if(state.routePreview.length){state.routePreview=[];state.routeCommitted=true;status('移動経路を確定しました。');draw()}});
+$('finishMove').addEventListener('click',()=>{if(state.routePreview.length){state.route=state.routePreview.map(p=>({...p}));state.routePreview=[];state.routeCommitted=true;status('移動経路を確定しました。');draw()}});
 canvas.addEventListener('pointerdown',e=>{
  const p=pos(e);canvas.setPointerCapture(e.pointerId);
  if(state.mode==='add'){state.drag={kind:'newLine',start:p};return}
