@@ -16,6 +16,6 @@ function frame(t){if(!running)return;const dt=Math.min(.04,(t-last)/1000||0);las
 $('block').onclick=()=>{block=!block;$('block').textContent='接触迎撃 '+(block?'ON':'OFF');reset()};$('run').onclick=()=>{running=!running;$('run').textContent=running?'一時停止':'開始';if(running){last=0;requestAnimationFrame(frame)}};$('reset').onclick=reset;
 function resize(){const r=canvas.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
 window.state=()=>{const A=units.find(u=>u.id==='A'),C=units.find(u=>u.id==='C'),X=units.find(u=>u.id==='X');return{elapsed,A:{x:A.x,y:A.y},C:{x:C.x,y:C.y},X:{x:X.x,y:X.y,targetId:X.targetId},contactXC:contactSections(X,C),contactXA:contactSections(X,A),distXC:dist(X,C),distXA:dist(X,A),block}};
-window.addEventListener('resize',resize);resize();reset();
+window.addEventListener('resize',resize);reset();resize();
 })();
 </script></html>
