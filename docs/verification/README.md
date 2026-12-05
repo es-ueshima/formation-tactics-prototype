@@ -1,5 +1,5 @@
-- [No.258：3対3再編ブリッジへの安全経路プランナー接続前検証](258-reform-bridge-safe-route-preintegration.md)：45条件×通常／新規接敵後の90計画。22px未満0、狭い経路1。独立数値モデルであり統合PASSではない。\n- [No.257：3対3戦闘×戦闘中再編ブリッジ](257-three-vs-three-reform-bridge.md)：B部隊の兵士スロットを戦闘エンジンへ接続。10陣形条件・イベント遷移・将軍別再編速度を検証。
-- [3対3×戦闘中再編ブリッジテスト](../../battle-reform-bridge-test.html)：B部隊の接敵・再編・停止・新命令を操作できる独立プロトタイプ。経路は暫定直線移動。
+- [No.259：3対3再編ブリッジの実関数一括検証](259-bridge-reform-function-batch-test.md)：最新mainの実関数を使い、配置45・新規接敵9・接触解除9・停止9・経路上の敵接触3を確認。合計75条件・イベント。\n- [No.258：3対3再編ブリッジへの安全経路プランナー接続前検証](258-reform-bridge-safe-route-preintegration.md)：45条件×通常／新規接敵後の90計画。22px未満0、狭い経路1。独立数値モデルであり統合PASSではない。\n- [No.257：3対3戦闘×戦闘中再編ブリッジ](257-three-vs-three-reform-bridge.md)：B部隊の兵士スロットを戦闘エンジンへ接続。10陣形条件・イベント遷移・将軍別再編速度を検証。
+- [3対3×戦闘中再編ブリッジテスト](../../battle-reform-bridge-test.html)：B部隊の接敵・再編・停止・新命令を操作できる独立プロトタイプ。ステージ経路探索・接敵時再計画・blocked停止を実装。
 
 - [No.256：3対3戦闘と再編のデータ契約](256-battle-reform-data-contract.md)：安定スロットID、接敵アンカー、canonical formationSlots、イベント順序を定義。
 - [3対3×戦闘中再編・データ契約テスト](../../battle-reform-bridge-contract-test.html)：18マッピング、8接敵配置、5イベント順序を再実行できる独立テスト。
