@@ -26,8 +26,8 @@ function soldierSlots(u){const slots=[];for(let i=0;i<5;i++){if(u.hp[i]<=0)conti
 function updateFormationBuff(u){let sum=0,n24=0,n16=0,total=0;for(let i=0;i<5;i++){if(u.hp[i]<=0)continue;const a=u.sectionAngles[i],actualCenter=sectionCenter(u,i),retreat=u.hp[i]<=30?((30-u.hp[i])/30)*18:0,idealOffset=rotate(sectionLocal[i],u.angle),idealCenter={x:u.x+idealOffset.x-Math.cos(u.angle)*retreat,y:u.y+idealOffset.y-Math.sin(u.angle)*retreat};for(let row=0;row<sectionRows(u,i);row++){const depth=10-row*11,actual={x:actualCenter.x+Math.cos(a)*depth,y:actualCenter.y+Math.sin(a)*depth},ideal={x:idealCenter.x+Math.cos(u.angle)*depth,y:idealCenter.y+Math.sin(u.angle)*depth},lag=dist(actual,ideal);sum+=lag;total++;if(lag<=24)n24++;if(lag<=16)n16++}}const avg=total?sum/total:0,was=u.formBuff;u.formationLag=avg;u.formBuff=was?(avg<=16&&n24/Math.max(1,total)>=.85):(avg<=8&&n16/Math.max(1,total)>=.95);if(u.id===selected&&was&&!u.formBuff)say('警告：'+u.id+'の陣形効果が無効になりました。旋回中の前線変形を確認してください。');if(u.id===selected&&!was&&u.formBuff)say(u.id+'の陣形効果が回復しました。')}
 function contactSections(a,d){const as=soldierSlots(a),ds=soldierSlots(d),counts=[0,0,0,0,0];for(const x of as)for(const y of ds)if(Math.hypot(x.x-y.x,x.y-y.y)<14)counts[y.section]++;return counts}
 function generalMods(side,target=null){
- if(side!=='red')return{attack:1,incoming:1};
- const mode=$('enemyGeneral').value;
+ if(side!=='red'&&side!=='blue')return{attack:1,incoming:1};
+ const mode=side==='red'?$('enemyGeneral').value:$('playerGeneral').value;
  if(mode==='aggressive')return{attack:1.10,incoming:1.10};
  if(mode==='defensive')return{attack:.95,incoming:.88};
  if(mode==='maneuver')return{attack:1,incoming:target&&target.isTurning?1.10:1};
