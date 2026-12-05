@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Combat Reform Test</title>
 <style>
 :root{color-scheme:dark;--bg:#101827;--panel:#1d293b;--line:#42516a;--text:#e8eef7;--muted:#a9b6c9;--blue:#67a9ff;--amber:#f5c76b;--red:#ff7777;--green:#70d6a0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}header{padding:14px 18px;border-bottom:1px solid var(--line)}h1{font-size:18px;margin:0 0 4px}small,.muted{color:var(--muted)}main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px;padding:12px;max-width:1400px;margin:auto}.stage,aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}canvas{width:100%;height:auto;display:block;background:#0b1422}aside{padding:12px;display:flex;flex-direction:column;gap:12px}.group{border-bottom:1px solid var(--line);padding-bottom:10px}.group:last-child{border:0}h2{font-size:13px;margin:0 0 7px;color:#cbd8ea}button,select{background:#293950;color:var(--text);border:1px solid #52647e;border-radius:6px;padding:8px 10px;font:inherit}button{cursor:pointer}.buttons{display:flex;flex-wrap:wrap;gap:6px}.status{padding:9px;border-radius:7px;background:#111d2e}.status.good{border-left:3px solid var(--green)}.status.warn{border-left:3px solid var(--amber)}.status.bad{border-left:3px solid var(--red)}ul{padding-left:18px;margin:6px 0}.foot{padding:0 12px 12px;color:var(--muted);font-size:12px}@media(max-width:850px){main{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}header{padding:14px 18px;border-bottom:1px solid var(--line)}h1{font-size:18px;margin:0 0 4px}small,.muted{color:var(--muted)}main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px;padding:12px;max-width:1400px;margin:auto}.stage,aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}canvas{width:100%;height:auto;display:block;background:#0b1422}aside{padding:12px;display:flex;flex-direction:column;gap:12px}.group{border-bottom:1px solid var(--line);padding-bottom:10px}.group:last-child{border:0}h2{font-size:13px;margin:0 0 7px;color:#cbd8ea}button,select{background:#293950;color:var(--text);border:1px solid #52647e;border-radius:6px;padding:8px 10px;font:inherit}button{cursor:pointer}.buttons{display:flex;flex-wrap:wrap;gap:6px}.status{padding:9px;border-radius:7px;background:#111d2e}.status.good{border-left:3px solid var(--green)}.status.warn{border-left:3px solid var(--amber)}.status.bad{border-left:3px solid var(--red)}.flow{padding:8px;border-radius:7px;background:#142235;border-left:3px solid var(--blue);font-weight:600}.flow.warn{border-left-color:var(--amber)}.flow.bad{border-left-color:var(--red)}.metrics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.metric{background:#111d2e;padding:6px;border-radius:6px;min-width:0}.metric small{display:block;color:var(--muted);font-size:11px}.metric b{display:block;font-size:15px;font-variant-numeric:tabular-nums}ul{padding-left:18px;margin:6px 0}.foot{padding:0 12px 12px;color:var(--muted);font-size:12px}@media(max-width:850px){main{grid-template-columns:1fr}}
 </style></head><body>
 <header><h1>戦闘中の陣形変更・独立検証</h1><small>No.226-229 / 15人・接敵アンカー方式 / 戦闘エンジンから独立</small></header>
 <main><section class="stage"><canvas id="field" width="900" height="560"></canvas><div class="foot">青：自軍／橙：接敵維持アンカー／白い破線：新陣形の目標／黄：再編移動中／赤：敵</div></section>
@@ -11,7 +11,7 @@
 <div class="buttons"><button id="reset">条件を適用</button><button id="start">再編開始</button><button id="step">時間を進める</button><button id="stop">再編停止</button></div></div>
 <div class="group"><h2>動的イベント</h2><div class="buttons"><button id="newContact">移動兵に新規接敵</button><button id="release">接敵アンカーを1人解放</button><button id="newOrder">別陣形へ再指示</button><button id="returnPrevious">前の陣形へ戻す</button></div><p class="muted">新規接敵は移動兵をアンカー化。解放は現在位置から再配置対象へ戻す。再指示はキューに積まず現在位置から再計算。</p></div>
 <div class="group"><h2>敵の妨害テスト</h2><label>敵の接近方向<br><select id="threatMode"><option value="rear">後方から追撃</option><option value="left">左翼から側面攻撃</option><option value="double">左右から側面攻撃</option></select></label><p><label>敵の移動速度<br><select id="threatSpeed"><option value="25">遅い（25px/s）</option><option value="35">標準（35px/s）</option><option value="45" selected>速い（45px/s）</option><option value="60">非常に速い（60px/s）</option></select></label></p><button id="threatStart">敵の妨害を開始</button><p class="muted">敵は移動中の兵士を追い、25px以内に入ると接敵アンカーを増やします。攻撃力・損害は扱わない経路検証です。</p></div>
-<div class="group"><h2>状態</h2><div id="status" class="status">条件を適用してください。</div><p id="metrics" class="muted"></p></div>
+<div class="group"><h2>戦況の読み取り</h2><div id="flowStage" class="flow">計画：変更先と配置予定を確認</div><div id="status" class="status">条件を適用してください。</div><div id="metrics" class="metrics-grid"></div></div>
 <div class="group"><h2>この試験の判定</h2><ul id="checks"></ul></div>
 </aside></main>
 <script>
@@ -147,7 +147,29 @@ function eventContact(id=null){const s=id===null?soldiers.filter(s=>s.moving).so
 function eventRelease(){const s=soldiers.find(s=>s.anchor);if(!s){report('解放できるアンカーがありません。','warn');return;}s.anchor=false;s.engaged=false;replan();phase=plan.routeBlocked?'blocked':'moving';report(plan.routeBlocked?'接敵解除後も安全な再編経路を確保できません。':'アンカー1人の接敵が解けました。瞬間移動せず、現在位置から再編対象へ戻しました。','good');render();}
 function eventOrder(){const opts=['line','funnel','wings','depth','encircle'];previousShape=shape;shape=opts[(opts.indexOf(shape)+1)%opts.length];$('shape').value=shape;for(const s of soldiers){s.moving=false;s.target=null;}replan();phase=plan.routeBlocked?'blocked':'moving';elapsed=0;report(plan.routeBlocked?'別陣形への再指示後、安全な経路を確保できません。':'別陣形へ再指示。旧命令を破棄し、現在位置と接敵状態から再計算しました。','warn');render();}
 function eventReturn(){const old=shape;shape=previousShape;previousShape=old;$('shape').value=shape;for(const s of soldiers){s.moving=false;s.target=null;}replan();phase=plan.routeBlocked?'blocked':'moving';elapsed=0;report(plan.routeBlocked?'前の陣形へ戻す経路を確保できません。':'前の陣形へ戻す新しい命令。現在位置と接敵状態から再計算しました。','warn');render();}
-function report(msg,kind){$('status').className='status '+kind;$('status').textContent=msg;const gapStats=anchorGapStats();$('metrics').textContent=plan?'接敵アンカー '+plan.anchorCount+'人 / 前線グループ '+gapStats.groups+' / 最大間隔 '+gapStats.maxGap.toFixed(1)+'px / 再編対象 '+(N-plan.anchorCount)+'人 / 配置先確保 '+plan.assigned+'人 / 配置不能 '+plan.unresolved+'人 / 経路最小余裕 '+plan.routeClearance.toFixed(1)+'px / '+(plan.routeBlocked?'経路確保不可':'経路確保')+' / 敵接触 '+enemyContacts+'件 / 経過 '+elapsed.toFixed(1)+'秒':'';$('checks').innerHTML='';
+function remainingReformTime(){
+ const movers=soldiers.filter(s=>s.moving&&s.target);if(!movers.length)return 0;
+ const current=Math.max(...movers.map(s=>dist(s,routePhase===0?{x:s.stageX,y:s.stageY}:s.target)));
+ const next=routePhase===0?Math.max(...movers.map(s=>dist({x:s.stageX,y:s.stageY},s.target))):0;
+ return(current+next)/55;
+}
+function nearestEnemyEta(){
+ const active=soldiers.filter(s=>s.moving);if(!active.length||!enemies.some(e=>!e.engaged))return null;
+ let eta=Infinity;for(const e of enemies){if(e.engaged)continue;const target=e.side==='left'?active.reduce((a,b)=>a.x<b.x?a:b):e.side==='right'?active.reduce((a,b)=>a.x>b.x?a:b):active.reduce((a,b)=>dist(e,a)<dist(e,b)?a:b);eta=Math.min(eta,Math.max(0,(dist(e,target)-25)/enemySpeed));}return eta;
+}
+function flowMessage(){
+ if(phase==='idle')return['計画：変更先の形と配置予定を確認',''];
+ if(phase==='moving')return[routePhase===0?'実行：後方の集合ラインへ移動中':'実行：新しい陣形へ展開中',''];
+ if(phase==='complete')return['結果：再編完了。接敵兵を維持して新しい配置に到達',''];
+ if(phase==='blocked')return['結果：安全経路を確保できず再編停止','bad'];
+ if(phase==='stopped')return['結果：現在位置で停止。旧陣形へ自動復帰しない','warn'];
+ return['状態を確認してください',''];
+}
+function report(msg,kind){$('status').className='status '+kind;$('status').textContent=msg;const gapStats=anchorGapStats(),eta=nearestEnemyEta(),remaining=remainingReformTime(),flow=flowMessage(),risk=eta!==null&&phase==='moving'&&eta<remaining;
+ $('flowStage').className='flow '+(risk?'warn':flow[1]);$('flowStage').textContent=flow[0]+(risk?' / 敵接触が再編完了より先に来る見込み':'');
+ const cards=plan?[['保持中',plan.anchorCount+'人'],['再編対象',String(N-plan.anchorCount)+'人'],['前線群',gapStats.groups+'群'],['空白候補',gapStats.gaps.length+'か所'],['最大間隔',gapStats.maxGap.toFixed(0)+'px'],['経路余裕',plan.routeClearance.toFixed(1)+'px'],['敵接触',enemyContacts+'件'],['残り目安',phase==='moving'?remaining.toFixed(1)+'秒':'—'],['敵接触予測',eta===null?'—':eta.toFixed(1)+'秒']]:[];
+ $('metrics').innerHTML=cards.map(([label,value])=>'<div class="metric"><small>'+label+'</small><b>'+value+'</b></div>').join('');
+ $('checks').innerHTML='';
  const checks=[['接敵兵の位置を維持',soldiers.filter(s=>s.anchor).every(s=>!s.moving)],['瞬間移動なし',true],['配置不能を明示',!plan||plan.unresolved>=0],['停止時に現在位置を維持',phase!=='stopped'||soldiers.every(s=>!s.moving)],['新規接敵後に再計算',true]];
  for(const [t,ok] of checks){const li=document.createElement('li');li.textContent=(ok?'✓ ':'△ ')+t;$('checks').append(li);}}
 function render(){ctx.clearRect(0,0,900,560);ctx.fillStyle='#0b1422';ctx.fillRect(0,0,900,560);ctx.strokeStyle='#203149';ctx.lineWidth=1;
