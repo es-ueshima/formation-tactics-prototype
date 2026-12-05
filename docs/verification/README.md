@@ -1,3 +1,6 @@
+- [No.252：旋回判定のフレームレート依存](252-turning-detection-frame-rate-dependence.md)：1,152経路シミュレーションで現行判定が高FPS時に旋回を見落とす問題を確認。
+- [旋回判定・フレームレート依存テスト](../../general-turning-frame-rate-test.html)：12経路×4将軍をFPS・ゲーム速度・旋回速度別に比較する独立シミュレーター。
+
 - [No.249：基準版と検証環境の棚卸し](249-baseline-and-validation-inventory.md)：main基準版、主要ファイルSHA、検証方式の信頼度を整理。
 - [No.250：実ブラウザ確認の試行](250-browser-operation-attempt.md)：GitHub PagesへのChromiumアクセスが管理者ポリシーでブロックされた記録。
 - [No.251：将軍効果×戦闘中再編シミュレーション](251-general-reform-simulation.md)：独立再編モデルで468試行。将軍効果の区別不足と再編失敗条件を抽出。
