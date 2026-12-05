@@ -1,3 +1,6 @@
+- [No.256：3対3戦闘と再編のデータ契約](256-battle-reform-data-contract.md)：安定スロットID、接敵アンカー、canonical formationSlots、イベント順序を定義。
+- [3対3×戦闘中再編・データ契約テスト](../../battle-reform-bridge-contract-test.html)：18マッピング、8接敵配置、5イベント順序を再実行できる独立テスト。
+
 - [No.255：再編経路の自動向き調整・安全余裕](255-adaptive-reform-orientation-and-clearance.md)：315条件で自動回転と25px推奨／22pxハード下限を比較。315/315完了。
 - [戦闘中再編・自動向き調整テスト](../../combat-reform-adaptive-fit-test.html)：自動回転、敵接近、狭い経路警告を含む独立シミュレーター。
 
