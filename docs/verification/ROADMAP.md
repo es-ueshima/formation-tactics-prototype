@@ -341,6 +341,17 @@ No.001〜013で現行v0.4の機能と未実装項目を確認しました。No.0
 
 詳細：[No.230：認知→計画→実行→結果をつなぐ情報表示](230-reform-information-feedback-loop.md)。模擬DOM・Canvasでの表示整合確認であり、実ブラウザの理解度テストではない。
 
+## No.231：将軍の個性と陣形戦術への影響
+
+- [x] 攻勢・守勢・機動・統率・支援の5タイプを5つの戦術局面に当てはめ、得意・不得意の違いを設計レビュー
+- [x] 固定の攻撃／防御補正と状況依存の補正を比較し、戦術選択を変える条件を整理
+- [ ] No.232：4タイプの仮数値を正面・側面・防御・再編の局面で比較
+- [ ] No.233：将軍×兵種×陣形の組み合わせで必須・最適固定が発生しないか確認
+- [ ] No.234：敵将軍の特徴を読み取り、対抗策を選べる情報表示を検討
+
+詳細：[No.231：将軍の個性と陣形戦術への影響](231-general-archetypes-and-tactical-identity.md)。仕様設計レビューであり、戦闘エンジンへの数値実装・勝率検証は未実施。
+
+
 詳細：[No.225](225-fun-framework-and-combat-reform.md)・[No.226](226-combat-reform-safe-route-search.md)・[No.227](227-combat-reform-stop-return-reorder.md)・[独立再編テストページ](../combat-reform-ui-test.html)。模擬DOM・Canvas環境でのJavaScript実行。実ブラウザ・既存戦闘エンジンのE2Eではない。
 
 詳細：[No.228：接敵アンカーの偏り・分断と再編可能範囲](228-anchor-distribution-and-frontline-gaps.md)。前線グループ数・最大間隔・空白候補の表示はテスト用ヒューリスティックであり、突破判定ではない。
