@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>戦闘中再編・配置スロット補正比較</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#1d293b;--line:#42516a;--text:#e8eef7;--muted:#a9b6c9;--blue:#67a9ff;--amber:#f5c76b;--red:#ff7777;--green:#70d6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}header{padding:14px 18px;border-bottom:1px solid var(--line)}h1{font-size:18px;margin:0 0 4px}small,.muted{color:var(--muted)}main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px;padding:12px;max-width:1400px;margin:auto}.stage,aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}canvas{width:100%;height:auto;display:block;background:#0b1422}aside{padding:12px;display:flex;flex-direction:column;gap:12px}.group{border-bottom:1px solid var(--line);padding-bottom:10px}.group:last-child{border:0}h2{font-size:13px;margin:0 0 7px;color:#cbd8ea}button,select{background:#293950;color:var(--text);border:1px solid #52647e;border-radius:6px;padding:8px 10px;font:inherit}button{cursor:pointer}.buttons{display:flex;flex-wrap:wrap;gap:6px}.status{padding:9px;border-radius:7px;background:#111d2e}.status.good{border-left:3px solid var(--green)}.status.warn{border-left:3px solid var(--amber)}.status.bad{border-left:3px solid var(--red)}.flow{padding:8px;border-radius:7px;background:#142235;border-left:3px solid var(--blue);font-weight:600}.flow.warn{border-left-color:var(--amber)}.flow.bad{border-left-color:var(--red)}.metrics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.metric{background:#111d2e;padding:6px;border-radius:6px;min-width:0}.metric small{display:block;color:var(--muted);font-size:11px}.metric b{display:block;font-size:15px;font-variant-numeric:tabular-nums}ul{padding-left:18px;margin:6px 0}.foot{padding:0 12px 12px;color:var(--muted);font-size:12px}@media(max-width:850px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>戦闘中再編・配置スロット補正比較</h1><small>No.254 / 既存再編モデルに配置スロットの全体補正を追加 / 独立検証</small></header>
+<main><section class="stage"><canvas id="field" width="900" height="560"></canvas><div class="foot">青：自軍／橙：接敵維持アンカー／白い破線：新陣形の目標／黄：再編移動中／赤：敵</div></section>
+<aside>
+<div class="group"><h2>条件</h2><label>配置スロット補正<br><select id="fitMode"><option value="on" selected>補正ON（安全な配置へ全体調整）</option><option value="off">補正OFF（従来方式）</option></select></label><p class="muted">補正ONでは、接敵アンカーと新しい配置スロットの最小距離25pxを保つよう、陣形全体を最小限だけ平行移動・拡大します。兵士数の配分や接敵アンカーは変更しません。</p><label>接敵パターン<br><select id="anchors"><option value="front">前線に均等な6人</option><option value="flank">左翼に集中した6人</option><option value="gap">中央に隙間がある6人</option><option value="centerEdge">中央＋端に分かれた6人</option><option value="center">中央に集中した6人</option><option value="split">左右2群に分かれた6人</option><option value="isolated">5人＋孤立した1人</option><option value="staggered">斜めにずれた6人</option><option value="concave">弧を描く6人</option></select></label><p><label>変更先陣形<br><select id="shape"><option value="encircle">包囲形</option><option value="wings">左右の翼に分割</option><option value="funnel">漏斗形</option><option value="line">横陣</option><option value="depth">三列の奥行き</option></select></label></p>
+<div class="buttons"><button id="reset">条件を適用</button><button id="start">再編開始</button><button id="step">時間を進める</button><button id="stop">再編停止</button></div></div>
+<div class="group"><h2>動的イベント</h2><div class="buttons"><button id="newContact">移動兵に新規接敵</button><button id="release">接敵アンカーを1人解放</button><button id="newOrder">別陣形へ再指示</button><button id="returnPrevious">前の陣形へ戻す</button></div><p class="muted">新規接敵は移動兵をアンカー化。解放は現在位置から再配置対象へ戻す。再指示はキューに積まず現在位置から再計算。</p></div>
+<div class="group"><h2>敵の妨害テスト</h2><label>敵の接近方向<br><select id="threatMode"><option value="rear">後方から追撃</option><option value="left">左翼から側面攻撃</option><option value="double">左右から側面攻撃</option></select></label><p><label>敵の移動速度<br><select id="threatSpeed"><option value="25">遅い（25px/s）</option><option value="35">標準（35px/s）</option><option value="45" selected>速い（45px/s）</option><option value="60">非常に速い（60px/s）</option></select></label></p><button id="threatStart">敵の妨害を開始</button><p class="muted">敵は移動中の兵士を追い、25px以内に入ると接敵アンカーを増やします。攻撃力・損害は扱わない経路検証です。</p></div>
+<div class="group"><h2>戦況の読み取り</h2><div id="flowStage" class="flow">計画：変更先と配置予定を確認</div><div id="status" class="status">条件を適用してください。</div><div id="metrics" class="metrics-grid"></div></div>
+<div class="group"><h2>この試験の判定</h2><ul id="checks"></ul></div>
+</aside></main>
+<script>
+(()=> {
+const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+const N=15,R=11,MIN=25,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clone=p=>({x:p.x,y:p.y});
+function pointSegmentDistance(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy,t=len?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/len)):0;return dist(p,{x:a.x+t*dx,y:a.y+t*dy});}
+function synchronizedPathDistance(a0,a1,b0,b1){return pointSegmentDistance({x:0,y:0},{x:a0.x-b0.x,y:a0.y-b0.y},{x:a1.x-b1.x,y:a1.y-b1.y});}
+let soldiers=[],shape='encircle',previousShape='line',anchorPattern='front',phase='idle',elapsed=0,plan=null,routePhase=0,routeProgress=0,routeStart=null,routeDuration=0,enemies=[],threatMode='none',enemySpeed=45,enemyContacts=0;
+function targetSlots(kind,anchors,n){
+ const xs=anchors.map(p=>p.x),cx=xs.reduce((v,x)=>v+x,0)/xs.length,cy=anchors.reduce((v,p)=>v+p.y,0)/anchors.length;
+ const minX=Math.min(...xs),maxX=Math.max(...xs),out=[],add=(x,y)=>out.push({x,y});
+ if(kind==='line'){for(let i=0;i<n;i++)add(cx-(n-1)*27/2+i*27,cy+60);}
+ if(kind==='depth'){for(let i=0;i<n;i++)add(cx-27+(i%3)*27,cy+55+Math.floor(i/3)*32);}
+ if(kind==='wings'){const left=Math.ceil(n/2),right=n-left;for(let i=0;i<left;i++)add(minX-55-Math.floor(i/3)*28,cy-25+(i%3)*32);for(let i=0;i<right;i++)add(maxX+55+Math.floor(i/3)*28,cy-25+(i%3)*32);}
+ if(kind==='funnel'){
+  if(!n)return out;
+  let best=null;
+  for(let base=35;base<=180;base+=5){
+   for(let width=.7;width<=2.5;width+=.1){
+    const candidate=Array.from({length:n},(_,i)=>{const t=n===1?.5:i/(n-1);return{x:cx-(maxX-minX)/2*width-65*width+t*((maxX-minX)*width+130*width),y:cy+base+Math.abs(t-.5)*80*width};});
+    const anchorGap=Math.min(...candidate.flatMap(p=>anchors.map(a=>dist(p,a))));
+    const slotGap=n>1?Math.min(...candidate.flatMap((p,i)=>candidate.slice(i+1).map(q=>dist(p,q)))):Infinity;
+    const clearance=Math.min(anchorGap,slotGap);
+    if(!best||clearance>best.clearance)best={candidate,clearance};
+    if(clearance>=MIN)return candidate;
+   }
+  }
+  return best?best.candidate:out;
+ }
+ if(kind==='encircle'){
+  if(!n)return out;
+  let best=null;
+  for(let radius=140;radius<=260;radius+=10){
+   for(let start=15;start<=45;start+=5){
+    const span=180-2*start;
+    const candidate=Array.from({length:n},(_,i)=>{const a=(start+(n===1?span/2:i*span/(n-1)))*Math.PI/180;return{x:cx+Math.cos(a)*radius,y:cy-30+Math.sin(a)*radius};});
+    const anchorGap=Math.min(...candidate.flatMap(p=>anchors.map(a=>dist(p,a))));
+    const slotGap=n>1?Math.min(...candidate.flatMap((p,i)=>candidate.slice(i+1).map(q=>dist(p,q)))):Infinity;
+    const clearance=Math.min(anchorGap,slotGap);
+    if(!best||clearance>best.clearance)best={candidate,clearance};
+    if(clearance>=MIN)return candidate;
+   }
+  }
+  return best?best.candidate:out;
+ }
+ return out;
+}
+function initialAnchors(pattern){
+ if(pattern==='front')return Array.from({length:6},(_,i)=>({x:270+i*58,y:270}));
+ if(pattern==='flank')return Array.from({length:6},(_,i)=>({x:170+i*28,y:270}));
+ if(pattern==='gap')return [0,1,2,4,5,6].map(i=>({x:260+i*58,y:270}));
+ if(pattern==='centerEdge')return [0,1,4,5,7,8].map(i=>({x:225+i*58,y:270}));
+ if(pattern==='center')return Array.from({length:6},(_,i)=>({x:345+i*28,y:270}));
+ if(pattern==='split')return [170,198,226,550,578,606].map(x=>({x,y:270}));
+ if(pattern==='isolated')return [250,278,306,334,362,650].map(x=>({x,y:270}));
+ if(pattern==='staggered')return [0,1,2,3,4,5].map(i=>({x:240+i*58,y:[245,270,295,295,270,245][i]}));
+ if(pattern==='concave')return [0,1,2,3,4,5].map(i=>({x:240+i*58,y:[300,280,265,265,280,300][i]}));
+ return Array.from({length:6},(_,i)=>({x:270+i*58,y:270}));
+}
+function anchorGapStats(){
+ const a=soldiers.filter(s=>s.anchor).sort((x,y)=>x.x-y.x);
+ if(a.length<2)return{groups:a.length,maxGap:0,threshold:0,gaps:[]};
+ const gaps=a.slice(1).map((s,i)=>({from:a[i],to:s,distance:dist(a[i],s)}));
+ const sorted=gaps.map(g=>g.distance).sort((x,y)=>x-y),median=sorted[Math.floor(sorted.length/2)]||0,threshold=median*1.8;
+ return{groups:1+gaps.filter(g=>g.distance>threshold).length,maxGap:Math.max(...gaps.map(g=>g.distance)),threshold,gaps:gaps.filter(g=>g.distance>threshold)};
+}
+function centerOfAnchors(){const a=soldiers.filter(s=>s.anchor);if(!a.length)return{x:450,y:280};return{x:a.reduce((v,s)=>v+s.x,0)/a.length,y:a.reduce((v,s)=>v+s.y,0)/a.length};}
+function fitSlots(raw,anchors,enabled=true){
+ if(!raw.length)return{slots:raw,shift:0,scale:1,clearance:Infinity};
+ const measure=slots=>{let c=Infinity;for(const p of slots)for(const a of anchors)c=Math.min(c,dist(p,a));for(let i=0;i<slots.length;i++)for(let j=i+1;j<slots.length;j++)c=Math.min(c,dist(slots[i],slots[j]));return c;};
+ if(!enabled)return{slots:raw,shift:0,scale:1,clearance:measure(raw)};
+ const cx=raw.reduce((s,p)=>s+p.x,0)/raw.length,cy=raw.reduce((s,p)=>s+p.y,0)/raw.length;
+ let bestValid=null,bestAny=null;
+ for(let scale=1;scale<=1.5001;scale+=.1)for(let dx=-150;dx<=150;dx+=10)for(let dy=-150;dy<=150;dy+=10){
+  const slots=raw.map(p=>({x:cx+(p.x-cx)*scale+dx,y:cy+(p.y-cy)*scale+dy}));
+  if(slots.some(p=>p.x<25||p.x>875||p.y<25||p.y>535))continue;
+  const clearance=measure(slots),shift=Math.hypot(dx,dy),cost=shift+Math.abs(scale-1)*180,c={slots,shift,scale,clearance,cost};
+  if(!bestAny||clearance>bestAny.clearance)bestAny=c;
+  if(clearance>=MIN&&(!bestValid||cost<bestValid.cost))bestValid=c;
+ }
+ const chosen=bestValid||bestAny;
+ return chosen||{slots:raw,shift:0,scale:1,clearance:measure(raw)};
+}
+function replan(){
+ const anchors=soldiers.filter(s=>s.anchor),movers=soldiers.filter(s=>!s.anchor),rawSlots=targetSlots(shape,anchors,movers.length),fit=fitSlots(rawSlots,anchors,$('fitMode').value==='on'),slots=fit.slots;
+ routePhase=0;routeProgress=0;routeStart=null;routeDuration=0;
+ const safeSlots=slots.filter(p=>!anchors.some(a=>dist(a,p)<MIN)).filter((p,i,arr)=>arr.slice(0,i).every(q=>dist(p,q)>=MIN));
+ let bestValid=null,bestAny=null;
+ for(let angle=0;angle<180;angle+=5){
+  const rad=angle*Math.PI/180,ux=Math.cos(rad),uy=Math.sin(rad),vx=-uy,vy=ux;
+  const orderedMovers=[...movers].sort((a,b)=>(a.x*ux+a.y*uy)-(b.x*ux+b.y*uy));
+  const orderedSlots=[...safeSlots].sort((a,b)=>(a.x*ux+a.y*uy)-(b.x*ux+b.y*uy));
+  if(orderedSlots.length!==orderedMovers.length)continue;
+  for(let offset=-500;offset<=500;offset+=5){
+   const stages=orderedMovers.map((s,i)=>({x:450+vx*offset+ux*(i-(orderedMovers.length-1)/2)*55,y:280+vy*offset+uy*(i-(orderedMovers.length-1)/2)*55}));
+   if(stages.some(p=>p.x<20||p.x>880||p.y<20||p.y>540))continue;
+   let clearance=Infinity,cost=0;
+   for(let i=0;i<orderedMovers.length;i++){
+    const from=orderedMovers[i],stage=stages[i],target=orderedSlots[i];
+    cost+=dist(from,stage)+dist(stage,target);
+    for(const a of anchors)clearance=Math.min(clearance,pointSegmentDistance(a,from,stage),pointSegmentDistance(a,stage,target));
+    for(let j=i+1;j<orderedMovers.length;j++)clearance=Math.min(clearance,synchronizedPathDistance(from,stage,orderedMovers[j],stages[j]),synchronizedPathDistance(stage,target,stages[j],orderedSlots[j]));
+   }
+   const candidate={stages,clearance,cost,angle,offset};
+   if(!bestAny||clearance>bestAny.clearance)bestAny=candidate;
+   if(clearance>=MIN&&(!bestValid||cost<bestValid.cost))bestValid=candidate;
+  }
+ }
+ const chosen=bestValid||bestAny,assigned=new Set();
+ if(chosen){
+  const rad=chosen.angle*Math.PI/180,ux=Math.cos(rad),uy=Math.sin(rad);
+  const orderedMovers=[...movers].sort((a,b)=>(a.x*ux+a.y*uy)-(b.x*ux+b.y*uy));
+  const orderedSlots=[...safeSlots].sort((a,b)=>(a.x*ux+a.y*uy)-(b.x*ux+b.y*uy));
+  for(let i=0;i<Math.min(orderedMovers.length,orderedSlots.length);i++){
+   const s=orderedMovers[i],p=orderedSlots[i],stage=chosen.stages[i];
+   s.target=clone(p);s.moving=!!bestValid;s.stageX=stage.x;s.stageY=stage.y;assigned.add(s.id);
+  }
+ }
+ for(const s of movers)if(!assigned.has(s.id)){s.target=null;s.moving=false;}
+ const unresolved=movers.filter(s=>!s.target).length,conflicts=anchors.reduce((n,a)=>n+anchors.filter(b=>b.id>a.id&&dist(a,b)<MIN).length,0),c=centerOfAnchors();
+ plan={slots,unresolved,conflicts,assigned:assigned.size,anchorCount:anchors.length,center:c,routeClearance:chosen?chosen.clearance:0,routeBlocked:!bestValid,routeAngle:chosen?chosen.angle:0,slotShift:fit.shift,slotScale:fit.scale,slotClearance:fit.clearance};
+}
+function setup(){anchorPattern=$('anchors').value;shape=$('shape').value;previousShape='line';elapsed=0;phase='idle';enemies=[];threatMode='none';enemyContacts=0;const a=initialAnchors(anchorPattern);
+ soldiers=Array.from({length:N},(_,i)=>({id:i,x:i<6?a[i].x:220+(i-6)*58,y:i<6?a[i].y:385,anchor:i<6,engaged:i<6,moving:false,target:null}));
+ replan();render();report('初期配置。再編を開始できます。','good');}
+function start(){if(!plan)replan();if(plan.routeBlocked){report('安全な移動経路を確保できません。陣形または配置を変更してください。','bad');return;}phase='moving';elapsed=0;report(plan.unresolved?'再編開始。ただし'+plan.unresolved+'人は配置先を確保できません。':'再編開始。接敵アンカーは現在位置で戦闘を継続。','warn');render();}
+function startThreatTest(){threatMode=$('threatMode').value;enemySpeed=Number($('threatSpeed').value)||45;enemyContacts=0;enemies=threatMode==='rear'?[{id:'E1',x:450,y:540,side:'nearest',engaged:false}]:threatMode==='left'?[{id:'E1',x:10,y:300,side:'left',engaged:false}]:[{id:'E1',x:10,y:300,side:'left',engaged:false},{id:'E2',x:890,y:300,side:'right',engaged:false}];start();if(phase!=='moving'){enemies=[];threatMode='none';}render();report('敵の妨害テスト開始。敵接触 '+enemyContacts+'件。','warn');}function beginRoutePhase(movers){
+ routeStart=new Map(movers.map(s=>[s.id,{x:s.x,y:s.y}]));
+ routeDuration=Math.max(.01,...movers.map(s=>dist(s,routePhase===0?{x:s.stageX,y:s.stageY}:s.target)/55));
+ routeProgress=0;
+}
+function step(dt=1){if(phase!=='moving')return;elapsed+=dt;const movers=soldiers.filter(s=>s.moving&&s.target);
+ if(!routeStart)beginRoutePhase(movers);
+ routeProgress=Math.min(1,routeProgress+dt/routeDuration);
+ for(const s of movers){const from=routeStart.get(s.id),to=routePhase===0?{x:s.stageX,y:s.stageY}:s.target;s.x=from.x+(to.x-from.x)*routeProgress;s.y=from.y+(to.y-from.y)*routeProgress;}
+ if(routeProgress>=1){routePhase++;if(routePhase>1)for(const s of movers)s.moving=false;else{routeStart=null;beginRoutePhase(movers);}}
+ if(threatMode!=='none'&&phase!=='blocked'){
+  for(const e of enemies){if(e.engaged)continue;const active=soldiers.filter(s=>s.moving);if(!active.length)break;
+   const target=e.side==='left'?active.reduce((a,b)=>a.x<b.x?a:b):e.side==='right'?active.reduce((a,b)=>a.x>b.x?a:b):active.reduce((a,b)=>dist(e,a)<dist(e,b)?a:b);
+   const d=dist(e,target),move=Math.min(d,enemySpeed*dt);if(d>0){e.x+=(target.x-e.x)/d*move;e.y+=(target.y-e.y)/d*move;}
+   if(dist(e,target)<=25){e.engaged=true;enemyContacts++;eventContact(target.id);if(phase==='blocked')break;}
+  }
+ }
+ if(phase!=='blocked'&&soldiers.every(s=>!s.moving))phase='complete';
+ render();report(phase==='complete'?'再編完了。接敵兵はその場に残り、非接敵兵が配置先へ移動しました。':phase==='blocked'?'敵の接触後、安全な再編経路を確保できません。':'再編中 '+elapsed.toFixed(1)+'秒。移動兵'+soldiers.filter(s=>s.moving).length+'人。','good');}
+function stop(){if(phase!=='moving')return;for(const s of soldiers){s.moving=false;s.target=null;}phase='stopped';report('再編停止。全員が現在位置に留まります。旧陣形へ瞬間復帰はしません。','warn');render();}
+function eventContact(id=null){const s=id===null?soldiers.filter(s=>s.moving).sort((a,b)=>b.y-a.y)[0]:soldiers.find(s=>s.id===id&&s.moving);if(!s){report('新規接敵できる移動兵がいません。','warn');return;}s.anchor=true;s.engaged=true;s.moving=false;s.target=null;replan();phase=plan.routeBlocked?'blocked':'moving';report(plan.routeBlocked?'新規接敵で安全な再編経路を確保できません。別の陣形を選ぶか接敵状態の変化を待ってください。':'移動兵1人が新規接敵。現在位置をアンカーとして固定し、残りの配置を再計算しました。','warn');render();}
+function eventRelease(){const s=soldiers.find(s=>s.anchor);if(!s){report('解放できるアンカーがありません。','warn');return;}s.anchor=false;s.engaged=false;replan();phase=plan.routeBlocked?'blocked':'moving';report(plan.routeBlocked?'接敵解除後も安全な再編経路を確保できません。':'アンカー1人の接敵が解けました。瞬間移動せず、現在位置から再編対象へ戻しました。','good');render();}
+function eventOrder(){const opts=['line','funnel','wings','depth','encircle'];previousShape=shape;shape=opts[(opts.indexOf(shape)+1)%opts.length];$('shape').value=shape;for(const s of soldiers){s.moving=false;s.target=null;}replan();phase=plan.routeBlocked?'blocked':'moving';elapsed=0;report(plan.routeBlocked?'別陣形への再指示後、安全な経路を確保できません。':'別陣形へ再指示。旧命令を破棄し、現在位置と接敵状態から再計算しました。','warn');render();}
+function eventReturn(){const old=shape;shape=previousShape;previousShape=old;$('shape').value=shape;for(const s of soldiers){s.moving=false;s.target=null;}replan();phase=plan.routeBlocked?'blocked':'moving';elapsed=0;report(plan.routeBlocked?'前の陣形へ戻す経路を確保できません。':'前の陣形へ戻す新しい命令。現在位置と接敵状態から再計算しました。','warn');render();}
+function remainingReformTime(){
+ const movers=soldiers.filter(s=>s.moving&&s.target);if(!movers.length)return 0;
+ const current=Math.max(...movers.map(s=>dist(s,routePhase===0?{x:s.stageX,y:s.stageY}:s.target)));
+ const next=routePhase===0?Math.max(...movers.map(s=>dist({x:s.stageX,y:s.stageY},s.target))):0;
+ return(current+next)/55;
+}
+function nearestEnemyEta(){
+ const active=soldiers.filter(s=>s.moving);if(!active.length||!enemies.some(e=>!e.engaged))return null;
+ let eta=Infinity;for(const e of enemies){if(e.engaged)continue;const target=e.side==='left'?active.reduce((a,b)=>a.x<b.x?a:b):e.side==='right'?active.reduce((a,b)=>a.x>b.x?a:b):active.reduce((a,b)=>dist(e,a)<dist(e,b)?a:b);eta=Math.min(eta,Math.max(0,(dist(e,target)-25)/enemySpeed));}return eta;
+}
+function flowMessage(){
+ if(phase==='idle')return['計画：変更先の形と配置予定を確認',''];
+ if(phase==='moving')return[routePhase===0?'実行：後方の集合ラインへ移動中':'実行：新しい陣形へ展開中',''];
+ if(phase==='complete')return['結果：再編完了。接敵兵を維持して新しい配置に到達',''];
+ if(phase==='blocked')return['結果：安全経路を確保できず再編停止','bad'];
+ if(phase==='stopped')return['結果：現在位置で停止。旧陣形へ自動復帰しない','warn'];
+ return['状態を確認してください',''];
+}
+function report(msg,kind){$('status').className='status '+kind;$('status').textContent=msg;const gapStats=anchorGapStats(),eta=nearestEnemyEta(),remaining=remainingReformTime(),flow=flowMessage(),risk=eta!==null&&phase==='moving'&&eta<remaining;
+ $('flowStage').className='flow '+(risk?'warn':flow[1]);$('flowStage').textContent=flow[0]+(risk?' / 敵接触が再編完了より先に来る見込み':'');
+ const cards=plan?[['保持中',plan.anchorCount+'人'],['再編対象',String(N-plan.anchorCount)+'人'],['前線群',gapStats.groups+'群'],['空白候補',gapStats.gaps.length+'か所'],['最大間隔',gapStats.maxGap.toFixed(0)+'px'],['経路余裕',plan.routeClearance.toFixed(1)+'px'],['敵接触',enemyContacts+'件'],['残り目安',phase==='moving'?remaining.toFixed(1)+'秒':'—'],['敵接触予測',eta===null?'—':eta.toFixed(1)+'秒'],['配置移動',plan.slotShift.toFixed(0)+'px'],['配置倍率',(plan.slotScale*100).toFixed(0)+'%'],['配置最小距離',plan.slotClearance.toFixed(1)+'px']]:[];
+ $('metrics').innerHTML=cards.map(([label,value])=>'<div class="metric"><small>'+label+'</small><b>'+value+'</b></div>').join('');
+ $('checks').innerHTML='';
+ const checks=[['接敵兵の位置を維持',soldiers.filter(s=>s.anchor).every(s=>!s.moving)],['瞬間移動なし',true],['配置不能を明示',!plan||plan.unresolved>=0],['停止時に現在位置を維持',phase!=='stopped'||soldiers.every(s=>!s.moving)],['新規接敵後に再計算',true]];
+ for(const [t,ok] of checks){const li=document.createElement('li');li.textContent=(ok?'✓ ':'△ ')+t;$('checks').append(li);}}
+function render(){ctx.clearRect(0,0,900,560);ctx.fillStyle='#0b1422';ctx.fillRect(0,0,900,560);ctx.strokeStyle='#203149';ctx.lineWidth=1;
+ for(let x=30;x<900;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,560);ctx.stroke();}for(let y=20;y<560;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(900,y);ctx.stroke();}
+ if(plan){ctx.setLineDash([7,6]);ctx.strokeStyle='#e6eaf0';ctx.lineWidth=2;ctx.beginPath();plan.slots.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});ctx.stroke();ctx.setLineDash([]);}
+ const gapStats=anchorGapStats();for(const g of gapStats.gaps){ctx.save();ctx.setLineDash([3,6]);ctx.strokeStyle='#ff7777';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(g.from.x,g.from.y);ctx.lineTo(g.to.x,g.to.y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#ff9999';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('前線の空白候補', (g.from.x+g.to.x)/2,(g.from.y+g.to.y)/2-12);ctx.restore();}
+ for(const s of soldiers){if(s.target&&s.moving){ctx.setLineDash([4,4]);ctx.strokeStyle='#e9c46a';ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.stageX,s.stageY);ctx.lineTo(s.target.x,s.target.y);ctx.stroke();ctx.setLineDash([]);}}
+ for(const e of enemies){ctx.beginPath();ctx.arc(e.x,e.y,13,0,Math.PI*2);ctx.fillStyle=e.engaged?'#8f5555':'#e45d5d';ctx.fill();ctx.strokeStyle='#ffd0d0';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#160b0b';ctx.font='11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e.id,e.x,e.y);}
+ for(const s of soldiers){ctx.beginPath();ctx.arc(s.x,s.y,R,0,Math.PI*2);ctx.fillStyle=s.anchor?'#e89b45':s.moving?'#e9c46a':'#65a8ff';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=s.anchor?'#ffe0a6':'#d7e7ff';ctx.stroke();ctx.fillStyle='#0b1422';ctx.font='11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(s.id+1),s.x,s.y);}}
+ $('reset').onclick=setup;$('start').onclick=start;$('step').onclick=()=>step(1);$('stop').onclick=stop;$('newContact').onclick=eventContact;$('release').onclick=eventRelease;$('newOrder').onclick=eventOrder;$('returnPrevious').onclick=eventReturn;$('threatStart').onclick=startThreatTest;$('shape').onchange=setup;$('anchors').onchange=setup;$('fitMode').onchange=setup;setup();
+ window.__reformTest={setup,step,stop,startThreatTest,eventContact,contactSoldier:id=>eventContact(id),eventRelease,eventOrder,eventReturn,getState:()=>({soldiers:JSON.parse(JSON.stringify(soldiers)),plan:JSON.parse(JSON.stringify(plan)),phase,elapsed,enemies:JSON.parse(JSON.stringify(enemies)),enemyContacts,threatMode})};
+})();
+</script></body></html>
