@@ -41,6 +41,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証245：敵将軍の観察情報を重要度順に整理](docs/verification/245-enemy-observation-priority.md)
 - [検証246：将軍補正の強さと兵種・陣形の必須化](docs/verification/246-general-bonus-strength-and-combo-dominance.md)
 - [検証247：自軍将軍の選択と敵将軍との対戦](docs/verification/247-player-general-selection-and-matchups.md)
+- [検証248：将軍別AIの実ブラウザ確認](docs/verification/248-general-ai-browser-test-blocked.md)
 - [敵将軍AI方針比較テスト](general-ai-policy-test.html)
 - [将軍別敵AI 3対3バトルテスト](general-ai-battle-test.html)
 - [戦闘中陣形変更テスト](combat-reform-ui-test.html)
