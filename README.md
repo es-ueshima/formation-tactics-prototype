@@ -31,6 +31,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証235：敵将軍の特徴と対抗策](docs/verification/235-enemy-general-readability-and-counters.md)
 - [検証236：将軍の選択画面・戦闘中フィードバック](docs/verification/236-general-selection-and-feedback-ui.md)
 - [検証237：敵AIの将軍別行動方針](docs/verification/237-enemy-general-ai-policy.md)
+- [検証238：既存敵AIへの将軍方針接続レビュー](docs/verification/238-enemy-ai-target-state-architecture.md)
 - [敵将軍AI方針比較テスト](general-ai-policy-test.html)
 - [戦闘中陣形変更テスト](combat-reform-ui-test.html)
 - [3対3試合シミュレータ](no205-3vs3-match-flow-test.html)
