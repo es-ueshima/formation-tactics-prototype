@@ -22,6 +22,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証226：戦闘中再編の安全経路探索改善](docs/verification/226-combat-reform-safe-route-search.md)
 - [検証227：再編停止・前の陣形への復帰・再指示](docs/verification/227-combat-reform-stop-return-reorder.md)
 - [検証228：接敵アンカーの偏り・前線の空白](docs/verification/228-anchor-distribution-and-frontline-gaps.md)
+- [検証229：敵の追撃・側面接触と再編中の時間競争](docs/verification/229-enemy-pressure-during-combat-reform.md)
 - [戦闘中陣形変更テスト](combat-reform-ui-test.html)
 - [3対3試合シミュレータ](no205-3vs3-match-flow-test.html)
 - [今後の検証計画・優先順位](docs/verification/ROADMAP.md)
