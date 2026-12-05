@@ -69,7 +69,7 @@ function updateObservation(){
  const lines=reds.map(e=>{
   if(e.interceptTargetId)return '敵'+e.id+'：接触中の'+e.interceptTargetId+'を迎撃（戦略目標'+e.strategicTargetId+'は維持）';
   const t=units.find(x=>x.id===e.strategicTargetId&&x.side==='blue'&&!x.routed);if(!t)return '敵'+e.id+'：目標を再選択中';
-  if(mode==='aggressive')return '敵'+e.id+'：最寄りの'+t.id+'へ前進';
+  if(mode==='aggressive')return '敵'+e.id+'：軍全体で'+t.id+'へ集中';
   if(mode==='defensive')return '敵'+e.id+'：'+(t.id===e.baseTargetId?'担当目標'+t.id+'を維持':'担当目標が崩れたため'+t.id+'へ切替');
   if(mode==='maneuver')return '敵'+e.id+'：孤立度の高い'+t.id+'の側面へ移動';
   const a=units.find(x=>x.id==='A'&&x.side==='blue'&&!x.routed),c=units.find(x=>x.id==='C'&&x.side==='blue'&&!x.routed),linked=!!(a&&c&&dist(c,a)<105&&Math.cos(Math.atan2(c.y-a.y,c.x-a.x)-a.angle)<-.25),weak=liveHpBelow(t);
