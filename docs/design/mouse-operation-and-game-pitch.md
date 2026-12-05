@@ -451,3 +451,10 @@ No.233の4将軍×6兵種×5陣形＝120組に、将軍補正5／10／15%を重�
 48試行では守勢型の平均残存耐久が高く、攻勢型は敵への損耗が大きい傾向。一方、統率型は再編機能がないため本来の強みを十分に評価できない。将軍の弱点だけを先に実装せず、得意な行動を使える機能とセットで実装する必要がある。
 
 詳細：[No.247：自軍将軍の選択と敵将軍との対戦比較](../verification/247-player-general-selection-and-matchups.md)・[将軍別敵AIテスト](../general-ai-battle-test.html)
+
+
+## 39. 将軍別AIテストの実ブラウザ確認（No.248）
+
+ChromiumをPlaywright経由で起動できたが、GitHub Pagesへの遷移が `net::ERR_BLOCKED_BY_ADMINISTRATOR` で拒否された。実際の表示・マウス操作は確認できていない。JavaScript構文解析、模擬DOM・Canvas環境での状態テスト、48試行のシミュレーションは完了しているが、実ブラウザ確認をPASSとは扱わない。
+
+詳細：[No.248：将軍別AIテストの実ブラウザ確認](../verification/248-general-ai-browser-test-blocked.md)
