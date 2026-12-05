@@ -1,3 +1,6 @@
+- [No.253：フレームレート安定型の旋回判定を独立3対3へ接続](253-frame-rate-stable-turning-in-3v3.md)：現行／修正候補64試行で高FPS時の旋回見落としと補正適用を比較。
+- [旋回判定修正候補の3対3ページ](../../general-ai-battle-turning-fix-test.html)：元の将軍AIページを変更せず、角度差判定へ変更した独立コピー。
+
 - [No.252：旋回判定のフレームレート依存](252-turning-detection-frame-rate-dependence.md)：1,152経路シミュレーションで現行判定が高FPS時に旋回を見落とす問題を確認。
 - [旋回判定・フレームレート依存テスト](../../general-turning-frame-rate-test.html)：12経路×4将軍をFPS・ゲーム速度・旋回速度別に比較する独立シミュレーター。
 
