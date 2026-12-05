@@ -60,7 +60,7 @@ function chooseStrategicTarget(enemy,live){
   const a=live.find(t=>t.id==='A'),c=live.find(t=>t.id==='C');
   const linked=!!(a&&c&&dist(c,a)<105&&Math.cos(Math.atan2(c.y-a.y,c.x-a.x)-a.angle)<-.25);
   if(linked&&c)return c;
-  return live.reduce((x,y)=>averageHp(x)<averageHp(y)?x:y);
+  const minHp=Math.min(...live.map(averageHp)),weakest=live.filter(t=>averageHp(t)<=minHp+1e-6);return nearestTarget(enemy,weakest);
  }
  return nearestTarget(enemy,live);
 }
