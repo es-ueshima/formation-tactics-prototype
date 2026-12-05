@@ -379,3 +379,8 @@ No.001〜013で現行v0.4の機能と未実装項目を確認しました。No.0
 - [No.241：配置・支援変化](241-general-ai-layout-and-support-variation.md)
 - [No.242：敵将軍の観察兆候](242-enemy-general-observation-cues.md)
 - [No.243：将軍数値とAI行動](243-general-stats-and-ai-behavior.md)
+
+- [No.244：将軍別の複数部隊命令方針](244-general-multi-unit-command-policy.md)
+- [No.245：敵将軍の観察情報の優先順位](245-enemy-observation-priority.md)
+- [No.246：将軍補正の強さと兵種・陣形の必須化](246-general-bonus-strength-and-combo-dominance.md)
+- [No.247：自軍将軍の選択と敵将軍との対戦比較](247-player-general-selection-and-matchups.md)
