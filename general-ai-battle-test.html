@@ -96,12 +96,37 @@ function chooseStrategicTarget(enemy,live){
  }
  return nearestTarget(enemy,live);
 }
+function chooseArmyTargets(red,live){
+ const mode=$('enemyGeneral').value,map=new Map(),byX=[...live].sort((a,b)=>a.x-b.x),left=byX[0],right=byX[byX.length-1];
+ const isolated=live.reduce((best,t)=>{const near=live.filter(x=>x!==t).reduce((m,x)=>Math.min(m,dist(t,x)),Infinity),side=Math.abs(t.x-w/2),score=near*.62+side*.12+(100-averageHp(t))*.45;return !best||score>best.score?{target:t,score}:best},null)?.target;
+ const weakest=live.reduce((best,t)=>!best||averageHp(t)<averageHp(best)?t:best,null);
+ if(mode==='aggressive'){
+  const focus=live.reduce((best,t)=>{const score=red.reduce((sum,e)=>sum+dist(e,t),0)-(100-averageHp(t))*.25;return !best||score<best.score?{target:t,score}:best},null)?.target;
+  for(const e of red)map.set(e.id,focus||nearestTarget(e,live));
+ }else if(mode==='defensive'){
+  for(const e of red)map.set(e.id,live.find(t=>t.id===e.baseTargetId)||nearestTarget(e,live));
+ }else if(mode==='maneuver'){
+  for(const e of red)map.set(e.id,e.id==='X'?left:e.id==='Z'?right:isolated||nearestTarget(e,live));
+ }else{
+  const a=live.find(t=>t.id==='A'),c=live.find(t=>t.id==='C'),linked=!!(a&&c&&dist(c,a)<105&&Math.cos(Math.atan2(c.y-a.y,c.x-a.x)-a.angle)<-.25);
+  const first=linked&&c?c:weakest;
+  if(red.some(e=>e.id==='X'))map.set('X',first);
+  const remaining=live.filter(t=>t!==first),y=red.find(e=>e.id==='Y'),z=red.find(e=>e.id==='Z');
+  if(y&&remaining.length)map.set('Y',nearestTarget(y,remaining));
+  const last=remaining.filter(t=>!mapHasTarget(map,t));
+  if(z&&last.length)map.set('Z',isolated&&last.includes(isolated)?isolated:nearestTarget(z,last));
+  for(const e of red)if(!map.has(e.id))map.set(e.id,nearestTarget(e,live));
+ }
+ return map;
+}
+function mapHasTarget(map,target){return[...map.values()].includes(target)}
 function refreshStrategicTargets(){
- const live=units.filter(t=>t.side==='blue'&&!t.routed);if(!live.length)return;
- for(const e of units.filter(u=>u.side==='red'&&!u.routed)){
+ const live=units.filter(t=>t.side==='blue'&&!t.routed),red=units.filter(u=>u.side==='red'&&!u.routed);if(!live.length||!red.length)return;
+ const assignments=chooseArmyTargets(red,live);
+ for(const e of red){
   if(supportCutAI&&e.id==='X')continue;
-  const target=chooseStrategicTarget(e,live);
-  if(target&&e.strategicTargetId!==target.id){e.strategicTargetId=target.id;say('敵'+e.id+'（'+$('enemyGeneral').selectedOptions?.[0]?.textContent+'）の戦略目標が'+target.id+'へ変更されました。')}
+  const target=assignments.get(e.id)||chooseStrategicTarget(e,live);
+  if(target&&e.strategicTargetId!==target.id){e.strategicTargetId=target.id;say('敵'+e.id+'の戦略目標が'+target.id+'へ変更されました。')}
  }
 }
 function update(dt){
