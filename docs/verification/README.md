@@ -1,3 +1,6 @@
+- [No.254：再編配置先補正と経路余裕](254-reform-slot-fit-and-route-clearance.md)：配置補正ON／OFFの234試行。配置先不足4条件を解消、経路余裕不足5条件を抽出。
+- [戦闘中再編・配置スロット補正比較](../../combat-reform-slot-fit-test.html)：配置補正ON／OFF、敵接近方向・速度、陣形を切り替えて試せる独立シミュレーター。
+
 - [No.253：フレームレート安定型の旋回判定を独立3対3へ接続](253-frame-rate-stable-turning-in-3v3.md)：現行／修正候補64試行で高FPS時の旋回見落としと補正適用を比較。
 - [旋回判定修正候補の3対3ページ](../../general-ai-battle-turning-fix-test.html)：元の将軍AIページを変更せず、角度差判定へ変更した独立コピー。
 
