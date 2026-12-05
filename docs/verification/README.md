@@ -1,3 +1,6 @@
+- [No.257：3対3戦闘×戦闘中再編ブリッジ](257-three-vs-three-reform-bridge.md)：B部隊の兵士スロットを戦闘エンジンへ接続。10陣形条件・イベント遷移・将軍別再編速度を検証。
+- [3対3×戦闘中再編ブリッジテスト](../../battle-reform-bridge-test.html)：B部隊の接敵・再編・停止・新命令を操作できる独立プロトタイプ。経路は暫定直線移動。
+
 - [No.256：3対3戦闘と再編のデータ契約](256-battle-reform-data-contract.md)：安定スロットID、接敵アンカー、canonical formationSlots、イベント順序を定義。
 - [3対3×戦闘中再編・データ契約テスト](../../battle-reform-bridge-contract-test.html)：18マッピング、8接敵配置、5イベント順序を再実行できる独立テスト。
 
