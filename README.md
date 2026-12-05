@@ -35,6 +35,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証239：将軍別敵AIの独立3対3バトル](docs/verification/239-general-ai-battle-prototype.md)
 - [検証240：4将軍別AIの同一戦場比較](docs/verification/240-general-ai-battle-comparison.md)
 - [検証241：配置・支援状態を変えた将軍別AI](docs/verification/241-general-ai-layout-and-support-variation.md)
+- [検証242：敵将軍の行動兆候表示](docs/verification/242-enemy-general-observation-cues.md)
 - [敵将軍AI方針比較テスト](general-ai-policy-test.html)
 - [将軍別敵AI 3対3バトルテスト](general-ai-battle-test.html)
 - [戦闘中陣形変更テスト](combat-reform-ui-test.html)
