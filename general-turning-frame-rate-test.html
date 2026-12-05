@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>旋回判定・フレームレート依存テスト</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#1d293b;--line:#42516a;--text:#e8eef7;--muted:#a9b6c9;--blue:#67a9ff;--amber:#f5c76b;--red:#ff7777;--green:#70d6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}header{padding:14px 18px;border-bottom:1px solid var(--line)}h1{font-size:18px;margin:0 0 4px}small,.muted{color:var(--muted)}main{display:grid;grid-template-columns:1fr;gap:12px;padding:12px;max-width:1200px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:flex;flex-direction:column;gap:4px;color:var(--muted)}select,button{background:#293950;color:var(--text);border:1px solid #52647e;border-radius:6px;padding:8px 10px;font:inherit}button{cursor:pointer;background:#17618a;border-color:#67a9ff}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:#cbd8ea;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.metric{background:#111d2e;border-radius:7px;padding:8px}.metric small{display:block}.metric b{font-size:18px}.warn{color:var(--amber)}.good{color:var(--green)}.bad{color:var(--red)}.scroll{overflow-x:auto}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{white-space:nowrap}}
+</style></head><body>
+<header><h1>旋回判定・フレームレート依存テスト</h1><small>No.252 / general-ai-battle-test.htmlの移動・旋回式を独立再現。現行判定と改善候補を比較</small></header>
+<main>
+<section class="panel"><h2>シミュレーション条件</h2><div class="controls">
+<label>想定フレームレート<select id="fps"><option value="30">30 FPS</option><option value="60" selected>60 FPS</option><option value="120">120 FPS</option></select></label>
+<label>ゲーム速度<select id="gameSpeed"><option value="1" selected>1x</option><option value="2">2x</option></select></label>
+<label>旋回速度<select id="turnSpeed"><option value="0.4">0.40 rad/s</option><option value="0.8">0.80 rad/s</option><option value="1.25" selected>1.25 rad/s（標準）</option><option value="1.5">1.50 rad/s</option></select></label>
+<button id="run">48条件を一括実行</button>
+</div><p class="muted">1回の実行で12経路×4将軍＝48試行。1フレームの時間刻みは現行コードと同じく最大0.04秒に制限。</p></section>
+<section class="panel"><h2>集計</h2><div class="grid" id="summary"></div></section>
+<section class="panel"><h2>将軍別比較</h2><div class="scroll"><table><thead><tr><th>将軍</th><th>現行：旋回判定あり</th><th>候補：旋回判定あり</th><th>現行：旋回時間率</th><th>候補：旋回時間率</th><th>移動平均時間</th><th>被圧力係数の目安</th></tr></thead><tbody id="generalRows"></tbody></table></div></section>
+<section class="panel"><h2>経路別の結果</h2><div class="scroll"><table><thead><tr><th>経路</th><th>将軍</th><th>現行：旋回秒</th><th>候補：旋回秒</th><th>移動秒</th><th>現行：旋回率</th><th>候補：旋回率</th></tr></thead><tbody id="routeRows"></tbody></table></div></section>
+<section class="panel"><h2>判定上の注意</h2><p>現行コードは、1フレームで実際に角度が0.025radを超えて変わった場合だけ <code>isTurning</code> をtrueにする。改善候補は、旋回先との角度差が0.025radを超えている間を旋回中と判定する。</p><p>改善候補は比較用であり、統合HTMLへは適用していない。被圧力係数は旋回時間から算出する目安で、HP・士気・戦闘勝敗は計算しない。</p><p>敵の統率型AIは現行コードで再評価間隔0.35秒、他タイプ0.50秒。これは判断頻度で約1.43倍に相当し、単純な「×1.15」とは一致しない。プレイヤー側の統率型には移動速度補正がなく、旋回速度のみ×1.15となっている。</p><div id="status" class="muted">実行待ち</div></section>
+</main>
+<script>
+(()=>{
+const routes=[
+["直進",[{x:500,y:0}]],["緩いカーブ",[{x:220,y:0},{x:420,y:65},{x:650,y:80}]],
+["直角右折",[{x:250,y:0},{x:250,y:250}]],["直角左折",[{x:250,y:0},{x:250,y:-250}]],
+["S字",[{x:180,y:0},{x:300,y:140},{x:450,y:0},{x:650,y:100}]],["Uターン",[{x:220,y:0},{x:100,y:0},{x:0,y:0}]],
+["ジグザグ",[{x:150,y:0},{x:190,y:90},{x:150,y:180},{x:320,y:180}]],["大回り",[{x:300,y:0},{x:300,y:300},{x:700,y:300}]],
+["短距離旋回",[{x:70,y:0},{x:70,y:60}]],["広い迂回",[{x:400,y:0},{x:400,y:400},{x:850,y:400}]],
+["複数旋回",[{x:150,y:0},{x:150,y:200},{x:350,y:200},{x:350,y:-100},{x:650,y:-100}]],
+["135度方向転換",[{x:250,y:0},{x:70,y:180}]]
+];
+const generals=[
+{name:"攻勢型",key:"aggressive",move:1,turn:1,attack:1.10,incoming:1.10},
+{name:"守勢型",key:"defensive",move:.90,turn:.90,attack:.95,incoming:.88},
+{name:"機動型",key:"maneuver",move:1.15,turn:1.15,attack:1,incoming:1.10},
+{name:"統率型",key:"command",move:1,turn:1.15,attack:.95,incoming:1}
+];
+const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const turnAngle=(a,b,max)=>a+Math.max(-max,Math.min(max,wrap(b-a)));
+function simulate(points,g,fps,speed,turnSpeed,candidate){
+ const finalAngle=points.length>1?Math.atan2(points.at(-1).y-points.at(-2).y,points.at(-1).x-points.at(-2).x):Math.atan2(points[0].y,points[0].x);
+ let pivot={x:0,y:0},angle=0,index=0,settling=false,elapsed=0,turningSeconds=0,turnFrames=0,frames=0,travel=0,complete=false;
+ const dt=Math.min(.04,1/fps)*speed;
+ while(elapsed<120&&!complete){
+  frames++;elapsed+=dt;let isTurning=false;
+  if(settling){
+   const error=Math.abs(wrap(finalAngle-angle)),old=angle;
+   angle=turnAngle(angle,finalAngle,turnSpeed*g.turn*dt);
+   isTurning=candidate?error>.025:Math.abs(wrap(angle-old))>.025;
+   if(Math.abs(wrap(finalAngle-angle))<.025)complete=true;
+  }else if(index>=points.length){settling=true;}
+  else{
+   const target=points[index],dx=target.x-pivot.x,dy=target.y-pivot.y,d=Math.hypot(dx,dy);
+   if(d<4){index++;if(index>=points.length)settling=true;}
+   else{
+    const desired=Math.atan2(dy,dx),error=Math.abs(wrap(desired-angle)),old=angle;
+    angle=turnAngle(angle,desired,turnSpeed*g.turn*dt);
+    isTurning=candidate?error>.025:Math.abs(wrap(angle-old))>.025;
+    const step=Math.min(d,72*g.move*dt),ratio=step/d;
+    pivot.x+=dx*ratio;pivot.y+=dy*ratio;travel+=step;
+   }
+  }
+  if(isTurning){turnFrames++;turningSeconds+=dt;}
+ }
+ return{time:elapsed,turningSeconds,turnFrames,frames,travel,complete};
+}
+function run(){
+ const fps=Number($('fps').value),speed=Number($('gameSpeed').value),ts=Number($('turnSpeed').value),results=[];
+ for(const route of routes)for(const g of generals){
+  const current=simulate(route[1],g,fps,speed,ts,false),candidate=simulate(route[1],g,fps,speed,ts,true);
+  results.push({route:route[0],general:g,current,candidate});
+ }
+ const currentActive=results.filter(x=>x.current.turnFrames>0).length,candidateActive=results.filter(x=>x.candidate.turnFrames>0).length;
+ const currentTurn=results.reduce((s,x)=>s+x.current.turningSeconds,0),candidateTurn=results.reduce((s,x)=>s+x.candidate.turningSeconds,0);
+ $('summary').innerHTML=[
+  ['試行数',results.length+' / 48'],['現行判定あり',currentActive+' / 48'],['候補判定あり',candidateActive+' / 48'],['旋回時間率',((currentTurn/results.reduce((s,x)=>s+x.current.time,0))*100).toFixed(1)+'% → '+((candidateTurn/results.reduce((s,x)=>s+x.candidate.time,0))*100).toFixed(1)+'%']
+ ].map(([a,b])=>'<div class="metric"><small>'+a+'</small><b>'+b+'</b></div>').join('');
+ $('generalRows').innerHTML=generals.map(g=>{
+  const a=results.filter(x=>x.general===g.name),c=a.filter(x=>x.current.turnFrames>0).length,n=a.filter(x=>x.candidate.turnFrames>0).length;
+  const curT=a.reduce((s,x)=>s+x.current.turningSeconds,0),canT=a.reduce((s,x)=>s+x.candidate.turningSeconds,0),time=a.reduce((s,x)=>s+x.current.time,0);
+  const share=curT/time,share2=canT/time,pressure=g.key==='maneuver'?1+.1*share:g.incoming;
+  return '<tr><td>'+g.name+'</td><td>'+c+'/12</td><td>'+n+'/12</td><td>'+(share*100).toFixed(1)+'%</td><td>'+(share2*100).toFixed(1)+'%</td><td>'+(time/12).toFixed(2)+'秒</td><td>×'+pressure.toFixed(3)+'</td></tr>';
+ }).join('');
+ $('routeRows').innerHTML=results.map(x=>'<tr><td>'+x.route+'</td><td>'+x.general+'</td><td>'+x.current.turningSeconds.toFixed(2)+'</td><td>'+x.candidate.turningSeconds.toFixed(2)+'</td><td>'+x.current.time.toFixed(2)+'</td><td>'+(x.current.turningSeconds/x.current.time*100).toFixed(1)+'%</td><td>'+(x.candidate.turningSeconds/x.candidate.time*100).toFixed(1)+'%</td></tr>').join('');
+ $('status').textContent='完了：12経路×4将軍。fps='+fps+' / '+speed+'x / turn='+ts+'rad/s。';
+}
+const $=id=>document.getElementById(id);
+$('run').addEventListener('click',run);run();
+})();
+</script></body></html>
