@@ -438,13 +438,14 @@ No.001〜013で現行v0.4の機能と未実装項目を確認しました。No.0
 - [x] No.267：拡張探索で新規接敵9/9、接敵解除3/3、停止3/3、新命令3/3の計18条件を再計画・時間予約まで成立。計算負荷とページ接続は未検証
 - [x] No.268：動的イベント操作を独立ページへ接続。初期計画・新規接敵・接敵解除・停止・新命令が模擬DOM/Canvasで成立。同期処理が約0.6〜6.3秒かかるため段階実行が必要
 - [x] No.269：初期計画・動的再計画をWeb Workerへ分離し、計画キャンセルと既存配置保持をUIモックで確認。Worker実ブラウザ動作は未確認
-- [ ] No.270：ブラウザWorkerの実動作確認と、統合3対3の再編接続前チェック
-- [ ] No.271：統合3対3で前線・局所崩壊・支援・突破の複合条件を比較
-- [ ] No.272：敵AIの戦略目標・接触迎撃・側面・追撃を全体戦況で比較
-- [ ] No.273：兵種・陣形・接触方向を組み合わせ、同じ兵種でも陣形状況で優劣が変わるか確認
-- [ ] No.274：初見プレイヤーの操作理解・戦闘中の判断負荷を確認
-- [ ] No.275：勝敗条件・戦闘時間・操作負荷のバランスを比較
-- [ ] No.276：地形が陣形・経路・局所突破へ与える戦術的価値を検証
+- [x] No.270：統合戦闘ソースを監査。5区画単位で損耗・接触を処理し、既存移動は部隊全体pivot方式。15兵士単位Workerの直結は不適合と判定。実ブラウザWorkerは未確認
+- [ ] No.271：5区画単位の戦闘再編アダプター。接触区画固定・非接触区画移動・接触解除・停止を検証
+- [ ] No.272：統合3対3で前線・局所崩壊・支援・突破の複合条件を比較
+- [ ] No.273：敵AIの戦略目標・接触迎撃・側面・追撃を全体戦況で比較
+- [ ] No.274：兵種・陣形・接触方向を組み合わせ、同じ兵種でも陣形状況で優劣が変わるか確認
+- [ ] No.275：初見プレイヤーの操作理解・戦闘中の判断負荷を確認
+- [ ] No.276：勝敗条件・戦闘時間・操作負荷のバランスを比較
+- [ ] No.277：地形が陣形・経路・局所突破へ与える戦術的価値を検証
 
-詳細：[No.261：A/B/C全体再編プランナー](261-global-reform-planner.md)、[No.262：全体再編のバックトラック](262-global-reform-backtracking-and-reservations.md)、[No.263：時間予約と開始遅延](263-reform-time-reservation-and-staggered-start.md)、[No.264：時間予約プランナーの独立ページ](264-time-reserved-reform-simulator.md)、[No.265：再編中の新規接敵・接敵解除](265-reform-dynamic-contact-and-release.md)、[No.266：再編停止・新命令](266-reform-stop-and-new-orders.md)、[No.267：拡張探索による動的イベント再計画](267-expanded-global-replan-dynamic-events.md)、[No.268：動的イベントUI・応答性](268-dynamic-reform-ui-and-performance.md)、[No.269：Worker化・キャンセル](269-reform-worker-and-cancel.md)。No.264〜269は独立ページ／数値ハーネスと模擬DOM/Canvasで確認。Workerの実ブラウザ別スレッド動作・実端末性能は未確認。
+詳細：[No.261：A/B/C全体再編プランナー](261-global-reform-planner.md)、[No.262：全体再編のバックトラック](262-global-reform-backtracking-and-reservations.md)、[No.263：時間予約と開始遅延](263-reform-time-reservation-and-staggered-start.md)、[No.264：時間予約プランナーの独立ページ](264-time-reserved-reform-simulator.md)、[No.265：再編中の新規接敵・接敵解除](265-reform-dynamic-contact-and-release.md)、[No.266：再編停止・新命令](266-reform-stop-and-new-orders.md)、[No.267：拡張探索による動的イベント再計画](267-expanded-global-replan-dynamic-events.md)、[No.268：動的イベントUI・応答性](268-dynamic-reform-ui-and-performance.md)、[No.269：Worker化・キャンセル](269-reform-worker-and-cancel.md)、[No.270：統合戦闘との接続互換性](270-integrated-battle-reform-compatibility-audit.md)。No.264〜270は独立ページ／数値ハーネスと模擬DOM/Canvas、統合戦闘ソース監査で確認。Workerの実ブラウザ別スレッド動作・実端末性能は未確認。
 
