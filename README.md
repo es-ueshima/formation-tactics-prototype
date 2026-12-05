@@ -25,6 +25,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証229：敵の追撃・側面接触と再編中の時間競争](docs/verification/229-enemy-pressure-during-combat-reform.md)
 - [検証230：認知→計画→実行→結果の情報表示](docs/verification/230-reform-information-feedback-loop.md)
 - [検証231：将軍の個性と陣形戦術への影響](docs/verification/231-general-archetypes-and-tactical-identity.md)
+- [検証232：将軍4タイプの仮数値と局面別バランス](docs/verification/232-general-numeric-balance-matrix.md)
 - [戦闘中陣形変更テスト](combat-reform-ui-test.html)
 - [3対3試合シミュレータ](no205-3vs3-match-flow-test.html)
 - [今後の検証計画・優先順位](docs/verification/ROADMAP.md)
