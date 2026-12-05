@@ -1,3 +1,6 @@
+- [No.255：再編経路の自動向き調整・安全余裕](255-adaptive-reform-orientation-and-clearance.md)：315条件で自動回転と25px推奨／22pxハード下限を比較。315/315完了。
+- [戦闘中再編・自動向き調整テスト](../../combat-reform-adaptive-fit-test.html)：自動回転、敵接近、狭い経路警告を含む独立シミュレーター。
+
 - [No.254：再編配置先補正と経路余裕](254-reform-slot-fit-and-route-clearance.md)：配置補正ON／OFFの234試行。配置先不足4条件を解消、経路余裕不足5条件を抽出。
 - [戦闘中再編・配置スロット補正比較](../../combat-reform-slot-fit-test.html)：配置補正ON／OFF、敵接近方向・速度、陣形を切り替えて試せる独立シミュレーター。
 
