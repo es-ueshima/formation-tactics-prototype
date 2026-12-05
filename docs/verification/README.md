@@ -1,3 +1,4 @@
+- [No.265：再編中の新規接敵・接敵解除と全体再計画](265-reform-dynamic-contact-and-release.md)：横陣・A→B→Cで新規接敵9条件は7/9、接敵解除3条件は1/3成立。アンカー数に応じた配置数の可変化が必要。
 - [No.264：時間予約プランナーの独立ページ実装](264-time-reserved-reform-simulator.md)：操作可能な独立ページを追加。5形状×6実行順＝30条件の模擬DOM・Canvas確認が全件PASS。実ブラウザE2Eは未実施。
 - [No.263：A/B/C再編の時間予約と開始遅延](263-reform-time-reservation-and-staggered-start.md)：5形状×6実行順＝30条件。同時開始は1/30のみ6px以上、開始時刻調整後は30/30で安全。最大遅延16.25秒。
 - [No.262：全体再編プランナーの組合せ探索](262-global-reform-backtracking-and-reservations.md)：バックトラックで逐次計画30/30。位相別の同期経路比較では同時移動の安全性を確認できず、時間予約が次の課題。
@@ -52,6 +53,7 @@
 
 | No. | 対象バージョン | 検証テーマ | 主な結果 | レポート |
 |---|---|---|---|---|
+| 265 | 独立時間予約モデル | 再編中の新規接敵・接敵解除 | 横陣・A→B→Cで新規接敵9条件7/9、接敵解除50%時3条件1/3成立。目標スロット数の動的変更が必要。独立数値ハーネス | [265-動的接敵・解除](265-reform-dynamic-contact-and-release.md)・[時間予約シミュレーター](../../time-reserved-reform-test.html) |
 | 264 | 独立時間予約シミュレーター | 全体計画・時間予約のページ実装 | 5形状×6実行順＝30条件。ページ内計画関数の模擬DOM・Canvas実行30/30、再生／一時停止／リセット操作PASS。実ブラウザ未実施 | [264-時間予約プランナー](264-time-reserved-reform-simulator.md)・[シミュレーター](../../time-reserved-reform-test.html) |
 | 263 | 独立時間予約モデル | A/B/Cの移動開始時刻調整 | 5形状×6実行順＝30条件。0秒同時開始は1/30のみ安全、0.25秒刻みの開始遅延で30/30安全。最小距離6.09〜13.29px、最大遅延16.25秒 | [263-時間予約と開始遅延](263-reform-time-reservation-and-staggered-start.md)・[既存シミュレーター](../../multi-unit-reform-test.html) |
 | 262 | 独立全体再編プランナー | バックトラック・部隊間経路干渉 | 5形状×6実行順＝30条件で逐次計画30/30。同時移動の位相別同期距離は0.04〜2.42pxで、時間予約なしでは安全未確認 | [262-全体再編バックトラック](262-global-reform-backtracking-and-reservations.md)・[既存シミュレーター](../../multi-unit-reform-test.html) |
