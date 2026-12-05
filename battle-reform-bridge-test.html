@@ -14,6 +14,7 @@
 
 
 
+
 (()=>{
 const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
 let w=900,h=600,dpr=1,running=false,last=0,elapsed=0,selected='A',units=[],drag=null,routeEdit=null,supportCutAI=false,aiClock=0,gapExpand=36;
@@ -38,7 +39,7 @@ function transformFormationSlots(u,oldPose){if(!u.formationSlots)return;for(cons
 function engagedSlotIds(u){const own=soldierSlots(u),foes=units.filter(v=>v.side!==u.side&&!v.routed).flatMap(soldierSlots),set=new Set();for(const s of own)for(const e of foes)if(dist(s,e)<14){set.add(s.id);break}return set}
 function pointSegmentDistance(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1)));return dist(p,{x:a.x+t*dx,y:a.y+t*dy})}
 function synchronizedPathDistance(a0,a1,b0,b1){const r0={x:a0.x-b0.x,y:a0.y-b0.y},r1={x:a1.x-b1.x,y:a1.y-b1.y},t=Math.max(0,Math.min(1,-(r0.x*(r1.x-r0.x)+r0.y*(r1.y-r0.y))/((r1.x-r0.x)**2+(r1.y-r0.y)**2||1)));return Math.hypot(r0.x+(r1.x-r0.x)*t,r0.y+(r1.y-r0.y)*t)}
-const REFORM_MIN=25,REFORM_ROUTE_MIN=22;
+const REFORM_MIN=11,REFORM_ROUTE_MIN=6;
 function targetSlots(kind,anchors,n){
  const xs=anchors.map(p=>p.x),cx=xs.reduce((v,x)=>v+x,0)/xs.length,cy=anchors.reduce((v,p)=>v+p.y,0)/anchors.length,minX=Math.min(...xs),maxX=Math.max(...xs),out=[],add=(x,y)=>out.push({x,y});
  if(kind==='line'){for(let i=0;i<n;i++)add(cx-(n-1)*27/2+i*27,cy+60);}
@@ -240,6 +241,7 @@ canvas.addEventListener('pointerup',()=>{if(routeEdit){const m=routeEdit.unit.ro
 document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{selected=b.dataset.unit;document.querySelectorAll('[data-unit]').forEach(x=>x.classList.toggle('active',x===b));say('味方'+selected+'を選択。陣形上の点をドラッグしてください。')});
 $('moveSpeed').oninput=()=> $('moveSpeedV').textContent=$('moveSpeed').value;$('turnSpeed').oninput=()=> $('turnSpeedV').textContent=$('turnSpeed').value;$('gapExpand').oninput=()=>{$('gapExpandV').textContent=$('gapExpand').value;reset()};$('supportAI').onclick=()=>{supportCutAI=!supportCutAI;$('supportAI').textContent='敵AI：支援狙い'+(supportCutAI?'ON':'OFF');$('supportAI').classList.toggle('active',supportCutAI);say(supportCutAI?'敵AIはCの後方支援接続を狙う場合があります。':'敵AIは初期目標を維持します。')};$('enemyGeneral').onchange=()=>{refreshStrategicTargets();updateObservation();updateGeneralEffect()};$('playerGeneral').onchange=updateGeneralEffect;$('play').onclick=()=>{running=!running;$('play').textContent=running?'停止':'再生';say(running?'戦闘中。移動中の陣形変形と接触を確認してください。':'一時停止中。陣形をつかんで移動指示を変更できます。')};$('reset').onclick=reset;$('preset').onclick=presetFlankSupport;$('contactDemo').onclick=contactDemo;$('reformStart').onclick=()=>startReform();$('reformStop').onclick=stopReform;window.__generalBattleTest={reset,presetFlankSupport,contactDemo,startReform,stopReform,setGeneral:type=>{$('enemyGeneral').value=type;refreshStrategicTargets();updateObservation();updateGeneralEffect()},setPlayerGeneral:type=>{$('playerGeneral').value=type;updateGeneralEffect()},setRunning:value=>{running=value},setSupportCutAI:value=>{supportCutAI=value},setUnit:(id,patch)=>{const u=units.find(x=>x.id===id);if(u)Object.assign(u,patch)},step:dt=>{if(running)update(dt);draw()},getMods:(side='red',turning=false)=>generalMods(side,{isTurning:!!turning}),getState:()=>({elapsed,running,supportCutAI,playerGeneral:$('playerGeneral').value,enemyGeneral:$('enemyGeneral').value,units:units.map(u=>({id:u.id,side:u.side,x:u.x,y:u.y,targetId:u.targetId,strategicTargetId:u.strategicTargetId,interceptTargetId:u.interceptTargetId,isTurning:!!u.isTurning,hp:[...u.hp],routed:u.routed,formBuff:u.formBuff,templateCount:u.formationTemplate?.length||0,slotCount:soldierSlots(u).length,reform:u.reformState?{active:u.reformState.active,status:u.reformState.status,anchors:u.reformState.anchors.size,anchorIds:[...u.reformState.anchors],movers:u.formationSlots.filter(s=>!u.reformState.anchors.has(s.id)).length,rotation:u.reformState.rotation,clearance:u.reformState.routeClearance,fitClearance:u.reformState.fitClearance,safeCount:u.reformState.safeCount,maxClearanceSeen:u.reformState.maxClearanceSeen,maxClearanceRotation:u.reformState.maxClearanceRotation,slotScale:u.reformState.slotScale,tight:u.reformState.tight,pathSafetyPending:u.reformState.pathSafetyPending,routePhase:u.reformState.routePhase,revision:u.reformState.revision,elapsed:u.reformState.elapsed,slots:u.formationSlots?.map(s=>({id:s.id,x:s.x,y:s.y,section:s.section,row:s.row}))}:null}))})};window.addEventListener('resize',resize);reset();resize();requestAnimationFrame(frame);
 })();
+
 
 
 
