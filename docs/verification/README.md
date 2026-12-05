@@ -1,3 +1,8 @@
+- [No.249：基準版と検証環境の棚卸し](249-baseline-and-validation-inventory.md)：main基準版、主要ファイルSHA、検証方式の信頼度を整理。
+- [No.250：実ブラウザ確認の試行](250-browser-operation-attempt.md)：GitHub PagesへのChromiumアクセスが管理者ポリシーでブロックされた記録。
+- [No.251：将軍効果×戦闘中再編シミュレーション](251-general-reform-simulation.md)：独立再編モデルで468試行。将軍効果の区別不足と再編失敗条件を抽出。
+- [将軍×再編の独立テストページ](../../general-reform-integration-test.html)：将軍選択と再編移動補正を手動比較するページ。統率型の固有効果・損害は未接続。
+
 - [検証総括と今後のロードマップ（2026-12-05）](overall-review-and-roadmap-2026-12-05.md)：No.001〜248をテーマ別に整理し、今後の優先順位・完了条件・検証信頼度を定義。
 
 # 検証記録
