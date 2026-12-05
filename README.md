@@ -28,6 +28,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証232：将軍4タイプの仮数値と局面別バランス](docs/verification/232-general-numeric-balance-matrix.md)
 - [検証233：将軍×兵種×陣形の組み合わせ](docs/verification/233-general-troop-formation-synergy.md)
 - [検証234：混成編成と将軍選択](docs/verification/234-general-mixed-army-composition.md)
+- [検証235：敵将軍の特徴と対抗策](docs/verification/235-enemy-general-readability-and-counters.md)
 - [戦闘中陣形変更テスト](combat-reform-ui-test.html)
 - [3対3試合シミュレータ](no205-3vs3-match-flow-test.html)
 - [今後の検証計画・優先順位](docs/verification/ROADMAP.md)
