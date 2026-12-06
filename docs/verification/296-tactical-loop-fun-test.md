@@ -209,3 +209,27 @@ No.296は次をすべて満たすまで完了としない。
 7. 最後に人間の初見プレイで操作理解と再挑戦意欲を確認。
 
 今回の状態：**静的監査完了／実ブラウザE2E未実施／No.296未完了。**
+
+
+## 8-7. 2026-12-06追試：ヘッドレスブラウザ実行環境の切り分け
+
+前回のheadless Chromium接続不可という記述は、原因の切り分けが不足していたため追試した。
+
+### 実行環境で確認できたこと
+- Python環境にPlaywrightパッケージが存在する。
+- システムChromium（/usr/bin/chromium）が存在する。
+- PlaywrightからシステムChromiumをheadless起動できた（Chromium 144.0.7559.96）。
+- ローカルHTMLをset_contentで読み込み、ボタンをクリックし、DOM表示がidleからclickedへ変化することを確認した。
+- GitHub連携経由で対象のintegrated-simulator.htmlを取得できた。取得時Blob SHA：73b17416e758064a548f41dba52a5774d2a8653c。
+- コンテナからraw.githubusercontent.comとGitHub Pagesの両方へHTTPS接続を試したが、DNS解決エラー Temporary failure in name resolution で失敗した。Webページ取得経路でも対象Pages URLはアクセス不可だった。
+
+### 判定
+**ヘッドレスブラウザの起動・ローカルDOM操作は可能。外部DNS／ネットワーク接続は現在の実行環境で失敗。統合シミュレーター本体のブラウザE2Eは未実施。**
+
+ローカルDOMクリック試験はPlaywright環境の疎通確認であり、ゲーム本体の操作試験ではない。また、GitHubコネクターから取得したHTMLをこの実行環境のローカルファイルへ直接転送する経路も、今回の追試では確立できていない。対象HTMLをheadless Chromiumで読み込んだとは報告しない。
+
+### 次に必要な技術作業
+1. GitHub取得内容をローカルファイルへ渡す安全で再現可能な経路を確立する（またはネットワーク許可のある実行環境でGitHub Pagesを開く）。
+2. HTMLを実際にChromiumへ読み込んだことを、URL／ファイルパス、HTTP応答またはfile読込、title、Canvas寸法、console/pageerrorで記録する。
+3. Worker生成・応答、部隊選択、Pointerドラッグ、経路確定、再生・停止、支援表示を実操作する。
+4. これらが完了するまでNo.296のE2E条件は未合格とする。
