@@ -585,3 +585,5 @@ No.001〜013で現行v0.4の機能と未実装項目を確認しました。No.0
 - 詳細：[No.296：ブラウザE2E用公開APIと実行順](296-tactical-loop-fun-test.md#8-8-2026-12-06追試ブラウザe2e用の公開テストapiを確認)
 
 - 追加監査：統合HTMLが参照する3種類のWorkerファイルはGitHub main上にすべて存在し、参照名一致を確認。外部script src・外部HTTP(S)依存はHTML内に見つからず。ただしPages配信・Worker実行は未確認。[No.296追試](296-tactical-loop-fun-test.md#8-9-2026-12-06追試worker依存ファイルの存在監査)
+
+- 組み込みテストの静的棚卸し：判定ケース73件、Worker再編8シナリオ、1tickマトリクス2,304条件を確認。WorkerテストはPromiseを返さず #status の完了文言で待機する必要がある。いずれもソース監査であり未実行。[No.296追試](296-tactical-loop-fun-test.md#8-10-2026-12-07追試組み込みテストの網羅数と非同期完了通知を監査)
