@@ -19,7 +19,7 @@
 
 (()=>{
 const canvas=document.getElementById('field'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
-let w=900,h=600,dpr=1,running=false,last=0,elapsed=0,selected='A',units=[],drag=null,routeEdit=null,supportCutAI=false,aiClock=0,gapExpand=36;const FIXED_DT=1/60,MATCH_LIMIT_SECONDS=600,COMBAT_PRESSURE_SCALE=.20;let accumulator=0,stateRevision=0,scenarioSeed=1,auditWorker=null,auditRequest=0,blueCollapseTimer=0,redCollapseTimer=0;let formationMode='move',formationDrag=null,formationPreview=null,formationPresets=[],routeDraft=null,globalReformWorker=null,globalReformTaskId=0,globalReform=null,globalMoveWorker=null,globalMoveTaskId=0,globalMovePending=null,globalMoveSchedule=null;const FORMATION_MIN_GAP=8,FORMATION_WARN_GAP=10;
+let w=900,h=600,dpr=1,running=false,last=0,elapsed=0,selected='A',units=[],drag=null,routeEdit=null,supportCutAI=false,aiClock=0,gapExpand=36;const FIXED_DT=1/60,MATCH_LIMIT_SECONDS=600,COMBAT_PRESSURE_SCALE=.12;let accumulator=0,stateRevision=0,scenarioSeed=1,auditWorker=null,auditRequest=0,blueCollapseTimer=0,redCollapseTimer=0;let formationMode='move',formationDrag=null,formationPreview=null,formationPresets=[],routeDraft=null,globalReformWorker=null,globalReformTaskId=0,globalReform=null,globalMoveWorker=null,globalMoveTaskId=0,globalMovePending=null,globalMoveSchedule=null;const FORMATION_MIN_GAP=8,FORMATION_WARN_GAP=10;
 const sectionLocal=[{x:-4,y:-32},{x:10,y:-16},{x:18,y:0},{x:10,y:16},{x:-4,y:32}];
 const blueDefs=[['A',.22,.34],['B',.22,.54],['C',.12,.34]],redDefs=[['X',.76,.34],['Y',.77,.42],['Z',.87,.51]];
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
