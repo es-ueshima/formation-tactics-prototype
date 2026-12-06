@@ -6,6 +6,7 @@
 - [No.278：統合シミュレーター基盤](278-integrated-simulator-foundation.md)：全6部隊の安定スロット、固定1/60秒更新、Pause／1tick／速度倍率、JSON保存・復元、revision付きWorker状態検査を追加。構文・Worker契約検査PASS。実ブラウザE2Eは未確認。
 - [統合シミュレーター](../../integrated-simulator.html)：操作可能な3対3戦場・敵AI・将軍・再編UIをまとめた基盤ページ。
 - [統合シミュレーターWorker](../../integrated-simulator-worker.js)：実戦状態スナップショットの契約検査。
+- [A/B/C統合再編Worker](../../integrated-global-reform-worker.js)：区画単位の回転・経路計画・全体時間予約。
 - [No.277：統合戦闘・再編Workerの実装接続監査](277-integration-contract-audit.md)：現行mainと独立ブリッジ／Workerのデータ構造を照合。永続スロット・可変人数・接敵ID・revision付きWorker境界を確定。統合戦闘HTMLは未変更。
 - [統合ロードマップ（2026-12-06）](overall-roadmap-2026-12-06.md)：大項目・中項目でゲーム成立までを管理。目標は、操作・戦闘・AI・再編・勝敗を一体化した、実際に遊べる統合シミュレーター。
 - [No.276：旋回中の新規接敵](276-contact-during-rotation.md)：旋回25/50/75%でB部隊の区画をアンカー化。軽い旋回差・45°向きは75/75成立。位置・角度の保持を確認。
