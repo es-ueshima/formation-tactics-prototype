@@ -1,3 +1,4 @@
+- [No.276：旋回中の新規接敵](276-contact-during-rotation.md)：旋回25/50/75%でB部隊の区画をアンカー化。軽い旋回差・45°向きは75/75成立。位置・角度の保持を確認。
 - [No.275：部隊向きに応じた旋回](275-facing-aware-section-rotation.md)：部隊向き4方向×25条件の100条件中82成立。旋回先を固定右向きから部隊向きへ変更。
 - [No.274：その場旋回→移動の2段階再編](274-two-phase-section-reform.md)：75条件中52成立。旋回・移動の安全性を分離して検査。目標角度は仮に右向き。
 - [No.273：移動中の区画旋回](273-moving-section-rotation.md)：経路方向へ旋回1/10、共通角度へ旋回0/10成立。移動と旋回の同時探索は一旦保留し、2段階方式へ。
@@ -63,6 +64,7 @@
 
 | No. | 対象バージョン | 検証テーマ | 主な結果 | レポート |
 |---|---|---|---|---|
+| 276 | 5区画・2段階再編Worker | 旋回中の新規接敵 | 25/50/75%の各25条件で75/75成立（軽い旋回差・45°向き）。新アンカーの位置・角度保持を確認 | [276-旋回中接敵](276-contact-during-rotation.md)・[テストページ](../../section-reform-two-phase-test.html)・[Worker](../../section-reform-two-phase-worker.js) |
 | 275 | 5区画・2段階再編Worker | 部隊向きに応じた旋回 | 0°19/25、45°23/25、90°23/25、180°17/25、合計82/100成立 | [275-向き適応旋回](275-facing-aware-section-rotation.md)・[テストページ](../../section-reform-two-phase-test.html)・[Worker](../../section-reform-two-phase-worker.js) |
 | 274 | 5区画・2段階再編Worker | その場旋回後に移動 | 整列17/25、軽い旋回差19/25、旋回中16/25、合計52/75成立。目標角度は仮設定 | [274-2段階再編](274-two-phase-section-reform.md)・[テストページ](../../section-reform-two-phase-test.html)・[Worker](../../section-reform-two-phase-worker.js) |
 | 273 | 区画内兵士列・旋回モデル | 移動中の区画旋回 | 経路方向へ旋回1/10、共通角度へ旋回0/10成立。粗い探索では安全経路が不足 | [273-移動中旋回](273-moving-section-rotation.md)・[区画アダプター](../../section-reform-adapter-test.html) |
