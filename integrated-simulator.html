@@ -102,11 +102,10 @@ function resolveAttacks(attackerSide,defenderSide,dt){
   groups.get(hit.target).push({attacker,contacts:hit.contacts,directions:hit.directions});
  }
  for(const [target,attacks] of groups){
-  const crowdFactor=1/(1+.45*(attacks.length-1));let supportFactor=1;
-  if(defenderSide==='blue'){const c=units.find(s=>s.id==='C'&&s.side==='blue'&&!s.routed);if(c&&c!==target&&dist(c,target)<105&&Math.cos(Math.atan2(c.y-target.y,c.x-target.x)-target.angle)<-.25)supportFactor=.55}
+  const crowdFactor=1/(1+.45*(attacks.length-1)),supportUnit=defenderSide==='blue'?units.find(s=>s.id==='C'&&s.side==='blue'&&!s.routed):null;
   const attackerMods=generalMods(attackerSide),targetMods=generalMods(defenderSide,target);
   const pressure=[0,0,0,0,0];
-  for(const attack of attacks)for(let i=0;i<5;i++)if(attack.contacts[i]>0){const facing=target.sectionAngles[i],directions=attack.directions[i]||[];let flankCount=0;for(const direction of directions){const rel=direction-facing;if(Math.abs(Math.atan2(Math.sin(rel),Math.cos(rel)))>Math.PI*.28)flankCount++}const basePressure=directions.length?((directions.length-flankCount)*5.9+flankCount*8)/directions.length:5.9;pressure[i]+=basePressure*crowdFactor*supportFactor*(target.formBuff?.8:1)*attackerMods.attack*targetMods.incoming*(target.id==='B'&&i===0?3/sectionRows(target,i):1)}
+  for(const attack of attacks)for(let i=0;i<5;i++)if(attack.contacts[i]>0){const facing=target.sectionAngles[i],directions=attack.directions[i]||[];let supportFactor=1;if(supportUnit&&supportUnit!==target){const center=sectionCenter(target,i),supportDirection=Math.atan2(supportUnit.y-center.y,supportUnit.x-center.x);if(dist(supportUnit,center)<105&&Math.cos(supportDirection-facing)<-.25)supportFactor=.55}let flankCount=0;for(const direction of directions){const rel=direction-facing;if(Math.abs(Math.atan2(Math.sin(rel),Math.cos(rel)))>Math.PI*.28)flankCount++}const basePressure=directions.length?((directions.length-flankCount)*5.9+flankCount*8)/directions.length:5.9;pressure[i]+=basePressure*crowdFactor*supportFactor*(target.formBuff?.8:1)*attackerMods.attack*targetMods.incoming*(target.id==='B'&&i===0?3/sectionRows(target,i):1)}
   const spread=pressure.slice();
   for(let i=0;i<5;i++)if(pressure[i]>0){if(i>0&&pressure[i-1]===0)spread[i-1]+=pressure[i]*.32;if(i<4&&pressure[i+1]===0)spread[i+1]+=pressure[i]*.32}
   for(let i=0;i<5;i++)target.hp[i]=Math.max(0,target.hp[i]-spread[i]*dt);
