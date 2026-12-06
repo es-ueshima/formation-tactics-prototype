@@ -551,6 +551,13 @@ No.001〜013で現行v0.4の機能と未実装項目を確認しました。No.0
 
 詳細：[ゲームデザイン研究・近接競合比較](../design/game-design-research-and-formation-game-review-2026-12-06.md)
 
+### ヘッドレスブラウザ環境の追試（2026-12-06）
+
+- PlaywrightパッケージとシステムChromiumは存在し、headless起動およびローカルHTMLのDOMクリック操作は成功。
+- GitHubコネクター経由の統合HTML取得は成功したが、コンテナからGitHub Pages／raw.githubusercontent.comへの接続はDNS解決エラーで失敗。
+- したがって、ブラウザ実行環境そのものの不在ではなく、外部ネットワークとソースをローカルへ渡す経路が障害。ゲーム本体のE2Eは未実施。
+- 詳細：[No.296ヘッドレスブラウザ追試](296-tactical-loop-fun-test.md#8-7-2026-12-06追試ヘッドレスブラウザ実行環境の切り分け)
+
 ### 統合シミュレーター再監査
 
 - `integrated-simulator.html` のID定義64件、参照59種類を静的確認。未定義ID参照0件。
