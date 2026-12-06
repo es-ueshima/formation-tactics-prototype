@@ -276,7 +276,7 @@ function update(dt){
   if(intercept){u.interceptTargetId=intercept.unit.id;u.targetId=intercept.unit.id;const face=Math.atan2(intercept.unit.y-u.y,intercept.unit.x-u.x),oldAngle=u.angle;u.angle=turnAngle(u.angle,face,.55*dt);u.isTurning=Math.abs(Math.atan2(Math.sin(u.angle-oldAngle),Math.cos(u.angle-oldAngle)))>.025;continue}
   u.interceptTargetId=null;u.targetId=strategic.id;
   const mode=$('enemyGeneral').value,d=dist(u,strategic);
-  let destination=strategic;const breachPlan=findBreachPlan(u,strategic,mode);if(breachPlan)destination=breachPlan.destination;
+  let destination=strategic;const breachPlan=findBreachPlan(u,strategic,mode);if(breachPlan)destination=breachPlan.destination;if(troopMods(u).ranged&&!breachPlan){const dx=u.x-strategic.x,dy=u.y-strategic.y,range=Math.max(1,d),face=Math.atan2(-dy,-dx),general=generalMods('red'),troop=troopMods(u);if(d<92){const retreat=Math.min(105-d,36*general.move*troop.speed*dt);if(retreat>0){u.x+=dx/range*retreat;u.y+=dy/range*retreat}u.angle=turnAngle(u.angle,face,.72*general.turn*troop.turn*dt);continue}if(d<=118){u.angle=turnAngle(u.angle,face,.72*general.turn*troop.turn*dt);continue}destination={x:strategic.x+dx/range*81,y:strategic.y+dy/range*81}}
   if(!breachPlan&&mode==='defensive'){
    if(d<=110){const face=Math.atan2(strategic.y-u.y,strategic.x-u.x),oldAngle=u.angle;u.angle=turnAngle(u.angle,face,.45*dt);u.isTurning=Math.abs(Math.atan2(Math.sin(u.angle-oldAngle),Math.cos(u.angle-oldAngle)))>.025;continue}
    destination={x:strategic.x+(u.x-strategic.x)/d*110,y:strategic.y+(u.y-strategic.y)/d*110};
