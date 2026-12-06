@@ -1,3 +1,4 @@
+- [No.271：5区画単位アダプター](271-section-level-reform-adapter.md)：区画中心では25/25成立。しかし兵士列まで再検査すると安全距離8px以上は4/25。兵士列を含む経路判定が必要。
 - [No.270：統合戦闘との再編接続互換性](270-integrated-battle-reform-compatibility-audit.md)：既存戦闘は5区画単位で損耗を処理し、15人単位Workerとはデータ単位が不一致。区画単位アダプターを次に作る。
 - [No.269：Worker化・キャンセル操作](269-reform-worker-and-cancel.md)：計画処理をWorkerへ分離し、キャンセル時に既存配置を保持する状態遷移をUIモックで確認。実ブラウザWorkerは未確認。
 - [No.268：動的イベント操作・応答性](268-dynamic-reform-ui-and-performance.md)：新規接敵・接敵解除・停止・新命令を独立ページへ接続し、模擬DOM/Canvasで確認。同期処理は約0.6〜6.3秒で、段階実行が次の課題。
@@ -58,6 +59,7 @@
 
 | No. | 対象バージョン | 検証テーマ | 主な結果 | レポート |
 |---|---|---|---|---|
+| 271 | 区画単位の独立モデル | 5区画単位再編・兵士列衝突 | 区画中心では25/25成立、区画内3人の兵士位置で再検査すると安全距離8px以上は4/25 | [271-区画単位アダプター](271-section-level-reform-adapter.md) |
 | 270 | 統合3対3ソース SHA 402f9abe | 再編プランナー接続互換性 | 5区画単位の損耗・接触と部隊全体pivot移動を確認。15兵士単位Workerの直結は不適合 | [270-接続互換性監査](270-integrated-battle-reform-compatibility-audit.md)・[統合戦闘HTML](../../three-vs-three-integrated-test.html) |
 | 269 | 動的再編シミュレーター＋Worker | 計画処理の分離・キャンセル | Worker関数・UI受け渡し・キャンセルをモック検証。計算自体は約6秒、実ブラウザ別スレッド動作は未確認 | [269-Worker・キャンセル](269-reform-worker-and-cancel.md)・[Workerスクリプト](../../time-reserved-reform-worker.js) |
 | 268 | 動的再編シミュレーター | イベント操作UI・応答性 | 初期計画・新規接敵・接敵解除・停止・新命令の操作成立。処理時間約0.6〜6.3秒。模擬DOM/Canvas、実ブラウザ未確認 | [268-動的イベントUI・性能](268-dynamic-reform-ui-and-performance.md)・[動的再編シミュレーター](../../time-reserved-reform-dynamic-test.html) |
