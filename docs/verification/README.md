@@ -1,3 +1,4 @@
+- [No.272：区画内兵士列を含む衝突判定](272-section-soldier-row-collision.md)：75条件中51条件で安全な計画が成立。整列17/25、軽い旋回差14/25、旋回中20/25。移動中の区画旋回は未実装。
 - [No.271：5区画単位アダプター](271-section-level-reform-adapter.md)：区画中心では25/25成立。しかし兵士列まで再検査すると安全距離8px以上は4/25。兵士列を含む経路判定が必要。
 - [No.270：統合戦闘との再編接続互換性](270-integrated-battle-reform-compatibility-audit.md)：既存戦闘は5区画単位で損耗を処理し、15人単位Workerとはデータ単位が不一致。区画単位アダプターを次に作る。
 - [No.269：Worker化・キャンセル操作](269-reform-worker-and-cancel.md)：計画処理をWorkerへ分離し、キャンセル時に既存配置を保持する状態遷移をUIモックで確認。実ブラウザWorkerは未確認。
@@ -59,6 +60,7 @@
 
 | No. | 対象バージョン | 検証テーマ | 主な結果 | レポート |
 |---|---|---|---|---|
+| 272 | 5区画・3兵士列モデル | 区画内兵士列の衝突判定 | 75条件中51成立。区画中心だけでなく兵士列3点を経路上で検査。区画旋回は未実装 | [272-兵士列衝突](272-section-soldier-row-collision.md)・[アダプターテスト](../../section-reform-adapter-test.html)・[Worker](../../section-reform-adapter-worker.js) |
 | 271 | 区画単位の独立モデル | 5区画単位再編・兵士列衝突 | 区画中心では25/25成立、区画内3人の兵士位置で再検査すると安全距離8px以上は4/25 | [271-区画単位アダプター](271-section-level-reform-adapter.md) |
 | 270 | 統合3対3ソース SHA 402f9abe | 再編プランナー接続互換性 | 5区画単位の損耗・接触と部隊全体pivot移動を確認。15兵士単位Workerの直結は不適合 | [270-接続互換性監査](270-integrated-battle-reform-compatibility-audit.md)・[統合戦闘HTML](../../three-vs-three-integrated-test.html) |
 | 269 | 動的再編シミュレーター＋Worker | 計画処理の分離・キャンセル | Worker関数・UI受け渡し・キャンセルをモック検証。計算自体は約6秒、実ブラウザ別スレッド動作は未確認 | [269-Worker・キャンセル](269-reform-worker-and-cancel.md)・[Workerスクリプト](../../time-reserved-reform-worker.js) |
