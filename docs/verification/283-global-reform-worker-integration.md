@@ -8,8 +8,8 @@ No.260で発見したA/B/C間の経路干渉を、統合シミュレーターの
 
 ## 変更ファイル
 
-- `integrated-simulator.html`
-- `integrated-global-reform-worker.js`（新規）
+- [`integrated-simulator.html`](../../integrated-simulator.html)
+- [`integrated-global-reform-worker.js`](../../integrated-global-reform-worker.js)（新規）
 
 既存の `section-reform-two-phase-worker.js` と単独検証ページは変更せず、統合用Workerを分離した。
 
