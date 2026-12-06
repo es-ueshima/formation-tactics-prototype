@@ -1,3 +1,4 @@
+- [No.274：その場旋回→移動の2段階再編](274-two-phase-section-reform.md)：75条件中52成立。旋回・移動の安全性を分離して検査。目標角度は仮に右向き。
 - [No.273：移動中の区画旋回](273-moving-section-rotation.md)：経路方向へ旋回1/10、共通角度へ旋回0/10成立。移動と旋回の同時探索は一旦保留し、2段階方式へ。
 - [No.272：区画内兵士列を含む衝突判定](272-section-soldier-row-collision.md)：75条件中51条件で安全な計画が成立。整列17/25、軽い旋回差14/25、旋回中20/25。移動中の区画旋回は未実装。
 - [No.271：5区画単位アダプター](271-section-level-reform-adapter.md)：区画中心では25/25成立。しかし兵士列まで再検査すると安全距離8px以上は4/25。兵士列を含む経路判定が必要。
@@ -61,6 +62,7 @@
 
 | No. | 対象バージョン | 検証テーマ | 主な結果 | レポート |
 |---|---|---|---|---|
+| 274 | 5区画・2段階再編Worker | その場旋回後に移動 | 整列17/25、軽い旋回差19/25、旋回中16/25、合計52/75成立。目標角度は仮設定 | [274-2段階再編](274-two-phase-section-reform.md)・[テストページ](../../section-reform-two-phase-test.html)・[Worker](../../section-reform-two-phase-worker.js) |
 | 273 | 区画内兵士列・旋回モデル | 移動中の区画旋回 | 経路方向へ旋回1/10、共通角度へ旋回0/10成立。粗い探索では安全経路が不足 | [273-移動中旋回](273-moving-section-rotation.md)・[区画アダプター](../../section-reform-adapter-test.html) |
 | 272 | 5区画・3兵士列モデル | 区画内兵士列の衝突判定 | 75条件中51成立。区画中心だけでなく兵士列3点を経路上で検査。区画旋回は未実装 | [272-兵士列衝突](272-section-soldier-row-collision.md)・[アダプターテスト](../../section-reform-adapter-test.html)・[Worker](../../section-reform-adapter-worker.js) |
 | 271 | 区画単位の独立モデル | 5区画単位再編・兵士列衝突 | 区画中心では25/25成立、区画内3人の兵士位置で再検査すると安全距離8px以上は4/25 | [271-区画単位アダプター](271-section-level-reform-adapter.md) |
