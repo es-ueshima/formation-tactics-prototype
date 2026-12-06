@@ -5,7 +5,7 @@
 
 ## 現行コードの実態
 1. `engagedSlotIds(u)` は敵兵士との距離14px未満を兵士ID単位で検出する。ここまでは兵士単位。
-2. `reformSectionSignature(u)` は生存兵士ID一覧と接敵兵士ID一覧を保持する。区画番号へ集約しない。
+2. `reformSectionSignature(u)` は生存兵士ID一覧と接敵兵士ID一覧を保持する。区画番号へ集約しない。接敵兵士の座標も5px単位で署名へ含め、戦闘圧力でアンカーが動いた場合は計画を再作成する。
 3. `buildGlobalReformInput(selectedIds)` は生存中の各兵士スロットを個別ID・座標・区画・列・向き・`rowCount:1`・`soldierSlot:true` でWorkerへ渡す。
 4. `updateGlobalReform(dt)` は `route.om` の各兵士IDを `applyReformSoldier` へ渡し、対象兵士だけの座標を更新する。`applyReformSection` は削除した。
 5. Workerの `rowPoint` は `soldierSlot:true` の点をそのまま扱う。経路・旋回・時間予約のメタデータも兵士ID単位で維持する。
@@ -87,6 +87,7 @@
 
 ## 未完了
 - `兵士再編テスト` ボタンによる4ケースの実Worker実行（機能は搭載、実ブラウザで未実行）
+- 戦闘圧力でアンカー兵士が移動した際の5px単位再計画はNo.288の前線変形と接続。実ブラウザで連動確認が必要
 - 1区画3人で1人／2人だけ接敵する実行テスト
 - 新規接敵・接敵解除の実行中再計画
 - A/B/C全体の兵士単位時間予約と最小間隔の再測定
