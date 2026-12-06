@@ -280,11 +280,11 @@ function update(dt){
   u.interceptTargetId=null;u.targetId=strategic.id;
   const mode=$('enemyGeneral').value,d=dist(u,strategic);
   let destination=strategic;const breachPlan=findBreachPlan(u,strategic,mode);if(breachPlan)destination=breachPlan.destination;if(troopMods(u).ranged&&!breachPlan){const dx=u.x-strategic.x,dy=u.y-strategic.y,range=Math.max(1,d),face=Math.atan2(-dy,-dx),general=generalMods('red'),troop=troopMods(u);if(d<92){const retreat=Math.min(105-d,36*general.move*troop.speed*dt);if(retreat>0){u.x+=dx/range*retreat;u.y+=dy/range*retreat}u.angle=turnAngle(u.angle,face,.72*general.turn*troop.turn*dt);continue}if(d<=118){u.angle=turnAngle(u.angle,face,.72*general.turn*troop.turn*dt);continue}destination={x:strategic.x+dx/range*81,y:strategic.y+dy/range*81}}
-  if(!breachPlan&&mode==='defensive'){
+  if(!breachPlan&&mode==='defensive'&&!troopMods(u).ranged){
    if(d<=110){const face=Math.atan2(strategic.y-u.y,strategic.x-u.x),oldAngle=u.angle;u.angle=turnAngle(u.angle,face,.45*dt);u.isTurning=Math.abs(Math.atan2(Math.sin(u.angle-oldAngle),Math.cos(u.angle-oldAngle)))>.025;continue}
    destination={x:strategic.x+(u.x-strategic.x)/d*110,y:strategic.y+(u.y-strategic.y)/d*110};
   }
-  if(!breachPlan&&mode==='maneuver'&&d>90){const dx=strategic.x-u.x,dy=strategic.y-u.y,len=Math.max(1,Math.hypot(dx,dy)),side=u.id==='X'?-1:1;destination={x:strategic.x+(-dy/len)*62*side,y:strategic.y+(dx/len)*62*side};if(dist(u,destination)<72)destination=strategic}
+  if(!breachPlan&&mode==='maneuver'&&d>90&&!troopMods(u).ranged){const dx=strategic.x-u.x,dy=strategic.y-u.y,len=Math.max(1,Math.hypot(dx,dy)),side=u.id==='X'?-1:1;destination={x:strategic.x+(-dy/len)*62*side,y:strategic.y+(dx/len)*62*side};if(dist(u,destination)<72)destination=strategic}
   const dd=dist(u,destination),desired=Math.atan2(destination.y-u.y,destination.x-u.x);
   if(d<82&&contactSections(u,strategic).some(n=>n>0)&&!breachPlan){u.angle=turnAngle(u.angle,desired,.55*dt);continue}
   const general=generalMods('red'),troop=troopMods(u),turnRate=.72*general.turn*troop.turn;
