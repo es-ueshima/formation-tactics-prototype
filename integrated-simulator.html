@@ -192,7 +192,7 @@ function refreshStrategicTargets(){
  }
 }
 function update(dt){
- if(!running)return;elapsed+=dt;aiClock+=dt;
+ if(!running)return;elapsed+=dt;aiClock+=dt;stateRevision++;const previousPoses=new Map(units.map(u=>[u.id,{x:u.x,y:u.y,angle:u.angle}]));
  const policyInterval=$('enemyGeneral').value==='command'?.35:.5;if(aiClock>=policyInterval){aiClock=0;
   if(supportCutAI){const a=units.find(u=>u.id==='A'&&u.side==='blue'&&!u.routed),c=units.find(u=>u.id==='C'&&u.side==='blue'&&!u.routed),x=units.find(u=>u.id==='X'&&u.side==='red'&&!u.routed);const linked=!!(a&&c&&dist(c,a)<105&&Math.cos(Math.atan2(c.y-a.y,c.x-a.x)-a.angle)<-.25);if(x&&linked&&dist(x,c)<=dist(x,a)+140&&x.strategicTargetId!=='C'){x.strategicTargetId='C';say('敵XがAへの支援接続を発見。戦略目標をCへ変更しました。')}else if(x&&!linked&&x.baseTargetId==='A'&&x.strategicTargetId==='C'){x.strategicTargetId='A';say('Cの支援接続が切れたため、敵Xは戦略目標をAへ戻しました。')}}else refreshStrategicTargets();
  }
@@ -223,6 +223,7 @@ function update(dt){
   const speed=mode==='aggressive'?52:mode==='defensive'?28:mode==='maneuver'?48:36;
   const step=Math.min(Math.max(0,dd-24),speed*dt);u.x+=Math.cos(u.angle)*step;u.y+=Math.sin(u.angle)*step;
  }
+ for(const u of units.filter(u=>u.side==='red'&&u.formationSlots&&!u.routed))transformFormationSlots(u,previousPoses.get(u.id));
  const reformUnit=units.find(u=>u.id==='B'&&u.side==='blue'&&!u.routed);if(reformUnit&&reformUnit.reformState&&reformUnit.reformState.active)updateReform(reformUnit,dt);
  for(const u of units)if(!u.routed){syncSlotLife(u);updateFormationBuff(u);}
  resolveAttacks('red','blue',dt);resolveAttacks('blue','red',dt);
