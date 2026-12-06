@@ -535,3 +535,35 @@ No.001〜013で現行v0.4の機能と未実装項目を確認しました。No.0
 
 詳細：[No.261：A/B/C全体再編プランナー](261-global-reform-planner.md)、[No.262：全体再編のバックトラック](262-global-reform-backtracking-and-reservations.md)、[No.263：時間予約と開始遅延](263-reform-time-reservation-and-staggered-start.md)、[No.264：時間予約プランナーの独立ページ](264-time-reserved-reform-simulator.md)、[No.265：再編中の新規接敵・接敵解除](265-reform-dynamic-contact-and-release.md)、[No.266：再編停止・新命令](266-reform-stop-and-new-orders.md)、[No.267：拡張探索による動的イベント再計画](267-expanded-global-replan-dynamic-events.md)、[No.268：動的イベントUI・応答性](268-dynamic-reform-ui-and-performance.md)、[No.269：Worker化・キャンセル](269-reform-worker-and-cancel.md)、[No.270：統合戦闘との接続互換性](270-integrated-battle-reform-compatibility-audit.md)、[No.271：5区画単位アダプター](271-section-level-reform-adapter.md)、[No.272：兵士列を含む衝突判定](272-section-soldier-row-collision.md)、[No.273：移動中の区画旋回](273-moving-section-rotation.md)、[No.274：2段階再編](274-two-phase-section-reform.md)、[No.275：部隊向きに応じた旋回](275-facing-aware-section-rotation.md)、[No.276：旋回中の新規接敵](276-contact-during-rotation.md)。No.276は旋回25/50/75%で各25条件、軽い旋回差・45°向きで75/75成立。
 
+## 2026-12-06追記：近接競合調査・統合シミュレーター再監査
+
+### 競合調査の結論
+
+- Toy Tactics：手描き陣形＋物理演算のリアルタイム戦術。
+- Flank & Fire：生きた連隊陣形、描画による幅・向き・経路、側背面・士気・敗走・再編。かなり近い競合。
+- HUESTES：短い中世RTT、陣形・士気・地形・側背面・兵種相性を重視。
+- Intent Battle Sim：部隊単位の描画ジェスチャー命令、ZOC、戦線再配置、局所破綻を持つ初期MVP。コンセプト上かなり近いが、市場実績は未確認。
+- Formation Chronicles / Diorama Tactics：配置・編成後のAI戦闘を分析するオートバトラー。
+- Command Sector：ルート描画によるリアルタイム部隊指揮。現代戦・地形・補給・キャンペーンが主軸。
+- Mandate Order：都市建設と陣形描画を組み合わせる攻城戦・都市運営。
+
+「描いて動かす」「側面を突く」「士気や前線が崩れる」だけでは独自性にならない。No.296〜299では、陣形形状・密度・向き・接触・支援・旋回中の隙が同じ兵種の有利不利を変え、戦闘中の移動線変更で前線を崩し／立て直すという一連の体験に集中する。
+
+詳細：[ゲームデザイン研究・近接競合比較](../design/game-design-research-and-formation-game-review-2026-12-06.md)
+
+### 統合シミュレーター再監査
+
+- `integrated-simulator.html` のID定義64件、参照59種類を静的確認。未定義ID参照0件。
+- 支援はボタン命令ではなく、対象部隊の後方105px以内・後方角度条件で自動成立。被圧力0.55倍、黄色破線で支援接続を描画。
+- 「A維持・B迂回・C支援」はプリセット関数が経路・敵目標・敵AI設定を注入する検証シナリオであり、プレイヤー戦術コマンドではない。ボタン表示を「検証配置：A維持・B迂回・C支援」へ変更。
+- READMEに簡易v0.4ページと統合シミュレーターの直接リンクを分けて掲載。
+- 実ブラウザE2Eは未実施。No.296は未完了のまま維持する。
+
+### 次の作業
+
+1. 統合シミュレーターの実ブラウザ読込・Canvas・Worker初期化。
+2. プリセットを使わないA/B/Cのプレイヤー入力による操作。
+3. 支援の成立・切断・敵AIによる支援元狙いの視認性。
+4. 正面集中と拘束＋側面の同条件比較。
+5. 初見プレイヤーの操作・戦術理解・再挑戦意欲。
+6. No.296が完了するまではNo.297へ進まず、戦術ループの成立を優先する。
