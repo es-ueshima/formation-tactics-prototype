@@ -1,3 +1,4 @@
+- [No.280：陣形作成・配置・移動操作の統合](280-formation-operations-integration.md)：ライン追加・修正・サイズ変更、5区画への線長比配分、配置プレビュー／確定／取消、ローカル保存プリセット、移動経路プレビュー／確定／取消を統合。構文・配置・Worker契約検査PASS。
 - [No.279：現行3対3戦闘との差分監査](279-battle-baseline-diff-audit.md)：現行main・先行ブリッジ・統合シミュレーターを関数単位で比較。将軍補正・敵AIの差は意図した拡張として固定し、固定1/60秒は30/60/120/144FPSの数値積算で一致。
 - [No.278：統合シミュレーター基盤](278-integrated-simulator-foundation.md)：全6部隊の安定スロット、固定1/60秒更新、Pause／1tick／速度倍率、JSON保存・復元、revision付きWorker状態検査を追加。構文・Worker契約検査PASS。実ブラウザE2Eは未確認。
 - [統合シミュレーター](../../integrated-simulator.html)：操作可能な3対3戦場・敵AI・将軍・再編UIをまとめた基盤ページ。
