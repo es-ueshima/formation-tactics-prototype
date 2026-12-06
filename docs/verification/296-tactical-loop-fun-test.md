@@ -300,3 +300,35 @@ E2E用の公開APIと観測項目をソース上で特定できたため、ブ�
 ### 判定と残る注意点
 
 GitHub main上では、HTMLが参照する3種類のWorkerファイルは欠落していない。外部script読み込みに依存しない構成であることも静的に確認した。ただし、これはGitHub上のファイル存在・参照名一致の監査であり、Pages配信、Worker生成、Workerの実行成功を意味しない。実ブラウザでの確認は引き続き必要。
+
+
+## 8-10. 2026-12-07追試：組み込みテストの網羅数と非同期完了通知を監査
+
+対象：integrated-simulator.html（main、Blob SHA：73b17416e758064a548f41dba52a5774d2a8653c）
+
+### 静的に数えた組み込みテスト
+
+| テスト関数 | ケース数 |
+|---|---:|
+| runFrontlineDeformationTests | 7 |
+| runSupportTests | 9 |
+| runIntegratedBattleFlowTests | 6 |
+| runCollapseBreakthroughTests | 8 |
+| runTroopTests | 14 |
+| runVictoryTests | 11 |
+| runSoldierAnchorTests | 9 |
+| runEnemyBreachTests | 9 |
+| **合計** | **73** |
+
+別に runSoldierAnchorWorkerTests が8シナリオをWorkerへ順次送信する。これは上の73件に含めない。runTacticalMatrixは6兵種×6兵種×4将軍×4将軍×2方向×支援有無＝2,304条件の1tick比較を行うが、勝率・フル試合比較ではない。
+
+### E2E自動化上の重要点
+
+- 非同期Workerテスト runSoldierAnchorWorkerTests() はPromiseを返さず、各ケースの完了後に #status へ「兵士再編テスト n/8 PASS…」を表示する構造。
+- auditWorkerState() もWorker応答後に #status へ結果を表示する。
+- したがってPlaywright側は関数の戻り値だけで完了判定せず、#status の文言を待ち、タイムアウト時は失敗として扱う必要がある。
+- #status の存在、関数の登録、非同期Worker完了通知の実装はソース上で確認した。実ブラウザでの表示・Worker完了は未確認。
+
+### 判定
+
+現行HTMLには静的に確認できる組み込み判定73件、Workerシナリオ8件、さらに2,304条件の1tickマトリクスがある。これらは検証資産として十分な量がある一方、未実行のままでは実装の正しさを保証しない。特に2,304条件は単一tickの与ダメージ集計であり、戦術の優劣・勝率・プレイ体験を結論づけない。No.296の完了条件は変えず、実ブラウザで各テストを実行し、画面操作と実戦比較を追加する。
