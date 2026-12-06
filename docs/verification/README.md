@@ -1,4 +1,5 @@
 - [No.295：モック通し戦闘・ブラウザE2E準備](295-mock-full-match-and-browser-e2e.md)：敵AIの目標分担・守勢接近距離を修正。4方針の通し戦闘をモックDOMで実行（実ブラウザ未確認）。
+- [ゲームデザイン研究と陣形ゲームへの適用](../design/game-design-research-and-formation-game-review-2026-12-06.md)：Sid Meier、Raph Koster、Jesse Schell、Subset Games、戦略ゲーム設計論、初回プレイ研究を参照し、意味のある判断・透明性・創発性・初見体験の観点から現行企画を照合。
 - [ゲーム性・面白さの再監査](../design/gameplay-fun-audit-2026-12-06.md)：コンセプトとの整合、操作負荷、陣形の選択価値、戦術ループ、初見プレイの未検証点を整理。No.296〜299を面白さ検証優先へ変更。
 - [No.294：勝敗条件・試合時間・難易度](294-victory-time-difficulty.md)：軍全体敗走条件、10分上限、時間切れ前線評価、易／標準／難を初期実装。11ケースのページ内テストをV8＋モックDOMで11/11 PASS（ブラウザE2E未確認）。
 - [No.293：2,304ケース一括戦術マトリクス](293-tactical-matrix-batch.md)：兵種・将軍・正面／側面・支援を組み合わせた1tick損耗比較を統合シミュレーターへ追加（V8＋モックDOMで2,304/2,304実行、ブラウザE2E未確認）。
