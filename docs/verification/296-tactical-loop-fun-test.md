@@ -279,3 +279,24 @@ No.296は次をすべて満たすまで完了としない。
 ### 今回の到達点
 
 E2E用の公開APIと観測項目をソース上で特定できたため、ブラウザ接続後の試験設計は具体化した。一方、今回もゲーム本体をChromiumへ読み込めていない。したがって **No.296は未完了、実ブラウザE2E未実施** のままとする。
+
+
+## 8-9. 2026-12-06追試：Worker依存ファイルの存在監査
+
+対象HTML：integrated-simulator.html（Blob SHA：73b17416e758064a548f41dba52a5774d2a8653c、取得内容130,332文字）
+
+### 静的確認結果
+
+- title：陣形戦術・統合シミュレーター。
+- Canvas：id=field の要素あり。
+- 外部script src：0件。
+- HTML内のWorker生成呼び出し：3種類（全体再編Workerは複数箇所から呼び出される）。
+- Workerファイルの存在をGitHub main上で個別取得して確認：3/3件。
+  - integrated-global-reform-worker.js：Blob SHA 425151bdeda615dbced3c374fc1521c5a8173f06
+  - integrated-simulator-worker.js：Blob SHA a36c4c476c99cbbbeadbce15469069732eb40841
+  - integrated-global-movement-worker.js：Blob SHA 0b819a10d549e09819397439c7850c4bfd396b6d
+- HTML内に外部HTTP(S)依存URLは見つからなかった。
+
+### 判定と残る注意点
+
+GitHub main上では、HTMLが参照する3種類のWorkerファイルは欠落していない。外部script読み込みに依存しない構成であることも静的に確認した。ただし、これはGitHub上のファイル存在・参照名一致の監査であり、Pages配信、Worker生成、Workerの実行成功を意味しない。実ブラウザでの確認は引き続き必要。
