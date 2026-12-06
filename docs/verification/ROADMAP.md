@@ -441,13 +441,14 @@ No.001〜013で現行v0.4の機能と未実装項目を確認しました。No.0
 - [x] No.270：統合戦闘ソースを監査。5区画単位で損耗・接触を処理し、既存移動は部隊全体pivot方式。15兵士単位Workerの直結は不適合と判定。実ブラウザWorkerは未確認
 - [x] No.271：5区画中心では25/25計画成立したが、区画内3人の兵士位置で再検査すると安全距離8px以上は4/25のみ。区画中心経路だけでは不十分
 - [x] No.272：区画内3人の兵士列を経路・時間予約へ展開。整列17/25、軽い旋回差14/25、旋回中20/25、合計51/75成立。移動中の区画旋回は未実装
-- [ ] No.273：移動中の区画旋回と隊列維持。旋回中に兵士列が他区画・敵と接触する条件を検証
-- [ ] No.274：統合3対3で前線・局所崩壊・支援・突破の複合条件を比較
-- [ ] No.275：敵AIの戦略目標・接触迎撃・側面・追撃を全体戦況で比較
-- [ ] No.276：兵種・陣形・接触方向を組み合わせ、同じ兵種でも陣形状況で優劣が変わるか確認
-- [ ] No.277：初見プレイヤーの操作理解・戦闘中の判断負荷を確認
-- [ ] No.278：勝敗条件・戦闘時間・操作負荷のバランスを比較
-- [ ] No.279：地形が陣形・経路・局所突破へ与える戦術的価値を検証
+- [x] No.273：移動中旋回を2方式で試作。経路方向へ旋回1/10、共通角度へ旋回0/10成立。粗い探索では安全経路が不足。ページ・Workerには未反映
+- [ ] No.274：その場旋回後に移動する2段階再編。旋回掃引の安全性と、移動開始条件を比較
+- [ ] No.275：統合3対3で前線・局所崩壊・支援・突破の複合条件を比較
+- [ ] No.276：敵AIの戦略目標・接触迎撃・側面・追撃を全体戦況で比較
+- [ ] No.277：兵種・陣形・接触方向を組み合わせ、同じ兵種でも陣形状況で優劣が変わるか確認
+- [ ] No.278：初見プレイヤーの操作理解・戦闘中の判断負荷を確認
+- [ ] No.279：勝敗条件・戦闘時間・操作負荷のバランスを比較
+- [ ] No.280：地形が陣形・経路・局所突破へ与える戦術的価値を検証
 
-詳細：[No.261：A/B/C全体再編プランナー](261-global-reform-planner.md)、[No.262：全体再編のバックトラック](262-global-reform-backtracking-and-reservations.md)、[No.263：時間予約と開始遅延](263-reform-time-reservation-and-staggered-start.md)、[No.264：時間予約プランナーの独立ページ](264-time-reserved-reform-simulator.md)、[No.265：再編中の新規接敵・接敵解除](265-reform-dynamic-contact-and-release.md)、[No.266：再編停止・新命令](266-reform-stop-and-new-orders.md)、[No.267：拡張探索による動的イベント再計画](267-expanded-global-replan-dynamic-events.md)、[No.268：動的イベントUI・応答性](268-dynamic-reform-ui-and-performance.md)、[No.269：Worker化・キャンセル](269-reform-worker-and-cancel.md)、[No.270：統合戦闘との接続互換性](270-integrated-battle-reform-compatibility-audit.md)、[No.271：5区画単位アダプター](271-section-level-reform-adapter.md)、[No.272：兵士列を含む衝突判定](272-section-soldier-row-collision.md)。No.272では75条件（3角度プロファイル×25条件）を実行し、51条件成立。
+詳細：[No.261：A/B/C全体再編プランナー](261-global-reform-planner.md)、[No.262：全体再編のバックトラック](262-global-reform-backtracking-and-reservations.md)、[No.263：時間予約と開始遅延](263-reform-time-reservation-and-staggered-start.md)、[No.264：時間予約プランナーの独立ページ](264-time-reserved-reform-simulator.md)、[No.265：再編中の新規接敵・接敵解除](265-reform-dynamic-contact-and-release.md)、[No.266：再編停止・新命令](266-reform-stop-and-new-orders.md)、[No.267：拡張探索による動的イベント再計画](267-expanded-global-replan-dynamic-events.md)、[No.268：動的イベントUI・応答性](268-dynamic-reform-ui-and-performance.md)、[No.269：Worker化・キャンセル](269-reform-worker-and-cancel.md)、[No.270：統合戦闘との接続互換性](270-integrated-battle-reform-compatibility-audit.md)、[No.271：5区画単位アダプター](271-section-level-reform-adapter.md)、[No.272：兵士列を含む衝突判定](272-section-soldier-row-collision.md)、[No.273：移動中の区画旋回](273-moving-section-rotation.md)。No.272は75条件中51成立。No.273は移動中旋回の試作10条件で、成立率が低く、2段階方式へ切り替えて検証する。
 
