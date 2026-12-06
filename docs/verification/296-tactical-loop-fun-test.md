@@ -233,3 +233,49 @@ No.296は次をすべて満たすまで完了としない。
 2. HTMLを実際にChromiumへ読み込んだことを、URL／ファイルパス、HTTP応答またはfile読込、title、Canvas寸法、console/pageerrorで記録する。
 3. Worker生成・応答、部隊選択、Pointerドラッグ、経路確定、再生・停止、支援表示を実操作する。
 4. これらが完了するまでNo.296のE2E条件は未合格とする。
+
+
+## 8-8. 2026-12-06追試：ブラウザE2E用の公開テストAPIを確認
+
+対象：integrated-simulator.html（main、Blob SHA：73b17416e758064a548f41dba52a5774d2a8653c）
+
+### 取得できた追加情報
+
+ページ末尾で window.__generalBattleTest が公開されている。したがって、実ブラウザでHTMLを読み込めれば、Playwrightから次の操作・状態取得を呼べる。
+
+- 初期化・配置：reset()、presetFlankSupport()、contactDemo()
+- 時間制御：setRunning(value)、singleStep()、step(dt)
+- 検証関数：runFrontlineDeformationTests()、runCollapseBreakthroughTests()、runSupportTests()、runEnemyBreachTests()、runTroopTests()、runTacticalMatrix()、runVictoryTests()、runSoldierAnchorTests()、runIntegratedBattleFlowTests()、runSoldierAnchorWorkerTests()
+- Worker・経路：auditWorkerState()、requestGlobalMoveSchedule()、getGlobalMoveSchedule()、buildGlobalMoveInput()
+- 再編：startReform()、stopReform()、getGlobalReform()、buildGlobalReformInput()
+- 状態観測：getState()。試合時間・running・選択部隊・移動予約・再編状態・6部隊の座標・HP・敗走・兵士数・陣形状態を取得できる。
+- 操作補助：setFormationMode()、previewFormationLines()、confirmFormationPreview()、commitRouteDraft()、cancelRouteDraft()、setUnit()。
+
+これはテストAPIがソース内に存在するという確認であり、ブラウザから正常に呼び出せることや各Workerが動くことは未確認。
+
+### E2Eの実行順を具体化
+
+ブラウザ読込が可能になったら、次の順で実施する。
+
+1. **ページ起動**：URLまたはfile URL、応答コード、title、Canvasの幅・高さ、console error、pageerrorを記録。window.__generalBattleTest と window.Worker の存在を確認。
+2. **Worker初期化**：状態契約チェックを起動し、完了メッセージと6部隊・スロット・区画数を記録。Workerエラー／タイムアウトを失敗として記録。
+3. **画面操作**：A/B/Cの選択、Canvas上の兵士スロットをPointerでドラッグ、経路プレビュー、確定、取消を実行。内部APIで経路を直接作るテストとは分ける。
+4. **移動予約**：移動確定後に予約Workerの完了、順序・遅延・最小間隔を取得。予約中に再生できないこと、確定後に再生できることを確認。
+5. **経路編集**：既存経路の線上の中間点をPointerでつかみ、編集プレビュー→確定。元経路がプレビュー中に維持され、確定後に差し替わることを確認。
+6. **戦闘ループ**：再生・停止・1tickを実行し、時間・座標・HP・前線区画・敗走状態が更新されることを確認。
+7. **支援と敵反応**：検証配置を使う場合はプリセット由来と明記。支援接続・敵の戦略目標変更・支援切断後の目標復帰を状態と画面の両方で確認。
+8. **プレイヤー戦術比較**：プリセットを使わず、同一初期状態で正面集中／拘束＋側面／支援維持／支援切断を実操作で比較。
+9. **ログ保存**：各段階の操作、前後状態、Worker結果、console/pageerror、スクリーンショットをケース別に保存する。
+
+### 重要な分離
+
+- runIntegratedBattleFlowTests() 等：ページ内の関数テスト。
+- __generalBattleTest による状態操作：ブラウザ上のAPIテスト。
+- Pointerイベントと実UIボタンによる操作：ブラウザUI E2E。
+- 人間が画面を見て戦術を考える試験：プレイヤー体験テスト。
+
+この4種類は別々に記録し、関数テストやAPIテストのPASSをUI E2E・人間プレイのPASSに読み替えない。
+
+### 今回の到達点
+
+E2E用の公開APIと観測項目をソース上で特定できたため、ブラウザ接続後の試験設計は具体化した。一方、今回もゲーム本体をChromiumへ読み込めていない。したがって **No.296は未完了、実ブラウザE2E未実施** のままとする。
