@@ -1,3 +1,4 @@
+- [No.279：現行3対3戦闘との差分監査](279-battle-baseline-diff-audit.md)：現行main・先行ブリッジ・統合シミュレーターを関数単位で比較。将軍補正・敵AIの差は意図した拡張として固定し、固定1/60秒は30/60/120/144FPSの数値積算で一致。
 - [No.278：統合シミュレーター基盤](278-integrated-simulator-foundation.md)：全6部隊の安定スロット、固定1/60秒更新、Pause／1tick／速度倍率、JSON保存・復元、revision付きWorker状態検査を追加。構文・Worker契約検査PASS。実ブラウザE2Eは未確認。
 - [統合シミュレーター](../../integrated-simulator.html)：操作可能な3対3戦場・敵AI・将軍・再編UIをまとめた基盤ページ。
 - [統合シミュレーターWorker](../../integrated-simulator-worker.js)：実戦状態スナップショットの契約検査。
