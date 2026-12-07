@@ -102,7 +102,8 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 ## 検証について
 
-- [No.297：陣形戦術・攻撃順序の非対称性](docs/verification/297-formation-tactics-matrix.md)
+- [No.297：陣形戦術マトリクス（完了）](docs/verification/297-formation-tactics-matrix.md)
+- [No.298：通常プレイUI・操作負荷](docs/verification/298-play-ui-and-input-load.md)
 
 検証済み項目、結果、検証方法、未確認事項は[検証記録一覧](docs/verification/README.md)と各レポートに記録します。Canvas/DOMを模擬したロジック試験と、実ブラウザでの手動確認は区別して記録します。
 
