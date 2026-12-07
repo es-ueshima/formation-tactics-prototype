@@ -956,3 +956,16 @@ No.298は、実ブラウザ統合E2Eと実ユーザーの60秒理解度・誤操
 - [ ] 初期部隊中心・全スロット座標・PointerDown/Move/Up・Worker応答・将軍設定・HPを含むJSONシナリオを保存し、再現可能な新基準シナリオを作る
 
 詳細：[No.299レポート §20](299-first-playtest-protocol.md#20-2026-12-07追試no299勝利例の入力条件を再構築)。最新HTML SHA `d0a88bd080be59fd252c1d4038f599bb52b73e62`。今回の比較はV8 DOM/Canvasモック＋Fake Workerであり、実Chromium／実プレイヤー試験ではない。
+
+
+### No.299追加追試：再現用JSON・動的支援再配分（2026-12-07）
+
+- [x] 最新mainの初期状態・全兵士スロット・A/B/Cのroute・Pointerイベント・将軍／難易度・Fake Worker応答を含む再現用JSONを保存：[シナリオJSON](scenarios/no299-current-main-player-order-baseline.json)
+- [x] 最新mainでJSON読込後、6部隊すべての中心座標・スロット数・スロット座標・route一致を確認 **6/6 PASS**
+- [x] A←B←Cの支援列を再現。B離脱時にAの支援元がCへ再配分、Bの支援切断元Cを危機欄へ表示。B/C復帰時に支援列と警告を復元
+- [x] 動的支援再配分テストを追加 **4/4 PASS**
+- [x] 最新main全回帰 **105/105 PASS**、戦術マトリクス **2,304ケース完走**
+- [ ] 実Chromiumで支援線・危機欄・部隊移動の表示を照合
+- [ ] 実プレイヤーが支援の代償・再配分を理解できるか確認
+
+対象HTML SHA `ec2533cde12a1b1cd9c133ce02f5ad6ff91c54d0`。詳細：[No.299レポート §21](299-first-playtest-protocol.md#21-2026-12-07追試再現用シナリオ保存支援再配分再接続を自動化)。
