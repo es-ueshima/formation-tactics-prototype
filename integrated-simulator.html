@@ -225,7 +225,7 @@ function runContactDensityTests(){
   cases.push({name:'接触密度1.8倍上限',ok:Math.abs(twelve/eight-1)<.01,actual:+(twelve/eight).toFixed(3)});
   const multi=[0,1,2].map(k=>make('R'+k,'red',slots('R'+k,[{x:12,y:-11},{x:12,y:0},{x:12,y:11}])));
   const multiPressure=pressure(multi,make('D','blue',slots('D',[{x:0,y:-11},{x:0,y:0},{x:0,y:11}])));
-  cases.push({name:'複数部隊の集中逓減を維持',ok:Math.abs(multiPressure/three-1.578947)<.02,actual:+(multiPressure/three).toFixed(3)});
+  cases.push({name:'複数部隊の集中逓減を維持',ok:Math.abs(multiPressure/three-1.578947)<.02,actual:+(multiPressure/three).toFixed(3)});const edgeAttacker=make('ER','red',slots('ER',[{x:0,y:0}])),edgeTarget=make('ED','blue',slots('ED',[{x:13.9,y:0}])),inside=attackPairs(edgeAttacker,edgeTarget).length;edgeTarget.formationSlots[0].x=14.1;const outside=attackPairs(edgeAttacker,edgeTarget).length;edgeTarget.engagedIds=['ED:0'];edgeTarget.formationSlots[0].x=17.9;const retained=attackPairs(edgeAttacker,edgeTarget).length;edgeTarget.formationSlots[0].x=18.1;const released=attackPairs(edgeAttacker,edgeTarget).length;cases.push({name:'通常歩兵の接触開始14px・接触維持18pxの境界',ok:inside===1&&outside===0&&retained===1&&released===0,inside,outside,retained,released});
  }finally{units=oldUnits;$('playerGeneral').value=oldPlayer;$('enemyGeneral').value=oldEnemy;$('enemyDifficulty').value=oldDifficulty;selected=oldSelected;syncTroopSelect();syncEnemyTroopSelect();draw()}
  const passed=cases.filter(c=>c.ok).length;say('接触密度テスト '+passed+'/'+cases.length+'：'+cases.map(c=>c.name+(c.ok?'○':'×')).join('／'));return{passed,total:cases.length,cases};
 }
