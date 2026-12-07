@@ -264,7 +264,7 @@ function updateObservation(){
 function updateThreatStatusUI(){
  const sectionNames=['左翼','左中','中央','右中','右翼'],alerts=[];
  for(const u of units.filter(v=>v.side==='blue')){
-  if(u.routed){alerts.push({id:u.id,severity:100,text:u.id+'：敗走'});continue}
+  if(u.routed){const cause=u.routReason==='突破'?'（突破'+(u.breakthroughSource?'：'+u.breakthroughSource:'')+'）':u.routReason?'（'+u.routReason+'）':'';alerts.push({id:u.id,severity:100,text:u.id+'：敗走'+cause});continue}
   const supporter=supportUnitForAnySection(u);
   if(supporter){u.lastSupporterId=supporter.id;u.supportLossFrom=null}
   else if(u.lastSupporterId){u.supportLossFrom=u.lastSupporterId;u.lastSupporterId=null}
@@ -290,7 +290,7 @@ function runThreatSummaryTests(){
  units=[make('A')];const clear=updateThreatStatusUI().text==='危機：なし'&&!el.classList.contains('threat-critical');const supported=make('A'),supporter=make('C',{x:50,y:100});units=[supported,supporter];updateThreatStatusUI();units=[supported];const lost=updateThreatStatusUI().text.includes('支援切断（C）');units=[supported,supporter];const restored=!updateThreatStatusUI().text.includes('支援切断');extraCases.push({name:'支援が切れた時に元の支援部隊を危機表示',ok:lost},{name:'支援が再接続すると切断表示を解除',ok:restored});
  units=oldUnits;el.textContent=oldText;el.classList.toggle('threat-critical',oldCritical);
  const cases=[{name:'敗走・突破危険・強圧を優先順に表示',ok:priority},{name:'危険理由と区画名を表示',ok:hasDetails},{name:'4件以上は上位3件＋件数で省略',ok:extra},{name:'重大危機は強調表示',ok:critical},{name:'危機解消時はなしへ戻る',ok:clear}];
- const breach=make('B',{breakthroughRisk:88,breakthroughSource:'X'});units=[breach];const breachSourceVisible=updateThreatStatusUI().text.includes('突破危険88%（X）');extraCases.push({name:'突破危険を生んでいる敵部隊を危機表示',ok:breachSourceVisible});cases.push(...extraCases);const passed=cases.filter(x=>x.ok).length;say('危機表示テスト '+passed+'/'+cases.length+'：'+cases.map(x=>x.name+(x.ok?'○':'×')).join('／'));return{passed,total:cases.length,cases,details:state.text};
+ const breach=make('B',{breakthroughRisk:88,breakthroughSource:'X'});units=[breach];const breachSourceVisible=updateThreatStatusUI().text.includes('突破危険88%（X）');extraCases.push({name:'突破危険を生んでいる敵部隊を危機表示',ok:breachSourceVisible});const routedBreach=make('B',{routed:true,routReason:'突破',breakthroughSource:'X'});units=[routedBreach];const routCauseVisible=updateThreatStatusUI().text.includes('B：敗走（突破：X）');extraCases.push({name:'敗走後も突破理由と突破元を表示',ok:routCauseVisible});cases.push(...extraCases);const passed=cases.filter(x=>x.ok).length;say('危機表示テスト '+passed+'/'+cases.length+'：'+cases.map(x=>x.name+(x.ok?'○':'×')).join('／'));return{passed,total:cases.length,cases,details:state.text};
 }
 function averageHp(u){return u.hp.reduce((a,b)=>a+b,0)/u.hp.length}
 function nearestTarget(u,live){return live.reduce((a,b)=>dist(u,a)<dist(u,b)?a:b)}
