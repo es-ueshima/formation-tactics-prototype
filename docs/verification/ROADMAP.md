@@ -1016,3 +1016,16 @@ No.298は、実ブラウザ統合E2Eと実ユーザーの60秒理解度・誤操
 - [ ] 保存済み入力列をCanvas座標変換・実Pointerイベントへ通して再生し、最新mainでフル戦闘を再現
 
 JSON内部の整合確認であり、ブラウザ入力再生ではない。詳細：[No.299 §25](299-first-playtest-protocol.md#25-2026-12-07追試再現jsonのpointer入力と保存routeの整合)。
+
+
+### No.299再現シナリオ：経路anchor・兵士スロット構造まで事前検証（2026-12-07）
+
+- [x] route.anchor/anchorSection/pivot/points/index/finalAngle/globalStartAtを検証
+- [x] formationSlotsの座標・id・section・rowを検証
+- [x] 経路anchor欠落・兵士スロットID欠落を拒否するケースを追加
+- [x] 保存済みNo.299 JSON受理、読込ガード **12/12 PASS**、script構文PASS
+- [ ] 不正JSON拒否時のrunning／Worker／移動予約／再編／経路編集状態の保持をアプリ経路で確認
+- [ ] 全組み込み回帰・2,304条件を修正後mainで再実行
+- [ ] 保存済みPointer列をCanvas座標変換・実Pointerイベントへ通して再生
+
+対象HTML SHA `94f46bcb98de571179855f91a52138252f914874`。12/12はparse helper単体試験。詳細：[No.299 §26](299-first-playtest-protocol.md#26-2026-12-07追試経路anchor兵士スロットidも事前検証)。
