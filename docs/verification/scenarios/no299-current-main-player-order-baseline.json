@@ -1853,6 +1853,81 @@
       "C:pointerup",
       "C:commitRoute",
       "play:click"
-    ]
+    ],
+    "anchorHitAudit": {
+      "method": "nearest soldierSlots() point; same 25px mouse hit radius as pointerdown",
+      "results": [
+        {
+          "unit": "A",
+          "recordedDown": {
+            "x": 248,
+            "y": 204.00000000000003
+          },
+          "recordedHit": {
+            "slotId": "A:2:0",
+            "section": 2,
+            "row": 0,
+            "distance": 0
+          },
+          "legacyGuess": {
+            "x": 238,
+            "y": 204.00000000000003
+          },
+          "legacyHit": {
+            "slotId": "A:2:1",
+            "section": 2,
+            "row": 1,
+            "distance": 1
+          }
+        },
+        {
+          "unit": "B",
+          "recordedDown": {
+            "x": 248,
+            "y": 324
+          },
+          "recordedHit": {
+            "slotId": "B:2:0",
+            "section": 2,
+            "row": 0,
+            "distance": 0
+          },
+          "legacyGuess": {
+            "x": 238,
+            "y": 324
+          },
+          "legacyHit": {
+            "slotId": "B:2:1",
+            "section": 2,
+            "row": 1,
+            "distance": 1
+          }
+        },
+        {
+          "unit": "C",
+          "recordedDown": {
+            "x": 148,
+            "y": 204.00000000000003
+          },
+          "recordedHit": {
+            "slotId": "C:2:0",
+            "section": 2,
+            "row": 0,
+            "distance": 0
+          },
+          "legacyGuess": {
+            "x": 138,
+            "y": 204.00000000000003
+          },
+          "legacyHit": {
+            "slotId": "C:2:1",
+            "section": 2,
+            "row": 1,
+            "distance": 1
+          }
+        }
+      ],
+      "conclusion": "Recorded x coordinates hit section 2 row 0 exactly. Earlier section-20 guessed x coordinates were 10px left and hit section 2 row 1, not row 0. This is a real input mismatch between the later guessed replay and the row-0 replay metadata, but does not establish what the original historical pointerdown actually was."
+    }
   }
 }
