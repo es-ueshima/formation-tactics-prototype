@@ -1717,7 +1717,8 @@
     "sourceHtmlSha": "d0a88bd080be59fd252c1d4038f599bb52b73e62",
     "canvas": {
       "width": 1000,
-      "height": 600
+      "height": 600,
+      "coordinateSpace": "canvas-local"
     },
     "playerGeneral": "defensive",
     "enemyGeneral": "defensive",
@@ -1738,7 +1739,15 @@
             600,
             204
           ]
-        ]
+        ],
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "buttons": 1,
+        "up": {
+          "0": 600,
+          "1": 204
+        },
+        "confirmAction": "commitRoute"
       },
       {
         "unit": "B",
@@ -1755,7 +1764,15 @@
             600,
             250
           ]
-        ]
+        ],
+        "pointerId": 2,
+        "pointerType": "mouse",
+        "buttons": 1,
+        "up": {
+          "0": 600,
+          "1": 250
+        },
+        "confirmAction": "commitRoute"
       },
       {
         "unit": "C",
@@ -1772,7 +1789,15 @@
             500,
             204
           ]
-        ]
+        ],
+        "pointerId": 3,
+        "pointerType": "mouse",
+        "buttons": 1,
+        "up": {
+          "0": 500,
+          "1": 204
+        },
+        "confirmAction": "commitRoute"
       }
     ],
     "workerResponse": {
@@ -1804,6 +1829,30 @@
       ],
       "redRouted": []
     },
-    "note": "V8 DOM/Canvas mock; Fake Worker response; exact route state captured after direct soldier PointerDown. Reproducible baseline, not the historical 275.85s win case."
+    "note": "Coordinates in pointerEvents are canvas-local. Replay client coordinates as canvasRect.left + x * canvasRect.width / canvas.width and canvasRect.top + y * canvasRect.height / canvas.height. Each drag is followed by commitRoute; play is clicked only after all three routes are scheduled. V8 DOM/Canvas mock; Fake Worker response; exact route state captured after direct soldier PointerDown. Reproducible baseline, not the historical 275.85s win case.",
+    "canvasRect": {
+      "left": 0,
+      "top": 0,
+      "width": 1000,
+      "height": 600
+    },
+    "eventOrder": [
+      "A:pointerdown",
+      "A:pointermove[0]",
+      "A:pointermove[1]",
+      "A:pointerup",
+      "A:commitRoute",
+      "B:pointerdown",
+      "B:pointermove[0]",
+      "B:pointermove[1]",
+      "B:pointerup",
+      "B:commitRoute",
+      "C:pointerdown",
+      "C:pointermove[0]",
+      "C:pointermove[1]",
+      "C:pointerup",
+      "C:commitRoute",
+      "play:click"
+    ]
   }
 }
