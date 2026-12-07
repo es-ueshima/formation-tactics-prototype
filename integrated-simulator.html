@@ -177,8 +177,8 @@ function applyAttackResolutions(batches){
  const all=batches.flatMap(batch=>batch.resolutions);
  // Both sides' push vectors were captured from the same pre-combat positions.
  // Apply all pushes before either side's HP changes.
- for(const item of all)applyFrontlinePush(item.target,item.attacks,item.pressure,item.dt);
- for(const item of all){const target=item.target;target.sectionPressure=item.spread.map((v,i)=>Math.max(target.sectionPressure?.[i]||0,Math.min(10,v)));for(let i=0;i<5;i++)target.hp[i]=Math.max(0,target.hp[i]-item.spread[i]*item.dt)}
+ for(const batch of batches)for(const item of batch.resolutions)applyFrontlinePush(item.target,item.attacks,item.pressure,batch.dt);
+ for(const batch of batches)for(const item of batch.resolutions){const target=item.target;target.sectionPressure=item.spread.map((v,i)=>Math.max(target.sectionPressure?.[i]||0,Math.min(10,v)));for(let i=0;i<5;i++)target.hp[i]=Math.max(0,target.hp[i]-item.spread[i]*batch.dt)}
  for(const batch of batches)for(const fire of batch.friendlyFire)applyFriendlyFireDamage(fire.blocker,fire.pressure,batch.dt);
 }
 function resolveAttacks(attackerSide,defenderSide,dt){const batch=buildAttackResolution(attackerSide,defenderSide,dt);applyAttackResolutions([batch]);return batch}
