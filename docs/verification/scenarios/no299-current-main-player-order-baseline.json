@@ -2450,6 +2450,275 @@
         }
       },
       "conclusion": "The row 0 anchor permits a safe B endpoint at dy=7; row 1 requires dy=9. A two-pixel anchor selection difference changes the safe-path boundary, but does not by itself validate the historical win condition."
-    }
+    },
+    "safeRouteCandidates": [
+      {
+        "name": "B-endpoint-plus-7px",
+        "anchorRow": 0,
+        "units": [
+          {
+            "id": "A",
+            "pivot": {
+              "x": 248,
+              "y": 204.00000000000003
+            },
+            "anchor": {
+              "x": 28,
+              "y": 0
+            },
+            "anchorSection": 2,
+            "points": [
+              {
+                "x": 450,
+                "y": 204
+              },
+              {
+                "x": 600,
+                "y": 204
+              }
+            ],
+            "finalAngle": 0
+          },
+          {
+            "id": "B",
+            "pivot": {
+              "x": 248,
+              "y": 324
+            },
+            "anchor": {
+              "x": 28,
+              "y": 0
+            },
+            "anchorSection": 2,
+            "points": [
+              {
+                "x": 450,
+                "y": 280
+              },
+              {
+                "x": 600,
+                "y": 257
+              }
+            ],
+            "finalAngle": -0.1521483264331748
+          },
+          {
+            "id": "C",
+            "pivot": {
+              "x": 148,
+              "y": 204.00000000000003
+            },
+            "anchor": {
+              "x": 28,
+              "y": 0
+            },
+            "anchorSection": 2,
+            "points": [
+              {
+                "x": 350,
+                "y": 204
+              },
+              {
+                "x": 500,
+                "y": 204
+              }
+            ],
+            "finalAngle": 0
+          }
+        ],
+        "worker": {
+          "ok": true,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 6.3896
+        }
+      },
+      {
+        "name": "B-endpoint-plus-10px",
+        "anchorRow": 0,
+        "units": [
+          {
+            "id": "A",
+            "pivot": {
+              "x": 248,
+              "y": 204.00000000000003
+            },
+            "anchor": {
+              "x": 28,
+              "y": 0
+            },
+            "anchorSection": 2,
+            "points": [
+              {
+                "x": 450,
+                "y": 204
+              },
+              {
+                "x": 600,
+                "y": 204
+              }
+            ],
+            "finalAngle": 0
+          },
+          {
+            "id": "B",
+            "pivot": {
+              "x": 248,
+              "y": 324
+            },
+            "anchor": {
+              "x": 28,
+              "y": 0
+            },
+            "anchorSection": 2,
+            "points": [
+              {
+                "x": 450,
+                "y": 280
+              },
+              {
+                "x": 600,
+                "y": 260
+              }
+            ],
+            "finalAngle": -0.13255153229667402
+          },
+          {
+            "id": "C",
+            "pivot": {
+              "x": 148,
+              "y": 204.00000000000003
+            },
+            "anchor": {
+              "x": 28,
+              "y": 0
+            },
+            "anchorSection": 2,
+            "points": [
+              {
+                "x": 350,
+                "y": 204
+              },
+              {
+                "x": 500,
+                "y": 204
+              }
+            ],
+            "finalAngle": 0
+          }
+        ],
+        "worker": {
+          "ok": true,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 8.0633
+        }
+      },
+      {
+        "name": "B-endpoint-plus-12px",
+        "anchorRow": 0,
+        "units": [
+          {
+            "id": "A",
+            "pivot": {
+              "x": 248,
+              "y": 204.00000000000003
+            },
+            "anchor": {
+              "x": 28,
+              "y": 0
+            },
+            "anchorSection": 2,
+            "points": [
+              {
+                "x": 450,
+                "y": 204
+              },
+              {
+                "x": 600,
+                "y": 204
+              }
+            ],
+            "finalAngle": 0
+          },
+          {
+            "id": "B",
+            "pivot": {
+              "x": 248,
+              "y": 324
+            },
+            "anchor": {
+              "x": 28,
+              "y": 0
+            },
+            "anchorSection": 2,
+            "points": [
+              {
+                "x": 450,
+                "y": 280
+              },
+              {
+                "x": 600,
+                "y": 262
+              }
+            ],
+            "finalAngle": -0.11942892601833845
+          },
+          {
+            "id": "C",
+            "pivot": {
+              "x": 148,
+              "y": 204.00000000000003
+            },
+            "anchor": {
+              "x": 28,
+              "y": 0
+            },
+            "anchorSection": 2,
+            "points": [
+              {
+                "x": 350,
+                "y": 204
+              },
+              {
+                "x": 500,
+                "y": 204
+              }
+            ],
+            "finalAngle": 0
+          }
+        ],
+        "worker": {
+          "ok": true,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 9.5055
+        }
+      }
+    ]
   }
 }
