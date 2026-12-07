@@ -3643,7 +3643,46 @@
               "Y": "routed",
               "source": "C"
             }
-          ]
+          ],
+          "sectionTimeline": {
+            "firstDamage": {
+              "section0": 7,
+              "section1": 7,
+              "section2": 7,
+              "section3": 7,
+              "section4": 7
+            },
+            "firstBelow50": {
+              "section0": 244,
+              "section1": 335,
+              "section2": 347,
+              "section3": 191,
+              "section4": 275
+            },
+            "firstZero": {
+              "section0": 337,
+              "section1": null,
+              "section2": 476,
+              "section3": 394,
+              "section4": 457
+            },
+            "routedAt": 476,
+            "finalHp": [
+              0,
+              32.5712,
+              0,
+              0,
+              0
+            ],
+            "finalDisorder": [
+              100,
+              38.1359,
+              100,
+              100,
+              100
+            ],
+            "interpretation": "4/5区画が0になった時点で前線崩壊敗走。最初に圧力が集中したのはsection3とsection0。"
+          }
         },
         "supportCutAIOn": {
           "schedule": {
@@ -3696,7 +3735,45 @@
               "routed": false
             }
           },
-          "routed": []
+          "routed": [],
+          "sectionTimeline": {
+            "firstDamage": {
+              "section0": 7,
+              "section1": 7,
+              "section2": 7,
+              "section3": 7,
+              "section4": 7
+            },
+            "firstBelow50": {
+              "section1": 450,
+              "section2": 293,
+              "section3": 209,
+              "section4": 235
+            },
+            "firstZero": {
+              "section0": null,
+              "section1": null,
+              "section2": 414,
+              "section3": 355,
+              "section4": 389
+            },
+            "finalHp": [
+              54.8,
+              2.4,
+              0,
+              0,
+              0
+            ],
+            "finalDisorder": [
+              0.2,
+              0.6,
+              100,
+              100,
+              100
+            ],
+            "routedAt": null,
+            "interpretation": "支援狙いONではsection2/3/4の3区画が0、section1も2.4まで低下するが、section0が54.8を保ち4/5区画喪失条件に達せず、Bは敗走しない。"
+          }
         }
       },
       "upperFlank": {
@@ -3786,7 +3863,32 @@
           "reason": "no-safe-order"
         }
       ],
-      "correction": "Cのroute変更実験。戦闘を実行したのはWorker status scheduledの候補のみ。no-safe-orderの候補は戦闘結果として集計しない。"
+      "correction": "Cのroute変更実験。戦闘を実行したのはWorker status scheduledの候補のみ。no-safe-orderの候補は戦闘結果として集計しない。",
+      "additionalRejectedBCRoute": {
+        "Bpoints": [
+          {
+            "x": 450,
+            "y": 240
+          },
+          {
+            "x": 600,
+            "y": 220
+          }
+        ],
+        "Cpoints": [
+          {
+            "x": 350,
+            "y": 330
+          },
+          {
+            "x": 560,
+            "y": 280
+          }
+        ],
+        "workerStatus": "no-safe-order",
+        "battleRun": false,
+        "reason": "Worker安全予約が成立しないため、戦闘結果を生成しない。"
+      }
     }
   }
 }
