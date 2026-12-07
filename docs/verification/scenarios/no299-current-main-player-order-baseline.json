@@ -2561,18 +2561,27 @@
           "minGap": 6.3896
         },
         "battle": {
-          "elapsed": 600,
-          "winner": "red",
-          "blueScore": 51.0999,
-          "redScore": 87.1555,
-          "blueRemainingHpPercent": 45.03,
-          "redRemainingHpPercent": 57.19,
-          "routed": {
-            "blue": [
-              "B"
-            ],
-            "red": []
+          "supportCutAIOn": {
+            "elapsed": 600,
+            "winner": "red",
+            "blueScore": 51.0999,
+            "redScore": 87.1555
+          },
+          "supportCutAIOff": {
+            "elapsed": 600,
+            "winner": "draw",
+            "blueScore": 59.6929,
+            "redScore": 62.7023
           }
+        },
+        "supersededShallowCloneWorker": {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "minGap": 6.3896,
+          "invalidReason": "shared route.pivot mutated across trials"
         }
       },
       {
@@ -2652,22 +2661,22 @@
         "worker": {
           "ok": true,
           "order": [
-            1,
             0,
+            1,
             2
           ],
           "delays": [
-            0.5,
             0,
+            0.5,
             0
           ],
           "durations": [
             5.5,
-            5.3,
+            6.3,
             6.1
           ],
-          "end": 6.1,
-          "minGap": 7.3409
+          "end": 6.8,
+          "minGap": 8.0633
         },
         "previousRecordedWorker": {
           "ok": true,
@@ -2684,16 +2693,27 @@
           "minGap": 8.0633
         },
         "battle": {
-          "elapsed": 600,
-          "winner": "red",
-          "blueScore": 65.6257,
-          "redScore": 74.6004,
-          "blueRemainingHpPercent": 48.85,
-          "redRemainingHpPercent": 62,
-          "routed": {
-            "blue": [],
-            "red": []
+          "supportCutAIOn": {
+            "elapsed": 600,
+            "winner": "red",
+            "blueScore": 65.0525,
+            "redScore": 82.2315
+          },
+          "supportCutAIOff": {
+            "elapsed": 558.733,
+            "winner": "red",
+            "blueScore": 33.7289,
+            "redScore": 84.0776
           }
+        },
+        "supersededShallowCloneWorker": {
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "minGap": 7.3409,
+          "invalidReason": "shared route.pivot mutated across trials"
         }
       },
       {
@@ -2773,22 +2793,22 @@
         "worker": {
           "ok": true,
           "order": [
-            1,
             0,
+            1,
             2
           ],
           "delays": [
-            0.5,
             0,
+            0.5,
             0
           ],
           "durations": [
             5.5,
-            5.2,
+            6.3,
             6.1
           ],
-          "end": 6.1,
-          "minGap": 6.1453
+          "end": 6.8,
+          "minGap": 9.5055
         },
         "previousRecordedWorker": {
           "ok": true,
@@ -2805,25 +2825,35 @@
           "minGap": 9.5055
         },
         "battle": {
-          "elapsed": 600,
-          "winner": "red",
-          "blueScore": 71.4945,
-          "redScore": 80.334,
-          "blueRemainingHpPercent": 52.56,
-          "redRemainingHpPercent": 65.56,
-          "routed": {
-            "blue": [],
-            "red": []
+          "supportCutAIOn": {
+            "elapsed": 600,
+            "winner": "red",
+            "blueScore": 60.551,
+            "redScore": 85.0718
+          },
+          "supportCutAIOff": {
+            "elapsed": 600,
+            "winner": "red",
+            "blueScore": 59.8736,
+            "redScore": 91.2334
           }
+        },
+        "supersededShallowCloneWorker": {
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "minGap": 6.1453,
+          "invalidReason": "shared route.pivot mutated across trials"
         }
       }
     ],
     "fullBattleComparison": {
-      "method": "現行HTML実関数をV8 DOM/Canvasモックで実行。現行movement WorkerソースをWorker互換self shimで実行。固定1/60秒、守勢型将軍同士、標準難易度、supportCutAI=true、600秒、各候補1試行。シミュレーター内Math.random呼び出しなし。",
+      "method": "各候補ごとに元JSONを再パースし、route全体（pivot/anchor/pointsを含む）をdeep clone。現行HTMLの実update()/戦闘/勝敗関数をV8 DOM/Canvasモックで1/60秒実行。現行movement WorkerソースをWorker互換self shimで実行。守勢型将軍同士、標準難易度、各条件1試行。",
       "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
       "workerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
-      "sourceScenarioSha": "13979541e15b033e6984259d6c933e788abaff41",
-      "results": [
+      "supportCutAIOn": [
         {
           "dy": 7,
           "worker": {
@@ -2861,16 +2891,16 @@
           "units": {
             "A": {
               "hp": [
-                73.4021,
-                13.3477,
+                73.4,
+                13.3,
                 0,
                 0,
-                31.8825
+                31.9
               ]
             },
             "B": {
               "hp": [
-                56.8739,
+                56.9,
                 0,
                 0,
                 0,
@@ -2889,28 +2919,28 @@
             },
             "X": {
               "hp": [
-                12.4445,
-                27.5281,
-                21.8109,
-                5.5428,
-                55.7863
+                12.4,
+                27.5,
+                21.8,
+                5.5,
+                55.8
               ]
             },
             "Y": {
               "hp": [
-                69.4238,
-                12.2327,
-                14.7196,
-                63.0425,
-                93.9499
+                69.4,
+                12.2,
+                14.7,
+                63,
+                93.9
               ]
             },
             "Z": {
               "hp": [
-                86.9778,
-                95.5373,
-                99.0763,
-                99.7044,
+                87,
+                95.5,
+                99.1,
+                99.7,
                 100
               ]
             }
@@ -2921,29 +2951,29 @@
           "worker": {
             "ok": true,
             "order": [
-              1,
               0,
+              1,
               2
             ],
             "delays": [
-              0.5,
               0,
+              0.5,
               0
             ],
             "durations": [
               5.5,
-              5.3,
+              6.3,
               6.1
             ],
-            "end": 6.1,
-            "minGap": 7.3409
+            "end": 6.8,
+            "minGap": 8.0633
           },
           "elapsed": 600,
-          "blueScore": 65.6257,
-          "redScore": 74.6004,
+          "blueScore": 65.0525,
+          "redScore": 82.2315,
           "winner": "red",
-          "blueRemainingHpPercent": 48.85,
-          "redRemainingHpPercent": 62,
+          "blueRemainingHpPercent": 46.94,
+          "redRemainingHpPercent": 56.33,
           "routed": {
             "blue": [],
             "red": []
@@ -2951,20 +2981,20 @@
           "units": {
             "A": {
               "hp": [
-                50.7051,
-                19.8237,
-                0.9163,
+                71.2,
+                20.5,
                 0,
-                66.4417
+                4.6,
+                47.3
               ]
             },
             "B": {
               "hp": [
-                71.3746,
+                33.4,
                 0,
                 0,
                 0,
-                23.5372
+                27.1
               ]
             },
             "C": {
@@ -2978,29 +3008,29 @@
             },
             "X": {
               "hp": [
-                90.1036,
-                56.3416,
-                0,
-                0,
-                0
+                32.7,
+                22.3,
+                14.4,
+                8.8,
+                61.8
               ]
             },
             "Y": {
               "hp": [
-                63.3686,
-                47.0367,
-                45.9225,
-                76.3369,
-                95.6363
+                66.2,
+                0,
+                6.3,
+                59.1,
+                93
               ]
             },
             "Z": {
               "hp": [
-                91.6393,
-                87.8223,
-                91.847,
-                87.7753,
-                96.1875
+                89,
+                95.5,
+                96.8,
+                99,
+                100
               ]
             }
           }
@@ -3010,29 +3040,29 @@
           "worker": {
             "ok": true,
             "order": [
-              1,
               0,
+              1,
               2
             ],
             "delays": [
-              0.5,
               0,
+              0.5,
               0
             ],
             "durations": [
               5.5,
-              5.2,
+              6.3,
               6.1
             ],
-            "end": 6.1,
-            "minGap": 6.1453
+            "end": 6.8,
+            "minGap": 9.5055
           },
           "elapsed": 600,
-          "blueScore": 71.4945,
-          "redScore": 80.334,
+          "blueScore": 60.551,
+          "redScore": 85.0718,
           "winner": "red",
-          "blueRemainingHpPercent": 52.56,
-          "redRemainingHpPercent": 65.56,
+          "blueRemainingHpPercent": 47.8,
+          "redRemainingHpPercent": 65.8,
           "routed": {
             "blue": [],
             "red": []
@@ -3040,20 +3070,20 @@
           "units": {
             "A": {
               "hp": [
-                60.1915,
-                17.6601,
-                18.0036,
-                21.6984,
-                59.2946
+                73.4,
+                19.6,
+                0,
+                0,
+                38.9
               ]
             },
             "B": {
               "hp": [
-                75.6456,
+                55.1,
                 0,
                 0,
                 0,
-                35.8669
+                30
               ]
             },
             "C": {
@@ -3067,34 +3097,314 @@
             },
             "X": {
               "hp": [
-                83.8101,
-                30.8864,
+                50,
+                19.3,
+                1,
                 0,
-                0,
-                24.6703
+                64.4
               ]
             },
             "Y": {
               "hp": [
-                76.151,
-                56.1726,
-                52.0237,
-                81.4799,
-                97.0617
+                87.9,
+                66,
+                63.2,
+                73.2,
+                91.5
               ]
             },
             "Z": {
               "hp": [
-                91.6131,
-                95.8488,
-                95.3562,
-                98.3508,
-                99.9418
+                88,
+                89.1,
+                94.5,
+                98.9,
+                100
               ]
             }
           }
         }
-      ]
+      ],
+      "supportCutAIOff": [
+        {
+          "dy": 7,
+          "worker": {
+            "ok": true,
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              6.1
+            ],
+            "end": 6.8,
+            "minGap": 6.3896
+          },
+          "elapsed": 600,
+          "blueScore": 59.6929,
+          "redScore": 62.7023,
+          "winner": "draw",
+          "blueRemainingHpPercent": 44.93,
+          "redRemainingHpPercent": 63.53,
+          "routed": {
+            "blue": [],
+            "red": [
+              "X"
+            ]
+          },
+          "units": {
+            "A": {
+              "hp": [
+                58.6,
+                0,
+                16.1,
+                0,
+                38
+              ]
+            },
+            "B": {
+              "hp": [
+                27.4,
+                0,
+                0,
+                0,
+                33.9
+              ]
+            },
+            "C": {
+              "hp": [
+                100,
+                100,
+                100,
+                100,
+                100
+              ]
+            },
+            "X": {
+              "hp": [
+                59.4,
+                23,
+                0,
+                19.4,
+                16
+              ],
+              "routReason": "突破",
+              "breakthroughSource": "C"
+            },
+            "Y": {
+              "hp": [
+                66.7,
+                54.7,
+                42.3,
+                75.7,
+                95.7
+              ]
+            },
+            "Z": {
+              "hp": [
+                100,
+                100,
+                100,
+                100,
+                100
+              ]
+            }
+          }
+        },
+        {
+          "dy": 10,
+          "worker": {
+            "ok": true,
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              6.1
+            ],
+            "end": 6.8,
+            "minGap": 8.0633
+          },
+          "elapsed": 558.733,
+          "blueScore": 33.7289,
+          "redScore": 84.0776,
+          "winner": "red",
+          "blueRemainingHpPercent": 45.81,
+          "redRemainingHpPercent": 62.4,
+          "routed": {
+            "blue": [
+              "A",
+              "B"
+            ],
+            "red": []
+          },
+          "units": {
+            "A": {
+              "hp": [
+                58.6,
+                0,
+                28.3,
+                18.9,
+                69.8
+              ],
+              "routReason": "突破",
+              "breakthroughSource": "X"
+            },
+            "B": {
+              "hp": [
+                12.9,
+                0,
+                0,
+                0,
+                0
+              ],
+              "routReason": "前線崩壊"
+            },
+            "C": {
+              "hp": [
+                100,
+                100,
+                99.6,
+                98.6,
+                98.8
+              ]
+            },
+            "X": {
+              "hp": [
+                63.4,
+                34.7,
+                7,
+                0,
+                28.8
+              ]
+            },
+            "Y": {
+              "hp": [
+                67.5,
+                51.3,
+                35,
+                72.7,
+                95.2
+              ]
+            },
+            "Z": {
+              "hp": [
+                96.5,
+                88.9,
+                96.2,
+                99.9,
+                100
+              ]
+            }
+          }
+        },
+        {
+          "dy": 12,
+          "worker": {
+            "ok": true,
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              6.1
+            ],
+            "end": 6.8,
+            "minGap": 9.5055
+          },
+          "elapsed": 600,
+          "blueScore": 59.8736,
+          "redScore": 91.2334,
+          "winner": "red",
+          "blueRemainingHpPercent": 60.16,
+          "redRemainingHpPercent": 71.25,
+          "routed": {
+            "blue": [],
+            "red": []
+          },
+          "units": {
+            "A": {
+              "hp": [
+                59.9,
+                0,
+                15.8,
+                0,
+                51.1
+              ]
+            },
+            "B": {
+              "hp": [
+                20.1,
+                0,
+                0,
+                0,
+                36.1
+              ]
+            },
+            "C": {
+              "hp": [
+                100,
+                100,
+                100,
+                100,
+                100
+              ]
+            },
+            "X": {
+              "hp": [
+                67,
+                37.9,
+                21.7,
+                37.1,
+                48.6
+              ]
+            },
+            "Y": {
+              "hp": [
+                76.7,
+                59.4,
+                54.6,
+                76.5,
+                93.9
+              ]
+            },
+            "Z": {
+              "hp": [
+                98.2,
+                96.4,
+                95.1,
+                98.6,
+                100
+              ]
+            }
+          }
+        }
+      ],
+      "correction": "初回§34記録のdy10/12は、テストハーネスがrouteを浅いコピーしpivot参照を元シナリオと共有したため、前の試行が後続試行のpivotを変更していた。今回各試行でJSONとrouteをdeep cloneし独立実行。旧dy10/12結果と一時的なsupportCutAI OFF勝利結果は無効。"
     }
   }
 }
