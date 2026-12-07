@@ -591,3 +591,28 @@ A/B/Cの命令経路を同じ初期条件で作り、終点を部隊ごとに±5
 最新HTML blob SHA：`94f46bcb98de571179855f91a52138252f914874`。
 
 この結果もparse helper単体のV8実行であり、アプリ全体の108件回帰やWorker稼働中の状態保持E2Eではない。次は不正データの拒否で現在のrunning／移動予約／再編状態が保持されることを実際のloadScenario経路で確認し、成功すれば保存済み入力イベント列の再生へ進む。
+
+
+## 27. 2026-12-07追試：Pointer再生に必要な座標変換・イベント順をJSON化
+
+No.299の勝利例再現差分を減らすため、再現JSONへPointerイベントの不足情報を追加した。
+
+- Canvas座標系を明示：1000×600、canvas-local
+- テスト用canvasRect：left=0、top=0、width=1000、height=600
+- A/B/CそれぞれにpointerId、pointerType=mouse、buttons=1、pointerup座標、確定アクションを記録
+- Aドラッグ→確定、Bドラッグ→確定、Cドラッグ→確定、最後にplayクリックという16段階のイベント順を明記
+- client座標への変換式をメタデータへ記載：
+  - clientX = rect.left + localX × rect.width / canvas.width
+  - clientY = rect.top + localY × rect.height / canvas.height
+
+### JSON整合検査
+
+- A/B/Cのpointerupが最終pointermoveと一致：3/3
+- Pointer IDが重複しない：PASS
+- PointerDownとroute.pivot、PointerMove点列とroute.pointsの一致：3/3
+- イベント順16項目：PASS
+- JSON内部整合：PASS
+
+シナリオJSON blob SHA：`9bd897214fc94b3899789c7a78cea34c18dc2a89`。
+
+これはイベント再生の入力仕様を確定したものであり、実CanvasへのPointerイベント再生ではない。実ページでは実際の `getBoundingClientRect()` を読み、上記式でclient座標を作る必要がある。次はこのイベント列を実ブラウザまたは実行可能なDOM/Canvasハーネスへ流し、各ドラッグ後のrouteDraft・確定後のglobalMoveScheduleを順に照合する。
