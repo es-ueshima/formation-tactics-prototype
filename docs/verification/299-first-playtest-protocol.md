@@ -562,3 +562,15 @@ A/B/Cの命令経路を同じ初期条件で作り、終点を部隊ごとに±5
 10/10はmainから抽出した実際のparse helperとテスト関数をV8で実行した単体試験。アプリ全体のDOM/Canvas回帰108件、実Worker稼働中の状態保持、実Chromium統合E2Eは未実施。直前mainの108/108を修正後の結果として扱わない。
 
 次は、不正JSONを読み込んだ場合に既存の移動予約・再編Worker・経路プレビュー・running状態が変化しないことを、状態スナップショットを使うテストで確認する。続けて保存済みJSONのPointerDown/Move列・Worker応答を完全再生し、No.299の勝利例再現差分を調査する。
+
+
+## 25. 2026-12-07追試：再現JSONのPointer入力と保存routeの整合
+
+保存済みNo.299ベースラインJSONの `verificationMeta.pointerEvents` と、各部隊の実保存 `route` を照合した。
+
+- A/B/CそれぞれでPointerDown座標とroute.pivotが一致：**3/3**
+- A/B/CそれぞれでPointerMove点列とroute.pointsが順序・座標とも一致：**3/3**
+- Worker応答のorder/delays/durations/end/minGapの配列・終端関係を確認：PASS
+- 全6部隊の兵士スロット数：A15、B14、C15、X15、Y15、Z15
+
+これにより、保存JSON内部では入力イベントのドラッグ起点・経由点と確定済みrouteが一致していることを確認した。ただし、これはJSON内部整合であり、ブラウザPointerイベントを再生した証明ではない。元の勝利例との差を解消するには、Canvas座標変換とPointerイベント処理を通した再生が引き続き必要。
