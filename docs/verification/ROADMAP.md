@@ -1041,3 +1041,15 @@ JSON内部の整合確認であり、ブラウザ入力再生ではない。詳�
 - [ ] 各確定後のrouteDraft/globalMoveScheduleを照合し、最新mainのフル戦闘を再現
 
 シナリオJSON SHA `9bd897214fc94b3899789c7a78cea34c18dc2a89`。詳細：[No.299 §27](299-first-playtest-protocol.md#27-2026-12-07追試pointer再生に必要な座標変換イベント順をjson化)。
+
+
+### No.299：不正シナリオ読込時の状態保持テスト（2026-12-07）
+
+- [x] 実際の `loadScenario()` をV8隔離ハーネスで呼び出し、不正JSON読込を実行
+- [x] 稼働中のunits/running/elapsed/selected・Worker・taskId・再編・移動予約・経路編集中状態・revisionが維持されることを確認：**1/1 PASS**
+- [x] エラー通知と読込欄の元値復元を確認
+- [x] parseガード12/12、保存済み6部隊JSON受理、script構文PASS
+- [ ] Canvas Pointer処理へ保存イベント列を流し、drag draft→commit→Worker scheduleの状態遷移を追跡
+- [ ] 275.85秒の履歴勝利値は正確な当時入力が欠落しているため、再現可能な証拠としては保留を維持
+
+対象HTML SHA `2b5c17360995183273898d82a2c61d60542eb54c`。V8隔離ハーネスによる実関数検査であり、実Chromium統合E2Eではない。詳細：[No.299 §28](299-first-playtest-protocol.md#28-2026-12-07追試不正シナリオ読込時の状態保持を実行検証)。
