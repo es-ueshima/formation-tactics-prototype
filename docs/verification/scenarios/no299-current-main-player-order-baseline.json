@@ -1928,6 +1928,207 @@
         }
       ],
       "conclusion": "Recorded x coordinates hit section 2 row 0 exactly. Earlier section-20 guessed x coordinates were 10px left and hit section 2 row 1, not row 0. This is a real input mismatch between the later guessed replay and the row-0 replay metadata, but does not establish what the original historical pointerdown actually was."
+    },
+    "movementWorkerSweep": {
+      "workerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "method": "Current integrated-simulator.html buildGlobalMoveInput() + current integrated-global-movement-worker.js executed in V8; fixed A/C paths and initial state; shift both B route points vertically by dy; defensive general; moveSpeed 72; turnSpeed 1.25; route anchors from saved formationSlots section 2 row 0.",
+      "results": [
+        {
+          "bPathYOffset": 0,
+          "ok": false,
+          "delays": null,
+          "minGap": null
+        },
+        {
+          "bPathYOffset": 1,
+          "ok": false,
+          "delays": null,
+          "minGap": null
+        },
+        {
+          "bPathYOffset": 2,
+          "ok": false,
+          "delays": null,
+          "minGap": null
+        },
+        {
+          "bPathYOffset": 3,
+          "ok": false,
+          "delays": null,
+          "minGap": null
+        },
+        {
+          "bPathYOffset": 4,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 6.4536
+        },
+        {
+          "bPathYOffset": 5,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 6.7103
+        },
+        {
+          "bPathYOffset": 6,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 7.0878
+        },
+        {
+          "bPathYOffset": 7,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 7.5695
+        },
+        {
+          "bPathYOffset": 8,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 8.1342
+        },
+        {
+          "bPathYOffset": 9,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 8.7674
+        },
+        {
+          "bPathYOffset": 10,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 9.4558
+        },
+        {
+          "bPathYOffset": 11,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 10.1882
+        },
+        {
+          "bPathYOffset": 12,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 10.9495
+        },
+        {
+          "bPathYOffset": 13,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 11.7441
+        },
+        {
+          "bPathYOffset": 14,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 12.5621
+        },
+        {
+          "bPathYOffset": 15,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 13.1873
+        },
+        {
+          "bPathYOffset": 16,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 13.0349
+        },
+        {
+          "bPathYOffset": 17,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 12.9602
+        },
+        {
+          "bPathYOffset": 18,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 12.9646
+        },
+        {
+          "bPathYOffset": 19,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 13.7852
+        },
+        {
+          "bPathYOffset": 20,
+          "ok": true,
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 12.8475
+        }
+      ],
+      "conclusion": "The exact saved B path (dy=0) returns no-safe-order. The first safe plan appears at dy=4px, with A/B/C delays [0,0.5,0]. dy=15px yields minGap 13.1873px, close to the older recorded 13.11px, but this is only a numerical resemblance and does not prove the historical path used dy=15."
     }
   }
 }
