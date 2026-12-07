@@ -1,4 +1,4 @@
-- [No.297：陣形戦術マトリクス](297-formation-tactics-matrix.md)：横陣／縦深／中央集中／両翼を同条件で比較。接触密度が同一区画損耗へ反映されないブロッカーを検出し、No.297は未完了。
+- [No.297：陣形戦術マトリクス](297-formation-tactics-matrix.md)：接触密度モデルを暫定導入し77/77・2,304条件・900条件比較を実施。攻撃順が赤先固定で先手側だけが損害を与える重大問題を検出し、No.297停止中。
 - [No.296：戦術ループ・プレイヤー操作経路監査](296-tactical-loop-fun-test.md)：自動検証・コード実行・実Chromium Worker試験・代表戦闘比較を代替ルートで完了。統合HTML全体の実Chromium E2Eと実ユーザーのプレイテストは未実施。
 - [No.295：モック通し戦闘・ブラウザE2E準備](295-mock-full-match-and-browser-e2e.md)：敵AIの目標分担・守勢接近距離を修正。4方針の通し戦闘をモックDOMで実行（実ブラウザ未確認）。
 - [ゲームデザイン研究と陣形ゲームへの適用](../design/game-design-research-and-formation-game-review-2026-12-06.md)：Sid Meier、Raph Koster、Jesse Schell、Subset Games、戦略ゲーム設計論、初回プレイ研究を参照し、意味のある判断・透明性・創発性・初見体験の観点から現行企画を照合。
