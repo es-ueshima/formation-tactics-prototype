@@ -1029,3 +1029,15 @@ JSON内部の整合確認であり、ブラウザ入力再生ではない。詳�
 - [ ] 保存済みPointer列をCanvas座標変換・実Pointerイベントへ通して再生
 
 対象HTML SHA `94f46bcb98de571179855f91a52138252f914874`。12/12はparse helper単体試験。詳細：[No.299 §26](299-first-playtest-protocol.md#26-2026-12-07追試経路anchor兵士スロットidも事前検証)。
+
+
+### No.299再現シナリオ：Pointer再生座標・イベント順を固定（2026-12-07）
+
+- [x] Canvas-local 1000×600とテスト用canvasRectを記録
+- [x] A/B/CのpointerId/type/buttons/down/move/up/commitを記録
+- [x] 3ドラッグ→各確定→開始の16段階イベント順を記録
+- [x] pointerup一致3/3、Pointer ID一意、routeとの座標一致3/3、JSON整合PASS
+- [ ] 実CanvasのgetBoundingClientRectからclient座標へ変換し、実Pointerイベント列を再生
+- [ ] 各確定後のrouteDraft/globalMoveScheduleを照合し、最新mainのフル戦闘を再現
+
+シナリオJSON SHA `9bd897214fc94b3899789c7a78cea34c18dc2a89`。詳細：[No.299 §27](299-first-playtest-protocol.md#27-2026-12-07追試pointer再生に必要な座標変換イベント順をjson化)。
