@@ -3889,6 +3889,200 @@
         "battleRun": false,
         "reason": "Worker安全予約が成立しないため、戦闘結果を生成しない。"
       }
+    },
+    "firstVerifiedVictory": {
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "workerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "baseScenarioSha": "430610aa2b79807c758fb1ef8569a923e685e2da",
+      "fixedConditions": {
+        "playerGeneral": "defensive",
+        "enemyGeneral": "defensive",
+        "enemyDifficulty": "normal",
+        "supportCutAI": false,
+        "moveSpeed": 72,
+        "turnSpeed": 1.25,
+        "BendpointDy": 10
+      },
+      "routes": {
+        "A": "unchanged baseline",
+        "B": "baseline route, final pointer point Y +10px",
+        "C": {
+          "anchor": {
+            "x": 28,
+            "y": 0
+          },
+          "anchorSection": 2,
+          "points": [
+            {
+              "x": 148,
+              "y": 330
+            },
+            {
+              "x": 350,
+              "y": 380
+            },
+            {
+              "x": 500,
+              "y": 380
+            },
+            {
+              "x": 600,
+              "y": 320
+            }
+          ],
+          "description": "C pivots vertically downward first to leave A's corridor, then travels along a lower lane and turns diagonally toward the right"
+        }
+      },
+      "worker": {
+        "status": "scheduled",
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durations": [
+          5.5,
+          6.3,
+          10.3
+        ],
+        "end": 10.3,
+        "minGap": 8.063321600902942
+      },
+      "result": {
+        "elapsed": 600,
+        "blueScore": 75.52416931799385,
+        "redScore": 59.41776209558778,
+        "winner": "blue",
+        "margin": 16.10640722240607,
+        "enemyRouted": [
+          "X"
+        ],
+        "friendlyRouted": [],
+        "routSource": {
+          "X": "A"
+        },
+        "units": {
+          "A": {
+            "hp": [
+              56.6,
+              0,
+              8.1,
+              11.2,
+              75.2
+            ]
+          },
+          "B": {
+            "hp": [
+              0,
+              44.3,
+              48.2,
+              51.9,
+              78.1
+            ]
+          },
+          "C": {
+            "hp": [
+              96.1,
+              78.3,
+              52.2,
+              41.8,
+              41.9
+            ]
+          },
+          "X": {
+            "hp": [
+              57.5,
+              10,
+              0,
+              0,
+              0
+            ]
+          },
+          "Y": {
+            "hp": [
+              68.5,
+              67.2,
+              55.2,
+              75.8,
+              94.3
+            ]
+          },
+          "Z": {
+            "hp": [
+              96.1,
+              81.2,
+              69.8,
+              65.5,
+              64
+            ]
+          }
+        }
+      },
+      "independentRepeat": {
+        "elapsed": 600,
+        "blueScore": 75.52416931799385,
+        "redScore": 59.41776209558778,
+        "winner": "blue",
+        "margin": 16.10640722240607,
+        "enemyRouted": [
+          "X"
+        ],
+        "friendlyRouted": [],
+        "identical": true
+      },
+      "cEndXSweep": [
+        {
+          "x": 580,
+          "blueScore": 63.3559,
+          "redScore": 86.7558,
+          "winner": "red"
+        },
+        {
+          "x": 590,
+          "blueScore": 63.6,
+          "redScore": 86.5456,
+          "winner": "red"
+        },
+        {
+          "x": 600,
+          "blueScore": 75.5242,
+          "redScore": 59.4178,
+          "winner": "blue"
+        },
+        {
+          "x": 610,
+          "blueScore": 62.6736,
+          "redScore": 56.9226,
+          "winner": "blue"
+        },
+        {
+          "x": 620,
+          "blueScore": 62.217,
+          "redScore": 55.7577,
+          "winner": "blue"
+        },
+        {
+          "x": 640,
+          "worker": "scheduled",
+          "battleNotRun": true
+        }
+      ],
+      "supportCutAIOnAt600": {
+        "elapsed": 600,
+        "blueScore": 69.0453,
+        "redScore": 59.5527,
+        "winner": "blue",
+        "enemyRouted": [
+          "X"
+        ],
+        "friendlyRouted": []
+      },
+      "interpretation": "Cのルートをx=600で止める条件が試行範囲内で最良。x=580/590では敵勝利、x=600では味方勝利。x=610/620でも味方勝利だが差は縮む。x=600のsupportCutAI OFF条件を独立再実行し完全一致。supportCutAI ONでも味方勝利するが、OFFよりスコア差が小さい。"
     }
   }
 }
