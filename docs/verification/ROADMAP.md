@@ -765,3 +765,11 @@ No.298は、実ブラウザ統合E2Eと実ユーザーの60秒理解度・誤操
 - [ ] 実Chromium統合E2E・実ユーザー初見試験
 
 対象HTML SHA `dcf8bb4cab9041fb2274b2517c05bb5191d36048`。詳細：[No.298レポート](298-play-ui-and-input-load.md#16-2026-12-07最新main全回帰96-96と2304条件を再実行)。マトリクスは1tick比較であり、勝率・面白さの証明ではない。
+### No.298追加追試：B/C直接ドラッグの実イベント経路（2026-12-07）
+
+- [x] 初期選択AのままBを直接ドラッグし、自動選択→経路プレビュー→確定→Fake Worker予約 `scheduled` を確認
+- [x] 初期選択AのままCを直接ドラッグし、自動選択→経路プレビュー→確定→Fake Worker予約 `scheduled` を確認
+- [x] 登録済みPointerDown/Move/Upイベント経路で2/2 PASS
+- [ ] 実Worker・実Chromium・実ユーザーで確認
+
+詳細：[No.298レポート](298-play-ui-and-input-load.md#17-2026-12-07追試未選択bcを直接ドラッグして命令確定)。HTML SHA `959b261f8c1da731dfbfc6b567c4740240b5ffd6`。WorkerはFake応答であり実ブラウザE2Eではない。
