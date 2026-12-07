@@ -3405,6 +3405,388 @@
         }
       ],
       "correction": "初回§34記録のdy10/12は、テストハーネスがrouteを浅いコピーしpivot参照を元シナリオと共有したため、前の試行が後続試行のpivotを変更していた。今回各試行でJSONとrouteをdeep cloneし独立実行。旧dy10/12結果と一時的なsupportCutAI OFF勝利結果は無効。"
+    },
+    "cRouteTacticalSweep": {
+      "method": "現行main HTMLのupdate()とmovement Worker実コードをV8 DOM/Canvasモックで実行。各試行で元JSONを再パースし、A/B/C routeをdeep clone。B終点dy=10固定。C routeのみ変更。1/60秒刻み、最大600秒。敵味方将軍とも守勢型・標準難易度。",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "workerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "horizontalC": {
+        "endY": 204,
+        "results": [
+          {
+            "endX": 530,
+            "supportCutAI": false,
+            "schedule": {
+              "order": [
+                0,
+                1,
+                2
+              ],
+              "delays": [
+                0,
+                0.5,
+                0
+              ],
+              "minGap": 8.0633
+            },
+            "elapsed": 600,
+            "blueScore": 65.4255,
+            "redScore": 77.2565,
+            "winner": "red",
+            "units": {
+              "A": 40.7,
+              "B": 3.8,
+              "C": 100,
+              "X": 17.2,
+              "Y": 53.7,
+              "Z": 95
+            }
+          },
+          {
+            "endX": 550,
+            "supportCutAI": false,
+            "schedule": {
+              "order": [
+                0,
+                1,
+                2
+              ],
+              "delays": [
+                0,
+                0.5,
+                0
+              ],
+              "minGap": 8.0633
+            },
+            "elapsed": 600,
+            "blueScore": 60.43,
+            "redScore": 75.96,
+            "winner": "red",
+            "units": {
+              "A": 21.9,
+              "B": 7.5,
+              "C": 100,
+              "X": 15.9,
+              "Y": 47,
+              "Z": 90.1
+            },
+            "routed": [
+              "B"
+            ]
+          },
+          {
+            "endX": 560,
+            "supportCutAI": false,
+            "schedule": {
+              "order": [
+                0,
+                1,
+                2
+              ],
+              "delays": [
+                0,
+                0.5,
+                0
+              ],
+              "minGap": 6.5662
+            },
+            "elapsed": 600,
+            "blueScore": 60.2134,
+            "redScore": 61.8886,
+            "winner": "draw",
+            "units": {
+              "A": 33.2,
+              "B": 15.7,
+              "C": 91.2,
+              "X": 8.3,
+              "Y": 49.4,
+              "Z": 96.2
+            },
+            "routed": [
+              "X"
+            ]
+          },
+          {
+            "endX": 560,
+            "supportCutAI": true,
+            "schedule": {
+              "order": [
+                0,
+                1,
+                2
+              ],
+              "delays": [
+                0,
+                0.5,
+                0
+              ],
+              "minGap": 6.5662
+            },
+            "elapsed": 600,
+            "blueScore": 58.3499,
+            "redScore": 79.742,
+            "winner": "red",
+            "units": {
+              "A": 26.4,
+              "B": 11.4,
+              "C": 83.6,
+              "X": 33,
+              "Y": 39.8,
+              "Z": 71.3
+            },
+            "routed": []
+          }
+        ],
+        "endX590": {
+          "schedule": "no-safe-order",
+          "battleNotRun": true
+        }
+      },
+      "lowerFlank": {
+        "points": [
+          {
+            "x": 350,
+            "y": 360
+          },
+          {
+            "x": 560,
+            "y": 320
+          }
+        ],
+        "supportCutAIOff": {
+          "schedule": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              8.1
+            ],
+            "end": 8.1,
+            "minGap": 8.0633
+          },
+          "elapsed": 483.28,
+          "blueScore": 31.9852,
+          "redScore": 56.3376,
+          "winner": "red",
+          "units": {
+            "A": {
+              "hpAvg": 28.9,
+              "routed": true,
+              "reason": "突破",
+              "source": "X"
+            },
+            "B": {
+              "hpAvg": 6.5,
+              "routed": true,
+              "reason": "前線崩壊"
+            },
+            "C": {
+              "hpAvg": 82,
+              "routed": false
+            },
+            "X": {
+              "hpAvg": 35.5,
+              "routed": false
+            },
+            "Y": {
+              "hpAvg": 42.7,
+              "routed": true,
+              "reason": "突破",
+              "source": "C"
+            },
+            "Z": {
+              "hpAvg": 74.6,
+              "routed": false
+            }
+          },
+          "firstContact": {
+            "A": 5,
+            "X": 5,
+            "B": 7,
+            "Y": 7,
+            "C": 12,
+            "Z": 12
+          },
+          "targetChanges": [
+            {
+              "t": 1,
+              "X": "A",
+              "Y": "B",
+              "Z": "C"
+            },
+            {
+              "t": 476,
+              "Y": "C",
+              "B": "routed"
+            },
+            {
+              "t": 478,
+              "Y": "C",
+              "breakthroughSource": "C"
+            },
+            {
+              "t": 480,
+              "A": "routed",
+              "source": "X"
+            },
+            {
+              "t": 482,
+              "Y": "routed",
+              "source": "C"
+            }
+          ]
+        },
+        "supportCutAIOn": {
+          "schedule": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              8.1
+            ],
+            "end": 8.1,
+            "minGap": 8.0633
+          },
+          "elapsed": 600,
+          "blueScore": 58.3499,
+          "redScore": 79.742,
+          "winner": "red",
+          "units": {
+            "A": {
+              "hpAvg": 26.4,
+              "routed": false,
+              "lastSupporterId": "C"
+            },
+            "B": {
+              "hpAvg": 11.4,
+              "routed": false
+            },
+            "C": {
+              "hpAvg": 83.6,
+              "routed": false
+            },
+            "X": {
+              "hpAvg": 33,
+              "routed": false
+            },
+            "Y": {
+              "hpAvg": 39.8,
+              "routed": false
+            },
+            "Z": {
+              "hpAvg": 71.3,
+              "routed": false
+            }
+          },
+          "routed": []
+        }
+      },
+      "upperFlank": {
+        "points": [
+          {
+            "x": 350,
+            "y": 150
+          },
+          {
+            "x": 560,
+            "y": 150
+          }
+        ],
+        "supportCutAIOff": {
+          "schedule": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              7.2
+            ],
+            "end": 7.2,
+            "minGap": 7.6649
+          },
+          "elapsed": 600,
+          "blueScore": 56.1142,
+          "redScore": 86.7684,
+          "winner": "red",
+          "units": {
+            "A": 18.4,
+            "B": 14.6,
+            "C": 100,
+            "X": 28.9,
+            "Y": 50.6,
+            "Z": 88.2
+          },
+          "routed": []
+        }
+      },
+      "rejectedPaths": [
+        {
+          "points": [
+            {
+              "x": 350,
+              "y": 330
+            },
+            {
+              "x": 560,
+              "y": 280
+            }
+          ],
+          "reason": "no-safe-order"
+        },
+        {
+          "points": [
+            {
+              "x": 350,
+              "y": 360
+            },
+            {
+              "x": 560,
+              "y": 300
+            }
+          ],
+          "reason": "no-safe-order"
+        },
+        {
+          "points": [
+            {
+              "x": 400,
+              "y": 150
+            },
+            {
+              "x": 650,
+              "y": 180
+            }
+          ],
+          "reason": "no-safe-order"
+        }
+      ],
+      "correction": "Cのroute変更実験。戦闘を実行したのはWorker status scheduledの候補のみ。no-safe-orderの候補は戦闘結果として集計しない。"
     }
   }
 }
