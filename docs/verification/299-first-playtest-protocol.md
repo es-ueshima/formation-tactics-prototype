@@ -574,3 +574,20 @@ A/B/Cの命令経路を同じ初期条件で作り、終点を部隊ごとに±5
 - 全6部隊の兵士スロット数：A15、B14、C15、X15、Y15、Z15
 
 これにより、保存JSON内部では入力イベントのドラッグ起点・経由点と確定済みrouteが一致していることを確認した。ただし、これはJSON内部整合であり、ブラウザPointerイベントを再生した証明ではない。元の勝利例との差を解消するには、Canvas座標変換とPointerイベント処理を通した再生が引き続き必要。
+
+
+## 26. 2026-12-07追試：経路anchor・兵士スロットIDも事前検証
+
+第24節の構造検証をさらに細かくし、移動Workerや兵士スロット処理が参照する必須情報も読込前に検査する。
+
+- route.anchor座標・anchorSection・pivot・points・index・finalAngle・globalStartAtを検証
+- formationSlots各要素の座標・id・section・rowを検証
+- 経路anchor欠落、兵士スロットID欠落を拒否するケースを追加
+- 保存済みNo.299ベースラインJSONは引き続き受理
+- `runScenarioLoadGuardTests()`：**12/12 PASS**
+- HTML script block構文：PASS
+- 読込ガードがWorkerキャンセルより先にあること：PASS
+
+最新HTML blob SHA：`94f46bcb98de571179855f91a52138252f914874`。
+
+この結果もparse helper単体のV8実行であり、アプリ全体の108件回帰やWorker稼働中の状態保持E2Eではない。次は不正データの拒否で現在のrunning／移動予約／再編状態が保持されることを実際のloadScenario経路で確認し、成功すれば保存済み入力イベント列の再生へ進む。
