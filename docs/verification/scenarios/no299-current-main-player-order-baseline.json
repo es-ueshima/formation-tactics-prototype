@@ -2129,6 +2129,259 @@
         }
       ],
       "conclusion": "The exact saved B path (dy=0) returns no-safe-order. The first safe plan appears at dy=4px, with A/B/C delays [0,0.5,0]. dy=15px yields minGap 13.1873px, close to the older recorded 13.11px, but this is only a numerical resemblance and does not prove the historical path used dy=15."
+    },
+    "bPathEndpointSweep": {
+      "workerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "method": "Current buildGlobalMoveInput + current movement Worker; A/C fixed; B final pointer point Y offset only; row0 anchors; defensive; moveSpeed72; turnSpeed1.25; dy 0..30 step1.",
+      "results": [
+        {
+          "dy": 0,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 1,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 2,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 3,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 4,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 5,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 6,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 7,
+          "ok": true,
+          "minGap": 6.3896,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "dy": 8,
+          "ok": true,
+          "minGap": 6.86,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "dy": 9,
+          "ok": true,
+          "minGap": 7.4243,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "dy": 10,
+          "ok": true,
+          "minGap": 8.0633,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "dy": 11,
+          "ok": true,
+          "minGap": 8.7612,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "dy": 12,
+          "ok": true,
+          "minGap": 9.5055,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "dy": 13,
+          "ok": true,
+          "minGap": 9.449,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "dy": 14,
+          "ok": true,
+          "minGap": 8.5567,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "dy": 15,
+          "ok": true,
+          "minGap": 8.4395,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "dy": 16,
+          "ok": true,
+          "minGap": 7.6129,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "dy": 17,
+          "ok": true,
+          "minGap": 6.8182,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "dy": 18,
+          "ok": true,
+          "minGap": 6.0688,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "dy": 19,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 20,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 21,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 22,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 23,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 24,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 25,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 26,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 27,
+          "ok": false,
+          "minGap": null,
+          "delays": null
+        },
+        {
+          "dy": 28,
+          "ok": true,
+          "minGap": 6.4154,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "dy": 29,
+          "ok": true,
+          "minGap": 7.1949,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        },
+        {
+          "dy": 30,
+          "ok": true,
+          "minGap": 7.8464,
+          "delays": [
+            0,
+            0.5,
+            0
+          ]
+        }
+      ],
+      "conclusion": "Changing only B's final point needs dy>=7px for the first safe plan (A/B/C delays [0,0.5,0]); changing both B points together needs only dy>=4px. The route endpoint geometry, not just start point, controls whether the three formations can be scheduled without overlap."
     }
   }
 }
