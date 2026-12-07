@@ -18,6 +18,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 トップページの `index.html` は簡易3対3版です。戦闘・再編の統合検証は `integrated-simulator.html` を直接開いてください。
 - [検証記録一覧](docs/verification/README.md)
+- [No.297：陣形戦術マトリクス・接触密度ブロッカー](docs/verification/297-formation-tactics-matrix.md)
 - [No.296：戦術ループ・操作経路監査](docs/verification/296-tactical-loop-fun-test.md)
 - [ゲームデザイン研究・近接競合比較](docs/design/game-design-research-and-formation-game-review-2026-12-06.md)
 - [検証205：独立3対3の一連試合](docs/verification/205-3vs3-match-flow.md)
