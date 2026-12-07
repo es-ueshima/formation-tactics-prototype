@@ -460,18 +460,23 @@ document.querySelectorAll('[data-formation-mode]').forEach(b=>b.onclick=()=>setF
  try{
   const A=make('A',100,100),B=make('B',50,100),C=make('C',0,100);units=[A,B,C];
   const initial=supportUnitForAnySection(A)===B&&supportUnitForAnySection(B)===C;
+  const initialEffect=supportPressureFactor(A,2)===.55&&supportPressureFactor(B,2)===.55;
   A.lastSupporterId='B';B.lastSupporterId='C';
   B.x=500;B.y=500;C.x=50;C.y=100;
   const moved=supportUnitForAnySection(A)===C&&!supportUnitForAnySection(B);
+  const movedEffect=supportPressureFactor(A,2)===.55&&supportPressureFactor(B,2)===1;
   updateThreatStatusUI();
   const cut=B.supportLossFrom==='C'&&!B.lastSupporterId&&threat.textContent.includes('B：支援切断（C）');
   cases.push({name:'支援列A←B←Cを初期状態で認識',ok:initial});
+  cases.push({name:'初期状態でA/B双方に支援圧力補正',ok:initialEffect});
   cases.push({name:'Bが離脱するとCがAへ支援を再配分',ok:moved});
+  cases.push({name:'支援効果がAへ移りBから外れる',ok:movedEffect});
   cases.push({name:'Bの支援切断元Cを危機欄へ表示',ok:cut});
   B.x=50;B.y=100;C.x=0;C.y=100;
   updateThreatStatusUI();
   const restored=A.lastSupporterId==='B'&&B.lastSupporterId==='C'&&!A.supportLossFrom&&!B.supportLossFrom&&!threat.textContent.includes('支援切断');
   cases.push({name:'B/C復帰で支援列を再接続し警告解除',ok:restored});
+  cases.push({name:'再接続後にA/B双方の支援効果を復元',ok:supportPressureFactor(A,2)===.55&&supportPressureFactor(B,2)===.55});
  }finally{units=oldUnits;threat.textContent=oldText;threat.classList.toggle('threat-critical',oldCritical)}
  const passed=cases.filter(x=>x.ok).length;say('動的支援再配分テスト '+passed+'/'+cases.length+'：'+cases.map(x=>x.name+(x.ok?'○':'×')).join('／'));return{passed,total:cases.length,cases}
 }
