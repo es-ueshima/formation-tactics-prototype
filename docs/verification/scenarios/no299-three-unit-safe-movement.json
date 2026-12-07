@@ -1747,6 +1747,27 @@
       "end": 6.3,
       "minGap": 43.61760789237123
     },
-    "note": "Derived from 27 route-offset combinations using the actual movement Worker source in a V8 Worker-scope wrapper. Candidate passed no-collision scheduling; full battle result to be recorded separately."
+    "note": "Derived from 27 route-offset combinations using the actual movement Worker source in a V8 Worker-scope wrapper. Candidate passed no-collision scheduling; full battle result to be recorded separately.",
+    "workerExecution": "actual integrated-global-movement-worker.js source executed in a V8 Worker-scope wrapper; not a browser Worker thread",
+    "expectedBattle": {
+      "maxSeconds": 600,
+      "elapsed": 557.12,
+      "blueRemainingHpPercent": 46.8,
+      "redRemainingHpPercent": 63.1,
+      "blueRouted": [
+        {
+          "id": "A",
+          "reason": "突破",
+          "source": "Y"
+        },
+        {
+          "id": "B",
+          "reason": "前線崩壊",
+          "source": null
+        }
+      ],
+      "redRouted": []
+    },
+    "interpretation": "All three routes were accepted by the actual movement Worker and executed. This command set did not win: enemy Y broke through A, and B collapsed. This is a reproducible losing baseline, not a winning strategy."
   }
 }
