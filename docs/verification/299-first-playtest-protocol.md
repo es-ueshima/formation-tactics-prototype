@@ -506,3 +506,30 @@ A/B/Cの命令経路を同じ初期条件で作り、終点を部隊ごとに±5
 | **合計** | **108/108 PASS** |
 
 最新mainの戦術マトリクスは2,304ケース完走。すべてV8 DOM/Canvasモックでの検証であり、実Chromium E2E・実プレイヤー試験とは区別する。
+
+
+## 23. 2026-12-07追試：不正シナリオ読込で進行中の戦闘状態を壊さない
+
+### コード監査で発見
+
+最新mainの `loadScenario()` は、JSONの解析・schemaVersion・6部隊数の検証より先に、再編Worker／移動Workerをキャンセルし、再編状態・移動予約・編集中の経路を破棄していた。不正JSONや部隊数の異なるJSONを読み込んだ場合、読込自体は失敗しても、現在の戦闘・移動指示が停止または破棄される順序だった。
+
+### 修正
+
+- `parseScenarioData(raw)` を追加し、JSON parse・schemaVersion 1・units配列・6部隊を先に検証
+- `loadScenario()` は検証成功後にだけWorkerキャンセルと現在状態の置換を開始
+- 不正JSON・schema不一致・部隊数不足・過多では、破壊的な読込処理へ入らない
+- `runScenarioLoadGuardTests()` を追加し、公開テストAPIへ登録
+
+### 検証
+
+- JavaScript script block構文チェック：PASS
+- 読込ガード単体：**5/5 PASS**（正常6部隊、不正JSON、schemaVersion不一致、5部隊、7部隊）
+- ソース順序監査：parse/validationがWorkerキャンセルより前：PASS
+- 修正後HTML blob SHA：`ec153241b5c8acc4f013e3b476939ece07723d42`
+
+### 検証範囲
+
+5/5はmainから抽出した実際の `parseScenarioData` 関数をV8で直接実行した単体試験。アプリ全体のDOM/Canvas実行、Worker継続中の不正読込操作、全組み込み回帰108件はまだ再実行していない。直前main `5f24261698d5619c2ca36c65a9095e9f2155fe90` の108/108を、今回の修正後の結果として流用しない。
+
+次は、読込失敗時に稼働中Worker・移動予約・再編状態・経路編集中の状態が保持されることをアプリ実行環境で検証する。その後、再現用JSONの入力イベント列とWorker応答を用いたNo.299の勝利例再構築を続ける。
