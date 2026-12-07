@@ -1744,8 +1744,8 @@
         "pointerType": "mouse",
         "buttons": 1,
         "up": {
-          "0": 600,
-          "1": 204
+          "x": 600,
+          "y": 204
         },
         "confirmAction": "commitRoute"
       },
@@ -1769,8 +1769,8 @@
         "pointerType": "mouse",
         "buttons": 1,
         "up": {
-          "0": 600,
-          "1": 250
+          "x": 600,
+          "y": 250
         },
         "confirmAction": "commitRoute"
       },
@@ -1794,8 +1794,8 @@
         "pointerType": "mouse",
         "buttons": 1,
         "up": {
-          "0": 500,
-          "1": 204
+          "x": 500,
+          "y": 204
         },
         "confirmAction": "commitRoute"
       }
