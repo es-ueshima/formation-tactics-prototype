@@ -2538,7 +2538,41 @@
             0.5,
             0
           ],
+          "durations": [
+            5.5,
+            6.3,
+            6.1
+          ],
+          "end": 6.8,
           "minGap": 6.3896
+        },
+        "previousRecordedWorker": {
+          "ok": true,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 6.3896
+        },
+        "battle": {
+          "elapsed": 600,
+          "winner": "red",
+          "blueScore": 51.0999,
+          "redScore": 87.1555,
+          "blueRemainingHpPercent": 45.03,
+          "redRemainingHpPercent": 57.19,
+          "routed": {
+            "blue": [
+              "B"
+            ],
+            "red": []
+          }
         }
       },
       {
@@ -2618,6 +2652,26 @@
         "worker": {
           "ok": true,
           "order": [
+            1,
+            0,
+            2
+          ],
+          "delays": [
+            0.5,
+            0,
+            0
+          ],
+          "durations": [
+            5.5,
+            5.3,
+            6.1
+          ],
+          "end": 6.1,
+          "minGap": 7.3409
+        },
+        "previousRecordedWorker": {
+          "ok": true,
+          "order": [
             0,
             1,
             2
@@ -2628,6 +2682,18 @@
             0
           ],
           "minGap": 8.0633
+        },
+        "battle": {
+          "elapsed": 600,
+          "winner": "red",
+          "blueScore": 65.6257,
+          "redScore": 74.6004,
+          "blueRemainingHpPercent": 48.85,
+          "redRemainingHpPercent": 62,
+          "routed": {
+            "blue": [],
+            "red": []
+          }
         }
       },
       {
@@ -2707,6 +2773,26 @@
         "worker": {
           "ok": true,
           "order": [
+            1,
+            0,
+            2
+          ],
+          "delays": [
+            0.5,
+            0,
+            0
+          ],
+          "durations": [
+            5.5,
+            5.2,
+            6.1
+          ],
+          "end": 6.1,
+          "minGap": 6.1453
+        },
+        "previousRecordedWorker": {
+          "ok": true,
+          "order": [
             0,
             1,
             2
@@ -2717,8 +2803,298 @@
             0
           ],
           "minGap": 9.5055
+        },
+        "battle": {
+          "elapsed": 600,
+          "winner": "red",
+          "blueScore": 71.4945,
+          "redScore": 80.334,
+          "blueRemainingHpPercent": 52.56,
+          "redRemainingHpPercent": 65.56,
+          "routed": {
+            "blue": [],
+            "red": []
+          }
         }
       }
-    ]
+    ],
+    "fullBattleComparison": {
+      "method": "現行HTML実関数をV8 DOM/Canvasモックで実行。現行movement WorkerソースをWorker互換self shimで実行。固定1/60秒、守勢型将軍同士、標準難易度、supportCutAI=true、600秒、各候補1試行。シミュレーター内Math.random呼び出しなし。",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "workerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "sourceScenarioSha": "13979541e15b033e6984259d6c933e788abaff41",
+      "results": [
+        {
+          "dy": 7,
+          "worker": {
+            "ok": true,
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              6.1
+            ],
+            "end": 6.8,
+            "minGap": 6.3896
+          },
+          "elapsed": 600,
+          "blueScore": 51.0999,
+          "redScore": 87.1555,
+          "winner": "red",
+          "blueRemainingHpPercent": 45.03,
+          "redRemainingHpPercent": 57.19,
+          "routed": {
+            "blue": [
+              "B"
+            ],
+            "red": []
+          },
+          "units": {
+            "A": {
+              "hp": [
+                73.4021,
+                13.3477,
+                0,
+                0,
+                31.8825
+              ]
+            },
+            "B": {
+              "hp": [
+                56.8739,
+                0,
+                0,
+                0,
+                0
+              ],
+              "routReason": "前線崩壊"
+            },
+            "C": {
+              "hp": [
+                100,
+                100,
+                100,
+                100,
+                100
+              ]
+            },
+            "X": {
+              "hp": [
+                12.4445,
+                27.5281,
+                21.8109,
+                5.5428,
+                55.7863
+              ]
+            },
+            "Y": {
+              "hp": [
+                69.4238,
+                12.2327,
+                14.7196,
+                63.0425,
+                93.9499
+              ]
+            },
+            "Z": {
+              "hp": [
+                86.9778,
+                95.5373,
+                99.0763,
+                99.7044,
+                100
+              ]
+            }
+          }
+        },
+        {
+          "dy": 10,
+          "worker": {
+            "ok": true,
+            "order": [
+              1,
+              0,
+              2
+            ],
+            "delays": [
+              0.5,
+              0,
+              0
+            ],
+            "durations": [
+              5.5,
+              5.3,
+              6.1
+            ],
+            "end": 6.1,
+            "minGap": 7.3409
+          },
+          "elapsed": 600,
+          "blueScore": 65.6257,
+          "redScore": 74.6004,
+          "winner": "red",
+          "blueRemainingHpPercent": 48.85,
+          "redRemainingHpPercent": 62,
+          "routed": {
+            "blue": [],
+            "red": []
+          },
+          "units": {
+            "A": {
+              "hp": [
+                50.7051,
+                19.8237,
+                0.9163,
+                0,
+                66.4417
+              ]
+            },
+            "B": {
+              "hp": [
+                71.3746,
+                0,
+                0,
+                0,
+                23.5372
+              ]
+            },
+            "C": {
+              "hp": [
+                100,
+                100,
+                100,
+                100,
+                100
+              ]
+            },
+            "X": {
+              "hp": [
+                90.1036,
+                56.3416,
+                0,
+                0,
+                0
+              ]
+            },
+            "Y": {
+              "hp": [
+                63.3686,
+                47.0367,
+                45.9225,
+                76.3369,
+                95.6363
+              ]
+            },
+            "Z": {
+              "hp": [
+                91.6393,
+                87.8223,
+                91.847,
+                87.7753,
+                96.1875
+              ]
+            }
+          }
+        },
+        {
+          "dy": 12,
+          "worker": {
+            "ok": true,
+            "order": [
+              1,
+              0,
+              2
+            ],
+            "delays": [
+              0.5,
+              0,
+              0
+            ],
+            "durations": [
+              5.5,
+              5.2,
+              6.1
+            ],
+            "end": 6.1,
+            "minGap": 6.1453
+          },
+          "elapsed": 600,
+          "blueScore": 71.4945,
+          "redScore": 80.334,
+          "winner": "red",
+          "blueRemainingHpPercent": 52.56,
+          "redRemainingHpPercent": 65.56,
+          "routed": {
+            "blue": [],
+            "red": []
+          },
+          "units": {
+            "A": {
+              "hp": [
+                60.1915,
+                17.6601,
+                18.0036,
+                21.6984,
+                59.2946
+              ]
+            },
+            "B": {
+              "hp": [
+                75.6456,
+                0,
+                0,
+                0,
+                35.8669
+              ]
+            },
+            "C": {
+              "hp": [
+                100,
+                100,
+                100,
+                100,
+                100
+              ]
+            },
+            "X": {
+              "hp": [
+                83.8101,
+                30.8864,
+                0,
+                0,
+                24.6703
+              ]
+            },
+            "Y": {
+              "hp": [
+                76.151,
+                56.1726,
+                52.0237,
+                81.4799,
+                97.0617
+              ]
+            },
+            "Z": {
+              "hp": [
+                91.6131,
+                95.8488,
+                95.3562,
+                98.3508,
+                99.9418
+              ]
+            }
+          }
+        }
+      ]
+    }
   }
 }
