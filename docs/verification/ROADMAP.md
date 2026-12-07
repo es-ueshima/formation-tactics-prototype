@@ -1005,3 +1005,14 @@ No.298は、実ブラウザ統合E2Eと実ユーザーの60秒理解度・誤操
 - [ ] 保存済みPointerDown/Move列とWorker応答を完全再生し、No.299勝利例の再現差分を解消
 
 対象HTML SHA `3eef942ab2da1fe33804ba83b90fbd0998557032`。10/10はparse helper単体試験であり、アプリ全体回帰・Worker稼働中の状態保持E2Eではない。詳細：[No.299 §24](299-first-playtest-protocol.md#24-2026-12-07追試シナリオ構造の検証を拡張)。
+
+
+### No.299再現JSON：Pointer入力と確定routeの整合確認（2026-12-07）
+
+- [x] A/B/CのPointerDownとroute.pivot一致：3/3
+- [x] A/B/CのPointerMove点列とroute.points一致：3/3
+- [x] Worker応答の配列長・end計算関係を確認
+- [x] 全6部隊のスロット数を確認（15/14/15/15/15/15）
+- [ ] 保存済み入力列をCanvas座標変換・実Pointerイベントへ通して再生し、最新mainでフル戦闘を再現
+
+JSON内部の整合確認であり、ブラウザ入力再生ではない。詳細：[No.299 §25](299-first-playtest-protocol.md#25-2026-12-07追試再現jsonのpointer入力と保存routeの整合)。
