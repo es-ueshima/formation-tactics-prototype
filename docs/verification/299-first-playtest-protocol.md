@@ -616,3 +616,35 @@ No.299の勝利例再現差分を減らすため、再現JSONへPointerイベン
 シナリオJSON blob SHA：`9bd897214fc94b3899789c7a78cea34c18dc2a89`。
 
 これはイベント再生の入力仕様を確定したものであり、実CanvasへのPointerイベント再生ではない。実ページでは実際の `getBoundingClientRect()` を読み、上記式でclient座標を作る必要がある。次はこのイベント列を実ブラウザまたは実行可能なDOM/Canvasハーネスへ流し、各ドラッグ後のrouteDraft・確定後のglobalMoveScheduleを順に照合する。
+
+
+## 28. 2026-12-07追試：不正シナリオ読込時の状態保持を実行検証
+
+第26節までのparse helper単体試験に加え、実際の `loadScenario()` 関数と追加した `runScenarioLoadAtomicityTests()` をV8隔離ハーネスで実行した。テスト開始時に以下を稼働・編集中の状態として設定した。
+
+- 現在のunits参照、running=true、elapsed=17、selected=B
+- routeDraft、routeEdit、formationDrag、formationPreview、formationMode
+- globalReformWorker／taskId／globalReform
+- globalMoveWorker／taskId／pending／schedule
+- stateRevision
+
+不正JSONを読込欄へ設定して実際の `loadScenario()` を呼び出し、エラー通知が出ることと、上記すべての参照・値が変更されないことを照合した。読込欄の元の値もテスト終了時に復元する。
+
+### 結果
+
+- 状態保持テスト：**1/1 PASS**
+- 不正JSONエラー通知：確認
+- units／running／elapsed／selected：維持
+- Worker参照・taskId・再編状態：維持
+- 移動予約・routeDraft・routeEdit・formationDrag・formationPreview：維持
+- stateRevision：維持
+- parseガード：**12/12 PASS**
+- 保存済みNo.299シナリオJSON：6部隊を正常に受理
+- script block構文検査：PASS
+- 対象HTML blob SHA：`2b5c17360995183273898d82a2c61d60542eb54c`
+
+### 範囲の注意
+
+状態保持テストは、実際の `loadScenario()` とテスト関数を抽出し、Worker等の状態を模したV8隔離ハーネスで実行した。実ページのDOM・Canvas・実Workerを稼働させたChromium E2Eではない。よって「不正データで破壊的処理に入らない」コード経路の確認であり、実ブラウザ統合テストは別途必要。
+
+次は、保存JSONのイベント列をCanvas Pointer処理へ流したときに、各dragのrouteDraft・確定route・Worker scheduleがどの時点で一致／乖離するかを追跡する。第8節の275.85秒の勝利結果は、正確な当時入力が欠落しているため、現状の再現JSONとは別の履歴値として保留を維持する。
