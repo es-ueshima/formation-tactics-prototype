@@ -2382,6 +2382,74 @@
         }
       ],
       "conclusion": "Changing only B's final point needs dy>=7px for the first safe plan (A/B/C delays [0,0.5,0]); changing both B points together needs only dy>=4px. The route endpoint geometry, not just start point, controls whether the three formations can be scheduled without overlap."
+    },
+    "anchorRowEndpointComparison": {
+      "method": "Same A/C paths, B final point Y offset 0..20px; current buildGlobalMoveInput and movement Worker; defensive; speed72; turn1.25.",
+      "row0": {
+        "firstSafeDy": 7,
+        "successful": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "dy7": {
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 6.3896
+        },
+        "dy12": {
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 9.5055
+        }
+      },
+      "row1": {
+        "firstSafeDy": 9,
+        "successful": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "dy9": {
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 6.0552
+        },
+        "dy12": {
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "minGap": 8.2355
+        }
+      },
+      "conclusion": "The row 0 anchor permits a safe B endpoint at dy=7; row 1 requires dy=9. A two-pixel anchor selection difference changes the safe-path boundary, but does not by itself validate the historical win condition."
     }
   }
 }
