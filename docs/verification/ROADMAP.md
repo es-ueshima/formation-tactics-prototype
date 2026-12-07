@@ -1064,3 +1064,15 @@ JSON内部の整合確認であり、ブラウザ入力再生ではない。詳�
 - [ ] 275.85秒の歴史的勝利値は元PointerDownが不明のため、再現証拠としては保留
 
 row 0/row 1の違いはanchor位置を変える。第20節の仮座標は過去試行の実入力を示すものではない。詳細：[No.299 §29](299-first-playtest-protocol.md#29-2026-12-07追試pointerdownの兵士アンカーを実スロット座標で照合)。
+
+
+### No.299：実移動WorkerによるB経路の安全予約境界（2026-12-07）
+
+- [x] 現行mainのbuildGlobalMoveInputとmovement Worker実コードでB経路Yオフセット0〜20pxを1px刻みで検査：21条件
+- [x] dy=0〜3はno-safe-order、dy=4で初めて予約成功
+- [x] dy=4/10/15の遅延・minGapを記録。dy=15はminGap13.19px
+- [x] A/B最接近5.68pxがclearance6px未満であることを確認
+- [ ] 予約可能なB経路dy=4/10/15でフル戦闘を実行し、戦術的な勝利成立を確認
+- [ ] 過去275.85秒の勝利結果は未再現・保留を維持
+
+再現JSONのworkerResponseはFake Worker仮応答であり、現行Workerの実出力と混同しない。詳細：[No.299 §30](299-first-playtest-protocol.md#30-2026-12-07追試実移動workerでb経路の安全予約境界を探索)。
