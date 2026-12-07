@@ -505,3 +505,14 @@ GitHub mainから取得した最新の統合HTMLと3 Workerのソースを、Cod
 3. 初見プレイヤーによる操作理解、敵の狙い・支援・前線危険の認識、勝敗理由の説明、再挑戦意欲の確認。
 
 この3項目はV8モックからは代替できない。No.297へは進まず、No.296のまま保留する。
+
+
+### 最新mainの対象ソース識別子
+
+今回の実行・修正後にGitHub mainから再取得し直したBlob SHA：
+- integrated-simulator.html：`b809f8804383b5df9475a629406246870ec247b5`
+- integrated-simulator-worker.js：`a36c4c476c99cbbbeadbce15469069732eb40841`
+- integrated-global-movement-worker.js：`0b819a10d549e09819397439c7850c4bfd396b6d`
+- integrated-global-reform-worker.js：`e82a6593672a62f095fb0b645498f20985134a4f`
+
+関連修正コミット：`ec3caca54ff6133f8707ddb5203e44ec50d7ce36`、`7b0c89c0928c841481fc148bc53eb8006bda2aa4`、`f1c024456fe78cb93a56a3e325f891a362eac819`、`c97e070ec47150f88a6037fe4639f9385d4b11fa`。
