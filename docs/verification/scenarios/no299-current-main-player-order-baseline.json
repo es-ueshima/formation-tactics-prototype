@@ -4116,7 +4116,57 @@
           "enemyRouted": [],
           "friendlyRouted": []
         }
-      ]
+      ],
+      "validation": {
+        "independentRepeatCount": 2,
+        "independentRepeatIdentical": true,
+        "exactConditions": "Each trial reparsed original baseline JSON; deep-cloned B and C routes including pivot/anchor/points; set defensive generals, normal difficulty, supportCutAI=false; requested Worker schedule; advanced update at 1/60s for 600s.",
+        "repeatResult": {
+          "blue": 75.52416931799385,
+          "red": 59.41776209558778,
+          "enemyRouted": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "identicalHp": true
+        },
+        "nearbyCEndpointChecks": [
+          {
+            "x": 595,
+            "Bdy": 10,
+            "worker": "scheduled",
+            "minGap": 8.0633,
+            "blue": 55.2313,
+            "red": 58.7146,
+            "enemyRouted": [
+              "X"
+            ]
+          },
+          {
+            "x": 600,
+            "Bdy": 10,
+            "worker": "scheduled",
+            "minGap": 8.0633,
+            "blue": 75.5242,
+            "red": 59.4178,
+            "enemyRouted": [
+              "X"
+            ]
+          },
+          {
+            "x": 605,
+            "Bdy": 10,
+            "worker": "scheduled",
+            "minGap": 8.0633,
+            "blue": 63.3298,
+            "red": 58.5473,
+            "enemyRouted": [
+              "X"
+            ]
+          }
+        ],
+        "reconciliation": "§35's corrected 0/6 applies to the earlier C horizontal / previous candidate route setup. §38 uses a materially different C multi-point lower-lane route (148,330→350,380→500,380→600,320), and is separately reproduced twice from freshly parsed baseline JSON with deep-cloned routes. It does not reinstate the invalid shallow-copy result."
+      }
     }
   }
 }
