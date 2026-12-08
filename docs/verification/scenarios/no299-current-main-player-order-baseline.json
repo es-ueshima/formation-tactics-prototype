@@ -6227,6 +6227,75 @@
       ],
       "conclusion": "Shifting only the final endpoint +10,+10 retains Blue victory. Shifting the intermediate waypoints downward +10 while keeping the endpoint fixed loses by timeout score, with no units routed. This isolates the mid-route lane/shape as more consequential than the tested endpoint-only offset.",
       "limitations": "Two one-run pointer paths; V8 DOM/Canvas mock, not real Chromium or human playtest."
+    },
+    "pointerIntermediateXOffset": {
+      "date": "2026-12-08",
+      "fixed": "Actual pointer handlers; reference 8-point C stroke; intermediate waypoints shifted +10px X, first point and endpoint unchanged; B endpoint +10px; defensive generals; normal enemy; supportCutAI=false",
+      "points": [
+        [
+          158,
+          330
+        ],
+        [
+          220,
+          345
+        ],
+        [
+          290,
+          365
+        ],
+        [
+          360,
+          380
+        ],
+        [
+          430,
+          388
+        ],
+        [
+          490,
+          390
+        ],
+        [
+          550,
+          365
+        ],
+        [
+          600,
+          320
+        ]
+      ],
+      "result": {
+        "worker": {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "durations": [
+            5.5,
+            6.3,
+            10.3
+          ],
+          "end": 10.3,
+          "minGap": 8.0633
+        },
+        "elapsed": 600,
+        "blue": 68.9813,
+        "red": 56.8038,
+        "winner": "blue",
+        "routed": [
+          "X"
+        ],
+        "friendlyRouted": []
+      },
+      "conclusion": "Shifting only the intermediate points +10px in X while preserving first point and endpoint still wins, but C's final sections are heavily depleted. This contrasts with intermediate-only Y+10 in §56, which lost. Horizontal and vertical changes to the middle route are not interchangeable.",
+      "limitations": "One run. V8 DOM/Canvas mock with actual pointer handlers; not real Chromium or human playtest."
     }
   }
 }
