@@ -7595,6 +7595,23 @@
         "sampling intervals 7px,12px,20px"
       ],
       "limitations": "Static source audit only; no new battle run, real Chromium, physical mouse, or human test."
+    },
+    "pointerUpAudit": {
+      "date": "2026-12-08",
+      "source": "integrated-simulator.html canvas pointerup handlers for drag and routeEdit",
+      "findings": [
+        "normal drag pointerup finalizes drag.points.slice(1) without reading point(e)",
+        "routeEdit pointerup finalizes draftPoints without applying point(e)",
+        "normal drag pointermove samples only when distance from last accepted point is greater than 7px"
+      ],
+      "risk": "Final pointerup coordinate can differ from last stored pointermove coordinate; whether users encounter this depends on browser event delivery and input timing.",
+      "nextTests": [
+        "pointerup endpoint delta 1,6,7,8,15px",
+        "pointerup-only final coordinate",
+        "normal drag and routeEdit",
+        "real Chromium event sequence"
+      ],
+      "limitations": "Static source audit only; no new event replay or real browser test."
     }
   }
 }
