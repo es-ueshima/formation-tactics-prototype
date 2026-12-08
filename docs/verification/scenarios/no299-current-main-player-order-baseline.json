@@ -7577,6 +7577,24 @@
       },
       "conclusion": "A dense 41-point route produced by actual pointermove events at ~12px spacing remained Worker-schedulable and won, routing enemy X. However C's final section was depleted to zero. The first stored route point was (159.22,332.78), not the intended keypoint (148,330), because the pointer sampling started at the first interpolated point after pointerdown. The app did not require exact manually injected route points.",
       "limitations": "One run. V8 DOM/Canvas mock, actual input handlers and Worker source; not real Chromium, hardware mouse, or human test."
+    },
+    "pointerSamplingAudit": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "source": "canvas pointerdown/pointermove/pointerup handlers in integrated-simulator.html",
+      "findings": [
+        "pointerdown initializes drag.points with the selected soldier slot/pivot",
+        "pointermove appends only when distance from last stored point is greater than 7px",
+        "pointerup stores drag.points.slice(1), so the pivot is represented separately as route.pivot",
+        "No point is stored for an intended waypoint unless a pointermove event actually reaches it"
+      ],
+      "section63Correction": "The 41-point interpolation started after intended first keypoint (148,330); that keypoint was not emitted as a pointermove. This is not a missing-pivot bug. The run remains valid for the exact emitted point list, but not as a replay of a stroke that explicitly passed through the intended first keypoint.",
+      "nextTests": [
+        "explicit first pointermove at (148,330)",
+        "first movement <7px vs >7px",
+        "sampling intervals 7px,12px,20px"
+      ],
+      "limitations": "Static source audit only; no new battle run, real Chromium, physical mouse, or human test."
     }
   }
 }
