@@ -1964,3 +1964,26 @@ C経路の最後の旋回点（終点直前）だけをX方向+10px、Y方向+10
 
 ### 判定
 これはコード監査であり、新しい戦闘試験ではない。§63の勝利結果は有効なV8 DOM/Canvasモック試験結果だが、ユーザーが意図したキー点を全て通過したPointer入力の結果として扱わない。実Chromium・実マウス・人間プレイの検証は未実施。
+
+
+## 65. 2026-12-08追試準備：pointerup座標が最終経路点へ反映されるか
+
+### コード監査
+現行の通常移動ドラッグでは、pointermoveで7px超の移動だけを `drag.points` に追加し、pointerupでは `drag.points.slice(1)` をそのまま確定候補にする。pointerupイベント自身の `point(e)` は読み取っていない。
+
+経路編集（routeEdit）でも、pointermoveで `draftPoints[routeEdit.index]` を更新するが、pointerup時に最終イベント座標を再反映していない。
+
+### 想定される影響
+- 最後のpointermoveからpointerupまでにポインターが動いていた場合、最終位置が経路終点へ反映されない。
+- 最後の移動が7px以下でpointermoveが発生していても、その点は通常ドラッグの `drag.points` に追加されない。pointerupで補完もしないため、最後の数pxが捨てられる。
+- ブラウザが通常どおりpointerup直前に最終pointermoveを配送する場合は問題が表面化しない可能性がある。したがって現時点では実害確定ではなく、入力イベント順序に依存する未検証リスク。
+
+### 次の実験
+- [ ] pointermove最終点とpointerup座標を意図的にずらし、生成route.pointsの終点を比較
+- [ ] 最終差分を1px / 6px / 7px / 8px / 15pxにして、閾値境界を確認
+- [ ] pointerup座標だけが終点となるケース（最終pointermoveなし）を確認
+- [ ] 通常ドラッグと既存経路編集の両方で確認
+- [ ] 実Chromiumでイベント配送順序を確認し、必要ならpointerup時に最終座標を取り込む修正を検討
+
+### 判定
+コード監査のみ。現時点でユーザー操作の不具合が再現したとは断定しない。実Chromium・実マウスでの確認は未実施。
