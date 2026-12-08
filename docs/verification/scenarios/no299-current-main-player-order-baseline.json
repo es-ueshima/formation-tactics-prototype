@@ -6943,9 +6943,74 @@
             0,
             57.6
           ]
+        },
+        {
+          "maxIntermediateY": 409,
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              355
+            ],
+            [
+              280,
+              380
+            ],
+            [
+              350,
+              399
+            ],
+            [
+              420,
+              406
+            ],
+            [
+              480,
+              409
+            ],
+            [
+              540,
+              370
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.7
+            ],
+            "end": 10.7,
+            "minGap": 8.0633
+          },
+          "elapsed": 600,
+          "blue": 67.9679,
+          "red": 56.5893,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "cFinalSectionHp": 0
         }
       ],
-      "conclusion": "In this specific route family, max intermediate y=407 still wins and routes enemy X, though C's final section reaches 0 HP; max y=410 loses by timeout score with no rout. The outcome transition is between 407 and 410 for these exact waypoint patterns, but this is not a universal threshold because other coordinates, spacing, and timing were not varied.",
+      "conclusion": "For this exact family of waypoint patterns, max intermediate y=407 and 409 win and route X, while 410 loses by timeout score. C's final section reaches 0 HP in both winning 407/409 cases, so this is a narrow tactical win with near-total C attrition. The observed transition lies between 409 and 410 for this specific family only; no general threshold.",
       "limitations": "Two single-run conditions, V8 DOM/Canvas mock with actual Pointer handlers; no physical mouse or human playtest."
     },
     "pointerSegmentIsolation": {
