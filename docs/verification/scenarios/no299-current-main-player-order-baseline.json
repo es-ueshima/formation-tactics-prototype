@@ -4498,6 +4498,157 @@
       ],
       "conclusion": "Four alternative final intermediate points remain Worker-schedulable. This is not a battle result. minGap is unchanged because the limiting clearance remains the A/B interaction in this set; no conclusion about battle outcome or wider winning region is drawn.",
       "limitation": "Worker algorithm was executed in a standalone Node harness using current source logic and exact saved A/B/C local slot coordinates, speeds and route geometry. Full integrated battle update and real browser/human test were not run."
+    },
+    "lastIntermediateWorkerSweepY330": {
+      "date": "2026-12-08",
+      "fixedConditions": "Same as verificationMeta.lastIntermediateWorkerSweep; C endpoint changed to (600,330), A/B unchanged, B final endpoint Y+10",
+      "candidates": [
+        {
+          "intermediate": [
+            470,
+            370
+          ],
+          "status": "scheduled",
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "durations": [
+            5.5,
+            6.3,
+            10.1
+          ],
+          "end": 10.1,
+          "minGap": 8.06332160090297
+        },
+        {
+          "intermediate": [
+            470,
+            390
+          ],
+          "status": "scheduled",
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "durations": [
+            5.5,
+            6.3,
+            10.3
+          ],
+          "end": 10.3,
+          "minGap": 8.06332160090297
+        },
+        {
+          "intermediate": [
+            500,
+            360
+          ],
+          "status": "scheduled",
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "durations": [
+            5.5,
+            6.3,
+            10.1
+          ],
+          "end": 10.1,
+          "minGap": 8.06332160090297
+        },
+        {
+          "intermediate": [
+            500,
+            400
+          ],
+          "status": "scheduled",
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "durations": [
+            5.5,
+            6.3,
+            10.4
+          ],
+          "end": 10.4,
+          "minGap": 8.06332160090297
+        },
+        {
+          "intermediate": [
+            530,
+            370
+          ],
+          "status": "scheduled",
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "durations": [
+            5.5,
+            6.3,
+            10.2
+          ],
+          "end": 10.2,
+          "minGap": 8.06332160090297
+        },
+        {
+          "intermediate": [
+            530,
+            390
+          ],
+          "status": "scheduled",
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "durations": [
+            5.5,
+            6.3,
+            10.4
+          ],
+          "end": 10.4,
+          "minGap": 8.06332160090297
+        }
+      ],
+      "conclusion": "All six tested C final intermediate points are Worker-schedulable. The minimum gap remains 8.0633px and A/B/C order/delays remain unchanged, indicating the A/B path pair remains the limiting reservation constraint for this grid. No battle result has been generated."
     }
   }
 }
