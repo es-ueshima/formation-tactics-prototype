@@ -4166,7 +4166,71 @@
           }
         ],
         "reconciliation": "§35's corrected 0/6 applies to the earlier C horizontal / previous candidate route setup. §38 uses a materially different C multi-point lower-lane route (148,330→350,380→500,380→600,320), and is separately reproduced twice from freshly parsed baseline JSON with deep-cloned routes. It does not reinstate the invalid shallow-copy result."
-      }
+      },
+      "fineCEndpointSweep": [
+        {
+          "x": 595,
+          "blue": 55.2313,
+          "red": 58.7146,
+          "enemyRouted": [
+            "X"
+          ],
+          "winner": "draw"
+        },
+        {
+          "x": 598,
+          "blue": 63.5607,
+          "red": 59.3962,
+          "enemyRouted": [
+            "X"
+          ],
+          "winner": "draw"
+        },
+        {
+          "x": 599,
+          "blue": 66.9521,
+          "red": 58.4454,
+          "enemyRouted": [
+            "X"
+          ],
+          "winner": "blue"
+        },
+        {
+          "x": 600,
+          "blue": 75.5242,
+          "red": 59.4178,
+          "enemyRouted": [
+            "X"
+          ],
+          "winner": "blue",
+          "independentRepeatCount": 2
+        },
+        {
+          "x": 601,
+          "blue": 67.0747,
+          "red": 58.0636,
+          "enemyRouted": [
+            "X"
+          ],
+          "winner": "blue"
+        },
+        {
+          "x": 602,
+          "blue": 74.0021,
+          "red": 76.9725,
+          "enemyRouted": [],
+          "winner": "draw"
+        },
+        {
+          "x": 605,
+          "blue": 63.3298,
+          "red": 58.5473,
+          "enemyRouted": [
+            "X"
+          ],
+          "winner": "draw"
+        }
+      ]
     }
   }
 }
