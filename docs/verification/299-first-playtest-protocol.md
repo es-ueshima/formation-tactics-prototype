@@ -2405,3 +2405,40 @@ RDPは入力揺れを抑える候補だが、許容誤差だけでなく、採�
 ### 暫定判断
 
 RDP 2.5pxは1〜2pxの意図的な迂回や短い連続折れを消す。一方、0.5pxは今回の形状ではそれらを保持できる。したがって、陣形ゲームのプレイヤーが描く細かな迂回・局所的な曲がりを残したい場合、2.5pxより0.5pxの方がコンセプトに合う可能性がある。ただし、0.5pxは小さな手ブレも残しやすいため、戦術的な迂回とノイズを分ける方法は未解決。今回の結果は幾何学のみで、戦闘結果・実マウス・実プレイヤーの評価ではない。
+
+
+## 81. 2026-12-09追試：統合HTMLの実Pointerハンドラーから経路確定・編集・Worker予約まで
+
+これまでのPointer境界fixtureはハンドラー分岐を隔離ページで再現したものだったため、今回は現行`integrated-simulator.html`本体のscriptをV8 DOM/Canvasモックへ読み込み、実際に登録されるcanvasイベントハンドラーを取得して合成マウスイベントを発火した。
+
+### 経路の新規作成
+- 現行HTML SHA：`54eafb10970e1278fb3a2f87730b55014af91f9b`
+- 初期選択Aの兵士スロットをpointerdown起点として取得（初期pivot 204,172）
+- 6回のpointermoveとpointerupを送り、6点のrouteDraftを生成
+- pointerup後のroute.points先頭は最初の移動点(250,140)、終点は(620,180)。pivotはroute.pointsへ混入しない
+- `commitRouteDraft()`でdraftを確定し、現行movement WorkerがAの移動を予約。routeIds=[A]、duration=6.3秒、status=scheduled
+
+### 既存経路の編集
+- 確定した経路上の中間線分をpointerdownで取得
+- その点を24px上へpointermoveし、同じ座標でpointerup
+- routeEditが開始し、既存6点から編集点を挿入した7点のrouteDraftを生成
+- 再確定後、routeDraft/routeEditは両方false。WorkerはAの経路を再予約し、duration=6.4秒
+
+### 予約後の戦闘更新
+
+同じ新規経路を確定後に開始し、実HTMLのupdate関数を312.47秒まで進行。敵勝利、味方A/Bが敗走、Cは残存。これはAだけに移動指示を出した単独部隊テストであり、初見プレイヤー向けの勝利シナリオではない。入力から戦闘更新へ繋がることと、単独命令では他部隊を失い得ることを確認した。
+
+### 判定
+- [x] 現行HTML本体のpointerdown/move/up登録関数を実行
+- [x] 先頭Move点・pivot・終点が正しくrouteDraftへ入ることを確認
+- [x] commitRouteDraftから現行Worker予約まで成功
+- [x] 既存経路の任意線分をつかみ、点を挿入・移動・再確定
+- [x] 編集後のWorker再予約成功
+- [x] 予約後に実HTMLの戦闘updateを進行
+- [ ] 実Chromium上の統合ページで同じ操作を再生
+- [ ] 実マウス・実画面サイズでCanvas座標変換と操作感を確認
+- [ ] 複数部隊を連続指示した初見相当の戦闘を検証
+
+### 検証範囲・注意
+
+実HTML本体のイベントハンドラーと戦闘更新を使ったが、DOM/Canvas/WorkerはV8内のモックであり、ブラウザ実装・実Canvas描画・別スレッドWorker・物理マウスではない。したがって、統合HTMLロジックのイベント状態遷移は確認できたが、Chromium統合E2Eの代替とはしない。
