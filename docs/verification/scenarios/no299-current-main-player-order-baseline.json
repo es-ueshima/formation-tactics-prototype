@@ -6803,6 +6803,150 @@
       ],
       "conclusion": "Both tested lower bulges with peak y=398 win and route enemy X. Moving the same peak earlier changes worker minGap (8.0633 to 6.9192) and battle scores but not the winner. This suggests modest curve changes are tolerated in these two trials; the strong bulge in §55 was beyond this range and exposed A/B. The exact boundary is not established.",
       "limitations": "Two single-run tests; V8 DOM/Canvas mock with actual Pointer handlers, not physical mouse or human playtest."
+    },
+    "curvatureThreshold": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "movementWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "fixed": "Actual Pointer handlers; endpoint (600,320); B endpoint +10px; defensive generals; normal enemy; supportCutAI=false; actual Worker and integrated battle update(dt)",
+      "trials": [
+        {
+          "maxIntermediateY": 407,
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              355
+            ],
+            [
+              280,
+              380
+            ],
+            [
+              350,
+              398
+            ],
+            [
+              420,
+              405
+            ],
+            [
+              480,
+              407
+            ],
+            [
+              540,
+              370
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.7
+            ],
+            "end": 10.7,
+            "minGap": 8.0633
+          },
+          "elapsed": 600,
+          "blue": 68.7826,
+          "red": 57.1805,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "cFinalSectionHp": 0
+        },
+        {
+          "maxIntermediateY": 410,
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              355
+            ],
+            [
+              280,
+              380
+            ],
+            [
+              350,
+              400
+            ],
+            [
+              420,
+              408
+            ],
+            [
+              480,
+              410
+            ],
+            [
+              540,
+              370
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.7
+            ],
+            "end": 10.7,
+            "minGap": 8.0633
+          },
+          "elapsed": 600,
+          "blue": 62.4951,
+          "red": 85.7391,
+          "winner": "red",
+          "routed": [],
+          "friendlyRouted": [],
+          "bSectionsHp": [
+            0,
+            16,
+            0,
+            0,
+            57.6
+          ]
+        }
+      ],
+      "conclusion": "In this specific route family, max intermediate y=407 still wins and routes enemy X, though C's final section reaches 0 HP; max y=410 loses by timeout score with no rout. The outcome transition is between 407 and 410 for these exact waypoint patterns, but this is not a universal threshold because other coordinates, spacing, and timing were not varied.",
+      "limitations": "Two single-run conditions, V8 DOM/Canvas mock with actual Pointer handlers; no physical mouse or human playtest."
     }
   }
 }
