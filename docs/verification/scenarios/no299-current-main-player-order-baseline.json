@@ -7652,6 +7652,291 @@
       ],
       "conclusion": "The dense no-jitter 41-point stroke won, but both jittered 41-point strokes lost on timeout score despite Worker scheduling success and no routs. The smaller jitter (0.6px X/1.2px Y) had an even worse score result. This strongly indicates raw dense PointerMove points are sensitive to small path noise; route smoothing or point simplification should be tested before declaring first-time input robust.",
       "limitations": "Three single runs; jitter is synthetic deterministic input in V8 DOM/Canvas mock, not measured human hand jitter or physical mouse data."
+    },
+    "lowAttritionCurves": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "movementWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "fixed": "Actual Pointer handlers; endpoint (600,320); B endpoint +10px; defensive generals; normal enemy; supportCutAI=false; actual Worker and battle update(dt)",
+      "trials": [
+        {
+          "maxY": 395,
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              350
+            ],
+            [
+              280,
+              370
+            ],
+            [
+              350,
+              385
+            ],
+            [
+              420,
+              392
+            ],
+            [
+              480,
+              395
+            ],
+            [
+              540,
+              360
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "blue": 66.0324,
+          "red": 59.2675,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "C": [
+            97.4,
+            83.7,
+            59.9,
+            42.6,
+            45.6
+          ],
+          "cHpTotal": 329.2
+        },
+        {
+          "maxY": 398,
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              350
+            ],
+            [
+              280,
+              372
+            ],
+            [
+              350,
+              388
+            ],
+            [
+              420,
+              395
+            ],
+            [
+              480,
+              398
+            ],
+            [
+              540,
+              360
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "blue": 70.6523,
+          "red": 58.5618,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "C": [
+            97.3,
+            84.1,
+            61.9,
+            46.6,
+            46.7
+          ],
+          "cHpTotal": 336.6
+        },
+        {
+          "maxY": 399,
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              350
+            ],
+            [
+              280,
+              372
+            ],
+            [
+              350,
+              389
+            ],
+            [
+              420,
+              396
+            ],
+            [
+              480,
+              399
+            ],
+            [
+              540,
+              360
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.5
+            ],
+            "end": 10.5,
+            "minGap": 8.0633
+          },
+          "elapsed": 600,
+          "blue": 66.1654,
+          "red": 59.3702,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "C": [
+            97.6,
+            85,
+            62.7,
+            46.9,
+            47
+          ],
+          "cHpTotal": 339.2
+        },
+        {
+          "maxY": 400,
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              350
+            ],
+            [
+              280,
+              372
+            ],
+            [
+              350,
+              390
+            ],
+            [
+              420,
+              397
+            ],
+            [
+              480,
+              400
+            ],
+            [
+              540,
+              360
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "blue": 69.1536,
+          "red": 57.2146,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "C": [
+            96.7,
+            82.9,
+            61.1,
+            47.6,
+            44.7
+          ],
+          "cHpTotal": 333
+        },
+        {
+          "maxY": 402,
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              350
+            ],
+            [
+              280,
+              374
+            ],
+            [
+              350,
+              393
+            ],
+            [
+              420,
+              399
+            ],
+            [
+              480,
+              402
+            ],
+            [
+              540,
+              362
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "blue": 67.5539,
+          "red": 57.247,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "C": [
+            96.5,
+            82,
+            60.5,
+            48,
+            42
+          ],
+          "cHpTotal": 329
+        }
+      ],
+      "conclusion": "All five lower-bulge variants (including maxY=398 in curvaturePositionAndSeverity) won and routed enemy X. In these single-run trials, maxY=399 left the most C HP (339.2 total), slightly above maxY=398 (336.6). Alternative waypoint sets changed multiple coordinates; this is not a controlled single-variable optimization or statistical result. C HP total is descriptive, not a validated game-quality objective.",
+      "limitations": "Single run per route, V8 DOM/Canvas mock with actual Pointer handlers. No physical mouse or human playtest."
     }
   }
 }
