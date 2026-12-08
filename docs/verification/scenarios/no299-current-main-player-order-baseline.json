@@ -5099,6 +5099,103 @@
       ],
       "conclusion": "C endpoint (600,320): all four alternate intermediate points resulted in Blue victory and enemy X rout. (480,390) was closest to the baseline score. C endpoint (600,330): (470,390) won, while (500,360) lost with friendly C routed. With C=(480,390), B endpoint offsets +7 and +12 also won, unlike the earlier horizontal-C route where those offsets drew. Route geometry changes the tactical result even when Worker scheduling succeeds.",
       "limitations": "8 one-run conditions. V8 DOM/Canvas mock, not real Chromium or human playtest. No independent repeats for these eight conditions."
+    },
+    "cIntermediateLocalGrid": {
+      "date": "2026-12-08",
+      "fixed": "A baseline; B endpoint +10px; C route (148,330)->(350,380)->variable midpoint->(600,320); defensive generals; normal enemy; supportCutAI=false",
+      "results": [
+        {
+          "mid": [
+            470,
+            380
+          ],
+          "worker": "no-safe-order",
+          "battle": "not-run"
+        },
+        {
+          "mid": [
+            490,
+            380
+          ],
+          "worker": "scheduled",
+          "minGap": 7.4591,
+          "blue": 68.5767,
+          "red": 59.1171,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": []
+        },
+        {
+          "mid": [
+            490,
+            400
+          ],
+          "worker": "scheduled",
+          "minGap": 8.0633,
+          "blue": 74.9754,
+          "red": 58.3545,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": []
+        },
+        {
+          "mid": [
+            500,
+            400
+          ],
+          "worker": "scheduled",
+          "minGap": 8.0633,
+          "blue": 67.9936,
+          "red": 56.0317,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": []
+        },
+        {
+          "mid": [
+            480,
+            390
+          ],
+          "worker": "scheduled",
+          "minGap": 8.0633,
+          "blue": 75.0206,
+          "red": 58.4513,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": []
+        },
+        {
+          "mid": [
+            480,
+            390
+          ],
+          "repeat": 1,
+          "worker": "scheduled",
+          "minGap": 8.0633,
+          "blue": 75.0206,
+          "red": 58.4513,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": []
+        }
+      ],
+      "repeatValidation": {
+        "candidate": "C midpoint (480,390), endpoint (600,320), B endpoint +10px",
+        "scoreIdentical": true,
+        "hpIdentical": true
+      },
+      "conclusion": "A nearby coarse grid has a cluster of successful points: (480,390), (490,380), (490,400), (500,400) all win and route enemy X. (470,380) is rejected by the actual Worker as no-safe-order. Repeating (480,390) independently reproduces scores and every unit HP value exactly. The cluster is not a simple rectangle; only tested discrete points are established.",
+      "limitations": "Five unique battle conditions plus one repeat; each run to 600s at 1/60s. V8 DOM/Canvas mock with current HTML update and actual movement Worker. No Chromium page E2E or human playtest."
     }
   }
 }
