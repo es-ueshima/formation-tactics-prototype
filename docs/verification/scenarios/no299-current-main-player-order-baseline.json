@@ -7470,6 +7470,113 @@
         "Evaluation of route quality should record score margin, friendly routs, enemy routs/source, each unit's section HP, survivor ratio, destroyed sections, and breakthrough risk."
       ],
       "conclusion": "No.299 route tests must not use winner alone as the quality metric. The current scoring function explicitly weights survivor count 60, remaining HP 30, intact sections 10, and breakthrough risk penalty 10; the timeout margin threshold is ±5."
+    },
+    "pointerDenseStroke": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "movementWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "method": "Actual canvas pointer handlers; C selected and dragged from section 2 row 0; points interpolated along a 4-keypoint curve at ~12px intervals; actual commitRouteDraft, movement Worker, and update(dt) 1/60s.",
+      "inputKeypoints": [
+        [
+          148,
+          330
+        ],
+        [
+          350,
+          380
+        ],
+        [
+          480,
+          390
+        ],
+        [
+          600,
+          320
+        ]
+      ],
+      "generatedPointCount": 41,
+      "generatedPointsFirstFive": [
+        [
+          159.2222,
+          332.7778
+        ],
+        [
+          170.4444,
+          335.5556
+        ],
+        [
+          181.6667,
+          338.3333
+        ],
+        [
+          192.8889,
+          341.1111
+        ],
+        [
+          204.1111,
+          343.8889
+        ]
+      ],
+      "generatedPointsLastFive": [
+        [
+          560,
+          343.3333
+        ],
+        [
+          570,
+          337.5
+        ],
+        [
+          580,
+          331.6667
+        ],
+        [
+          590,
+          325.8333
+        ],
+        [
+          600,
+          320
+        ]
+      ],
+      "result": {
+        "worker": {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "durations": [
+            5.5,
+            6.3,
+            10.8
+          ],
+          "end": 10.8,
+          "minGap": 8.0633
+        },
+        "elapsed": 600,
+        "blue": 68.6864,
+        "red": 55.6442,
+        "winner": "blue",
+        "routed": [
+          "X"
+        ],
+        "friendlyRouted": [],
+        "C_HP": [
+          95,
+          71.8,
+          33.5,
+          13.6,
+          0
+        ]
+      },
+      "conclusion": "A dense 41-point route produced by actual pointermove events at ~12px spacing remained Worker-schedulable and won, routing enemy X. However C's final section was depleted to zero. The first stored route point was (159.22,332.78), not the intended keypoint (148,330), because the pointer sampling started at the first interpolated point after pointerdown. The app did not require exact manually injected route points.",
+      "limitations": "One run. V8 DOM/Canvas mock, actual input handlers and Worker source; not real Chromium, hardware mouse, or human test."
     }
   }
 }
