@@ -7937,6 +7937,122 @@
       ],
       "conclusion": "All five lower-bulge variants (including maxY=398 in curvaturePositionAndSeverity) won and routed enemy X. In these single-run trials, maxY=399 left the most C HP (339.2 total), slightly above maxY=398 (336.6). Alternative waypoint sets changed multiple coordinates; this is not a controlled single-variable optimization or statistical result. C HP total is descriptive, not a validated game-quality objective.",
       "limitations": "Single run per route, V8 DOM/Canvas mock with actual Pointer handlers. No physical mouse or human playtest."
+    },
+    "lowAttritionRouteRepeatability": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "movementWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "fixed": "Two independent fresh V8 DOM/Canvas mock harnesses, same maxY=399 8-point path through actual Pointer handlers, actual Worker and integrated update(dt); B endpoint +10px; defensive generals; normal enemy; supportCutAI=false.",
+      "path": [
+        [
+          148,
+          330
+        ],
+        [
+          210,
+          350
+        ],
+        [
+          280,
+          372
+        ],
+        [
+          350,
+          389
+        ],
+        [
+          420,
+          396
+        ],
+        [
+          480,
+          399
+        ],
+        [
+          540,
+          360
+        ],
+        [
+          600,
+          320
+        ]
+      ],
+      "trialCount": 2,
+      "worker": {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durations": [
+          5.5,
+          6.3,
+          10.5
+        ],
+        "end": 10.5,
+        "minGap": 8.0633
+      },
+      "result": {
+        "elapsed": 600,
+        "blue": 66.1654,
+        "red": 59.3702,
+        "winner": "blue",
+        "routed": [
+          "X"
+        ],
+        "friendlyRouted": [],
+        "unitHp": {
+          "A": [
+            56.6,
+            0,
+            0,
+            0,
+            70.9
+          ],
+          "B": [
+            0,
+            45.5,
+            51.5,
+            49.5,
+            78.6
+          ],
+          "C": [
+            97.6,
+            85,
+            62.7,
+            46.9,
+            47
+          ],
+          "X": [
+            58,
+            11.6,
+            0,
+            0,
+            0.9
+          ],
+          "Y": [
+            46.8,
+            52.7,
+            54.1,
+            74.8,
+            93.9
+          ],
+          "Z": [
+            95,
+            78.3,
+            66.6,
+            72.2,
+            67.4
+          ]
+        }
+      },
+      "conclusion": "Two independent fresh harnesses with the exact same maxY=399 Pointer path produced identical route points, Worker schedule, scores, rout result, and all section HP. The observed C remaining HP total of 339.2 is repeatable in this mocked setup.",
+      "limitations": "Two repetitions only, V8 DOM/Canvas mock; does not establish physical mouse or human drawing repeatability."
     }
   }
 }
