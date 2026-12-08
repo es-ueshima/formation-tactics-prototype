@@ -6296,6 +6296,120 @@
       },
       "conclusion": "Shifting only the intermediate points +10px in X while preserving first point and endpoint still wins, but C's final sections are heavily depleted. This contrasts with intermediate-only Y+10 in §56, which lost. Horizontal and vertical changes to the middle route are not interchangeable.",
       "limitations": "One run. V8 DOM/Canvas mock with actual pointer handlers; not real Chromium or human playtest."
+    },
+    "endpointOnlyOffset": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "movementWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "fixed": "Actual Pointer handlers; six intermediate waypoints held exactly at reference; only final endpoint moved; B endpoint +10px; defensive generals; normal enemy; supportCutAI=false; actual Worker and integrated update(dt)",
+      "referencePoints": [
+        [
+          148,
+          330
+        ],
+        [
+          210,
+          345
+        ],
+        [
+          280,
+          365
+        ],
+        [
+          350,
+          380
+        ],
+        [
+          420,
+          388
+        ],
+        [
+          480,
+          390
+        ],
+        [
+          540,
+          365
+        ],
+        [
+          600,
+          320
+        ]
+      ],
+      "trials": [
+        {
+          "endpoint": [
+            615,
+            335
+          ],
+          "offset": "+15,+15",
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.5
+            ],
+            "end": 10.5,
+            "minGap": 8.0633
+          },
+          "elapsed": 600,
+          "blue": 65.3729,
+          "red": 59.4805,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "cFinalSectionHp": 41.1
+        },
+        {
+          "endpoint": [
+            620,
+            340
+          ],
+          "offset": "+20,+20",
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.6
+            ],
+            "end": 10.6,
+            "minGap": 8.0633
+          },
+          "elapsed": 600,
+          "blue": 76.4745,
+          "red": 60.0081,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "cFinalSectionHp": 54.3
+        }
+      ],
+      "conclusion": "When only the final endpoint moves and the six intermediate waypoints remain unchanged, both +15/+15 and +20/+20 endpoint offsets still win and route enemy X. This contrasts with §53 where the whole curve was moved and lost. Thus the earlier +15/+15 loss was caused by the combined change to the middle path/approach geometry, not by endpoint displacement alone.",
+      "limitations": "Two single-run tests, V8 DOM/Canvas mock with actual Pointer handlers, not physical mouse or human player study."
     }
   }
 }
