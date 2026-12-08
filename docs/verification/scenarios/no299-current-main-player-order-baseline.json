@@ -8051,6 +8051,271 @@
       },
       "conclusion": "Two independent fresh harnesses with the exact same maxY=399 Pointer path produced identical route points, Worker schedule, scores, rout result, and all section HP. The observed C remaining HP total of 339.2 is repeatable in this mocked setup.",
       "limitations": "Two repetitions only, V8 DOM/Canvas mock; does not establish physical mouse or human drawing repeatability."
+    },
+    "armyWideRouteQuality": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "movementWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "fixed": "Actual Pointer handlers; B endpoint +10px; defensive generals; normal enemy; supportCutAI=false; actual Worker and integrated update(dt); three tested C paths.",
+      "trials": [
+        {
+          "name": "reference route",
+          "Cpath": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              345
+            ],
+            [
+              280,
+              365
+            ],
+            [
+              350,
+              380
+            ],
+            [
+              420,
+              388
+            ],
+            [
+              480,
+              390
+            ],
+            [
+              540,
+              365
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "blueScore": 74.1375,
+          "redScore": 57.961,
+          "blueArmy": {
+            "total": 44,
+            "survivors": 39,
+            "ratio": 0.8864,
+            "collapsedUnits": 0,
+            "routedUnits": 0
+          },
+          "redArmy": {
+            "total": 45,
+            "survivors": 30,
+            "ratio": 0.6667,
+            "collapsedUnits": 1,
+            "routedUnits": 1
+          },
+          "units": {
+            "A": {
+              "slots": 12,
+              "hp": [
+                56.6,
+                0,
+                0.3,
+                5.1,
+                74.2
+              ]
+            },
+            "B": {
+              "slots": 12,
+              "hp": [
+                0,
+                41.1,
+                38,
+                43.4,
+                77.7
+              ]
+            },
+            "C": {
+              "slots": 15,
+              "hp": [
+                96.4,
+                78.2,
+                48.9,
+                25,
+                29.6
+              ]
+            }
+          }
+        },
+        {
+          "name": "maxY398 route",
+          "Cpath": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              350
+            ],
+            [
+              280,
+              372
+            ],
+            [
+              350,
+              388
+            ],
+            [
+              420,
+              395
+            ],
+            [
+              480,
+              398
+            ],
+            [
+              540,
+              360
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "blueScore": 70.6523,
+          "redScore": 58.5618,
+          "blueArmy": {
+            "total": 44,
+            "survivors": 36,
+            "ratio": 0.8182,
+            "collapsedUnits": 0,
+            "routedUnits": 0
+          },
+          "redArmy": {
+            "total": 45,
+            "survivors": 30,
+            "ratio": 0.6667,
+            "collapsedUnits": 1,
+            "routedUnits": 1
+          },
+          "units": {
+            "A": {
+              "slots": 9,
+              "hp": [
+                56.6,
+                0,
+                0,
+                4,
+                73.7
+              ]
+            },
+            "B": {
+              "slots": 12,
+              "hp": [
+                0,
+                42.2,
+                41.4,
+                45.2,
+                78.4
+              ]
+            },
+            "C": {
+              "slots": 15,
+              "hp": [
+                97.3,
+                84.1,
+                61.9,
+                46.6,
+                46.7
+              ]
+            }
+          }
+        },
+        {
+          "name": "maxY399 route",
+          "Cpath": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              350
+            ],
+            [
+              280,
+              372
+            ],
+            [
+              350,
+              389
+            ],
+            [
+              420,
+              396
+            ],
+            [
+              480,
+              399
+            ],
+            [
+              540,
+              360
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "blueScore": 66.1654,
+          "redScore": 59.3702,
+          "blueArmy": {
+            "total": 44,
+            "survivors": 33,
+            "ratio": 0.75,
+            "collapsedUnits": 1,
+            "routedUnits": 0
+          },
+          "redArmy": {
+            "total": 45,
+            "survivors": 30,
+            "ratio": 0.6667,
+            "collapsedUnits": 0,
+            "routedUnits": 1
+          },
+          "units": {
+            "A": {
+              "slots": 6,
+              "hp": [
+                56.6,
+                0,
+                0,
+                0,
+                70.9
+              ]
+            },
+            "B": {
+              "slots": 12,
+              "hp": [
+                0,
+                45.5,
+                51.5,
+                49.5,
+                78.6
+              ]
+            },
+            "C": {
+              "slots": 15,
+              "hp": [
+                97.6,
+                85,
+                62.7,
+                46.9,
+                47
+              ]
+            }
+          }
+        }
+      ],
+      "conclusion": "The maxY399 route improves C's remaining HP but reduces blue army survivors to 33 and creates one collapsed unit (A with three zero-HP sections), lowering score to 66.17. MaxY398 preserves 36 survivors and no collapsed blue units, score 70.65. The reference route preserves 39 survivors and no collapsed blue units, score 74.14, despite greater C damage. C-only HP optimization is misleading; the current score appropriately penalizes army-wide collapse/soldier losses. The reference route is the best of these three by current timeout score.",
+      "limitations": "Three single-run comparisons in V8 DOM/Canvas mock. No human playtest; score formula itself remains a design choice."
     }
   }
 }
