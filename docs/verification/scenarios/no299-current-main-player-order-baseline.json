@@ -4302,6 +4302,28 @@
           "enemyRouted": [
             "X"
           ]
+        },
+        {
+          "x": 599,
+          "y": 330,
+          "worker": "scheduled",
+          "blue": 61.871,
+          "red": 59.2063,
+          "winner": "draw",
+          "enemyRouted": [
+            "X"
+          ]
+        },
+        {
+          "x": 601,
+          "y": 330,
+          "worker": "scheduled",
+          "blue": 67.1431,
+          "red": 58.0877,
+          "winner": "blue",
+          "enemyRouted": [
+            "X"
+          ]
         }
       ]
     }
