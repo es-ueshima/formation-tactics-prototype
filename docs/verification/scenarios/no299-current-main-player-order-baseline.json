@@ -6663,6 +6663,146 @@
       ],
       "conclusion": "The final-turn waypoint can be shifted +10px in X or Y independently and all three tested paths still win, routing enemy X. However, C's final section HP falls to 6.1 or 2.0 in the shifted cases, compared with 29.6 in the reference. The last turn point has outcome tolerance but meaningful attrition sensitivity.",
       "limitations": "Two added one-run pointer conditions; V8 DOM/Canvas mock, not real Chromium or human playtest."
+    },
+    "curvaturePositionAndSeverity": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "movementWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "fixed": "Actual Pointer handlers; endpoint fixed (600,320); B endpoint +10px; defensive generals; normal enemy; supportCutAI=false; actual Worker and battle update(dt)",
+      "trials": [
+        {
+          "variant": "small/moderate lower bulge, maxY=398 late",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              350
+            ],
+            [
+              280,
+              372
+            ],
+            [
+              350,
+              388
+            ],
+            [
+              420,
+              395
+            ],
+            [
+              480,
+              398
+            ],
+            [
+              540,
+              360
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.5
+            ],
+            "end": 10.5,
+            "minGap": 8.0633
+          },
+          "elapsed": 600,
+          "blue": 70.6523,
+          "red": 58.5618,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "cFinalSectionHp": 46.7
+        },
+        {
+          "variant": "same maxY=398 moved earlier",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              360
+            ],
+            [
+              280,
+              385
+            ],
+            [
+              350,
+              398
+            ],
+            [
+              420,
+              390
+            ],
+            [
+              480,
+              385
+            ],
+            [
+              540,
+              350
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.5
+            ],
+            "end": 10.5,
+            "minGap": 6.9192
+          },
+          "elapsed": 600,
+          "blue": 75.5276,
+          "red": 57.6127,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "cFinalSectionHp": 43.7
+        }
+      ],
+      "conclusion": "Both tested lower bulges with peak y=398 win and route enemy X. Moving the same peak earlier changes worker minGap (8.0633 to 6.9192) and battle scores but not the winner. This suggests modest curve changes are tolerated in these two trials; the strong bulge in §55 was beyond this range and exposed A/B. The exact boundary is not established.",
+      "limitations": "Two single-run tests; V8 DOM/Canvas mock with actual Pointer handlers, not physical mouse or human playtest."
     }
   }
 }
