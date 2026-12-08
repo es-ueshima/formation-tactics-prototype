@@ -5196,6 +5196,96 @@
       },
       "conclusion": "A nearby coarse grid has a cluster of successful points: (480,390), (490,380), (490,400), (500,400) all win and route enemy X. (470,380) is rejected by the actual Worker as no-safe-order. Repeating (480,390) independently reproduces scores and every unit HP value exactly. The cluster is not a simple rectangle; only tested discrete points are established.",
       "limitations": "Five unique battle conditions plus one repeat; each run to 600s at 1/60s. V8 DOM/Canvas mock with current HTML update and actual movement Worker. No Chromium page E2E or human playtest."
+    },
+    "cIntermediateExpandedGrid": {
+      "date": "2026-12-08",
+      "fixed": "A baseline; B endpoint +10px; C route (148,330)->(350,380)->variable midpoint->(600,320); defensive generals; normal enemy; supportCutAI=false",
+      "results": [
+        {
+          "mid": [
+            470,
+            380
+          ],
+          "worker": "no-safe-order",
+          "battle": "not-run"
+        },
+        {
+          "mid": [
+            470,
+            400
+          ],
+          "worker": "scheduled",
+          "minGap": 8.0633,
+          "blue": 63.7762,
+          "red": 58.0918,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": []
+        },
+        {
+          "mid": [
+            490,
+            380
+          ],
+          "worker": "scheduled",
+          "minGap": 7.4591,
+          "blue": 68.5767,
+          "red": 59.1171,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": []
+        },
+        {
+          "mid": [
+            490,
+            400
+          ],
+          "worker": "scheduled",
+          "minGap": 8.0633,
+          "blue": 74.9754,
+          "red": 58.3545,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": []
+        },
+        {
+          "mid": [
+            500,
+            400
+          ],
+          "worker": "scheduled",
+          "minGap": 8.0633,
+          "blue": 67.9936,
+          "red": 56.0317,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": []
+        },
+        {
+          "mid": [
+            510,
+            390
+          ],
+          "worker": "scheduled",
+          "minGap": 8.0633,
+          "blue": 75.0477,
+          "red": 58.9903,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": []
+        }
+      ],
+      "conclusion": "The tested local winning cluster now includes (470,400),(480,390),(490,380),(490,400),(500,400),(510,390); all are Worker-schedulable and win with enemy X rout. (470,380) is no-safe-order. This is a discrete set of points, not proof that every coordinate between them wins."
     }
   }
 }
