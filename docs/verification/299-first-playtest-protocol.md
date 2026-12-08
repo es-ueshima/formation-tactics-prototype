@@ -2152,3 +2152,14 @@ C経路の最後の旋回点（終点直前）だけをX方向+10px、Y方向+10
 
 ### 検証範囲
 現行 `integrated-simulator.html` のソース監査。合成イベント試験・実Chromium・実マウス試験は未実施。
+
+
+## 74. 2026-12-08追試：pointermoveなしでpointerupだけ移動した場合（ソース上の挙動予測）
+
+### コード監査
+通常ドラッグのpointerdownは `drag.points=[pivot]` を作る。pointermoveが一度もなくても、pointerupで `upPoint` を取得し、pivotからの距離が7px超なら `drag.points` に追加する。その結果、route.pointsは1点となり、移動経路プレビューが生成される。一方、距離が0.5px超〜7px以下なら既存の唯一の点（pivot）をupPointに置き換えるため、`drag.points.length===1` のまま「移動指示なし」となる。0.5px以下も経路生成されない。
+
+つまり、pointermoveがなくてもpointerdown→pointerupの距離が7pxを超えれば経路作成される設計。一方で7px以下では、ドラッグした距離があっても命令にならない。これはpointermoveサンプリングとは別の閾値境界である。
+
+### 判定
+ソースから導ける挙動予測であり、合成イベント試験ではまだ確認していない。次は0.5/0.6/6/7/7.1/8pxのpointerdown→pointerupのみの入力を実行し、routeDraftの有無・pivot・route.pointsを確認する。
