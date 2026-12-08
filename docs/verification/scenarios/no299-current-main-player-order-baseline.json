@@ -6135,6 +6135,98 @@
       ],
       "conclusion": "A +12/+12 offset still wins and routes enemy X; +15/+15 and +20/+20 offsets lose on score by timeout, though neither side routes. The outcome is sensitive in the 12–15px offset range for these particular correlated route changes. The +15/+15 and +20/+20 cases are not rout losses but unfavorable score outcomes. No general geometric tolerance is established; the tested offsets also changed intermediate path coordinates, not endpoint alone.",
       "limitations": "Three additional single-run conditions. V8 DOM/Canvas mock, actual app pointer handlers, current Worker and battle update. Not physical mouse or human playtest."
+    },
+    "pointerEndpointVsMidpoint": {
+      "date": "2026-12-08",
+      "fixed": "Actual pointer handlers; reference 8-point C stroke; B endpoint +10px; defensive generals; normal enemy; supportCutAI=false; actual Worker and update(dt)",
+      "results": [
+        {
+          "type": "endpoint-only +10,+10",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              345
+            ],
+            [
+              280,
+              365
+            ],
+            [
+              350,
+              380
+            ],
+            [
+              420,
+              388
+            ],
+            [
+              480,
+              390
+            ],
+            [
+              540,
+              365
+            ],
+            [
+              610,
+              330
+            ]
+          ],
+          "blue": 74.6937,
+          "red": 58.9935,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ]
+        },
+        {
+          "type": "intermediate-only y+10, endpoint unchanged",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              355
+            ],
+            [
+              280,
+              375
+            ],
+            [
+              350,
+              390
+            ],
+            [
+              420,
+              398
+            ],
+            [
+              480,
+              400
+            ],
+            [
+              540,
+              375
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "blue": 64.7945,
+          "red": 76.2793,
+          "winner": "red",
+          "routed": []
+        }
+      ],
+      "conclusion": "Shifting only the final endpoint +10,+10 retains Blue victory. Shifting the intermediate waypoints downward +10 while keeping the endpoint fixed loses by timeout score, with no units routed. This isolates the mid-route lane/shape as more consequential than the tested endpoint-only offset.",
+      "limitations": "Two one-run pointer paths; V8 DOM/Canvas mock, not real Chromium or human playtest."
     }
   }
 }
