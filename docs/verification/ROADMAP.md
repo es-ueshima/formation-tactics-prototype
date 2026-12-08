@@ -1608,3 +1608,13 @@ row 0/row 1の違いはanchor位置を変える。第20節の仮座標は過去�
 - [ ] 実Chromium・実プレイヤーで初見理解・再現性
 
 詳細：[No.299初見プレイヤーテスト §72](299-first-playtest-protocol.md#72-2026-12-08追試c単独の残存hpと軍全体の勝利品質を比較)。V8 DOM/Canvasモック。
+
+
+### No.299：pointermoveなしのpointerup単独ドラッグ（ソース監査 2026-12-08）
+
+- [x] pointermoveなしでもpointerdown→pointerupが7px超ならrouteDraftが生成されるコード経路を確認
+- [x] 0.5px超〜7px以下は唯一の点を置換するだけで経路が生成されないと予測
+- [ ] 0.5/0.6/6/7/7.1/8pxの合成イベント試験
+- [ ] routeDraftの有無・pivot・route.pointsを比較
+
+詳細：[No.299初見プレイヤーテスト §74](299-first-playtest-protocol.md#74-2026-12-08追試pointermoveなしでpointerupだけ移動した場合ソース上の挙動予測)。コード監査のみ。
