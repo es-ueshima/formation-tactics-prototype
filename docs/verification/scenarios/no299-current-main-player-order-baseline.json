@@ -6463,6 +6463,153 @@
       ],
       "conclusion": "The first downward waypoint can be shifted ±10px in Y while keeping the remaining route unchanged; all three tested values win and route enemy X. At y=340, C's final section HP fell to 1.3, so the result is a win with very high C attrition. This waypoint has more tolerance than the mid-route lane's Y-only +10 case, which lost.",
       "limitations": "Two added one-run pointer conditions; V8 DOM/Canvas mock, not real Chromium or human playtest."
+    },
+    "curvatureOnly": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "movementWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "fixed": "Actual Pointer event handlers; endpoint fixed at (600,320); six intermediate waypoints varied; B endpoint +10px; defensive generals; normal enemy; supportCutAI=false; actual Worker and integrated update(dt)",
+      "trials": [
+        {
+          "variant": "moderate lower bulge",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              360
+            ],
+            [
+              280,
+              380
+            ],
+            [
+              350,
+              395
+            ],
+            [
+              420,
+              403
+            ],
+            [
+              480,
+              405
+            ],
+            [
+              540,
+              370
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.7
+            ],
+            "end": 10.7,
+            "minGap": 8.0633
+          },
+          "elapsed": 600,
+          "blue": 68.8543,
+          "red": 57.2057,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "cFinalSectionHp": 0
+        },
+        {
+          "variant": "strong lower bulge",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              375
+            ],
+            [
+              280,
+              400
+            ],
+            [
+              350,
+              415
+            ],
+            [
+              420,
+              425
+            ],
+            [
+              480,
+              430
+            ],
+            [
+              540,
+              375
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              11.1
+            ],
+            "end": 11.1,
+            "minGap": 8.0633
+          },
+          "elapsed": 573.8,
+          "blue": 29.9413,
+          "red": 85.9735,
+          "winner": "red",
+          "routed": [
+            "A",
+            "B"
+          ],
+          "friendlyRouted": [
+            "A",
+            "B"
+          ],
+          "routReasons": {
+            "A": "突破",
+            "B": "前線崩壊"
+          }
+        }
+      ],
+      "conclusion": "With the endpoint fixed, a moderate downward bulge still wins and routes enemy X, though C's final section is reduced to 0 HP. A stronger downward bulge causes A to rout by breakthrough and B to rout by frontline collapse; red wins. The mid-curve geometry can therefore overexpose the friendly front even when C reaches the intended endpoint. Need further intermediate severity sweep and distinguish C's side attack from A/B front integrity.",
+      "limitations": "Two single-run conditions, V8 DOM/Canvas mock with actual Pointer handlers. No physical mouse or human playtest."
     }
   }
 }
