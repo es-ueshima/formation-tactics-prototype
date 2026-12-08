@@ -7228,6 +7228,114 @@
       ],
       "conclusion": "Moving individual segments/points by +5/+10 can retain Blue victory, though early approach and final-lane damage varies sharply. Moving all intermediate points together downward +10 loses. The route response is nonlinear and depends on combinations of segment changes; no single segment-only rule explains the outcome.",
       "limitations": "Four added one-run conditions plus one earlier all-middle-point case; V8 DOM/Canvas mock with actual pointer handlers, not real Chromium or human test."
+    },
+    "pointerSegmentCombination": {
+      "date": "2026-12-08",
+      "fixed": "Actual pointer handlers; B endpoint +10px; defensive generals; normal enemy; supportCutAI=false; current Worker/update",
+      "results": [
+        {
+          "combo": "first approach two points Y+10 plus central point Y+10; final turn unchanged",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              355
+            ],
+            [
+              280,
+              375
+            ],
+            [
+              350,
+              380
+            ],
+            [
+              420,
+              388
+            ],
+            [
+              480,
+              400
+            ],
+            [
+              540,
+              365
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "blue": 62.494,
+          "red": 55.9591,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "C_HP": [
+            96,
+            74.3,
+            38.4,
+            25.6,
+            0
+          ]
+        },
+        {
+          "combo": "lower middle three points Y+10 plus final turn Y+10",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              345
+            ],
+            [
+              280,
+              365
+            ],
+            [
+              350,
+              390
+            ],
+            [
+              420,
+              398
+            ],
+            [
+              480,
+              400
+            ],
+            [
+              540,
+              375
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "blue": 73.866,
+          "red": 76.3198,
+          "winner": "red",
+          "routed": [],
+          "friendlyRouted": [],
+          "C_HP": [
+            93.6,
+            74.6,
+            56,
+            45.4,
+            20.4
+          ]
+        }
+      ],
+      "conclusion": "Two segment combinations produce different outcomes. Early approach + central point Y+10 still wins but heavily depletes C. Lower middle segment + final-turn Y+10 loses on timeout score despite no rout. Since each constituent segment-only change could win, the combination effect is nonlinear.",
+      "limitations": "Two one-run pointer paths; V8 DOM/Canvas mock, not real Chromium or human playtest."
     }
   }
 }
