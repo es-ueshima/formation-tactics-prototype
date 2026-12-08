@@ -4230,6 +4230,79 @@
           ],
           "winner": "draw"
         }
+      ],
+      "cEndpointYChecks": [
+        {
+          "x": 600,
+          "y": 315,
+          "worker": "blocked"
+        },
+        {
+          "x": 600,
+          "y": 320,
+          "worker": "scheduled",
+          "blue": 75.5242,
+          "red": 59.4178,
+          "winner": "blue",
+          "enemyRouted": [
+            "X"
+          ]
+        },
+        {
+          "x": 600,
+          "y": 325,
+          "worker": "scheduled",
+          "blue": 74.7407,
+          "red": 59.7048,
+          "winner": "blue",
+          "enemyRouted": [
+            "X"
+          ]
+        },
+        {
+          "x": 600,
+          "y": 330,
+          "worker": "scheduled",
+          "blue": 73.778,
+          "red": 58.5433,
+          "winner": "blue",
+          "enemyRouted": [
+            "X"
+          ]
+        },
+        {
+          "x": 600,
+          "y": 335,
+          "worker": "scheduled",
+          "blue": 74.107,
+          "red": 58.9054,
+          "winner": "blue",
+          "enemyRouted": [
+            "X"
+          ]
+        }
+      ],
+      "xyCrossChecks": [
+        {
+          "x": 598,
+          "y": 330,
+          "worker": "scheduled",
+          "blue": 68.1557,
+          "red": 82.1883,
+          "winner": "red",
+          "enemyRouted": []
+        },
+        {
+          "x": 602,
+          "y": 330,
+          "worker": "scheduled",
+          "blue": 74.8346,
+          "red": 59.423,
+          "winner": "blue",
+          "enemyRouted": [
+            "X"
+          ]
+        }
       ]
     }
   }
