@@ -5452,6 +5452,106 @@
       },
       "conclusion": "An eight-waypoint curved stroke created through the actual Pointer handlers also wins and routes enemy X. This shows the successful three-point polyline is not dependent on injecting exact route.points; a more natural multi-point curved stroke survives the current point sampling and Worker scheduling.",
       "limitations": "One run. V8 DOM/Canvas mock dispatching actual app handlers; not real Chromium, real mouse hardware, or human playtest."
+    },
+    "pointerRouteErrorTolerance": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "movementWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "fixed": "Actual pointer event handlers, C selected and dragged from section 2 row 0; B endpoint +10px; defensive generals; normal enemy; supportCutAI=false; 8-point stroke; actual Worker and update(dt)",
+      "trials": [
+        {
+          "deviation": "small; middle points ±3-5px and endpoint (605,325), +5/+5 from reference",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              348
+            ],
+            [
+              280,
+              362
+            ],
+            [
+              350,
+              383
+            ],
+            [
+              420,
+              385
+            ],
+            [
+              480,
+              395
+            ],
+            [
+              540,
+              360
+            ],
+            [
+              605,
+              325
+            ]
+          ],
+          "blue": 63.0096,
+          "red": 57.4915,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "workerMinGap": 8.0633
+        },
+        {
+          "deviation": "larger; lower lane pushed down ~10-15px and endpoint (610,330), +10/+10",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              355
+            ],
+            [
+              280,
+              375
+            ],
+            [
+              350,
+              390
+            ],
+            [
+              420,
+              400
+            ],
+            [
+              480,
+              405
+            ],
+            [
+              540,
+              375
+            ],
+            [
+              610,
+              330
+            ]
+          ],
+          "blue": 62.3536,
+          "red": 56.8969,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "workerMinGap": 8.0633
+        }
+      ],
+      "conclusion": "Two hand-drawn-style 8-point strokes with middle-path deviations and endpoint shifted +5/+5 and +10/+10 from the reference still schedule and win, routing enemy X. Scores are lower than the reference route and C's final-section HP fell to 45.4 and 14.7 respectively, so these are not equal-quality wins; larger errors increase the cost to C.",
+      "limitations": "Two single runs, V8 DOM/Canvas mock. Not physical mouse or human playtest. Only tested these specific offsets."
     }
   }
 }
