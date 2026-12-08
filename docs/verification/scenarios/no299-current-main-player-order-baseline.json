@@ -7612,6 +7612,46 @@
         "real Chromium event sequence"
       ],
       "limitations": "Static source audit only; no new event replay or real browser test."
+    },
+    "pointerDenseJitter": {
+      "date": "2026-12-08",
+      "fixed": "Same 4-keypoint curve and ~12px sampling as §63; deterministic periodic jitter added to each sampled pointermove; B endpoint +10px; defensive generals; normal enemy; supportCutAI=false; actual pointer handlers, Worker, update(dt)",
+      "trials": [
+        {
+          "jitter": "x amplitude 1.8px, y amplitude 3.2px",
+          "generatedPointCount": 41,
+          "minGap": 7.2775,
+          "blue": 69.6858,
+          "red": 71.5924,
+          "winner": "red",
+          "routed": [],
+          "friendlyRouted": []
+        },
+        {
+          "jitter": "x amplitude 0.6px, y amplitude 1.2px",
+          "generatedPointCount": 41,
+          "minGap": 8.0633,
+          "blue": 68.0708,
+          "red": 79.1909,
+          "winner": "red",
+          "routed": [],
+          "friendlyRouted": []
+        },
+        {
+          "jitter": "no jitter, §63",
+          "generatedPointCount": 41,
+          "minGap": 8.0633,
+          "blue": 68.6864,
+          "red": 55.6442,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": []
+        }
+      ],
+      "conclusion": "The dense no-jitter 41-point stroke won, but both jittered 41-point strokes lost on timeout score despite Worker scheduling success and no routs. The smaller jitter (0.6px X/1.2px Y) had an even worse score result. This strongly indicates raw dense PointerMove points are sensitive to small path noise; route smoothing or point simplification should be tested before declaring first-time input robust.",
+      "limitations": "Three single runs; jitter is synthetic deterministic input in V8 DOM/Canvas mock, not measured human hand jitter or physical mouse data."
     }
   }
 }
