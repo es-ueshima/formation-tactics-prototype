@@ -1618,3 +1618,18 @@ row 0/row 1の違いはanchor位置を変える。第20節の仮座標は過去�
 - [ ] routeDraftの有無・pivot・route.pointsを比較
 
 詳細：[No.299初見プレイヤーテスト §74](299-first-playtest-protocol.md#74-2026-12-08追試pointermoveなしでpointerupだけ移動した場合ソース上の挙動予測)。コード監査のみ。
+
+
+### No.299：pointerup単独入力の境界値確認（2026-12-08）
+
+- [x] Node.js状態ハーネスで0.5/0.6/6/7/7.1/8pxを実行
+- [x] 7px以下は命令なし、7.1/8pxは1点routeDraft生成を確認
+- [x] 経路編集pointerup単独で編集点が最終座標に更新されることを確認
+- [x] §74のソース監査予測と実行結果が一致
+- [ ] 実Chromium・実Canvas・実Workerの統合E2E
+- [ ] 実マウスでの入力再現性
+- [ ] 初見プレイヤーによる操作・戦術理解・面白さ・再挑戦意欲の観察
+
+詳細：[No.299初見プレイヤーテスト §75](299-first-playtest-protocol.md#75-2026-12-08追試pointerup単独入力の境界値をnodeで追跡)。現行pointerup分岐を転記したNode.js状態ハーネス。DOMイベント配線・実Chromium・人間プレイではない。
+
+**No.299完了判定：未完了。** 技術的な事前検証は進んだが、No.299の本来の目的である初見プレイヤー試験は未実施。実Chromium E2Eと人間の初見プレイを残件として明示し、実施後に完了判定する。
