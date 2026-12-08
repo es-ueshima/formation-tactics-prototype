@@ -5934,6 +5934,207 @@
       ],
       "conclusion": "The tested x-only and y-only +10px path shifts both still win, as does the combined +10-ish route. Their score margins and unit HP distributions differ. Larger combined downward shifts in §54 lost. Error direction must be tested separately; this sample does not establish a universal threshold.",
       "limitations": "Three one-run pointer paths; V8 DOM/Canvas mock, not real Chromium or human playtest."
+    },
+    "pointerRouteErrorToleranceLarge": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "movementWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "fixed": "Actual Pointer event handlers, C section 2 row 0 selected; B endpoint +10px; defensive generals; normal enemy; supportCutAI=false; multi-point curved C stroke; actual Worker and integrated update(dt)",
+      "trials": [
+        {
+          "deviation": "+12/+12 endpoint, midpoints moderately shifted",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              357
+            ],
+            [
+              280,
+              377
+            ],
+            [
+              350,
+              393
+            ],
+            [
+              420,
+              400
+            ],
+            [
+              480,
+              405
+            ],
+            [
+              540,
+              375
+            ],
+            [
+              612,
+              332
+            ]
+          ],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.7
+            ],
+            "end": 10.7,
+            "minGap": 8.0633
+          },
+          "elapsed": 600,
+          "blue": 64.6382,
+          "red": 58.7626,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "cFinalSectionHp": 25.6
+        },
+        {
+          "deviation": "+15/+15 endpoint, midpoints shifted lower",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              360
+            ],
+            [
+              280,
+              382
+            ],
+            [
+              350,
+              398
+            ],
+            [
+              420,
+              405
+            ],
+            [
+              480,
+              410
+            ],
+            [
+              540,
+              380
+            ],
+            [
+              615,
+              335
+            ]
+          ],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.8
+            ],
+            "end": 10.8,
+            "minGap": 8.0633
+          },
+          "elapsed": 600,
+          "blue": 70.2207,
+          "red": 87.7099,
+          "winner": "red",
+          "routed": [],
+          "friendlyRouted": [],
+          "cFinalSectionHp": 38.9
+        },
+        {
+          "deviation": "+20/+20 endpoint, midpoints shifted lower",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              365
+            ],
+            [
+              280,
+              390
+            ],
+            [
+              350,
+              410
+            ],
+            [
+              420,
+              420
+            ],
+            [
+              480,
+              425
+            ],
+            [
+              540,
+              395
+            ],
+            [
+              620,
+              340
+            ]
+          ],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              11.1
+            ],
+            "end": 11.1,
+            "minGap": 8.0633
+          },
+          "elapsed": 600,
+          "blue": 69.1114,
+          "red": 86.4261,
+          "winner": "red",
+          "routed": [],
+          "friendlyRouted": [],
+          "cFinalSectionHp": 30.9
+        }
+      ],
+      "conclusion": "A +12/+12 offset still wins and routes enemy X; +15/+15 and +20/+20 offsets lose on score by timeout, though neither side routes. The outcome is sensitive in the 12–15px offset range for these particular correlated route changes. The +15/+15 and +20/+20 cases are not rout losses but unfavorable score outcomes. No general geometric tolerance is established; the tested offsets also changed intermediate path coordinates, not endpoint alone.",
+      "limitations": "Three additional single-run conditions. V8 DOM/Canvas mock, actual app pointer handlers, current Worker and battle update. Not physical mouse or human playtest."
     }
   }
 }
