@@ -5381,6 +5381,77 @@
       },
       "conclusion": "The current pointer event handlers and commit flow can produce a winning route without direct route injection when the player draws the lower lane and includes a turn through (480,390). Removing that intermediate turn and drawing only the direct lower-lane segment is schedulable but loses with friendly C rout. The decisive element is not merely sending C to the lower side; the approach angle/turn location matters.",
       "limitations": "V8 DOM/Canvas mock dispatching the actual app pointer handlers, not real Chromium or a physical mouse. One run per route; no human player study."
+    },
+    "pointerRouteNoisyStroke": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "movementWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "method": "Actual canvas pointerdown/move/up handlers in V8 DOM/Canvas mock. PointerDown on C section 2 row 0; multiple intermediate pointermove events; commitRouteDraft; actual Worker and update(dt) 1/60s to 600s. B endpoint +10px; defensive generals; normal enemy; supportCutAI=false.",
+      "generatedPoints": [
+        [
+          148,
+          330
+        ],
+        [
+          210,
+          345
+        ],
+        [
+          280,
+          365
+        ],
+        [
+          350,
+          380
+        ],
+        [
+          420,
+          388
+        ],
+        [
+          480,
+          390
+        ],
+        [
+          540,
+          365
+        ],
+        [
+          600,
+          320
+        ]
+      ],
+      "result": {
+        "worker": {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "durations": [
+            5.5,
+            6.3,
+            10.4
+          ],
+          "end": 10.4,
+          "minGap": 8.0633
+        },
+        "elapsed": 600,
+        "blue": 74.1375,
+        "red": 57.961,
+        "winner": "blue",
+        "routed": [
+          "X"
+        ],
+        "friendlyRouted": []
+      },
+      "conclusion": "An eight-waypoint curved stroke created through the actual Pointer handlers also wins and routes enemy X. This shows the successful three-point polyline is not dependent on injecting exact route.points; a more natural multi-point curved stroke survives the current point sampling and Worker scheduling.",
+      "limitations": "One run. V8 DOM/Canvas mock dispatching actual app handlers; not real Chromium, real mouse hardware, or human playtest."
     }
   }
 }
