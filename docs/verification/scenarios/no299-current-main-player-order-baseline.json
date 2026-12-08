@@ -6610,6 +6610,59 @@
       ],
       "conclusion": "With the endpoint fixed, a moderate downward bulge still wins and routes enemy X, though C's final section is reduced to 0 HP. A stronger downward bulge causes A to rout by breakthrough and B to rout by frontline collapse; red wins. The mid-curve geometry can therefore overexpose the friendly front even when C reaches the intended endpoint. Need further intermediate severity sweep and distinguish C's side attack from A/B front integrity.",
       "limitations": "Two single-run conditions, V8 DOM/Canvas mock with actual Pointer handlers. No physical mouse or human playtest."
+    },
+    "pointerFinalTurnSweep": {
+      "date": "2026-12-08",
+      "fixed": "Actual pointer handlers; reference 8-point C stroke; only final turn waypoint changed; B endpoint +10px; defensive generals; normal enemy; supportCutAI=false",
+      "results": [
+        {
+          "point": [
+            540,
+            365
+          ],
+          "worker": "scheduled",
+          "minGap": 8.0633,
+          "blue": 74.1375,
+          "red": 57.961,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": []
+        },
+        {
+          "point": [
+            550,
+            365
+          ],
+          "worker": "scheduled",
+          "minGap": 8.0633,
+          "blue": 72.7581,
+          "red": 57.8454,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": []
+        },
+        {
+          "point": [
+            540,
+            375
+          ],
+          "worker": "scheduled",
+          "minGap": 8.0633,
+          "blue": 72.536,
+          "red": 57.6522,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": []
+        }
+      ],
+      "conclusion": "The final-turn waypoint can be shifted +10px in X or Y independently and all three tested paths still win, routing enemy X. However, C's final section HP falls to 6.1 or 2.0 in the shifted cases, compared with 29.6 in the reference. The last turn point has outcome tolerance but meaningful attrition sensitivity.",
+      "limitations": "Two added one-run pointer conditions; V8 DOM/Canvas mock, not real Chromium or human playtest."
     }
   }
 }
