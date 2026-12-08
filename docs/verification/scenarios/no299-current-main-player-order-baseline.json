@@ -7452,6 +7452,24 @@
       },
       "conclusion": "Two independent runs with fresh harnesses and the same actual pointer path produced identical route points, Worker schedule, elapsed time, battle scores, rout outcome, and all unit section HP values. The simulation path is deterministic under this mocked environment and these fixed conditions.",
       "limitations": "Two repetitions only; deterministic in V8 DOM/Canvas mock with current app handlers/Worker/update. Does not establish real browser timing or human drawing repeatability."
+    },
+    "timeoutScoreAudit": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "formula": "battleScore(side)=survivorRatio*60 + remainingHpRatio*30 + intactSectionRatio*10 - averageBreakthroughRisk*10",
+      "components": {
+        "survivorRatio": "armyCollapseStats(side).survivors / total initial soldiers; routed units contribute zero survivors",
+        "remainingHpRatio": "sum of all section HP / (number of units * 500)",
+        "intactSectionRatio": "1 - count of sections with HP<=0 / (number of units * 5)",
+        "averageBreakthroughRisk": "sum of each unit's breakthroughRisk / (number of units * 100)"
+      },
+      "timeout": "At 600 seconds, blue wins only if blueScore-redScore > 5; red wins only if difference < -5; otherwise draw.",
+      "implications": [
+        "A battle can be lost at timeout without any unit routing if the opponent has better survivor/HP/section score.",
+        "A battle can be won while one friendly unit's rear section is nearly or fully depleted; victory alone does not imply a healthy outcome.",
+        "Evaluation of route quality should record score margin, friendly routs, enemy routs/source, each unit's section HP, survivor ratio, destroyed sections, and breakthrough risk."
+      ],
+      "conclusion": "No.299 route tests must not use winner alone as the quality metric. The current scoring function explicitly weights survivor count 60, remaining HP 30, intact sections 10, and breakthrough risk penalty 10; the timeout margin threshold is ±5."
     }
   }
 }
