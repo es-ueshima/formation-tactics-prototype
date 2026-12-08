@@ -1633,3 +1633,19 @@ row 0/row 1の違いはanchor位置を変える。第20節の仮座標は過去�
 詳細：[No.299初見プレイヤーテスト §75](299-first-playtest-protocol.md#75-2026-12-08追試pointerup単独入力の境界値をnodeで追跡)。現行pointerup分岐を転記したNode.js状態ハーネス。DOMイベント配線・実Chromium・人間プレイではない。
 
 **No.299完了判定：未完了。** 技術的な事前検証は進んだが、No.299の本来の目的である初見プレイヤー試験は未実施。実Chromium E2Eと人間の初見プレイを残件として明示し、実施後に完了判定する。
+
+
+### No.299：Headless Chromium Pointer境界fixture（2026-12-08）
+
+- [x] Headless Chromium 144で0.5/0.6/6/7/7.1/8/15pxの境界確認
+- [x] pointermove後のpointerup差分5pxは末尾点置換、8pxは追加
+- [x] pointerup単独8pxでrouteDraft生成
+- [x] 経路編集pointerup単独で編集点を更新
+- [x] pointercancelでドラッグ状態解除
+- [x] JavaScript page error 0件、fixture assertions PASS
+- [ ] 実integrated-simulator.htmlのChromium E2E
+- [ ] 実Worker・戦闘更新を含む統合操作試験
+- [ ] 人間の初見プレイ（ユーザー指示によりNo.299の機械検証からは除外）
+
+fixture：no299-pointer-chromium-harness.html、実行：python no299-pointer-chromium-test.py。現行ハンドラー分岐を転記した隔離ページであり、統合ページの合格証拠ではない。
+詳細：[No.299初見プレイヤーテスト §76](299-first-playtest-protocol.md#76-2026-12-08追試headless-chromiumでpointerイベントの境界を再確認)。
