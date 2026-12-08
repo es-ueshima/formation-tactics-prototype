@@ -4649,6 +4649,155 @@
         }
       ],
       "conclusion": "All six tested C final intermediate points are Worker-schedulable. The minimum gap remains 8.0633px and A/B/C order/delays remain unchanged, indicating the A/B path pair remains the limiting reservation constraint for this grid. No battle result has been generated."
+    },
+    "bEndpointWorkerGrid": {
+      "date": "2026-12-08",
+      "fixed": "A baseline; C route (148,330)->(350,380)->(500,380 or 500,390)->(600,320); B baseline with final endpoint Y offset 7..13px; defensive generals, normal enemy, supportCutAI=false",
+      "results": [
+        {
+          "Bdy": 7,
+          "Cmid": [
+            500,
+            380
+          ],
+          "minGap": 6.38959425282433,
+          "status": "scheduled"
+        },
+        {
+          "Bdy": 7,
+          "Cmid": [
+            500,
+            390
+          ],
+          "minGap": 6.38959425282433,
+          "status": "scheduled"
+        },
+        {
+          "Bdy": 8,
+          "Cmid": [
+            500,
+            380
+          ],
+          "minGap": 6.860046237444721,
+          "status": "scheduled"
+        },
+        {
+          "Bdy": 8,
+          "Cmid": [
+            500,
+            390
+          ],
+          "minGap": 6.860046237444721,
+          "status": "scheduled"
+        },
+        {
+          "Bdy": 9,
+          "Cmid": [
+            500,
+            380
+          ],
+          "minGap": 7.42431573385919,
+          "status": "scheduled"
+        },
+        {
+          "Bdy": 9,
+          "Cmid": [
+            500,
+            390
+          ],
+          "minGap": 7.42431573385919,
+          "status": "scheduled"
+        },
+        {
+          "Bdy": 10,
+          "Cmid": [
+            500,
+            380
+          ],
+          "minGap": 8.06332160090297,
+          "status": "scheduled"
+        },
+        {
+          "Bdy": 10,
+          "Cmid": [
+            500,
+            390
+          ],
+          "minGap": 8.06332160090297,
+          "status": "scheduled"
+        },
+        {
+          "Bdy": 11,
+          "Cmid": [
+            500,
+            380
+          ],
+          "minGap": 8.107056336521243,
+          "status": "scheduled"
+        },
+        {
+          "Bdy": 11,
+          "Cmid": [
+            500,
+            390
+          ],
+          "minGap": 8.76123466247048,
+          "status": "scheduled"
+        },
+        {
+          "Bdy": 12,
+          "Cmid": [
+            500,
+            380
+          ],
+          "minGap": 7.516359357038937,
+          "status": "scheduled"
+        },
+        {
+          "Bdy": 12,
+          "Cmid": [
+            500,
+            390
+          ],
+          "minGap": 9.505523871245156,
+          "status": "scheduled"
+        },
+        {
+          "Bdy": 13,
+          "Cmid": [
+            500,
+            380
+          ],
+          "minGap": 6.950645873290386,
+          "status": "scheduled"
+        },
+        {
+          "Bdy": 13,
+          "Cmid": [
+            500,
+            390
+          ],
+          "minGap": 9.016999265756116,
+          "status": "scheduled"
+        }
+      ],
+      "sharedSchedule": {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durationsA_B": [
+          5.5,
+          6.3
+        ]
+      },
+      "conclusion": "All 14 combinations are Worker-schedulable. This expands reservation tolerance but does not demonstrate battle victory; previously the battle outcome for Bdy=7/10/12 was draw/win/draw on the baseline C route. No new battle runs were performed."
     }
   }
 }
