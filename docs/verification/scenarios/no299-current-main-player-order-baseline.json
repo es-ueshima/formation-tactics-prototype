@@ -5552,6 +5552,75 @@
       ],
       "conclusion": "Two hand-drawn-style 8-point strokes with middle-path deviations and endpoint shifted +5/+5 and +10/+10 from the reference still schedule and win, routing enemy X. Scores are lower than the reference route and C's final-section HP fell to 45.4 and 14.7 respectively, so these are not equal-quality wins; larger errors increase the cost to C.",
       "limitations": "Two single runs, V8 DOM/Canvas mock. Not physical mouse or human playtest. Only tested these specific offsets."
+    },
+    "pointerRouteLargeDeviation": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "movementWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "fixed": "Actual pointer handlers, C selected and dragged from section 2 row 0; B endpoint +10px; defensive generals; normal enemy; supportCutAI=false; 8-point stroke; actual Worker and update(dt)",
+      "points": [
+        [
+          148,
+          330
+        ],
+        [
+          210,
+          365
+        ],
+        [
+          280,
+          390
+        ],
+        [
+          350,
+          410
+        ],
+        [
+          420,
+          420
+        ],
+        [
+          480,
+          425
+        ],
+        [
+          550,
+          390
+        ],
+        [
+          620,
+          340
+        ]
+      ],
+      "worker": {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durations": [
+          5.5,
+          6.3,
+          11.1
+        ],
+        "end": 11.1,
+        "minGap": 8.0633
+      },
+      "result": {
+        "elapsed": 600,
+        "blue": 67.2876,
+        "red": 84.6056,
+        "winner": "red",
+        "routed": [],
+        "friendlyRouted": []
+      },
+      "conclusion": "This larger lower/downward deviation remained Worker-schedulable but lost on timeout score: no units routed, Blue 67.2876 vs Red 84.6056. This shows a large error can change a winning curved route into a losing one without a Worker collision or a rout.",
+      "limitations": "One run. V8 DOM/Canvas mock dispatching actual app pointer handlers; not real Chromium or human playtest."
     }
   }
 }
