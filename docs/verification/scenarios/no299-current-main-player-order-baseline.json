@@ -5286,6 +5286,101 @@
         }
       ],
       "conclusion": "The tested local winning cluster now includes (470,400),(480,390),(490,380),(490,400),(500,400),(510,390); all are Worker-schedulable and win with enemy X rout. (470,380) is no-safe-order. This is a discrete set of points, not proof that every coordinate between them wins."
+    },
+    "pointerRouteEndToEnd": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "movementWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "method": "Actual canvas pointerdown/pointermove/pointerup handlers captured from current integrated HTML; selected C; pointerdown on C section 2 row 0 soldier; commitRouteDraft invoked; actual movement Worker source executed; actual update(dt) advanced 1/60s to battle end/600s. B endpoint Y+10px; both generals defensive; normal enemy; supportCutAI=false.",
+      "threeWaypoints": {
+        "Cpoints": [
+          [
+            148,
+            330
+          ],
+          [
+            480,
+            390
+          ],
+          [
+            600,
+            320
+          ]
+        ],
+        "worker": {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "durations": [
+            5.5,
+            6.3,
+            10.3
+          ],
+          "end": 10.3,
+          "minGap": 8.0633
+        },
+        "elapsed": 600,
+        "blue": 67.3952,
+        "red": 58.403,
+        "winner": "blue",
+        "routed": [
+          "X"
+        ],
+        "friendlyRouted": [],
+        "conclusion": "Actual pointer handlers generated exactly the intended 3-point route and the battle was won."
+      },
+      "twoWaypoints": {
+        "Cpoints": [
+          [
+            148,
+            330
+          ],
+          [
+            600,
+            320
+          ]
+        ],
+        "worker": {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "durations": [
+            5.5,
+            6.3,
+            9.9
+          ],
+          "end": 9.9,
+          "minGap": 6.6016
+        },
+        "elapsed": 532.45,
+        "blue": 27.7422,
+        "red": 27.9682,
+        "winner": "red",
+        "routed": [
+          "C",
+          "X"
+        ],
+        "friendlyRouted": [
+          "C"
+        ],
+        "conclusion": "The route was schedulable, but C routed by frontline collapse and the battle was lost."
+      },
+      "conclusion": "The current pointer event handlers and commit flow can produce a winning route without direct route injection when the player draws the lower lane and includes a turn through (480,390). Removing that intermediate turn and drawing only the direct lower-lane segment is schedulable but loses with friendly C rout. The decisive element is not merely sending C to the lower side; the approach angle/turn location matters.",
+      "limitations": "V8 DOM/Canvas mock dispatching the actual app pointer handlers, not real Chromium or a physical mouse. One run per route; no human player study."
     }
   }
 }
