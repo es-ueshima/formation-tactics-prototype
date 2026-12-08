@@ -4082,7 +4082,41 @@
         ],
         "friendlyRouted": []
       },
-      "interpretation": "Cのルートをx=600で止める条件が試行範囲内で最良。x=580/590では敵勝利、x=600では味方勝利。x=610/620でも味方勝利だが差は縮む。x=600のsupportCutAI OFF条件を独立再実行し完全一致。supportCutAI ONでも味方勝利するが、OFFよりスコア差が小さい。"
+      "interpretation": "Cのルートをx=600で止める条件が試行範囲内で最良。x=580/590では敵勝利、x=600では味方勝利。x=610/620でも味方勝利だが差は縮む。x=600のsupportCutAI OFF条件を独立再実行し完全一致。supportCutAI ONでも味方勝利するが、OFFよりスコア差が小さい。",
+      "nearbyBEndpointSweep": [
+        {
+          "dy": 7,
+          "worker": "scheduled",
+          "minGap": 6.3896,
+          "blue": 74.2733,
+          "red": 72.6282,
+          "result": "draw",
+          "enemyRouted": [],
+          "friendlyRouted": []
+        },
+        {
+          "dy": 10,
+          "worker": "scheduled",
+          "minGap": 8.0633,
+          "blue": 75.5242,
+          "red": 59.4178,
+          "result": "blue",
+          "enemyRouted": [
+            "X"
+          ],
+          "friendlyRouted": []
+        },
+        {
+          "dy": 12,
+          "worker": "scheduled",
+          "minGap": 7.5164,
+          "blue": 78.8149,
+          "red": 77.7907,
+          "result": "draw",
+          "enemyRouted": [],
+          "friendlyRouted": []
+        }
+      ]
     }
   }
 }
