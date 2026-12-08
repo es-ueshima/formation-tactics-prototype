@@ -7456,20 +7456,18 @@
     "timeoutScoreAudit": {
       "date": "2026-12-08",
       "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
-      "formula": "battleScore(side)=survivorRatio*60 + remainingHpRatio*30 + intactSectionRatio*10 - averageBreakthroughRisk*10",
-      "components": {
-        "survivorRatio": "armyCollapseStats(side).survivors / total initial soldiers; routed units contribute zero survivors",
-        "remainingHpRatio": "sum of all section HP / (number of units * 500)",
-        "intactSectionRatio": "1 - count of sections with HP<=0 / (number of units * 5)",
-        "averageBreakthroughRisk": "sum of each unit's breakthroughRisk / (number of units * 100)"
+      "source": "battleScore(side), armyCollapseStats(side), timeoutWinner() in integrated-simulator.html",
+      "formula": "score = survivorRatio*60 + remainingHp/(unitCount*500)*30 + (1-zeroHpSections/(unitCount*5))*10 - averageBreakthroughRisk*10",
+      "details": {
+        "survivorRatio": "surviving soldierSlots across non-routed units divided by total initial soldier count",
+        "remainingHp": "sum of remaining section HP across non-routed units, normalized by 500 HP per unit",
+        "sectionIntegrity": "penalty from zero-HP sections, 10-point component",
+        "breakthroughRisk": "average breakthroughRisk normalized by 100 per unit, multiplied by 10",
+        "timeoutDecision": "blue if blueScore-redScore > 5; red if difference < -5; otherwise draw",
+        "collapse": "separate army-collapse stats count units with at least 3 zero-HP sections; rout occurs at 4 zero-HP sections for a unit"
       },
-      "timeout": "At 600 seconds, blue wins only if blueScore-redScore > 5; red wins only if difference < -5; otherwise draw.",
-      "implications": [
-        "A battle can be lost at timeout without any unit routing if the opponent has better survivor/HP/section score.",
-        "A battle can be won while one friendly unit's rear section is nearly or fully depleted; victory alone does not imply a healthy outcome.",
-        "Evaluation of route quality should record score margin, friendly routs, enemy routs/source, each unit's section HP, survivor ratio, destroyed sections, and breakthrough risk."
-      ],
-      "conclusion": "No.299 route tests must not use winner alone as the quality metric. The current scoring function explicitly weights survivor count 60, remaining HP 30, intact sections 10, and breakthrough risk penalty 10; the timeout margin threshold is ±5."
+      "implication": "Routing enemy X is a tactical event but does not itself decide the match. Remaining soldiers, total HP, damaged sections, breakthrough risk, and other units' condition all contribute. Thus a win with X routed can still be a narrow timeout result, and route quality should compare army-wide state, not only the target unit.",
+      "limitations": "Source-code audit of current HTML. The exact formula is current implementation behavior, not yet validated as a good player-facing victory model."
     },
     "pointerDenseStroke": {
       "date": "2026-12-08",
