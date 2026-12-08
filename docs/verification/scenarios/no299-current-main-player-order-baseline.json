@@ -4326,6 +4326,178 @@
           ]
         }
       ]
+    },
+    "lastIntermediateWorkerSweep": {
+      "date": "2026-12-08",
+      "basis": "No.299 firstVerifiedVictory; fresh baseline route geometry; actual integrated-global-movement-worker.js algorithm ported without battle update",
+      "fixedConditions": {
+        "A": "baseline route unchanged",
+        "B": "baseline route with final pointer endpoint Y +10px; finalAngle recomputed from last segment",
+        "C": "(148,330) -> (350,380) -> variable intermediate -> (600,320)",
+        "playerGeneral": "defensive",
+        "enemyGeneral": "defensive",
+        "enemyDifficulty": "normal",
+        "supportCutAI": false,
+        "moveSpeed": 72,
+        "turnSpeed": 1.25,
+        "movementModifiers": {
+          "A": {
+            "move": 0.9,
+            "turn": 0.9
+          },
+          "B": {
+            "move": 0.792,
+            "turn": 0.765
+          },
+          "C": {
+            "move": 0.81,
+            "turn": 0.792
+          }
+        }
+      },
+      "baseline": {
+        "intermediate": [
+          500,
+          380
+        ],
+        "worker": {
+          "status": "scheduled",
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "delays": [
+            0,
+            0.5,
+            0
+          ],
+          "durations": [
+            5.5,
+            6.3,
+            10.3
+          ],
+          "end": 10.3,
+          "minGap": 8.06332160090297
+        }
+      },
+      "candidates": [
+        {
+          "intermediate": [
+            500,
+            390
+          ],
+          "worker": {
+            "status": "scheduled",
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.4
+            ],
+            "end": 10.4,
+            "minGap": 8.06332160090297
+          }
+        },
+        {
+          "intermediate": [
+            520,
+            370
+          ],
+          "worker": {
+            "status": "scheduled",
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.3
+            ],
+            "end": 10.3,
+            "minGap": 8.06332160090297
+          }
+        },
+        {
+          "intermediate": [
+            480,
+            390
+          ],
+          "worker": {
+            "status": "scheduled",
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.4
+            ],
+            "end": 10.4,
+            "minGap": 8.06332160090297
+          }
+        },
+        {
+          "intermediate": [
+            520,
+            390
+          ],
+          "worker": {
+            "status": "scheduled",
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.5
+            ],
+            "end": 10.5,
+            "minGap": 8.06332160090297
+          }
+        }
+      ],
+      "blockedCandidates": [
+        {
+          "intermediate": [
+            480,
+            370
+          ],
+          "reason": "no-safe-order"
+        }
+      ],
+      "conclusion": "Four alternative final intermediate points remain Worker-schedulable. This is not a battle result. minGap is unchanged because the limiting clearance remains the A/B interaction in this set; no conclusion about battle outcome or wider winning region is drawn.",
+      "limitation": "Worker algorithm was executed in a standalone Node harness using current source logic and exact saved A/B/C local slot coordinates, speeds and route geometry. Full integrated battle update and real browser/human test were not run."
     }
   }
 }
