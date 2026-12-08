@@ -5621,6 +5621,182 @@
       },
       "conclusion": "This larger lower/downward deviation remained Worker-schedulable but lost on timeout score: no units routed, Blue 67.2876 vs Red 84.6056. This shows a large error can change a winning curved route into a losing one without a Worker collision or a rout.",
       "limitations": "One run. V8 DOM/Canvas mock dispatching actual app pointer handlers; not real Chromium or human playtest."
+    },
+    "pointerRouteOffsetBoundary": {
+      "date": "2026-12-08",
+      "fixed": "Actual pointer handlers, C selected and dragged from section 2 row 0; B endpoint +10px; defensive generals; normal enemy; supportCutAI=false; 8-point curved strokes; actual Worker and update(dt)",
+      "results": [
+        {
+          "name": "moderate-deviation",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              355
+            ],
+            [
+              280,
+              375
+            ],
+            [
+              350,
+              390
+            ],
+            [
+              420,
+              400
+            ],
+            [
+              480,
+              405
+            ],
+            [
+              540,
+              375
+            ],
+            [
+              610,
+              330
+            ]
+          ],
+          "blue": 62.3536,
+          "red": 56.8969,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ]
+        },
+        {
+          "name": "post-entry-waypoints-all-plus1",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              211,
+              356
+            ],
+            [
+              281,
+              376
+            ],
+            [
+              351,
+              391
+            ],
+            [
+              421,
+              401
+            ],
+            [
+              481,
+              406
+            ],
+            [
+              541,
+              376
+            ],
+            [
+              611,
+              331
+            ]
+          ],
+          "blue": 72.2016,
+          "red": 55.9639,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ]
+        },
+        {
+          "name": "larger-offset-approx12",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              357
+            ],
+            [
+              280,
+              377
+            ],
+            [
+              350,
+              392
+            ],
+            [
+              420,
+              407
+            ],
+            [
+              480,
+              412
+            ],
+            [
+              550,
+              377
+            ],
+            [
+              612,
+              332
+            ]
+          ],
+          "blue": 62.8495,
+          "red": 79.849,
+          "winner": "red",
+          "routed": []
+        },
+        {
+          "name": "larger-offset-approx15",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              360
+            ],
+            [
+              280,
+              380
+            ],
+            [
+              350,
+              395
+            ],
+            [
+              420,
+              410
+            ],
+            [
+              480,
+              415
+            ],
+            [
+              550,
+              380
+            ],
+            [
+              615,
+              335
+            ]
+          ],
+          "blue": 71.3813,
+          "red": 88.2592,
+          "winner": "red",
+          "routed": []
+        }
+      ],
+      "conclusion": "The moderate +10/+10 stroke wins; shifting every post-entry waypoint by exactly +1px still wins (blue72.2016/red55.9639); larger downward path deviations around +12 and +15 in the tested shapes lose by timeout score without routs. This is not a single scalar error threshold: path shape and direction jointly determine the result. Exact boundary is not established.",
+      "limitations": "Four one-run pointer paths; V8 DOM/Canvas mock, not physical mouse or human test."
     }
   }
 }
