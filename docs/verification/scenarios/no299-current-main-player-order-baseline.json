@@ -6947,6 +6947,222 @@
       ],
       "conclusion": "In this specific route family, max intermediate y=407 still wins and routes enemy X, though C's final section reaches 0 HP; max y=410 loses by timeout score with no rout. The outcome transition is between 407 and 410 for these exact waypoint patterns, but this is not a universal threshold because other coordinates, spacing, and timing were not varied.",
       "limitations": "Two single-run conditions, V8 DOM/Canvas mock with actual Pointer handlers; no physical mouse or human playtest."
+    },
+    "pointerSegmentIsolation": {
+      "date": "2026-12-08",
+      "fixed": "Actual pointer handlers; reference 8-point C stroke; B endpoint +10px; defensive generals; normal enemy; supportCutAI=false",
+      "results": [
+        {
+          "segment": "central lane point only Y+5",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              345
+            ],
+            [
+              280,
+              365
+            ],
+            [
+              350,
+              380
+            ],
+            [
+              420,
+              388
+            ],
+            [
+              480,
+              395
+            ],
+            [
+              540,
+              365
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "blue": 67.6867,
+          "red": 57.6834,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "C_HP": [
+            96,
+            78.5,
+            55.2,
+            47.3,
+            45.1
+          ]
+        },
+        {
+          "segment": "central lane point only Y+10",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              345
+            ],
+            [
+              280,
+              365
+            ],
+            [
+              350,
+              380
+            ],
+            [
+              420,
+              388
+            ],
+            [
+              480,
+              400
+            ],
+            [
+              540,
+              365
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "blue": 73.8276,
+          "red": 56.3706,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "C_HP": [
+            96.2,
+            75.8,
+            42.2,
+            26,
+            0
+          ]
+        },
+        {
+          "segment": "lower middle 3 points Y+10",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              345
+            ],
+            [
+              280,
+              365
+            ],
+            [
+              350,
+              390
+            ],
+            [
+              420,
+              398
+            ],
+            [
+              480,
+              400
+            ],
+            [
+              540,
+              365
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "blue": 74.8573,
+          "red": 57.9111,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "C_HP": [
+            95.1,
+            77.8,
+            56.4,
+            39.3,
+            25.8
+          ]
+        },
+        {
+          "segment": "first approach 2 points Y+10",
+          "points": [
+            [
+              148,
+              330
+            ],
+            [
+              210,
+              355
+            ],
+            [
+              280,
+              375
+            ],
+            [
+              350,
+              380
+            ],
+            [
+              420,
+              388
+            ],
+            [
+              480,
+              390
+            ],
+            [
+              540,
+              365
+            ],
+            [
+              600,
+              320
+            ]
+          ],
+          "blue": 63.2803,
+          "red": 56.1155,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "C_HP": [
+            96.7,
+            72.9,
+            22.5,
+            0,
+            0
+          ]
+        },
+        {
+          "segment": "all intermediate points from after first descent through final turn Y+10",
+          "reference": "§56",
+          "winner": "red",
+          "blue": 64.7945,
+          "red": 76.2793,
+          "routed": []
+        }
+      ],
+      "conclusion": "Moving individual segments/points by +5/+10 can retain Blue victory, though early approach and final-lane damage varies sharply. Moving all intermediate points together downward +10 loses. The route response is nonlinear and depends on combinations of segment changes; no single segment-only rule explains the outcome.",
+      "limitations": "Four added one-run conditions plus one earlier all-middle-point case; V8 DOM/Canvas mock with actual pointer handlers, not real Chromium or human test."
     }
   }
 }
