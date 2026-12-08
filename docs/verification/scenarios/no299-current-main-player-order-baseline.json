@@ -4798,6 +4798,307 @@
         ]
       },
       "conclusion": "All 14 combinations are Worker-schedulable. This expands reservation tolerance but does not demonstrate battle victory; previously the battle outcome for Bdy=7/10/12 was draw/win/draw on the baseline C route. No new battle runs were performed."
+    },
+    "cIntermediateBattleSweep": {
+      "date": "2026-12-08",
+      "htmlSha": "2b5c17360995183273898d82a2c61d60542eb54c",
+      "movementWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "method": "Current integrated-simulator.html inline application script executed in V8 DOM/Canvas mock; actual current movement Worker source executed by synchronous Worker wrapper. Each trial reparsed baseline scenario, deep-cloned B/C routes, set defensive generals, normal enemy difficulty, supportCutAI=false, requested Worker schedule, then ran actual update(dt) for 36,000 x 1/60s steps. draw() omitted only from step wrapper.",
+      "results": [
+        {
+          "Cmid": [
+            500,
+            390
+          ],
+          "Cend": [
+            600,
+            320
+          ],
+          "Bdy": 10,
+          "blue": 68.2912,
+          "red": 57.283,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.4
+            ],
+            "minGap": 8.0633
+          }
+        },
+        {
+          "Cmid": [
+            520,
+            370
+          ],
+          "Cend": [
+            600,
+            320
+          ],
+          "Bdy": 10,
+          "blue": 65.0366,
+          "red": 60.064,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.3
+            ],
+            "minGap": 8.0633
+          }
+        },
+        {
+          "Cmid": [
+            480,
+            390
+          ],
+          "Cend": [
+            600,
+            320
+          ],
+          "Bdy": 10,
+          "blue": 75.0206,
+          "red": 58.4513,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.4
+            ],
+            "minGap": 8.0633
+          }
+        },
+        {
+          "Cmid": [
+            520,
+            390
+          ],
+          "Cend": [
+            600,
+            320
+          ],
+          "Bdy": 10,
+          "blue": 61.8604,
+          "red": 56.9313,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.5
+            ],
+            "minGap": 8.0633
+          }
+        },
+        {
+          "Cmid": [
+            480,
+            390
+          ],
+          "Cend": [
+            600,
+            320
+          ],
+          "Bdy": 7,
+          "blue": 65.3442,
+          "red": 58.8889,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.4
+            ],
+            "minGap": 6.3896
+          }
+        },
+        {
+          "Cmid": [
+            480,
+            390
+          ],
+          "Cend": [
+            600,
+            320
+          ],
+          "Bdy": 12,
+          "blue": 68.8699,
+          "red": 57.371,
+          "winner": "blue",
+          "routed": [
+            "Y"
+          ],
+          "friendlyRouted": [],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.4
+            ],
+            "minGap": 7.0892
+          }
+        },
+        {
+          "Cmid": [
+            470,
+            390
+          ],
+          "Cend": [
+            600,
+            330
+          ],
+          "Bdy": 10,
+          "blue": 72.3051,
+          "red": 58.4041,
+          "winner": "blue",
+          "routed": [
+            "X"
+          ],
+          "friendlyRouted": [],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.3
+            ],
+            "minGap": 8.0633
+          }
+        },
+        {
+          "Cmid": [
+            500,
+            360
+          ],
+          "Cend": [
+            600,
+            330
+          ],
+          "Bdy": 10,
+          "blue": 36.9705,
+          "red": 52.6681,
+          "winner": "red",
+          "routed": [
+            "C",
+            "X"
+          ],
+          "friendlyRouted": [
+            "C"
+          ],
+          "worker": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "delays": [
+              0,
+              0.5,
+              0
+            ],
+            "durations": [
+              5.5,
+              6.3,
+              10.1
+            ],
+            "minGap": 8.0633
+          }
+        }
+      ],
+      "conclusion": "C endpoint (600,320): all four alternate intermediate points resulted in Blue victory and enemy X rout. (480,390) was closest to the baseline score. C endpoint (600,330): (470,390) won, while (500,360) lost with friendly C routed. With C=(480,390), B endpoint offsets +7 and +12 also won, unlike the earlier horizontal-C route where those offsets drew. Route geometry changes the tactical result even when Worker scheduling succeeds.",
+      "limitations": "8 one-run conditions. V8 DOM/Canvas mock, not real Chromium or human playtest. No independent repeats for these eight conditions."
     }
   }
 }
