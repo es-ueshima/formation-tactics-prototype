@@ -2194,3 +2194,41 @@ C経路の最後の旋回点（終点直前）だけをX方向+10px、Y方向+10
 Node.js v22の状態ハーネスで、現行HTMLから転記したpointerup分岐を実行した。これは本体HTMLのDOMイベント配線を動かした試験ではない。Chromium実行も試みたが、今回のヘッドレス起動は制限時間内にDOM出力を返さず、実ブラウザ試験として成立しなかった。したがって実Chromium・実Canvas・実WorkerのE2Eは未確認。人間の操作試験も未実施。
 
 この結果でpointerupの境界ロジックは確認できたが、No.299の目的である初見プレイヤーの理解度・戦術理解・面白さ・再挑戦意欲は評価できていない。No.299全体は完了ではなく、人間テスト待ちとして継続する。
+
+
+## 76. 2026-12-08追試：Headless ChromiumでPointerイベントの境界を再確認
+
+実Chromium環境が利用可能になったため、§75の境界をブラウザ上で再確認した。現行mainのpointerdown / pointermove / pointerup / pointercancelの主要分岐を抜き出した隔離fixtureを作成し、PlaywrightからHeadless Chromium 144へ実マウス操作と合成PointerEventを配送した。
+
+### 実行結果
+
+| 試験 | 結果 |
+|---|---|
+| ドラッグ距離0.5 / 0.6 / 6 / 7px | 経路プレビューなし |
+| ドラッグ距離7.1 / 8 / 15px | 経路プレビューあり、各1点 |
+| pointermoveで8px移動後、pointerupが5px差 | 最終点を置換、1点のまま |
+| pointermoveで8px移動後、pointerupが8px差 | 最終点を追加、2点 |
+| pointermoveなし、pointerupだけ8px | 経路プレビューあり |
+| 経路編集でpointermoveなし、pointerupのみ | 編集点が最終座標へ更新され、routeDraft生成 |
+| pointercancel | ドラッグ状態を解除、routeDraftなし |
+
+- ブラウザ：Headless Chromium 144.0.0.0
+- 操作：Playwright mouse API、およびpointerupの合成イベント
+- JavaScript page error：0件
+- 境界ケースのassert：PASS
+
+### 検証範囲・制限
+
+これは現行HTMLの主要ハンドラー分岐を転記した隔離fixtureであり、実際の integrated-simulator.html をChromiumへ読み込んだ試験ではない。Canvas座標変換・ブラウザPointer配送の基本挙動と、分岐ロジックの組み合わせを確認したが、実ページのDOM・兵士hit test・Worker・戦闘update・UIレイアウトは未検証。fixtureはリポジトリ直下の no299-pointer-chromium-harness.html、実行スクリプトは no299-pointer-chromium-test.py に保存した。
+
+### 判定
+
+- [x] Chromiumで0.5〜15pxの境界値を確認
+- [x] pointermoveとpointerupの差分による末尾点置換／追加を確認
+- [x] pointerup単独・経路編集pointerup単独を確認
+- [x] pointercancelによるドラッグ解除を確認
+- [ ] 実統合ページで同じイベント列を再生
+- [ ] 実Worker・実戦闘更新を含むE2E
+- [ ] 初見プレイヤー試験（今回はユーザー指示により保留・スキップ）
+
+No.299の人間テスト以外の技術確認を続行する。隔離fixtureの合格を実統合ページの合格とは扱わない。
