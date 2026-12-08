@@ -1536,16 +1536,17 @@ row 0/row 1の違いはanchor位置を変える。第20節の仮座標は過去�
 詳細：[No.299初見プレイヤーテスト §64](299-first-playtest-protocol.md#64-2026-12-08追試準備pointerサンプリングと経路始点の意味をコード監査)。コード監査のみ。新規戦闘試験・実Chromium・人間プレイではない。
 
 
-### No.299：pointerup最終座標の反映監査（2026-12-08）
+### No.299：pointerup最終座標の反映監査（2026-12-08、再監査で訂正）
 
-- [x] 通常ドラッグpointerupがpointerup座標を直接読んでいないことを確認
-- [x] 経路編集pointerupもpointerup座標を直接反映していないことを確認
-- [ ] pointermove最終点とpointerup座標の差を1/6/7/8/15pxで比較
-- [ ] pointermoveなしでpointerupだけ移動したケースを確認
-- [ ] 通常ドラッグと経路編集の両方を確認
-- [ ] 実Chromiumのイベント配送順序を確認し、必要なら修正
+- [x] 通常ドラッグpointerupが `point(e)` を取得し、7px超は追加、0.5〜7pxは末尾点を置換することを確認
+- [x] 経路編集pointerupも `draftPoints[routeEdit.index]` をpointerup座標で更新することを確認
+- [x] 前回の「pointerup座標未反映」指摘を撤回
+- [ ] 1/6/7/8/15px境界の合成イベント試験
+- [ ] pointermoveなしのpointerup単独試験
+- [ ] 経路編集の合成イベント試験
+- [ ] 実Chromiumのイベント配送順序を確認
 
-詳細：[No.299初見プレイヤーテスト §65](299-first-playtest-protocol.md#65-2026-12-08追試準備pointerup最終座標の反映監査)。コード監査のみ。実操作での不具合再現ではない。
+詳細：[No.299初見プレイヤーテスト §73](299-first-playtest-protocol.md#73-2026-12-08追試pointerup監査を訂正)。コード監査のみ。
 
 
 ### No.299：密なPointer点列に対する微小手ブレ（2026-12-08）
