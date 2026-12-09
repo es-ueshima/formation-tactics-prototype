@@ -1,4 +1,5 @@
-const DT=1/60,SAMPLE_STEPS=6,SAMPLE_DT=DT*SAMPLE_STEPS,DEFAULT_CLEARANCE=6,DEFAULT_MAX_DELAY=20,DEFAULT_DELAY_STEP=.5,MAX_SIM_SECONDS=120;
+// 0.05s swept intervals reduce turn-arc chord false positives without full 1/60s pair testing.
+const DT=1/60,SAMPLE_STEPS=3,SAMPLE_DT=DT*SAMPLE_STEPS,DEFAULT_CLEARANCE=6,DEFAULT_MAX_DELAY=20,DEFAULT_DELAY_STEP=.5,MAX_SIM_SECONDS=120;
 function rotate(p,a){return{x:p.x*Math.cos(a)-p.y*Math.sin(a),y:p.x*Math.sin(a)+p.y*Math.cos(a)}}
 function turnAngle(a,b,max){const d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+Math.max(-max,Math.min(max,d))}
 function pointSegmentDistance(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p.x-a.x-dx*t,p.y-a.y-dy*t)}
