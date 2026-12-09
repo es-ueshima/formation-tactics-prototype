@@ -2080,3 +2080,16 @@ RDP 0.5pxは次の統合試験候補。製品コードには未適用。採取�
 - [ ] 人間による初見プレイ（ユーザー指示によりスキップ、未実施・合格扱いしない）
 
 詳細：[No.299初見プレイヤーテスト §112](299-first-playtest-protocol.md#112-2026-12-10追試v字前後2本陣形の実生成移動予約探索600秒戦闘)。V8 DOM/Canvas/Workerモック。各陣形1試行。
+
+
+### No.299：統合HTMLのPointer入力から経路予約まで（2026-12-10）
+
+- [x] 統合HTML本体のpointerdown／move／upハンドラーをV8モックで実行
+- [x] 6経路でDraft生成・確定・Worker予約を確認（成功1、衝突拒否5）
+- [x] 成功線は最小間隔12.79px、A→B→C、遅延0秒
+- [x] pointerupのみ8px移動でもDraft生成
+- [x] 衝突時にDraftを保持し、部隊ペア・距離・時刻を表示
+- [ ] 実Chromiumで実マウス・Canvas・別スレッドWorkerを確認
+- [ ] 人間による初見プレイ（ユーザー指示によりスキップ、未実施・合格扱いしない）
+
+詳細：[No.299初見プレイヤーテスト §113](299-first-playtest-protocol.md#113-2026-12-10追試統合htmlのpointer入力から経路確定worker予約まで)。V8 DOM/Canvas/Workerモックであり実Chromium E2Eではない。
