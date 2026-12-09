@@ -8316,6 +8316,62 @@
       ],
       "conclusion": "The maxY399 route improves C's remaining HP but reduces blue army survivors to 33 and creates one collapsed unit (A with three zero-HP sections), lowering score to 66.17. MaxY398 preserves 36 survivors and no collapsed blue units, score 70.65. The reference route preserves 39 survivors and no collapsed blue units, score 74.14, despite greater C damage. C-only HP optimization is misleading; the current score appropriately penalizes army-wide collapse/soldier losses. The reference route is the best of these three by current timeout score.",
       "limitations": "Three single-run comparisons in V8 DOM/Canvas mock. No human playtest; score formula itself remains a design choice."
+    },
+    "routeRdpProduction": {
+      "date": "2026-12-09",
+      "tolerance": 0.5,
+      "unit": "px",
+      "pointerInput": {
+        "rawPoints": 25,
+        "committedPoints": 4,
+        "workerStatus": "scheduled",
+        "routeIds": [
+          "A"
+        ],
+        "durationSeconds": 5.9
+      },
+      "battle20px": {
+        "rawPoints": 26,
+        "committedPoints": 4,
+        "workerMinGap": 8.0633216009,
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "blueScore": 75.0206208351,
+        "redScore": 58.4512908154,
+        "winner": "blue",
+        "blueRouted": [],
+        "redRouted": [
+          "X"
+        ],
+        "cHp": 327.5900736
+      },
+      "battleSmallDoubleBend": {
+        "rawPoints": 7,
+        "committedPoints": 6,
+        "workerMinGap": 8.0633216009,
+        "blueScore": 75.4692930493,
+        "redScore": 58.1765965513,
+        "winner": "blue",
+        "blueRouted": [],
+        "redRouted": [
+          "X"
+        ],
+        "cHp": 329.9806483
+      },
+      "tests": {
+        "core": "101/101",
+        "rdp": "6/6",
+        "threat": "9/9",
+        "tacticalMatrix": 2304,
+        "htmlSyntax": "PASS"
+      },
+      "limitations": [
+        "V8 DOM/Canvas/Worker mocks, not real Chromium integration E2E",
+        "Human first-play test skipped by user instruction"
+      ]
     }
   }
 }
