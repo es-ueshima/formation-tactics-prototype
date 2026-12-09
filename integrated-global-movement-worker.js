@@ -21,8 +21,8 @@ function safePair(a,b,delayA,delayB,clearance,unitA,unitB){
     for(let i=0;i<aa0.positions.length;i++)for(let j=0;j<bb0.positions.length;j++){const d=segmentDistance(aa0.positions[i],aa1.positions[i],bb0.positions[j],bb1.positions[j]);if(d<min)min=d;if(d<clearance)return{ok:false,min,pair:{unitA,unitB,slotA:i,slotB:j,distance:d,time:tt}}}}
    continue;
   }
-  const ix=Math.max(0,Math.min(a.centerDeviations.length-1,Math.floor(Math.max(0,t-(Number.isFinite(delayA)?delayA:0))/SAMPLE_DT)));
-  const iy=Math.max(0,Math.min(b.centerDeviations.length-1,Math.floor(Math.max(0,t-(Number.isFinite(delayB)?delayB:0))/SAMPLE_DT)));
+  const ix=Math.max(0,Math.min(a.centerDeviations.length-1,Math.round(Math.max(0,t-(Number.isFinite(delayA)?delayA:0))/SAMPLE_DT)));
+  const iy=Math.max(0,Math.min(b.centerDeviations.length-1,Math.round(Math.max(0,t-(Number.isFinite(delayB)?delayB:0))/SAMPLE_DT)));
   const centerBound=segmentDistance(a0.center,a1.center,b0.center,b1.center)-a.maxRadius-b.maxRadius-(a.centerDeviations[ix]||0)-(b.centerDeviations[iy]||0);
   if(centerBound>=clearance){min=Math.min(min,centerBound);continue}
   for(let i=0;i<a0.positions.length;i++)for(let j=0;j<b0.positions.length;j++){
