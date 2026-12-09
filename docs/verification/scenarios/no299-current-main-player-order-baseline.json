@@ -8461,6 +8461,81 @@
         "B"
       ],
       "redRouted": []
+    },
+    "cDownRouteShapeBattles": {
+      "date": "2026-12-09",
+      "shared": {
+        "bEndpointOffset": 10,
+        "workerMinGap": 8.0633216009,
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "allWorkerScheduled": true,
+        "rdpTolerance": 0.5
+      },
+      "shapes": {
+        "smooth": {
+          "blue": 75.0206208351,
+          "red": 58.4512908154,
+          "winner": "blue",
+          "cHp": 327.5900736,
+          "blueRouted": [],
+          "redRouted": [
+            "X"
+          ],
+          "cDuration": 11.4
+        },
+        "sCurve": {
+          "blue": 63.710139429,
+          "red": 58.8353222331,
+          "winner": "draw",
+          "cHp": 323.4558418371,
+          "blueRouted": [],
+          "redRouted": [
+            "X"
+          ],
+          "cDuration": 10.6
+        },
+        "rightAngle": {
+          "blue": 44.5756941135,
+          "red": 85.3991090777,
+          "winner": "red",
+          "cHp": 269.5467167327,
+          "blueRouted": [
+            "B"
+          ],
+          "redRouted": [],
+          "cDuration": 11.4
+        },
+        "steppedU": {
+          "blue": 64.7151795845,
+          "red": 52.3013416978,
+          "winner": "blue",
+          "cHp": 307.5911843184,
+          "blueRouted": [],
+          "redRouted": [
+            "X"
+          ],
+          "cDuration": 11.7
+        }
+      }
+    },
+    "workerSamplingPerformance": {
+      "date": "2026-12-09",
+      "unitTypes": [
+        "spear",
+        "lightCavalry",
+        "infantry"
+      ],
+      "singlePlanMs": {
+        "seconds01": 1696,
+        "seconds005": 3143,
+        "seconds001667": 9598
+      },
+      "fixedTickSeconds": 0.016666666666666666,
+      "decision": "keep product worker at 0.1s pending further route-specific miss tests"
     }
   }
 }
