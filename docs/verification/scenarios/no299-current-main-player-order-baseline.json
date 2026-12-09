@@ -8372,6 +8372,47 @@
         "V8 DOM/Canvas/Worker mocks, not real Chromium integration E2E",
         "Human first-play test skipped by user instruction"
       ]
+    },
+    "cDownRouteBEndpointOffset": {
+      "date": "2026-12-09",
+      "workerSha": "2d3eda1e99e14aee3da781db54489e65c8d1ad0f",
+      "rangePx": [
+        0,
+        30
+      ],
+      "stepPx": 1,
+      "successRangePx": [
+        8,
+        14
+      ],
+      "failureRangesPx": [
+        [
+          0,
+          7
+        ],
+        [
+          15,
+          30
+        ]
+      ],
+      "best": {
+        "offsetPx": 10,
+        "minGap": 8.1386283472,
+        "delays": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "fineSampling": {
+        "sampleSeconds": [
+          0.05,
+          0.016666666666666666
+        ],
+        "allSuccess": true,
+        "identicalMinGap": true
+      },
+      "note": "+15px is not universal; it fails for this C lower-route geometry"
     }
   }
 }
