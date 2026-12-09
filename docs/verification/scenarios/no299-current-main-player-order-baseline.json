@@ -8413,6 +8413,54 @@
         "identicalMinGap": true
       },
       "note": "+15px is not universal; it fails for this C lower-route geometry"
+    },
+    "cDownRouteAllTroopTypes": {
+      "date": "2026-12-09",
+      "workerSha": "2d3eda1e99e14aee3da781db54489e65c8d1ad0f",
+      "combinations": 216,
+      "sampling": [
+        {
+          "seconds": 0.1,
+          "success": 216,
+          "minGap": 6.4623394816,
+          "maxGap": 8.1682850923
+        },
+        {
+          "seconds": 0.05,
+          "success": 216,
+          "minGap": 6.539791066,
+          "maxGap": 8.1501318923
+        },
+        {
+          "seconds": 0.016666666666666666,
+          "success": 216,
+          "minGap": 6.4623394816,
+          "maxGap": 8.1682850923
+        }
+      ],
+      "maxDelaySeconds": 2,
+      "cache": "test-harness-only; trajectories and pair checks reused",
+      "productWorkerChanged": false
+    },
+    "rdpSharpTurnBattle": {
+      "date": "2026-12-09",
+      "routePoints": 6,
+      "rdpPoints": 6,
+      "workerStatus": "scheduled",
+      "minGap": 8.0633216009,
+      "delays": [
+        0,
+        0.5,
+        0
+      ],
+      "blueScore": 44.5756941135,
+      "redScore": 85.3991090777,
+      "winner": "red",
+      "cHp": 269.5467167327,
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": []
     }
   }
 }
