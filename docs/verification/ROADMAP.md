@@ -2625,3 +2625,15 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ）
 
 詳細：299-first-playtest-protocol.md §141。
+
+
+### §142：騎兵A×通常/盾/槍兵Bの再実行
+
+- [x] 予約リセット済み手順で3条件を再実行し、プロフィール名確認
+- [x] §139旧値との一致を確認
+- [ ] 通常歩兵A×全6兵種B
+- [ ] 残る兵種組合せ・陣形形状・経路条件
+- [ ] 実Chromium E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ）
+
+詳細：299-first-playtest-protocol.md §142。
