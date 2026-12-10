@@ -597,5 +597,591 @@
       "sourceSection": "§123",
       "atTimeLimit": false
     }
-  ]
+  ],
+  "conservativeArcRecheck": {
+    "workerCommit": "7ca9812f9e22421595c14c1df6b352c5676bd78d",
+    "method": "For each 1/60s interval, subtract the maximum per-tick arc sagitta of each unit from the chord-to-chord minimum distance; expand the center-path broadphase by center-rotation sagitta.",
+    "clearancePx": 6,
+    "successCount": 36,
+    "minConservativeGapPx": 6.1322805191350405,
+    "maxConservativeGapPx": 12.594692480146849,
+    "results": [
+      {
+        "aTroop": "infantry",
+        "bTroop": "infantry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          1
+        ],
+        "minGapLowerBoundPx": 12.592720455552012
+      },
+      {
+        "aTroop": "infantry",
+        "bTroop": "shield",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          1
+        ],
+        "minGapLowerBoundPx": 12.593642182272225
+      },
+      {
+        "aTroop": "infantry",
+        "bTroop": "spear",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          1
+        ],
+        "minGapLowerBoundPx": 12.593469794179171
+      },
+      {
+        "aTroop": "infantry",
+        "bTroop": "bow",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          1
+        ],
+        "minGapLowerBoundPx": 12.593230643284436
+      },
+      {
+        "aTroop": "infantry",
+        "bTroop": "lightCavalry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          1
+        ],
+        "minGapLowerBoundPx": 12.591875459645292
+      },
+      {
+        "aTroop": "infantry",
+        "bTroop": "cavalry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          1
+        ],
+        "minGapLowerBoundPx": 12.592586265740147
+      },
+      {
+        "aTroop": "shield",
+        "bTroop": "infantry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 6.148740561178906
+      },
+      {
+        "aTroop": "shield",
+        "bTroop": "shield",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 6.148740561178906
+      },
+      {
+        "aTroop": "shield",
+        "bTroop": "spear",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 6.148740561178906
+      },
+      {
+        "aTroop": "shield",
+        "bTroop": "bow",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 6.148740561178906
+      },
+      {
+        "aTroop": "shield",
+        "bTroop": "lightCavalry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 6.148740561178906
+      },
+      {
+        "aTroop": "shield",
+        "bTroop": "cavalry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 6.148740561178906
+      },
+      {
+        "aTroop": "spear",
+        "bTroop": "infantry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          1
+        ],
+        "minGapLowerBoundPx": 12.593770753426636
+      },
+      {
+        "aTroop": "spear",
+        "bTroop": "shield",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          1
+        ],
+        "minGapLowerBoundPx": 12.594692480146849
+      },
+      {
+        "aTroop": "spear",
+        "bTroop": "spear",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          1
+        ],
+        "minGapLowerBoundPx": 12.594520092053795
+      },
+      {
+        "aTroop": "spear",
+        "bTroop": "bow",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          1
+        ],
+        "minGapLowerBoundPx": 12.59428094115906
+      },
+      {
+        "aTroop": "spear",
+        "bTroop": "lightCavalry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          1
+        ],
+        "minGapLowerBoundPx": 12.592925757519916
+      },
+      {
+        "aTroop": "spear",
+        "bTroop": "cavalry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          1
+        ],
+        "minGapLowerBoundPx": 12.593636563614771
+      },
+      {
+        "aTroop": "bow",
+        "bTroop": "infantry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 6.1322805191350405
+      },
+      {
+        "aTroop": "bow",
+        "bTroop": "shield",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 6.1322805191350405
+      },
+      {
+        "aTroop": "bow",
+        "bTroop": "spear",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 6.1322805191350405
+      },
+      {
+        "aTroop": "bow",
+        "bTroop": "bow",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 6.1322805191350405
+      },
+      {
+        "aTroop": "bow",
+        "bTroop": "lightCavalry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 6.1322805191350405
+      },
+      {
+        "aTroop": "bow",
+        "bTroop": "cavalry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 6.1322805191350405
+      },
+      {
+        "aTroop": "lightCavalry",
+        "bTroop": "infantry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 7.786744321886054
+      },
+      {
+        "aTroop": "lightCavalry",
+        "bTroop": "shield",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 7.786744321886054
+      },
+      {
+        "aTroop": "lightCavalry",
+        "bTroop": "spear",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 7.786744321886054
+      },
+      {
+        "aTroop": "lightCavalry",
+        "bTroop": "bow",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 7.786744321886054
+      },
+      {
+        "aTroop": "lightCavalry",
+        "bTroop": "lightCavalry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 7.786744321886054
+      },
+      {
+        "aTroop": "lightCavalry",
+        "bTroop": "cavalry",
+        "reserved": true,
+        "workerOrder": [
+          1,
+          0,
+          2
+        ],
+        "delaysSeconds": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapLowerBoundPx": 7.786744321886054
+      },
+      {
+        "aTroop": "cavalry",
+        "bTroop": "infantry",
+        "reserved": true,
+        "workerOrder": [
+          0,
+          1,
+          2
+        ],
+        "delaysSeconds": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapLowerBoundPx": 9.017895372263737
+      },
+      {
+        "aTroop": "cavalry",
+        "bTroop": "shield",
+        "reserved": true,
+        "workerOrder": [
+          0,
+          1,
+          2
+        ],
+        "delaysSeconds": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapLowerBoundPx": 9.052336094459584
+      },
+      {
+        "aTroop": "cavalry",
+        "bTroop": "spear",
+        "reserved": true,
+        "workerOrder": [
+          0,
+          1,
+          2
+        ],
+        "delaysSeconds": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapLowerBoundPx": 9.033666883087253
+      },
+      {
+        "aTroop": "cavalry",
+        "bTroop": "bow",
+        "reserved": true,
+        "workerOrder": [
+          0,
+          1,
+          2
+        ],
+        "delaysSeconds": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapLowerBoundPx": 9.025285107789246
+      },
+      {
+        "aTroop": "cavalry",
+        "bTroop": "lightCavalry",
+        "reserved": true,
+        "workerOrder": [
+          0,
+          1,
+          2
+        ],
+        "delaysSeconds": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapLowerBoundPx": 9.01412599671228
+      },
+      {
+        "aTroop": "cavalry",
+        "bTroop": "cavalry",
+        "reserved": true,
+        "workerOrder": [
+          0,
+          1,
+          2
+        ],
+        "delaysSeconds": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapLowerBoundPx": 9.023402474306614
+      }
+    ]
+  }
 }
