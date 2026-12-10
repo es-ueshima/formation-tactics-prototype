@@ -2551,3 +2551,16 @@ RDP 0.5pxは次の統合試験候補。製品コードには未適用。採取�
 - [ ] 人間初見プレイテスト（ユーザー指示によりスキップ、未実施）
 
 JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troop-matrix.json)
+
+
+### No.299：兵種マトリクスの条件混同を訂正（§144）
+
+- [x] §121のAのみ前後2本・経路条件2の36条件を独立JSON化
+- [x] §143で混在させたJSONを削除し、誤集計を撤回
+- [ ] §127〜§136のAのみ前後2本・経路条件1（-40px/0px）を別データ化
+- [ ] §138〜§142のA/B両方前後2本・経路条件2は重複を除き別途整理
+- [ ] V字陣形の非対称兵種戦闘
+- [ ] 実Chromium統合E2E
+- [ ] 人間初見プレイテスト（指示によりスキップ、未実施）
+
+正しい§121データ：[no299-route2-a-two-line-troop-matrix.json](data/no299-route2-a-two-line-troop-matrix.json)
