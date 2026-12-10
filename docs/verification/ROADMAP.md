@@ -2564,3 +2564,15 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイテスト（指示によりスキップ、未実施）
 
 正しい§121データ：[no299-route2-a-two-line-troop-matrix.json](data/no299-route2-a-two-line-troop-matrix.json)
+
+
+### No.299：条件別兵種ペアログを整理（§145）
+
+- [x] §127〜§136のAのみ前後2本・-40px/0pxの24実施ペアをJSON化
+- [x] §121のAのみ前後2本・-50px/+15px 36条件とは分離
+- [x] §138〜§142のA/B両方前後2本とは分離
+- [ ] V字陣形の非対称兵種戦闘
+- [ ] 実Chromium統合E2E
+- [ ] 人間初見プレイテスト（ユーザー指示でスキップ、未実施）
+
+[24件のペア試験データ](data/no299-route1-a-only-two-line-pair-trials.json)
