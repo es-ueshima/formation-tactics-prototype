@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "title": "No.299 path condition 1, A/B both two-line formations, troop matchup matrix",
+  "sourceSections": [
+    "§136",
+    "§138",
+    "§139",
+    "§140"
+  ],
+  "environment": {
+    "scenario": "no299-current-main-player-order-baseline.json",
+    "formation": {
+      "A": "two-line",
+      "B": "two-line",
+      "AUnits": 15,
+      "BUnits": 14,
+      "C": "spear"
+    },
+    "routeAdjustment": {
+      "AEndY": -50,
+      "BEndY": 15
+    },
+    "fixedDeltaSeconds": 0.016666666666666666,
+    "maxBattleSeconds": 600,
+    "clearancePx": 6,
+    "worker": "integrated-global-movement-worker.js",
+    "execution": "V8 DOM/Canvas mock; current simulator update loop; not real Chromium"
+  },
+  "summary": {
+    "total": 36,
+    "reservationsSucceeded": 36,
+    "wins": {
+      "blue": 11,
+      "red": 24,
+      "draw": 1
+    },
+    "timeout": 13,
+    "minGapPx": 6.854,
+    "maxMinGapPx": 9.284,
+    "minElapsedSeconds": 179.95,
+    "maxElapsedSeconds": 600.017
+  },
+  "cases": [
+    {
+      "id": 1,
+      "aTroop": "infantry",
+      "bTroop": "infantry",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1,
+        "C": 0
+      },
+      "minGapPx": 8.779,
+      "elapsedSeconds": 341.083,
+      "winner": "red",
+      "finishType": "rout"
+    },
+    {
+      "id": 2,
+      "aTroop": "infantry",
+      "bTroop": "shield",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1,
+        "C": 0.5
+      },
+      "minGapPx": 9.042,
+      "elapsedSeconds": 600.017,
+      "winner": "red",
+      "finishType": "timeout"
+    },
+    {
+      "id": 3,
+      "aTroop": "infantry",
+      "bTroop": "spear",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1,
+        "C": 0.5
+      },
+      "minGapPx": 9.025,
+      "elapsedSeconds": 356.667,
+      "winner": "red",
+      "finishType": "rout"
+    },
+    {
+      "id": 4,
+      "aTroop": "infantry",
+      "bTroop": "bow",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1,
+        "C": 0
+      },
+      "minGapPx": 9.018,
+      "elapsedSeconds": 270.483,
+      "winner": "blue",
+      "finishType": "rout"
+    },
+    {
+      "id": 5,
+      "aTroop": "infantry",
+      "bTroop": "lightCavalry",
+      "startDelaySeconds": {
+        "A": 0.5,
+        "B": 0,
+        "C": 0
+      },
+      "minGapPx": 6.854,
+      "elapsedSeconds": 600.017,
+      "winner": "red",
+      "finishType": "timeout"
+    },
+    {
+      "id": 6,
+      "aTroop": "infantry",
+      "bTroop": "cavalry",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1.5,
+        "C": 0
+      },
+      "minGapPx": 9.017,
+      "elapsedSeconds": 600.017,
+      "winner": "red",
+      "finishType": "timeout"
+    },
+    {
+      "id": 7,
+      "aTroop": "shield",
+      "bTroop": "infantry",
+      "startDelaySeconds": {
+        "A": 1,
+        "B": 0,
+        "C": 1
+      },
+      "minGapPx": 6.859,
+      "elapsedSeconds": 600.017,
+      "winner": "red",
+      "finishType": "timeout"
+    },
+    {
+      "id": 8,
+      "aTroop": "shield",
+      "bTroop": "shield",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1.5,
+        "C": 1
+      },
+      "minGapPx": 9.039,
+      "elapsedSeconds": 332.1,
+      "winner": "red",
+      "finishType": "rout"
+    },
+    {
+      "id": 9,
+      "aTroop": "shield",
+      "bTroop": "spear",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1.5,
+        "C": 1
+      },
+      "minGapPx": 9.022,
+      "elapsedSeconds": 297.7,
+      "winner": "red",
+      "finishType": "rout"
+    },
+    {
+      "id": 10,
+      "aTroop": "shield",
+      "bTroop": "bow",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1.5,
+        "C": 0.5
+      },
+      "minGapPx": 9.015,
+      "elapsedSeconds": 300.117,
+      "winner": "red",
+      "finishType": "rout"
+    },
+    {
+      "id": 11,
+      "aTroop": "shield",
+      "bTroop": "lightCavalry",
+      "startDelaySeconds": {
+        "A": 0.5,
+        "B": 0,
+        "C": 0.5
+      },
+      "minGapPx": 6.86,
+      "elapsedSeconds": 600.017,
+      "winner": "red",
+      "finishType": "timeout"
+    },
+    {
+      "id": 12,
+      "aTroop": "shield",
+      "bTroop": "cavalry",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 2.5,
+        "C": 1
+      },
+      "minGapPx": 9.013,
+      "elapsedSeconds": 298.817,
+      "winner": "red",
+      "finishType": "rout"
+    },
+    {
+      "id": 13,
+      "aTroop": "spear",
+      "bTroop": "infantry",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1.5,
+        "C": 0.5
+      },
+      "minGapPx": 9.091,
+      "elapsedSeconds": 600.017,
+      "winner": "red",
+      "finishType": "timeout"
+    },
+    {
+      "id": 14,
+      "aTroop": "spear",
+      "bTroop": "shield",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1.5,
+        "C": 1
+      },
+      "minGapPx": 9.146,
+      "elapsedSeconds": 600.017,
+      "winner": "red",
+      "finishType": "timeout"
+    },
+    {
+      "id": 15,
+      "aTroop": "spear",
+      "bTroop": "spear",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1.5,
+        "C": 1
+      },
+      "minGapPx": 9.12,
+      "elapsedSeconds": 600.017,
+      "winner": "draw",
+      "finishType": "timeout"
+    },
+    {
+      "id": 16,
+      "aTroop": "spear",
+      "bTroop": "bow",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1.5,
+        "C": 0.5
+      },
+      "minGapPx": 9.112,
+      "elapsedSeconds": 304.2,
+      "winner": "blue",
+      "finishType": "rout"
+    },
+    {
+      "id": 17,
+      "aTroop": "spear",
+      "bTroop": "lightCavalry",
+      "startDelaySeconds": {
+        "A": 0.5,
+        "B": 0,
+        "C": 0
+      },
+      "minGapPx": 6.919,
+      "elapsedSeconds": 403.85,
+      "winner": "red",
+      "finishType": "rout"
+    },
+    {
+      "id": 18,
+      "aTroop": "spear",
+      "bTroop": "cavalry",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 2,
+        "C": 0.5
+      },
+      "minGapPx": 9.111,
+      "elapsedSeconds": 600.017,
+      "winner": "red",
+      "finishType": "timeout"
+    },
+    {
+      "id": 19,
+      "aTroop": "bow",
+      "bTroop": "infantry",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1.5,
+        "C": 0.5
+      },
+      "minGapPx": 8.95,
+      "elapsedSeconds": 200.15,
+      "winner": "blue",
+      "finishType": "rout"
+    },
+    {
+      "id": 20,
+      "aTroop": "bow",
+      "bTroop": "shield",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1,
+        "C": 0.5
+      },
+      "minGapPx": 8.954,
+      "elapsedSeconds": 204.95,
+      "winner": "blue",
+      "finishType": "rout"
+    },
+    {
+      "id": 21,
+      "aTroop": "bow",
+      "bTroop": "spear",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1,
+        "C": 0.5
+      },
+      "minGapPx": 8.946,
+      "elapsedSeconds": 199.817,
+      "winner": "blue",
+      "finishType": "rout"
+    },
+    {
+      "id": 22,
+      "aTroop": "bow",
+      "bTroop": "bow",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1.5,
+        "C": 0.5
+      },
+      "minGapPx": 8.939,
+      "elapsedSeconds": 179.95,
+      "winner": "blue",
+      "finishType": "rout"
+    },
+    {
+      "id": 23,
+      "aTroop": "bow",
+      "bTroop": "lightCavalry",
+      "startDelaySeconds": {
+        "A": 0.5,
+        "B": 0,
+        "C": 0
+      },
+      "minGapPx": 6.959,
+      "elapsedSeconds": 198.017,
+      "winner": "blue",
+      "finishType": "rout"
+    },
+    {
+      "id": 24,
+      "aTroop": "bow",
+      "bTroop": "cavalry",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 2,
+        "C": 0.5
+      },
+      "minGapPx": 8.944,
+      "elapsedSeconds": 199.583,
+      "winner": "blue",
+      "finishType": "rout"
+    },
+    {
+      "id": 25,
+      "aTroop": "lightCavalry",
+      "bTroop": "infantry",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 0.5,
+        "C": 0
+      },
+      "minGapPx": 9.231,
+      "elapsedSeconds": 525.633,
+      "winner": "red",
+      "finishType": "rout"
+    },
+    {
+      "id": 26,
+      "aTroop": "lightCavalry",
+      "bTroop": "shield",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "minGapPx": 9.284,
+      "elapsedSeconds": 561.067,
+      "winner": "blue",
+      "finishType": "rout"
+    },
+    {
+      "id": 27,
+      "aTroop": "lightCavalry",
+      "bTroop": "spear",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "minGapPx": 7.447,
+      "elapsedSeconds": 468.2,
+      "winner": "red",
+      "finishType": "rout"
+    },
+    {
+      "id": 28,
+      "aTroop": "lightCavalry",
+      "bTroop": "bow",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 0.5,
+        "C": 0
+      },
+      "minGapPx": 9.253,
+      "elapsedSeconds": 200.633,
+      "winner": "blue",
+      "finishType": "rout"
+    },
+    {
+      "id": 29,
+      "aTroop": "lightCavalry",
+      "bTroop": "lightCavalry",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1,
+        "C": 0
+      },
+      "minGapPx": 9.216,
+      "elapsedSeconds": 532.383,
+      "winner": "red",
+      "finishType": "rout"
+    },
+    {
+      "id": 30,
+      "aTroop": "lightCavalry",
+      "bTroop": "cavalry",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 0.5,
+        "C": 0
+      },
+      "minGapPx": 9.251,
+      "elapsedSeconds": 547.083,
+      "winner": "red",
+      "finishType": "rout"
+    },
+    {
+      "id": 31,
+      "aTroop": "cavalry",
+      "bTroop": "infantry",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1,
+        "C": 0
+      },
+      "minGapPx": 9.018,
+      "elapsedSeconds": 600.017,
+      "winner": "red",
+      "finishType": "timeout"
+    },
+    {
+      "id": 32,
+      "aTroop": "cavalry",
+      "bTroop": "shield",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 0.5,
+        "C": 0
+      },
+      "minGapPx": 9.052,
+      "elapsedSeconds": 393.617,
+      "winner": "red",
+      "finishType": "rout"
+    },
+    {
+      "id": 33,
+      "aTroop": "cavalry",
+      "bTroop": "spear",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 0.5,
+        "C": 0
+      },
+      "minGapPx": 9.034,
+      "elapsedSeconds": 600.017,
+      "winner": "red",
+      "finishType": "timeout"
+    },
+    {
+      "id": 34,
+      "aTroop": "cavalry",
+      "bTroop": "bow",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 0.5,
+        "C": 0
+      },
+      "minGapPx": 9.025,
+      "elapsedSeconds": 292.267,
+      "winner": "blue",
+      "finishType": "rout"
+    },
+    {
+      "id": 35,
+      "aTroop": "cavalry",
+      "bTroop": "lightCavalry",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1.5,
+        "C": 0
+      },
+      "minGapPx": 9.014,
+      "elapsedSeconds": 600.017,
+      "winner": "red",
+      "finishType": "timeout"
+    },
+    {
+      "id": 36,
+      "aTroop": "cavalry",
+      "bTroop": "cavalry",
+      "startDelaySeconds": {
+        "A": 0,
+        "B": 1,
+        "C": 0
+      },
+      "minGapPx": 9.023,
+      "elapsedSeconds": 600.017,
+      "winner": "red",
+      "finishType": "timeout"
+    }
+  ]
+}
