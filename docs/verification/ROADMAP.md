@@ -2576,3 +2576,15 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイテスト（ユーザー指示でスキップ、未実施）
 
 [24件のペア試験データ](data/no299-route1-a-only-two-line-pair-trials.json)
+
+
+### No.299：経路条件1・兵種組合せ追加検証（§138）
+
+- [x] 12条件を追加実行
+- [x] 兵種設定が再初期化で上書きされる疑いのある6件を無効データとして分離
+- [ ] 兵種設定適用を修正し、無効6件を再実行
+- [ ] 経路条件1の残り12兵種組合せ（有効比較18/36）
+- [ ] 実Chromium E2E
+- [ ] 人間による初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：299-first-playtest-protocol.md §138。
