@@ -2601,3 +2601,16 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間による初見プレイ（ユーザー指示によりスキップ）
 
 詳細：299-first-playtest-protocol.md §139。
+
+
+### §140：兵種別戦闘ハーネス修正・再検証
+
+- [x] シナリオ読込時の自動移動予約が兵種変更前に走る順序問題を特定
+- [x] 兵種変更後にWorker/pending/scheduleを破棄して再予約する手順を確立
+- [x] 盾兵A×槍/弓/軽騎/騎兵B、槍兵A×通常/盾/弓/軽騎/騎兵Bをプロフィール適用確認付きで再実行（9件）
+- [ ] 通常歩兵A・弓兵A・軽騎兵A・騎兵Aの全組合せを修正手順で実行
+- [ ] 旧結果を正式比較表から置換
+- [ ] 経路条件2以降、実Chromium E2E
+- [ ] 人間初見テスト（ユーザー指示によりスキップ）
+
+詳細：299-first-playtest-protocol.md §140。
