@@ -1,0 +1,732 @@
+{
+  "title": "No.299 route condition 1, A-only two-line formation, recorded troop pair trials",
+  "created": "2026-12-10",
+  "source": "docs/verification/299-first-playtest-protocol.md §§127-136",
+  "conditions": {
+    "scenario": "baseline 3v3",
+    "formation": {
+      "A": "two-line",
+      "B": "baseline",
+      "C": "baseline"
+    },
+    "C": "spear",
+    "routeEndOffsetPx": {
+      "A_y": -40,
+      "B_y": 0
+    },
+    "simulationStepSeconds": 0.016666666666666666,
+    "maxElapsedSeconds": 600
+  },
+  "summary": {
+    "total": 24,
+    "blue": 4,
+    "red": 20,
+    "timeout": 1,
+    "rout": 23
+  },
+  "limitations": [
+    "This is a 24-case partial set, not a complete 6x6 matrix.",
+    "A is the only unit with a two-line formation; B and C retain baseline formations.",
+    "Single trial per pair with fixed enemy lineup and initial placement.",
+    "600.017s indicates timeout; score-based winner is distinct from rout victory.",
+    "Values are transcribed from the cited sections; nulls are not imputed."
+  ],
+  "results": [
+    {
+      "A": {
+        "type": "infantry",
+        "label": "通常歩兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "shield",
+        "label": "盾兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 550.467,
+      "reservation": {
+        "startDelaySeconds": "0/0.5/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 127
+    },
+    {
+      "A": {
+        "type": "infantry",
+        "label": "通常歩兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 418.617,
+      "reservation": {
+        "startDelaySeconds": "0/0.5/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 127
+    },
+    {
+      "A": {
+        "type": "infantry",
+        "label": "通常歩兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "bow",
+        "label": "弓兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "blue",
+      "finishType": "rout",
+      "elapsedSeconds": 365.083,
+      "reservation": {
+        "startDelaySeconds": "0/0.5/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 127
+    },
+    {
+      "A": {
+        "type": "shield",
+        "label": "盾兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "infantry",
+        "label": "通常歩兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 445.083,
+      "reservation": {
+        "startDelaySeconds": "0/1/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 128
+    },
+    {
+      "A": {
+        "type": "shield",
+        "label": "盾兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 586.983,
+      "reservation": {
+        "startDelaySeconds": "0/1/0.5",
+        "minGapPx": 8
+      },
+      "sourceSection": 128
+    },
+    {
+      "A": {
+        "type": "shield",
+        "label": "盾兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "bow",
+        "label": "弓兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 511.6,
+      "reservation": {
+        "startDelaySeconds": "0/1/0.5",
+        "minGapPx": 8
+      },
+      "sourceSection": 128
+    },
+    {
+      "A": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "infantry",
+        "label": "通常歩兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 456.867,
+      "reservation": {
+        "startDelaySeconds": "0/1/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 129
+    },
+    {
+      "A": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "shield",
+        "label": "盾兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 556.117,
+      "reservation": {
+        "startDelaySeconds": "0/1/0.5",
+        "minGapPx": 8
+      },
+      "sourceSection": 129
+    },
+    {
+      "A": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "bow",
+        "label": "弓兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "blue",
+      "finishType": "rout",
+      "elapsedSeconds": 337.517,
+      "reservation": {
+        "startDelaySeconds": "0/1/0.5",
+        "minGapPx": 8
+      },
+      "sourceSection": 129
+    },
+    {
+      "A": {
+        "type": "bow",
+        "label": "弓兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "infantry",
+        "label": "通常歩兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "blue",
+      "finishType": "rout",
+      "elapsedSeconds": 382.9,
+      "reservation": {
+        "startDelaySeconds": "0/1/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 130
+    },
+    {
+      "A": {
+        "type": "bow",
+        "label": "弓兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "shield",
+        "label": "盾兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "blue",
+      "finishType": "rout",
+      "elapsedSeconds": 356.133,
+      "reservation": {
+        "startDelaySeconds": "0/0.5/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 130
+    },
+    {
+      "A": {
+        "type": "bow",
+        "label": "弓兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 367.7,
+      "reservation": {
+        "startDelaySeconds": "0/0.5/0",
+        "minGapPx": 7.95
+      },
+      "sourceSection": 130
+    },
+    {
+      "A": {
+        "type": "lightCavalry",
+        "label": "軽騎兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "infantry",
+        "label": "通常歩兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 439.533,
+      "reservation": {
+        "startDelaySeconds": "0/0.5/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 133
+    },
+    {
+      "A": {
+        "type": "lightCavalry",
+        "label": "軽騎兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "shield",
+        "label": "盾兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 434.75,
+      "reservation": {
+        "startDelaySeconds": "0/0.5/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 133
+    },
+    {
+      "A": {
+        "type": "lightCavalry",
+        "label": "軽騎兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 416.25,
+      "reservation": {
+        "startDelaySeconds": "0/0.5/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 133
+    },
+    {
+      "A": {
+        "type": "cavalry",
+        "label": "騎兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "infantry",
+        "label": "通常歩兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 531.933,
+      "reservation": {
+        "startDelaySeconds": "0/0.5/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 134
+    },
+    {
+      "A": {
+        "type": "cavalry",
+        "label": "騎兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "shield",
+        "label": "盾兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 476.283,
+      "reservation": {
+        "startDelaySeconds": "0/0.5/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 134
+    },
+    {
+      "A": {
+        "type": "cavalry",
+        "label": "騎兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 440.35,
+      "reservation": {
+        "startDelaySeconds": "0/0.5/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 134
+    },
+    {
+      "A": {
+        "type": "infantry",
+        "label": "通常歩兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "lightCavalry",
+        "label": "軽騎兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 429.783,
+      "reservation": {
+        "startDelaySeconds": "0/1.5/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 135
+    },
+    {
+      "A": {
+        "type": "shield",
+        "label": "盾兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "lightCavalry",
+        "label": "軽騎兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 537.383,
+      "reservation": {
+        "startDelaySeconds": "0/2/0.5",
+        "minGapPx": 8
+      },
+      "sourceSection": 135
+    },
+    {
+      "A": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "lightCavalry",
+        "label": "軽騎兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 411.967,
+      "reservation": {
+        "startDelaySeconds": "0/2/0.5",
+        "minGapPx": 8
+      },
+      "sourceSection": 135
+    },
+    {
+      "A": {
+        "type": "infantry",
+        "label": "通常歩兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "cavalry",
+        "label": "騎兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "timeout",
+      "elapsedSeconds": 600.017,
+      "reservation": {
+        "startDelaySeconds": "0/1/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 136
+    },
+    {
+      "A": {
+        "type": "shield",
+        "label": "盾兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "cavalry",
+        "label": "騎兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 470.733,
+      "reservation": {
+        "startDelaySeconds": "0/1.5/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 136
+    },
+    {
+      "A": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "two-line"
+      },
+      "B": {
+        "type": "cavalry",
+        "label": "騎兵",
+        "formation": "baseline"
+      },
+      "C": {
+        "type": "spear",
+        "label": "槍兵",
+        "formation": "baseline"
+      },
+      "routeCondition": {
+        "AEndY": -40,
+        "BEndY": 0
+      },
+      "winner": "red",
+      "finishType": "rout",
+      "elapsedSeconds": 509.717,
+      "reservation": {
+        "startDelaySeconds": "0/1.5/0",
+        "minGapPx": 8
+      },
+      "sourceSection": 136
+    }
+  ]
+}
