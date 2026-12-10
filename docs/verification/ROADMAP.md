@@ -2889,3 +2889,15 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ・未実施）
 
 詳細：No.299 §154。
+
+
+### No.299：実Chromium起動経路の再確認（§155）
+
+- [x] 専用ブラウザ操作ツールの利用可否を再確認
+- [x] Chromium headlessを複数構成で再試行（8秒/12秒/20秒でtimeout）
+- [ ] 実Canvas・Pointer・別スレッドWorkerの統合E2E
+- [ ] 1280×720・縦長画面の実描画確認
+- [ ] 低性能実機の応答時間・メモリ計測
+- [ ] 人間初見プレイ（指示によりスキップ・未実施）
+
+**制約：** Chromiumはheadlessでも起動完了せず、D-Bus/zygote関連エラーが出てDOM出力を回収できない。正常起動するブラウザ実行環境が必要。詳細：No.299 §155。
