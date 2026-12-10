@@ -2688,3 +2688,5 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイテスト（ユーザー指示によりスキップ、未実施・合格扱いしない）
 
 詳細：[No.299初見プレイヤーテスト §138](299-first-playtest-protocol.md#138-2026-12-10追試経路条件1残る24兵種組合せの戦闘マトリクス完了)。
+
+- [x] §138の盾兵A 4条件を再実行し、表の実測値を確定（§139）
