@@ -2764,3 +2764,13 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ・未実施）
 
 詳細：[No.299検証記録 §146](299-first-playtest-protocol.md#146-2026-12-11-15対15横陣敵将軍方針3条件の通し戦闘)。
+
+
+### No.299：勝敗条件・戦術1tickマトリクス現行main再検証（§147）
+
+- [x] 勝敗条件11/11を現行mainのV8 DOMモックで再実行
+- [x] 戦術1tickマトリクス2,304/2,304を再実行、ダメージ0件なし
+- [ ] 実Chromium Canvas/Pointer/Worker統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ・未実施）
+
+詳細：[No.299検証記録 §147](299-first-playtest-protocol.md#147-2026-12-11勝敗条件11項目戦術1tickマトリクス2304件の再実行)。
