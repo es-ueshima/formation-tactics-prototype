@@ -3322,3 +3322,17 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施・合格扱いしない）
 
 詳細：[No.299 §142](299-first-playtest-protocol.md#142-2026-12-11worker-clearance安全余裕の仮想比較6兵種条件)。
+
+
+### No.299：経路条件1・clearance=8px全36条件再検証（2026-12-11）
+
+- [x] 全36兵種組合せでclearance=6px/8px予約成功を確認
+- [x] 8px時の最小間隔8.008102px、予約成立36/36
+- [ ] 1/6000秒版で8pxの厳しい代表条件を再評価
+- [ ] 別経路・別陣形・兵数差で8px成立率を確認
+- [ ] 接敵押し戻し・再編中の余裕維持を確認
+- [ ] 既定値8pxか、6px＋8px警告か決定
+- [ ] 実Chromium統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施・合格扱いしない）
+
+詳細：[No.299 §143](299-first-playtest-protocol.md#143-2026-12-11経路条件1全36兵種組合せのclearance8px予約再検証)。
