@@ -2980,3 +2980,14 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ・未実施）
 
 詳細：[No.299 §159–§160](299-first-playtest-protocol.md#160-2026-12-11追試接敵中の移動で生じる陣形スロット偏差の時系列計測)。今回の4条件でclearance違反は未検出。反例探索を継続。
+
+
+### No.299：初回命令計測DOM欠落の修正（§161）
+
+- [x] firstCommandMetric要素をfooterへ追加（起動時null参照を修正）
+- [x] ID重複0件・$()未定義参照0件を確認
+- [x] 未定義IDをnullにする厳格DOMモックで初期化完了を確認
+- [ ] 実Chromium起動・Canvas/Pointer/Worker E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ・未実施）
+
+修正commit：443dac1fb2370570bdff1c6e02ed44a3dbb9ca35。詳細：[No.299 §161](299-first-playtest-protocol.md#161-2026-12-11修正初回命令計測要素の欠落による起動時例外)。
