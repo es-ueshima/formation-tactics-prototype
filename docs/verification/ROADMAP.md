@@ -2927,3 +2927,15 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ・未実施）
 
 詳細：[No.299初見プレイヤーテスト §156](299-first-playtest-protocol.md#156-2026-12-11監査workerの1tick旋回弧補正と過去サンプリング追試の訂正)。本番コードは未変更。
+
+
+### No.299：Worker予測軌道とゲーム本体moveBlue()の一致監査（§157）
+
+- [x] 旋回目標・角速度・pivot移動・終端旋回のソース比較
+- [x] 速度・兵種・プレイヤー将軍変更時の再予約ハンドラ確認
+- [x] taskIdによる古いWorker応答の破棄を確認
+- [ ] 実Chromium別スレッドWorker/Canvasでtickごとの座標・角度を照合
+- [ ] 実ブラウザで速度変更中の停止・再予約・再開をE2E確認
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ・未実施）
+
+詳細：[No.299初見プレイヤーテスト §157](299-first-playtest-protocol.md#157-2026-12-11監査worker予測軌道とゲーム本体の移動更新の一致)。
