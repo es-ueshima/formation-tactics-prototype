@@ -3243,3 +3243,17 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間による初見プレイテスト（ユーザー指示によりスキップ。未実施・合格扱いしない）
 
 詳細：[No.299検証記録 §122・§136・§138・§139](299-first-playtest-protocol.md#139-2026-12-11追試経路条件1軽騎兵騎兵を含む残り9兵種組合せ)。
+
+
+### No.299：現行Workerの連続区間衝突監査（2026-12-11）
+
+- [x] 現行mainの1/60秒tick swept segmentを確認
+- [x] 兵士軌道の弧偏差補正・中心線分の保守下界をソース監査
+- [x] baselineの最大旋回半径・1tick角度・弧偏差を数値化
+- [ ] 実ゲームmoveBlue()とWorker予測をtickごとに照合
+- [ ] 接敵押し戻し・戦闘中再編・被弾変形を含む予測差分
+- [ ] 浮動小数点誤差を含む形式的上界・極端編成の境界試験
+- [ ] 実Chromium Canvas/Pointer/別スレッドWorker E2E
+- [ ] 人間による初見プレイ（ユーザー指示によりスキップ、未実施・合格扱いしない）
+
+詳細：[No.299検証記録 §140](299-first-playtest-protocol.md#140-2026-12-11監査workerの1tick-swept-collisionと旋回弧補正)。
