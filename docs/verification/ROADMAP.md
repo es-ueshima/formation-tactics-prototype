@@ -3269,3 +3269,17 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイテスト（ユーザー指示によりスキップ。未実施・合格扱いしない）
 
 詳細：[No.299 §138](299-first-playtest-protocol.md#138-2026-12-11経路条件1ab兵種36組合せの全件戦闘マトリクス完了)。
+
+
+### No.299：経路オフセット比較・現行Worker swept-path監査（2026-12-11）
+
+- [x] B終点オフセット+5/+10/+15/+20/+25/+30pxの予約・戦闘比較
+- [x] 現行Workerの1/60秒swept-segmentとarcSagitta補正をソース監査
+- [ ] 弧偏差下界を高密度サブステップと照合
+- [ ] ルート節点・settling・急旋回境界テスト
+- [ ] clearanceに対する実用安全余裕を定量化
+- [ ] 兵種・陣形を変えたオフセット帯比較
+- [ ] 実Chromium統合E2E
+- [ ] 人間初見プレイテスト（ユーザー指示によりスキップ、未実施・合格扱いしない）
+
+詳細：[No.299 §139](299-first-playtest-protocol.md#139-2026-12-11b終点オフセットの戦闘結果比較と現行workerの連続区間監査)。
