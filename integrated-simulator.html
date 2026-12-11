@@ -143,8 +143,53 @@ function generalMods(side,target=null){
  else base={attack:.95,incoming:1,move:1,turn:1.15};
  if(side==='blue')return base;const diff=$('enemyDifficulty').value,scale=diff==='easy'?{attack:.90,incoming:1.10,move:.90,turn:.90}:diff==='hard'?{attack:1.05,incoming:.95,move:1.05,turn:1.05}:{attack:1,incoming:1,move:1,turn:1};return{attack:base.attack*scale.attack,incoming:base.incoming*scale.incoming,move:base.move*scale.move,turn:base.turn*scale.turn};
 }
-function applyFrontlinePush(target,attacks,pressure,dt){const pushes=new Map();for(const attack of attacks){const troop=troopMods(attack.attacker);if(troop.ranged)continue;for(const pair of attack.pairs){const id=pair.defender.id,v=pushes.get(id)||{x:0,y:0,weight:0,count:0};const len=Math.max(1,pair.distance);v.x+=pair.dx/len;v.y+=pair.dy/len;v.weight+=troop.weight*troop.push;v.count++;pushes.set(id,v)}}let deformed=false;for(const [id,v] of pushes){const slot=target.formationSlots?.find(p=>p.id===id&&p.alive!==false);if(!slot||target.hp[slot.section]<=0)continue;const len=Math.hypot(v.x,v.y),force=pressure[slot.section];if(len<.001||force<=0)continue;let amount=Math.min(.8,force*.42*dt*(v.weight/Math.max(1,v.count))/troopMods(target).weight);if(slot.row===0){const rear=target.formationSlots.filter(p=>p.section===slot.section&&p.row>0&&p.alive!==false&&target.hp[p.section]>0);if(rear.length){const cx=rear.reduce((n,p)=>n+p.x,0)/rear.length,cy=rear.reduce((n,p)=>n+p.y,0)/rear.length,fx=slot.x-cx,fy=slot.y-cy,fl=Math.hypot(fx,fy)||1,backward=(v.x/len)*(fx/fl)+(v.y/len)*(fy/fl);if(backward<0)amount=Math.min(amount,Math.max(0,fl-6)/-backward)}}if(amount<=0)continue;slot.x+=v.x/len*amount;slot.y+=v.y/len*amount;deformed=true}if(deformed)updateSectionGeometry(target);return deformed}
-function runFrontlineDeformationTests(){const make=()=>({id:'T',x:100,y:100,hp:[100,100,100,100,100],sectionAngles:[0,0,0,0,0],formationSlots:[{id:'front',section:2,row:0,x:10,y:0,alive:true},{id:'rear1',section:2,row:1,x:-1,y:0,alive:true},{id:'rear2',section:2,row:2,x:-12,y:0,alive:true}]});const attack=(id,dx,dy)=>({pairs:[{defender:{id},section:2,dx,dy,distance:1}]});const cases=[];{const u=make();applyFrontlinePush(u,[attack('front',-1,0)],[0,0,6,0,0],1/60);cases.push({name:'接触兵士だけ後退',ok:u.formationSlots[0].x<10&&u.formationSlots[1].x===-1&&u.formationSlots[2].x===-12})}{const u=make();applyFrontlinePush(u,[attack('front',0,1)],[0,0,6,0,0],1/60);cases.push({name:'側面圧力で局所向き変化',ok:u.formationSlots[0].y>0&&Math.abs(u.sectionAngles[2])>0})}{const u=make();applyFrontlinePush(u,[attack('front',-1,0),attack('front',-1,0)],[0,0,12,0,0],1/60);cases.push({name:'複数接触を一度だけ集約',ok:Math.abs((10-u.formationSlots[0].x)-.084)<.002})}{const u=make();applyFrontlinePush(u,[attack('front',-1,0),attack('front',1,0)],[0,0,6,0,0],1/60);cases.push({name:'逆方向圧力の相殺',ok:u.formationSlots[0].x===10})}{const u=make();u.hp[2]=0;applyFrontlinePush(u,[attack('front',-1,0)],[0,0,6,0,0],1/60);cases.push({name:'崩壊済み区画を移動しない',ok:u.formationSlots[0].x===10})}{const u=make();for(let i=0;i<30;i++)applyFrontlinePush(u,[attack('front',-1,0)],[0,0,6,0,0],1);const rear=(u.formationSlots[1].x+u.formationSlots[2].x)/2;cases.push({name:'前衛が後列を追い越さない',ok:u.formationSlots[0].x-rear>=5.99})}{const previousUnits=units,blue={id:'A',side:'blue',engagedIds:[],hp:[100,100,100,100,100],formationSlots:[{id:'A:0:0',section:0,row:0,x:0,y:0,alive:true}]},red={id:'X',side:'red',engagedIds:[],hp:[100,100,100,100,100],formationSlots:[{id:'X:0:0',section:0,row:0,x:13.9,y:0,alive:true}]};units=[blue,red];const starts=engagedSlotIds(blue).has('A:0:0');red.formationSlots[0].x=16;const held=engagedSlotIds(blue).has('A:0:0');red.formationSlots[0].x=18.1;const released=!engagedSlotIds(blue).has('A:0:0');units=previousUnits;cases.push({name:'接敵14px／解除18pxのヒステリシス',ok:starts&&held&&released})}const passed=cases.filter(c=>c.ok).length;say('前線変形テスト '+passed+'/'+cases.length+' PASS：'+cases.map(c=>c.name+(c.ok?'○':'×')).join('／'));return{passed,total:cases.length,cases}}
+function applyFrontlinePush(target,attacks,pressure,dt){
+ const pushes=new Map();
+ for(const attack of attacks){
+  const troop=troopMods(attack.attacker);
+  if(troop.ranged)continue;
+  for(const pair of attack.pairs){
+   const id=pair.defender.id,v=pushes.get(id)||{x:0,y:0,weight:0,count:0},len=Math.max(1,pair.distance);
+   v.x+=pair.dx/len;v.y+=pair.dy/len;v.weight+=troop.weight*troop.push;v.count++;pushes.set(id,v);
+  }
+ }
+ const slotById=new Map((target.formationSlots||[]).map(s=>[s.id,s]));
+ const ordered=[...pushes.entries()].sort((a,b)=>{
+  const sa=slotById.get(a[0]),sb=slotById.get(b[0]);
+  return(sa?.section??0)-(sb?.section??0)||(sa?.row??0)-(sb?.row??0)||String(a[0]).localeCompare(String(b[0]));
+ });
+ let deformed=false;
+ for(const[id,v]of ordered){
+  const slot=slotById.get(id);
+  if(!slot||slot.alive===false||target.hp[slot.section]<=0)continue;
+  const len=Math.hypot(v.x,v.y),force=pressure[slot.section];
+  if(len<.001||force<=0)continue;
+  let amount=Math.min(.8,force*.42*dt*(v.weight/Math.max(1,v.count))/troopMods(target).weight);
+  if(slot.row===0){
+   const rear=target.formationSlots.filter(p=>p.section===slot.section&&p.row>0&&p.alive!==false&&target.hp[p.section]>0);
+   if(rear.length){
+    const cx=rear.reduce((n,p)=>n+p.x,0)/rear.length,cy=rear.reduce((n,p)=>n+p.y,0)/rear.length,fx=slot.x-cx,fy=slot.y-cy,fl=Math.hypot(fx,fy)||1,backward=(v.x/len)*(fx/fl)+(v.y/len)*(fy/fl);
+    if(backward<0)amount=Math.min(amount,Math.max(0,fl-6)/-backward);
+   }
+  }
+  if(amount<=0)continue;
+  const ux=v.x/len,uy=v.y/len,minSlotGap=6;
+  // Preserve a minimum separation from every live slot, including rear rows and adjacent sections.
+  for(const other of target.formationSlots||[]){
+   if(other===slot||other.alive===false||target.hp[other.section]<=0)continue;
+   const rx=slot.x-other.x,ry=slot.y-other.y,d2=rx*rx+ry*ry,dot=rx*ux+ry*uy,c=d2-minSlotGap*minSlotGap;
+   if(dot>=0)continue;
+   if(c<0){amount=0;break}
+   const discriminant=dot*dot-c;
+   if(discriminant>=0)amount=Math.min(amount,Math.max(0,-dot-Math.sqrt(discriminant)));
+  }
+  if(amount<=0)continue;
+  slot.x+=ux*amount;slot.y+=uy*amount;deformed=true;
+ }
+ if(deformed)updateSectionGeometry(target);
+ return deformed;
+}
+function runFrontlineDeformationTests(){const make=()=>({id:'T',x:100,y:100,hp:[100,100,100,100,100],sectionAngles:[0,0,0,0,0],formationSlots:[{id:'front',section:2,row:0,x:10,y:0,alive:true},{id:'rear1',section:2,row:1,x:-1,y:0,alive:true},{id:'rear2',section:2,row:2,x:-12,y:0,alive:true}]});const attack=(id,dx,dy)=>({pairs:[{defender:{id},section:2,dx,dy,distance:1}]});const cases=[];{const u=make();applyFrontlinePush(u,[attack('front',-1,0)],[0,0,6,0,0],1/60);cases.push({name:'接触兵士だけ後退',ok:u.formationSlots[0].x<10&&u.formationSlots[1].x===-1&&u.formationSlots[2].x===-12})}{const u=make();applyFrontlinePush(u,[attack('front',0,1)],[0,0,6,0,0],1/60);cases.push({name:'側面圧力で局所向き変化',ok:u.formationSlots[0].y>0&&Math.abs(u.sectionAngles[2])>0})}{const u=make();applyFrontlinePush(u,[attack('front',-1,0),attack('front',-1,0)],[0,0,12,0,0],1/60);cases.push({name:'複数接触を一度だけ集約',ok:Math.abs((10-u.formationSlots[0].x)-.084)<.002})}{const u=make();applyFrontlinePush(u,[attack('front',-1,0),attack('front',1,0)],[0,0,6,0,0],1/60);cases.push({name:'逆方向圧力の相殺',ok:u.formationSlots[0].x===10})}{const u=make();u.hp[2]=0;applyFrontlinePush(u,[attack('front',-1,0)],[0,0,6,0,0],1/60);cases.push({name:'崩壊済み区画を移動しない',ok:u.formationSlots[0].x===10})}{const u=make();for(let i=0;i<30;i++)applyFrontlinePush(u,[attack('front',-1,0)],[0,0,6,0,0],1);const rear=(u.formationSlots[1].x+u.formationSlots[2].x)/2;cases.push({name:'前衛が後列を追い越さない',ok:u.formationSlots[0].x-rear>=5.99})}{const previousUnits=units,blue={id:'A',side:'blue',engagedIds:[],hp:[100,100,100,100,100],formationSlots:[{id:'A:0:0',section:0,row:0,x:0,y:0,alive:true}]},red={id:'X',side:'red',engagedIds:[],hp:[100,100,100,100,100],formationSlots:[{id:'X:0:0',section:0,row:0,x:13.9,y:0,alive:true}]};units=[blue,red];const starts=engagedSlotIds(blue).has('A:0:0');red.formationSlots[0].x=16;const held=engagedSlotIds(blue).has('A:0:0');red.formationSlots[0].x=18.1;const released=!engagedSlotIds(blue).has('A:0:0');units=previousUnits;cases.push({name:'接敵14px／解除18pxのヒステリシス',ok:starts&&held&&released})}{const u=make();for(let i=0;i<30;i++)applyFrontlinePush(u,[attack('rear1',1,0)],[0,0,6,0,0],1);const gap=Math.hypot(u.formationSlots[0].x-u.formationSlots[1].x,u.formationSlots[0].y-u.formationSlots[1].y);cases.push({name:'後列が前衛へ食い込まない',ok:gap>=6-1e-6&&u.formationSlots[1].x<u.formationSlots[0].x})}{const u=make();u.formationSlots[1].section=1;for(let i=0;i<30;i++)applyFrontlinePush(u,[attack('rear1',1,0)],[0,6,6,0,0],1);const gap=Math.hypot(u.formationSlots[0].x-u.formationSlots[1].x,u.formationSlots[0].y-u.formationSlots[1].y);cases.push({name:'隣接区画の兵士間隔を維持',ok:gap>=6-1e-6})}const passed=cases.filter(c=>c.ok).length;say('前線変形テスト '+passed+'/'+cases.length+' PASS：'+cases.map(c=>c.name+(c.ok?'○':'×')).join('／'));return{passed,total:cases.length,cases}}
 
 function supportUnitFor(target,sectionIndex){if(!target||target.hp[sectionIndex]<=0)return null;const center=sectionCenter(target,sectionIndex),facing=target.sectionAngles[sectionIndex];return units.filter(u=>u.side===target.side&&u!==target&&!u.routed).map(unit=>{const dx=unit.x-center.x,dy=unit.y-center.y,distance=Math.hypot(dx,dy),direction=Math.atan2(dy,dx);return{unit,distance,behind:Math.cos(direction-facing)}}).filter(v=>v.distance<105&&v.behind<-.25).sort((a,b)=>a.distance-b.distance)[0]?.unit||null}
 function supportPressureFactor(target,sectionIndex){return supportUnitFor(target,sectionIndex)?.55:1}
