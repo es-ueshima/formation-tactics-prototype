@@ -2991,3 +2991,15 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ・未実施）
 
 修正commit：443dac1fb2370570bdff1c6e02ed44a3dbb9ca35。詳細：[No.299 §161](299-first-playtest-protocol.md#161-2026-12-11修正初回命令計測要素の欠落による起動時例外)。
+
+
+### No.299：厳格DOM初期化・内蔵回帰テスト（§161–§162）
+
+- [x] 初回命令計測DOM欠落を修正
+- [x] 実在IDのみを返す厳格DOMモックで起動・reset()完了
+- [x] 内蔵回帰テスト16群・127件すべて成功
+- [ ] 実Chromium Canvas/Pointer/Worker統合E2E
+- [ ] 低性能実機で応答時間・メモリ測定
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ・未実施）
+
+詳細：[No.299 §161–§162](299-first-playtest-protocol.md#162-2026-12-11再検証厳格dom初期化後の内蔵回帰テスト16群)。
