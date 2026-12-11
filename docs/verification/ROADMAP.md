@@ -3336,3 +3336,14 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施・合格扱いしない）
 
 詳細：[No.299 §143](299-first-playtest-protocol.md#143-2026-12-11経路条件1全36兵種組合せのclearance8px予約再検証)。
+
+
+### No.299：高密度Workerでclearance=8px再計画（2026-12-11）
+
+- [x] 槍兵/軽騎兵の1/6000秒再計画、最小下界8.001379pxで成功
+- [ ] 軽騎兵/盾兵・弓兵/槍兵・騎兵/通常歩兵の高密度8px確認
+- [ ] 別経路・別陣形の高密度8px比較
+- [ ] 実Chromium統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施・合格扱いしない）
+
+詳細：[No.299 §144](299-first-playtest-protocol.md#144-2026-12-11clearance8px高密度16000秒の厳しい兵種条件)。
