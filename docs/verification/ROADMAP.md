@@ -2952,3 +2952,17 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ・未実施）
 
 詳細：[No.299 §158](299-first-playtest-protocol.md#158-2026-12-11追試worker予測軌道とmoveblueのtick単位座標一致)。人間初見プレイ以外の技術検証を引き続き進める。
+
+
+### No.299：接敵中の移動・戦闘変形とWorker予約の整合（§159）
+
+- [x] 予約時localSlotsスナップショットを確認
+- [x] moveBlue → transformFormationSlots → resolveCombatTick/applyFrontlinePushの順序を確認
+- [x] 移動予約中に形状差を監視していないことを確認
+- [ ] 接敵中の移動でlocalSlots偏差・minGap余裕をtickごとに計測
+- [ ] 変形量を含む停止・再予約と保守包絡案を比較
+- [ ] 接敵中の再予約頻度・テンポ・勝敗を比較
+- [ ] 実Chromium統合E2E・低性能実機性能
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ・未実施）
+
+詳細：[No.299 §159](299-first-playtest-protocol.md#159-2026-12-11監査移動中の戦闘変形とworker予約スナップショットの差)。
