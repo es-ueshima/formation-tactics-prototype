@@ -2939,3 +2939,16 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ・未実施）
 
 詳細：[No.299初見プレイヤーテスト §157](299-first-playtest-protocol.md#157-2026-12-11監査worker予測軌道とゲーム本体の移動更新の一致)。
+
+
+### No.299：Worker予測軌道と実移動tick照合（§158）
+
+- [x] 現行HTML moveBlue()とWorker simulateRoute()を同一入力で並走
+- [x] 兵種6種・将軍4種を含む12ケース、全3,258tickで比較
+- [x] 部隊中心・兵士スロット座標の最大誤差0px、経路解除tick一致
+- [ ] 接触押し戻し・戦闘中再編が移動中経路へ与える影響を監査
+- [ ] 実Chromium Canvas/Pointer/別スレッドWorker統合E2E
+- [ ] 低性能実機でWorker待ち時間・メモリ測定
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ・未実施）
+
+詳細：[No.299 §158](299-first-playtest-protocol.md#158-2026-12-11追試worker予測軌道とmoveblueのtick単位座標一致)。人間初見プレイ以外の技術検証を引き続き進める。
