@@ -3139,3 +3139,13 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間による初見プレイ（指示によりスキップ、未実施・合格扱いしない）
 
 詳細：[No.299初見プレイヤーテスト §172](299-first-playtest-protocol.md#172-2026-12-11追試現行mainの内蔵テスト全件再実行domモック精度修正)。
+
+
+### No.299：兵士単位アンカー再編Worker（2026-12-11）
+
+- [x] 8形状・接敵条件でWorker計画8/8 PASS
+- [ ] 実Chromium別スレッドWorkerで再確認
+- [ ] 接敵中の連続キャンセル・置換競合
+- [ ] 人間初見プレイ（指示によりスキップ、未実施・合格扱いしない）
+
+詳細：[No.299初見プレイヤーテスト §173](299-first-playtest-protocol.md#173-2026-12-11追試兵士単位アンカー再編workerの8形状テスト)。
