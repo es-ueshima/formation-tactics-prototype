@@ -3347,3 +3347,15 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施・合格扱いしない）
 
 詳細：[No.299 §144](299-first-playtest-protocol.md#144-2026-12-11clearance8px高密度16000秒の厳しい兵種条件)。
+
+
+### No.299：WorkerとmoveBlue()のtick単位照合（2026-12-11）
+
+- [x] 通常複数点経路で全3部隊の中心・兵士座標を照合
+- [x] 急旋回・4点経路・settlingを含むtick照合
+- [ ] 接敵押し戻し・再編・被弾変形を含む差分
+- [ ] 速度変更・再予約中の同期
+- [ ] 実Chromium別スレッドWorker/Canvas E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施・合格扱いしない）
+
+詳細：[No.299 §145](299-first-playtest-protocol.md#145-2026-12-11worker軌道と実ゲームmoveblueのtick単位照合)。
