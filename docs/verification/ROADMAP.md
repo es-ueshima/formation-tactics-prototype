@@ -3309,3 +3309,16 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施・合格扱いしない）
 
 詳細：[No.299 §141](299-first-playtest-protocol.md#141-2026-12-11高密度16000秒比較を兵種組み合わせへ拡張)。
+
+
+### No.299：clearance安全余裕の仮想比較（2026-12-11）
+
+- [x] 代表6条件でclearance=6/6.25/6.5/7/8px比較
+- [x] 厳しい3条件で9/10/12/15px比較
+- [ ] 全36兵種条件でclearance=8px予約成功率を測定
+- [ ] 推奨余裕と警告・命令拒否UIの役割を整理
+- [ ] 別経路・別陣形・兵数差で成立率比較
+- [ ] 実Chromium統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施・合格扱いしない）
+
+詳細：[No.299 §142](299-first-playtest-protocol.md#142-2026-12-11worker-clearance安全余裕の仮想比較6兵種条件)。
