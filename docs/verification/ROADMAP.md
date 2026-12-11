@@ -3003,3 +3003,15 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ・未実施）
 
 詳細：[No.299 §161–§162](299-first-playtest-protocol.md#162-2026-12-11再検証厳格dom初期化後の内蔵回帰テスト16群)。
+
+
+### No.299：現行WorkerソースのV8再実行（§163）
+
+- [x] 兵士アンカー再編Worker 8/8 PASS
+- [x] 状態契約Worker 6部隊・89スロット・30区画・6ライン PASS
+- [x] 戦術1tickマトリクス2,304ケース完了、ゼロ損害ケースなし
+- [ ] 実Chromium別スレッドWorker/Canvas/Pointer統合E2E
+- [ ] 低性能実機でWorker応答時間・メモリ測定
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ・未実施）
+
+詳細：[No.299 §163](299-first-playtest-protocol.md#163-2026-12-11再検証実workerソースをv8同一スレッドで実行した受け入れテスト)。2,304件は1tick比較でありフル試合ではない。
