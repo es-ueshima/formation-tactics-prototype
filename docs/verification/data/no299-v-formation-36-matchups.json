@@ -1183,5 +1183,32 @@
         "minGapLowerBoundPx": 9.023402474306614
       }
     ]
+  },
+  "summary": {
+    "total": 36,
+    "uniquePairs": 36,
+    "reservationsSucceeded": 36,
+    "placedAAll15": true,
+    "placedBAll15": true,
+    "outcomes": {
+      "blue": 8,
+      "red": 27,
+      "draw": 1
+    },
+    "finish": {
+      "timeout": 4,
+      "rout": 32
+    },
+    "minGapPx": 6.138,
+    "maxGapPx": 12.601,
+    "minBattleEndSeconds": 216.5,
+    "maxBattleEndSeconds": 600.017,
+    "sourceSections": {
+      "§123": 6,
+      "§143": 6,
+      "§144": 6,
+      "§145": 6,
+      "§146": 12
+    }
   }
 }
