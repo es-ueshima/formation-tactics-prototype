@@ -3979,3 +3979,18 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §220](299-first-playtest-protocol.md#220-worker非整列delaystep高密度基準比較)。
+
+
+### No.299：route1兵種36条件・Worker境界JSON成果物の横断監査（§222、2026-12-12）
+
+- [x] route1現行Worker36条件JSONの36件一意性・集計を再計算
+- [x] 独立再試行JSONの36件を一次マトリクスと一対一照合（36/36一致）
+- [x] 36/36で勝敗・敗走・予約条件一致、経過時間差1tick以内
+- [x] 45ペアのWorker下限値・1ms基準の再集計（違反0件）
+- [x] 3成果物のSHA・HTML/Worker/シナリオ参照整合を記録
+- [ ] clearance 6px近傍の余裕改善・別ルート交差検証
+- [ ] 既定0.5秒刻みの旧Worker/現行Worker同一入力比較
+- [ ] 実Chromium Canvas/Pointer/Dedicated Worker統合E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.299 §222](299-first-playtest-protocol.md#222-2026-12-12追試route1兵種36条件とworker境界成果物の横断監査)。
