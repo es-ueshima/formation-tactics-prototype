@@ -1,0 +1,115 @@
+{
+  "testId": "No.299-current-integrated-html-pointer-and-movement-worker",
+  "date": "2026-12-13",
+  "html": {
+    "path": "integrated-simulator.html",
+    "sha": "b3e864bac7c0096b6afa9b637a1e67632a750489"
+  },
+  "movementWorker": {
+    "path": "integrated-global-movement-worker.js",
+    "sha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2"
+  },
+  "execution": "Current integrated-simulator.html inline application script executed in a V8 runtime with mocked DOM/Canvas/localStorage/performance. Pointer event handlers were invoked directly. On commit, a Worker-scope stub executed the actual current integrated-global-movement-worker.js source and returned its actual plan result synchronously. Not Chromium, not a real Dedicated Worker thread.",
+  "cases": [
+    {
+      "id": "route-create",
+      "result": "PASS",
+      "selectedUnit": "A",
+      "start": {
+        "x": 204,
+        "y": 172
+      },
+      "pointerMove": {
+        "x": 284,
+        "y": 142
+      },
+      "pointerUp": {
+        "x": 324,
+        "y": 122
+      },
+      "previewPoints": [
+        {
+          "x": 284,
+          "y": 142
+        },
+        {
+          "x": 324,
+          "y": 122
+        }
+      ],
+      "playInputActions": 1
+    },
+    {
+      "id": "route-line-edit",
+      "result": "PASS",
+      "hit": {
+        "x": 304,
+        "y": 132
+      },
+      "editIndex": 1,
+      "inserted": true,
+      "pointerMove": {
+        "x": 339,
+        "y": 157
+      },
+      "pointerUp": {
+        "x": 349,
+        "y": 167
+      },
+      "previewPoints": [
+        {
+          "x": 284,
+          "y": 142
+        },
+        {
+          "x": 349,
+          "y": 167
+        },
+        {
+          "x": 324,
+          "y": 122
+        }
+      ]
+    },
+    {
+      "id": "pointercancel-drag",
+      "result": "PASS",
+      "effect": "Active drag cleared; no draft commit"
+    },
+    {
+      "id": "commit-route-through-current-worker",
+      "result": "PASS",
+      "routeDraftCleared": true,
+      "pendingCleared": true,
+      "routeInstalled": true,
+      "routePointCount": 2,
+      "globalStartAt": 0,
+      "schedule": {
+        "status": "scheduled",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delaysSeconds": [
+          0,
+          0,
+          0
+        ],
+        "durationsSeconds": [
+          1.8166666666666667,
+          0,
+          0
+        ],
+        "endSeconds": 1.8166666666666667,
+        "minGapPx": 15.956953347389089
+      }
+    }
+  ],
+  "assertions": "All four integrated-handler assertions passed. Worker returned a successful reservation; route A was installed and pending state was cleared.",
+  "limitations": [
+    "DOM, Canvas, localStorage and Pointer event delivery are mocked rather than supplied by Chromium.",
+    "Worker source is real, but Worker execution is synchronous in the test stub rather than a browser Dedicated Worker thread.",
+    "No full match, GitHub Pages delivery, rendering fidelity or human first-playtest claim is made."
+  ]
+}
