@@ -27,8 +27,8 @@
     "conditions": 12,
     "reservationSuccess": 12,
     "reservationFailure": 0,
-    "blueWins": 2,
-    "enemyWins": 10,
+    "blueWins": 3,
+    "enemyWins": 9,
     "timeoutEnemyWins": 3,
     "minGapPx": 6.0017108638,
     "maxGapPx": 6.059784784
