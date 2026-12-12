@@ -3911,3 +3911,17 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.299 §218](299-first-playtest-protocol.md#218-2026-12-12追試route1両側2本陣形でab兵種を変えた12条件フル戦闘)。
+
+
+### No.299：route1両側2本・12条件フル戦闘の独立再試行（§219、2026-12-12）
+
+- [x] §218の12条件を同じシナリオ/HTML/Workerで2回目実行
+- [x] 12/12条件で移動予約成功・1回目と勝敗/敗走部隊/予約条件が一致
+- [x] 決着時間差1ms未満、時間上限3条件も一致
+- [x] 結果JSON保存（[12条件の独立再試行](data/no299-route1-two-line-12-battle-repeatability.json)）
+- [ ] route1残る非対角24条件の正規再実行・36条件JSON再生成
+- [ ] §211の非整列delayStep動的境界テスト・高密度基準比較
+- [ ] 実Dedicated Workerスレッド・Chromium Canvas/Pointer統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §219](299-first-playtest-protocol.md#219-route1両側2本陣形12条件フル戦闘の独立再試行)。
