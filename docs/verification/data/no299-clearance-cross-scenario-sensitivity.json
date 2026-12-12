@@ -1,0 +1,146 @@
+{
+  "testId": "No.299-clearance-cross-scenario-sensitivity",
+  "date": "2026-12-12",
+  "method": "Actual current integrated-global-movement-worker.js source evaluated in an isolated JavaScript runtime. Inputs reconstructed from each committed scenario's A/B/C positions, angles, live formationSlots, routes, move/turn settings and troop modifiers. A/B all 6x6 troop pairs; C fixed as spear; one deterministic reservation per pair and clearance. No combat update, real browser or Dedicated Worker thread.",
+  "worker": {
+    "path": "integrated-global-movement-worker.js",
+    "sha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2"
+  },
+  "scenarios": [
+    {
+      "name": "route1-two-line",
+      "path": "docs/verification/scenarios/no299-route1-two-line-worker-verified.json",
+      "sha": "21c38be4f2eb0db5e8af0976850f5c34be8bcac0",
+      "formation": "A/B two-line, C V-shaped",
+      "results": [
+        {
+          "clearancePx": 6,
+          "conditions": 36,
+          "scheduled": 36,
+          "failed": 0,
+          "minGapPx": 6.001710863759001,
+          "maxGapPx": 6.233735078422342,
+          "maxIndividualDelaySeconds": 2.5,
+          "source": "existing current-worker 36-case matrix"
+        },
+        {
+          "clearancePx": 12,
+          "conditions": 36,
+          "scheduled": 36,
+          "failed": 0,
+          "minGapPx": 12.004478897928948,
+          "maxGapPx": 12.19198678256133,
+          "maxIndividualDelaySeconds": 3
+        },
+        {
+          "clearancePx": 16,
+          "conditions": 36,
+          "scheduled": 36,
+          "failed": 0,
+          "minGapPx": 16.00150432994053,
+          "maxGapPx": 16.304833733858374,
+          "maxIndividualDelaySeconds": 3,
+          "maxSumOfUnitDelaysSeconds": 4.5
+        },
+        {
+          "clearancePx": 20,
+          "conditions": 36,
+          "scheduled": 36,
+          "failed": 0,
+          "minGapPx": 20.000266612225033,
+          "maxGapPx": 20.344547624635226,
+          "maxIndividualDelaySeconds": 3.5,
+          "maxSumOfUnitDelaysSeconds": 5.5
+        },
+        {
+          "clearancePx": 22,
+          "conditions": 36,
+          "scheduled": 36,
+          "failed": 0,
+          "minGapPx": 22.003461644866064,
+          "maxGapPx": 22.211680182900302,
+          "maxIndividualDelaySeconds": 3.5
+        },
+        {
+          "clearancePx": 22.5,
+          "conditions": 36,
+          "scheduled": 0,
+          "failed": 36,
+          "reason": "no-safe-order"
+        },
+        {
+          "clearancePx": 23,
+          "conditions": 36,
+          "scheduled": 0,
+          "failed": 36,
+          "reason": "no-safe-order"
+        },
+        {
+          "clearancePx": 24,
+          "conditions": 36,
+          "scheduled": 0,
+          "failed": 36,
+          "reason": "no-safe-order"
+        }
+      ]
+    },
+    {
+      "name": "three-unit-safe-movement",
+      "path": "docs/verification/scenarios/no299-three-unit-safe-movement.json",
+      "sha": "0de440c64eb68085be703a0f6912f42e887dae88",
+      "formation": "saved A/B/C routes, one line each",
+      "results": [
+        {
+          "clearancePx": 6,
+          "conditions": 36,
+          "scheduled": 36,
+          "failed": 0,
+          "minGapPx": 6.069219148571747,
+          "maxGapPx": 10.084845239946233,
+          "maxIndividualDelaySeconds": 0
+        },
+        {
+          "clearancePx": 12,
+          "conditions": 36,
+          "scheduled": 36,
+          "failed": 0,
+          "minGapPx": 12.029675683158189,
+          "maxGapPx": 12.751998139931942,
+          "maxIndividualDelaySeconds": 0
+        },
+        {
+          "clearancePx": 16,
+          "conditions": 36,
+          "scheduled": 36,
+          "failed": 0,
+          "minGapPx": 16.000149669764227,
+          "maxGapPx": 16.21385148560077,
+          "maxIndividualDelaySeconds": 0.5
+        },
+        {
+          "clearancePx": 18,
+          "conditions": 36,
+          "scheduled": 36,
+          "failed": 0,
+          "minGapPx": 18.001074910055976,
+          "maxGapPx": 18.131151585583254,
+          "maxIndividualDelaySeconds": 0.5
+        },
+        {
+          "clearancePx": 20,
+          "conditions": 36,
+          "scheduled": 0,
+          "failed": 36,
+          "reason": "no-safe-order"
+        }
+      ]
+    }
+  ],
+  "commonCandidate": {
+    "clearancePx": 16,
+    "route1Scheduled": "36/36",
+    "threeUnitScheduled": "36/36",
+    "interpretation": "16px is a shared schedulable candidate across these two saved geometries; not yet a default recommendation because battle outcomes, more geometries and actual browser integration remain untested."
+  },
+  "conclusion": "The same clearance does not generalize to a single maximum: route1 two-line accepts 22px but the alternate saved three-unit route geometry fails at 20px. 16px is schedulable across both sampled fixtures, but only a candidate for further testing."
+}
