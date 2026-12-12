@@ -3514,3 +3514,16 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §188](299-first-playtest-protocol.md#188-2026-12-12追試abc全隊形を同時に変えた15人統一フル試合)。
+
+
+### No.299：既定gapExpand=36でA/B/C複合陣形を確認（§189、2026-12-12）
+
+- [x] 既定gapExpand=36でA深奥行き+B広幅+C-V字を生成
+- [x] 15/14/15人・配置不能0件を確認
+- [x] 600秒上限まで実戦闘し、生存人数・敗走・スコアを記録
+- [ ] 既定gapExpandで別のA/B/C形状組合せ
+- [ ] 敵陣形・兵種・将軍方針の交差比較
+- [ ] 実Chromium Canvas/Pointer/別スレッドWorker E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §189](299-first-playtest-protocol.md#189-2026-12-12追試既定gapexpand36でabc複合陣形を再確認)。
