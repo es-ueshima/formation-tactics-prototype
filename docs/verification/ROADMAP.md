@@ -3791,8 +3791,8 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [x] 1/60秒サンプル・stateAt補間・arcSagitta補正を監査
 - [x] 既定0.5秒刻みが30tick単位で整列することを確認
 - [x] 任意delayStepでは軌道サンプル境界がずれ、pivot折れ曲がりをまたぐ潜在条件を特定
-- [ ] safePair()をA/Bの軌道サンプル境界の和集合で分割
-- [ ] 非整列delayStepの折れ曲がり軌道テスト
+- [x] safePair()をA/Bの軌道サンプル境界の和集合で分割（§211）
+- [x] 非整列delayStepの折れ曲がり軌道テスト（§212・§214）
 - [ ] 既定条件の回帰テスト
 - [ ] 実Chromium統合E2E
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
@@ -3879,7 +3879,7 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [x] 1/60秒更新36,001tickで10分上限判定まで実行
 - [x] 時間上限で敵勝利、味方Bのみ敗走を記録
 - [x] 同一条件の独立2回目で完全一致（2/2）
-- [ ] 他兵種のroute2フル戦闘
+- [x] 他兵種のroute2フル戦闘（§217）
 - [ ] route1正規36戦闘fixture再構成・残る24条件再実行
 - [ ] 実Dedicated Workerスレッド・Chromium Canvas/Pointer統合E2E
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
