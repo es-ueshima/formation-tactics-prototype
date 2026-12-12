@@ -1,0 +1,337 @@
+{
+  "testId": "No.299-route1-two-line-A-B-all-six-A-light-and-heavy-cavalry",
+  "date": "2026-12-12",
+  "scenario": "docs/verification/scenarios/no299-route1-two-line-worker-verified.json",
+  "scenarioSha": "21c38be4f2eb0db5e8af0976850f5c34be8bcac0",
+  "htmlSha": "b3e864bac7c0096b6afa9b637a1e67632a750489",
+  "workerSha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2",
+  "execution": "V8 DOM/Canvas mock with actual worker source evaluated in a synchronous Worker-scope stub; simulator update() advanced at 1/60s. Not Chromium and not a real Dedicated Worker thread.",
+  "fixed": {
+    "AFormation": "two-line",
+    "BFormation": "two-line",
+    "C": "spear",
+    "workerClearancePx": 6,
+    "delayStepSeconds": 0.5,
+    "maxDelaySeconds": 2,
+    "runLimitSeconds": 600,
+    "eachConditionRuns": 1
+  },
+  "summary": {
+    "conditions": 12,
+    "reservationSuccess": 12,
+    "blueWins": 4,
+    "redWins": 8,
+    "timeouts": 1
+  },
+  "cases": [
+    {
+      "a": "lightCavalry",
+      "b": "infantry",
+      "ticks": 19420,
+      "elapsed": 323.666667,
+      "winner": "red",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        0.5,
+        0
+      ],
+      "minGapPx": 6.2073289254379205
+    },
+    {
+      "a": "lightCavalry",
+      "b": "shield",
+      "ticks": 19123,
+      "elapsed": 318.716667,
+      "winner": "red",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        0,
+        0
+      ],
+      "minGapPx": 6.018060164931214
+    },
+    {
+      "a": "lightCavalry",
+      "b": "spear",
+      "ticks": 20188,
+      "elapsed": 336.466667,
+      "winner": "red",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        0,
+        0
+      ],
+      "minGapPx": 6.028626526182052
+    },
+    {
+      "a": "lightCavalry",
+      "b": "bow",
+      "ticks": 16193,
+      "elapsed": 269.883333,
+      "winner": "blue",
+      "finish": "rout",
+      "blueRouted": [
+        "A"
+      ],
+      "redRouted": [
+        "Y",
+        "Z"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        0.5,
+        0
+      ],
+      "minGapPx": 6.220425633748789
+    },
+    {
+      "a": "lightCavalry",
+      "b": "lightCavalry",
+      "ticks": 18170,
+      "elapsed": 302.833333,
+      "winner": "red",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1,
+        0
+      ],
+      "minGapPx": 6.1335854946577655
+    },
+    {
+      "a": "lightCavalry",
+      "b": "cavalry",
+      "ticks": 20401,
+      "elapsed": 340.016667,
+      "winner": "red",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        0.5,
+        0
+      ],
+      "minGapPx": 6.023794264474006
+    },
+    {
+      "a": "cavalry",
+      "b": "infantry",
+      "ticks": 29850,
+      "elapsed": 497.5,
+      "winner": "red",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1,
+        0
+      ],
+      "minGapPx": 6.008197680882304
+    },
+    {
+      "a": "cavalry",
+      "b": "shield",
+      "ticks": 30585,
+      "elapsed": 509.75,
+      "winner": "red",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        0.5,
+        0
+      ],
+      "minGapPx": 6.034523603022166
+    },
+    {
+      "a": "cavalry",
+      "b": "spear",
+      "ticks": 29048,
+      "elapsed": 484.133333,
+      "winner": "red",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        0.5,
+        0
+      ],
+      "minGapPx": 6.001710863759001
+    },
+    {
+      "a": "cavalry",
+      "b": "bow",
+      "ticks": 12153,
+      "elapsed": 202.55,
+      "winner": "blue",
+      "finish": "rout",
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        0.5,
+        0
+      ],
+      "minGapPx": 6.012420770411325
+    },
+    {
+      "a": "cavalry",
+      "b": "lightCavalry",
+      "ticks": 34306,
+      "elapsed": 571.766667,
+      "winner": "blue",
+      "finish": "rout",
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [
+        "X",
+        "Y"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1.5,
+        0
+      ],
+      "minGapPx": 6.046137026891884
+    },
+    {
+      "a": "cavalry",
+      "b": "cavalry",
+      "ticks": 36001,
+      "elapsed": 600.016667,
+      "winner": "blue",
+      "finish": "timeout",
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1,
+        0
+      ],
+      "minGapPx": 6.178264882288872
+    }
+  ]
+}
