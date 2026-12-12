@@ -3685,3 +3685,16 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間による初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.299検証 §140](299-first-playtest-protocol.md#140-2026-12-12監査現行workerの連続時間衝突保守評価)。
+
+
+### No.299：Worker境界値・入力制限（2026-12-12）
+
+- [x] clearance=6px境界を実Workerで7点検査（5.999拒否、6以上成功）
+- [x] 座標上限1,000,000px・スロット上限200を追加
+- [x] 極端座標と過剰スロットを拒否するWorker修正
+- [x] 既存UIの衝突理由・距離・時刻・修正説明を監査
+- [ ] clearanceを6pxより増やす場合の36組合せ予約比較
+- [ ] 実ブラウザで表示・読み上げ確認
+- [ ] 人間による初見プレイ（ユーザー指示によりスキップ）
+
+詳細：[No.299検証 §141](299-first-playtest-protocol.md#141-2026-12-12追試worker境界値clearance境界と入力制限)。
