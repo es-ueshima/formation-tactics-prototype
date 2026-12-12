@@ -3857,3 +3857,17 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §214](299-first-playtest-protocol.md#214-2026-12-12修正衝突判定を同時刻の相対運動距離へ変更)。
+
+### No.299：最終Workerでroute2・3部隊216兵種組合せ予約を回帰（§215、2026-12-12）
+
+- [x] 6兵種×6兵種×6兵種＝216条件を最終Workerで再実行
+- [x] delayStep=0.5 / 0.1 / 0.05 / 1/60秒で864/864予約成功
+- [x] clearance=6〜16pxで216/216成功、20/25pxで0/216成功
+- [x] clearance=16px・既定0.5秒刻みでも216/216成功、最大開始遅延1.5秒
+- [ ] route1前後2本36戦闘の正規入力再構成・旧新Worker回帰
+- [ ] route1残る非対角24戦闘の再実行・正規JSON生成
+- [ ] clearance変更を他陣形・他経路へ交差検証して既定値判断
+- [ ] 実Dedicated Workerスレッド・Chromium Canvas/Pointer統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §215](299-first-playtest-protocol.md#215-2026-12-12追試最終workerで3部隊全兵種216通りの移動予約を再検証)。
