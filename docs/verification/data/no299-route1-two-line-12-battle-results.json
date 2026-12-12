@@ -1,0 +1,331 @@
+{
+  "testId": "No.299-route1-two-line-A-B-trooptype-sweep",
+  "date": "2026-12-12",
+  "scenario": "docs/verification/scenarios/no299-route1-two-line-worker-verified.json",
+  "scenarioSha": "not-pinned-in-this-run",
+  "html": "integrated-simulator.html",
+  "worker": "integrated-global-movement-worker.js",
+  "execution": "V8 DOM/Canvas mock; current HTML loaded scenario and ran update() at 1/60s; current movement Worker source executed through synchronous Worker-scope stub. Not Chromium, not a real Dedicated Worker.",
+  "fixed": {
+    "AFormation": "two-line",
+    "BFormation": "two-line",
+    "C": "spear",
+    "enemyTypes": "scenario defaults",
+    "workerClearancePx": 6,
+    "delayStepSeconds": 0.5,
+    "maxDelaySeconds": 2,
+    "priorityOrder": [
+      "A",
+      "B",
+      "C"
+    ],
+    "runLimitSeconds": 600,
+    "oneTrialPerCondition": true
+  },
+  "design": "A and B troop types varied over infantry, shield, spear, bow, lightCavalry, cavalry; C fixed spear. 12 conditions, not full 36 matchup matrix.",
+  "summary": {
+    "conditions": 12,
+    "reservationSuccess": 12,
+    "reservationFailure": 0,
+    "blueWins": 2,
+    "enemyWins": 10,
+    "timeoutEnemyWins": 3,
+    "minGapPx": 6.0017108638,
+    "maxGapPx": 6.059784784
+  },
+  "cases": [
+    {
+      "a": "infantry",
+      "b": "infantry",
+      "c": "spear",
+      "elapsed": 502.08,
+      "result": "enemy",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1,
+        0
+      ],
+      "minGapPx": 6.0081976809
+    },
+    {
+      "a": "infantry",
+      "b": "shield",
+      "c": "spear",
+      "elapsed": 476.42,
+      "result": "enemy",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1,
+        0.5
+      ],
+      "minGapPx": 6.034523603
+    },
+    {
+      "a": "infantry",
+      "b": "spear",
+      "c": "spear",
+      "elapsed": 398.45,
+      "result": "enemy",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1,
+        0.5
+      ],
+      "minGapPx": 6.0017108638
+    },
+    {
+      "a": "infantry",
+      "b": "bow",
+      "c": "spear",
+      "elapsed": 206.57,
+      "result": "blue",
+      "finish": "rout",
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1,
+        0
+      ],
+      "minGapPx": 6.0051669812
+    },
+    {
+      "a": "infantry",
+      "b": "lightCavalry",
+      "c": "spear",
+      "elapsed": 590.5,
+      "result": "blue",
+      "finish": "rout",
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [
+        "X",
+        "Y"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        2,
+        0
+      ],
+      "minGapPx": 6.059784784
+    },
+    {
+      "a": "infantry",
+      "b": "cavalry",
+      "c": "spear",
+      "elapsed": 364.73,
+      "result": "enemy",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1.5,
+        0
+      ],
+      "minGapPx": 6.0149996384
+    },
+    {
+      "a": "shield",
+      "b": "infantry",
+      "c": "spear",
+      "elapsed": 600.02,
+      "result": "enemy",
+      "finish": "timeout",
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1.5,
+        0.5
+      ],
+      "minGapPx": 6.0049581699
+    },
+    {
+      "a": "shield",
+      "b": "shield",
+      "c": "spear",
+      "elapsed": 600.02,
+      "result": "enemy",
+      "finish": "timeout",
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1.5,
+        1
+      ],
+      "minGapPx": 6.034523603
+    },
+    {
+      "a": "shield",
+      "b": "spear",
+      "c": "spear",
+      "elapsed": 600.02,
+      "result": "enemy",
+      "finish": "timeout",
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [
+        "Y"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1.5,
+        1
+      ],
+      "minGapPx": 6.0017108638
+    },
+    {
+      "a": "shield",
+      "b": "bow",
+      "c": "spear",
+      "elapsed": 266.3,
+      "result": "blue",
+      "finish": "rout",
+      "blueRouted": [],
+      "redRouted": [
+        "Y",
+        "Z"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1.5,
+        0.5
+      ],
+      "minGapPx": 6.0051669812
+    },
+    {
+      "a": "shield",
+      "b": "lightCavalry",
+      "c": "spear",
+      "elapsed": 472.1,
+      "result": "enemy",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "order": [
+        "B",
+        "A",
+        "C"
+      ],
+      "delays": [
+        0.5,
+        0,
+        0.5
+      ],
+      "minGapPx": 6.0185918219
+    },
+    {
+      "a": "shield",
+      "b": "cavalry",
+      "c": "spear",
+      "elapsed": 501.5,
+      "result": "enemy",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        2.5,
+        1
+      ],
+      "minGapPx": 6.0149996384
+    }
+  ]
+}
