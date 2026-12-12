@@ -1,0 +1,1320 @@
+{
+  "testId": "No.299-worker-delay-boundary-and-dense-reference",
+  "date": "2026-12-12",
+  "workerSha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2",
+  "execution": "V8 direct evaluation of the actual Worker source; not Chromium or a real DedicatedWorker. Three synthetic route geometries, five delayStep values; pairwise checks use actual simulateRoute/stateAt outputs. Independent reference samples every 1ms across the horizon and measures all slot-pair Euclidean distances.",
+  "clearancePx": 6,
+  "delayStepsSeconds": [
+    0.5,
+    0.1,
+    0.013,
+    0.007,
+    0.003
+  ],
+  "cases": [
+    {
+      "delayStepSeconds": 0.5,
+      "case": 0,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        0.5,
+        0,
+        0
+      ],
+      "minGapPx": 6.360679774997887,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 6.360679774997887,
+          "dense1msMinimumPx": 9.564193214094837,
+          "denseMinimumTimeSeconds": 1.2019999999999784,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 216.96444163467254,
+          "dense1msMinimumPx": 217.88299612406655,
+          "denseMinimumTimeSeconds": 2.116999999999878,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 206.26385602802912,
+          "dense1msMinimumPx": 206.26394642053384,
+          "denseMinimumTimeSeconds": 2.249999999999863,
+          "denseAtLeast6px": true
+        }
+      ]
+    },
+    {
+      "delayStepSeconds": 0.1,
+      "case": 0,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        0.5,
+        0,
+        0
+      ],
+      "minGapPx": 6.360679774997887,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 6.360679774997887,
+          "dense1msMinimumPx": 9.564193214094837,
+          "denseMinimumTimeSeconds": 1.2019999999999784,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 216.96444163467254,
+          "dense1msMinimumPx": 217.88299612406655,
+          "denseMinimumTimeSeconds": 2.116999999999878,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 206.26385602802912,
+          "dense1msMinimumPx": 206.26394642053384,
+          "denseMinimumTimeSeconds": 2.249999999999863,
+          "denseAtLeast6px": true
+        }
+      ]
+    },
+    {
+      "delayStepSeconds": 0.013,
+      "case": 0,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        0.42900000000000027,
+        0,
+        0
+      ],
+      "minGapPx": 6.104922528703881,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 6.104922528703881,
+          "dense1msMinimumPx": 6.3128472017088395,
+          "denseMinimumTimeSeconds": 1.1669999999999823,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 216.96444163467254,
+          "dense1msMinimumPx": 217.88299612406655,
+          "denseMinimumTimeSeconds": 2.0459999999998857,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 206.26385602802912,
+          "dense1msMinimumPx": 206.26394642053384,
+          "denseMinimumTimeSeconds": 2.249999999999863,
+          "denseAtLeast6px": true
+        }
+      ]
+    },
+    {
+      "delayStepSeconds": 0.007,
+      "case": 0,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        0.4270000000000003,
+        0,
+        0
+      ],
+      "minGapPx": 6.220508255631792,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 6.220508255631792,
+          "dense1msMinimumPx": 6.2214522439732844,
+          "denseMinimumTimeSeconds": 1.1659999999999824,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 216.96444163467254,
+          "dense1msMinimumPx": 217.88299612406655,
+          "denseMinimumTimeSeconds": 2.043999999999886,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 206.26385602802912,
+          "dense1msMinimumPx": 206.26394642053384,
+          "denseMinimumTimeSeconds": 2.249999999999863,
+          "denseAtLeast6px": true
+        }
+      ]
+    },
+    {
+      "delayStepSeconds": 0.003,
+      "case": 0,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        0.4230000000000003,
+        0,
+        0
+      ],
+      "minGapPx": 6.037823033511562,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 6.037823033511562,
+          "dense1msMinimumPx": 6.0387632340770345,
+          "denseMinimumTimeSeconds": 1.1639999999999826,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 216.96444163467254,
+          "dense1msMinimumPx": 217.88299612406655,
+          "denseMinimumTimeSeconds": 2.0399999999998863,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 206.26385602802912,
+          "dense1msMinimumPx": 206.26394642053384,
+          "denseMinimumTimeSeconds": 2.249999999999863,
+          "denseAtLeast6px": true
+        }
+      ]
+    },
+    {
+      "delayStepSeconds": 0.5,
+      "case": 1,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        1,
+        0,
+        0
+      ],
+      "minGapPx": 18.426406871192853,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 18.426406871192853,
+          "dense1msMinimumPx": 25.455844122715707,
+          "denseMinimumTimeSeconds": 1.6999999999999236,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 228.18534509832193,
+          "dense1msMinimumPx": 230.28894893155424,
+          "denseMinimumTimeSeconds": 2.950999999999786,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 225.80033641691932,
+          "dense1msMinimumPx": 225.80084217041025,
+          "denseMinimumTimeSeconds": 2.6999999999998137,
+          "denseAtLeast6px": true
+        }
+      ]
+    },
+    {
+      "delayStepSeconds": 0.1,
+      "case": 1,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        0.2,
+        0,
+        0
+      ],
+      "minGapPx": 6.751113596491016,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 6.751113596491016,
+          "dense1msMinimumPx": 6.752416064068886,
+          "denseMinimumTimeSeconds": 1.0649999999999935,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 228.18534509832193,
+          "dense1msMinimumPx": 230.28894893155424,
+          "denseMinimumTimeSeconds": 2.150999999999874,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 225.80033641691932,
+          "dense1msMinimumPx": 225.80084217041025,
+          "denseMinimumTimeSeconds": 2.6999999999998137,
+          "denseAtLeast6px": true
+        }
+      ]
+    },
+    {
+      "delayStepSeconds": 0.013,
+      "case": 1,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        0.19500000000000006,
+        0,
+        0
+      ],
+      "minGapPx": 6.517669753992129,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 6.517669753992129,
+          "dense1msMinimumPx": 6.519025254139756,
+          "denseMinimumTimeSeconds": 1.0619999999999938,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 228.18534509832193,
+          "dense1msMinimumPx": 230.28894893155424,
+          "denseMinimumTimeSeconds": 2.1459999999998747,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 225.80033641691932,
+          "dense1msMinimumPx": 225.80084217041025,
+          "denseMinimumTimeSeconds": 2.6999999999998137,
+          "denseAtLeast6px": true
+        }
+      ]
+    },
+    {
+      "delayStepSeconds": 0.007,
+      "case": 1,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        0.1890000000000001,
+        0,
+        0
+      ],
+      "minGapPx": 6.2375371429934665,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 6.2375371429934665,
+          "dense1msMinimumPx": 6.238863517814521,
+          "denseMinimumTimeSeconds": 1.0589999999999942,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 228.18534509832193,
+          "dense1msMinimumPx": 230.28894893155424,
+          "denseMinimumTimeSeconds": 2.1399999999998753,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 225.80033641691932,
+          "dense1msMinimumPx": 225.80084217041025,
+          "denseMinimumTimeSeconds": 2.6999999999998137,
+          "denseAtLeast6px": true
+        }
+      ]
+    },
+    {
+      "delayStepSeconds": 0.003,
+      "case": 1,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        0.1860000000000001,
+        0,
+        0
+      ],
+      "minGapPx": 6.097470837494141,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 6.097470837494141,
+          "dense1msMinimumPx": 6.098817279637097,
+          "denseMinimumTimeSeconds": 1.0579999999999943,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 228.18534509832193,
+          "dense1msMinimumPx": 230.28894893155424,
+          "denseMinimumTimeSeconds": 2.1369999999998757,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 225.80033641691932,
+          "dense1msMinimumPx": 225.80084217041025,
+          "denseMinimumTimeSeconds": 2.6999999999998137,
+          "denseAtLeast6px": true
+        }
+      ]
+    },
+    {
+      "delayStepSeconds": 0.5,
+      "case": 2,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        0.5,
+        0,
+        0
+      ],
+      "minGapPx": 8.912380565629583,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 8.912380565629583,
+          "dense1msMinimumPx": 14.839078101459199,
+          "denseMinimumTimeSeconds": 1.5629999999999387,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 197.87969947884605,
+          "dense1msMinimumPx": 199.28124544005863,
+          "denseMinimumTimeSeconds": 3.1839999999997604,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 221.92455669894036,
+          "dense1msMinimumPx": 221.92462346852574,
+          "denseMinimumTimeSeconds": 2.73299999999981,
+          "denseAtLeast6px": true
+        }
+      ]
+    },
+    {
+      "delayStepSeconds": 0.1,
+      "case": 2,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        0.4,
+        0,
+        0
+      ],
+      "minGapPx": 6.15913954902129,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 6.15913954902129,
+          "dense1msMinimumPx": 10.19902889543096,
+          "denseMinimumTimeSeconds": 1.5129999999999442,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 197.87969947884605,
+          "dense1msMinimumPx": 199.28124544005863,
+          "denseMinimumTimeSeconds": 3.0839999999997714,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 221.92455669894036,
+          "dense1msMinimumPx": 221.92462346852574,
+          "denseMinimumTimeSeconds": 2.73299999999981,
+          "denseAtLeast6px": true
+        }
+      ]
+    },
+    {
+      "delayStepSeconds": 0.013,
+      "case": 2,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        0.31200000000000017,
+        0,
+        0
+      ],
+      "minGapPx": 6.021050557830829,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 6.021050557830829,
+          "dense1msMinimumPx": 6.115790165541758,
+          "denseMinimumTimeSeconds": 1.468999999999949,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 197.87969947884605,
+          "dense1msMinimumPx": 199.28124544005863,
+          "denseMinimumTimeSeconds": 2.995999999999781,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 221.92455669894036,
+          "dense1msMinimumPx": 221.92462346852574,
+          "denseMinimumTimeSeconds": 2.73299999999981,
+          "denseAtLeast6px": true
+        }
+      ]
+    },
+    {
+      "delayStepSeconds": 0.007,
+      "case": 2,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        0.3150000000000002,
+        0,
+        0
+      ],
+      "minGapPx": 6.057654873502898,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 6.057654873502898,
+          "dense1msMinimumPx": 6.255013248287557,
+          "denseMinimumTimeSeconds": 1.4709999999999488,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 197.87969947884605,
+          "dense1msMinimumPx": 199.28124544005863,
+          "denseMinimumTimeSeconds": 2.9989999999997807,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 221.92455669894036,
+          "dense1msMinimumPx": 221.92462346852574,
+          "denseMinimumTimeSeconds": 2.73299999999981,
+          "denseAtLeast6px": true
+        }
+      ]
+    },
+    {
+      "delayStepSeconds": 0.003,
+      "case": 2,
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "delays": [
+        0.3120000000000002,
+        0,
+        0
+      ],
+      "minGapPx": 6.021050557830829,
+      "pairs": [
+        {
+          "pair": "AB",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 6.021050557830829,
+          "dense1msMinimumPx": 6.115790165541758,
+          "denseMinimumTimeSeconds": 1.468999999999949,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "AC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 197.87969947884605,
+          "dense1msMinimumPx": 199.28124544005863,
+          "denseMinimumTimeSeconds": 2.995999999999781,
+          "denseAtLeast6px": true
+        },
+        {
+          "pair": "BC",
+          "workerAccepted": true,
+          "workerLowerBoundPx": 221.92455669894036,
+          "dense1msMinimumPx": 221.92462346852574,
+          "denseMinimumTimeSeconds": 2.73299999999981,
+          "denseAtLeast6px": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "scenarioGeometries": 3,
+    "delayStepValues": 5,
+    "workerPlansAccepted": 15,
+    "pairChecks": 45,
+    "workerAcceptedPairs": 45,
+    "workerLowerBoundAllAtLeast6": true,
+    "dense1msAllAtLeast6": true,
+    "minimumWorkerLowerBoundPx": 6.021050557830829,
+    "minimumDense1msPx": 6.0387632340770345,
+    "maxGapDenseMinusLowerBoundPx": 7.029437251522854
+  },
+  "pairChecks": [
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 6.360679774997887,
+      "dense1msMinimumPx": 9.564193214094837,
+      "denseMinimumTimeSeconds": 1.2019999999999784,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.5,
+      "delays": [
+        0.5,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 216.96444163467254,
+      "dense1msMinimumPx": 217.88299612406655,
+      "denseMinimumTimeSeconds": 2.116999999999878,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.5,
+      "delays": [
+        0.5,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 206.26385602802912,
+      "dense1msMinimumPx": 206.26394642053384,
+      "denseMinimumTimeSeconds": 2.249999999999863,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.5,
+      "delays": [
+        0.5,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 6.360679774997887,
+      "dense1msMinimumPx": 9.564193214094837,
+      "denseMinimumTimeSeconds": 1.2019999999999784,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.1,
+      "delays": [
+        0.5,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 216.96444163467254,
+      "dense1msMinimumPx": 217.88299612406655,
+      "denseMinimumTimeSeconds": 2.116999999999878,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.1,
+      "delays": [
+        0.5,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 206.26385602802912,
+      "dense1msMinimumPx": 206.26394642053384,
+      "denseMinimumTimeSeconds": 2.249999999999863,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.1,
+      "delays": [
+        0.5,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 6.104922528703881,
+      "dense1msMinimumPx": 6.3128472017088395,
+      "denseMinimumTimeSeconds": 1.1669999999999823,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.013,
+      "delays": [
+        0.42900000000000027,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 216.96444163467254,
+      "dense1msMinimumPx": 217.88299612406655,
+      "denseMinimumTimeSeconds": 2.0459999999998857,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.013,
+      "delays": [
+        0.42900000000000027,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 206.26385602802912,
+      "dense1msMinimumPx": 206.26394642053384,
+      "denseMinimumTimeSeconds": 2.249999999999863,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.013,
+      "delays": [
+        0.42900000000000027,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 6.220508255631792,
+      "dense1msMinimumPx": 6.2214522439732844,
+      "denseMinimumTimeSeconds": 1.1659999999999824,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.007,
+      "delays": [
+        0.4270000000000003,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 216.96444163467254,
+      "dense1msMinimumPx": 217.88299612406655,
+      "denseMinimumTimeSeconds": 2.043999999999886,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.007,
+      "delays": [
+        0.4270000000000003,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 206.26385602802912,
+      "dense1msMinimumPx": 206.26394642053384,
+      "denseMinimumTimeSeconds": 2.249999999999863,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.007,
+      "delays": [
+        0.4270000000000003,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 6.037823033511562,
+      "dense1msMinimumPx": 6.0387632340770345,
+      "denseMinimumTimeSeconds": 1.1639999999999826,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.003,
+      "delays": [
+        0.4230000000000003,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 216.96444163467254,
+      "dense1msMinimumPx": 217.88299612406655,
+      "denseMinimumTimeSeconds": 2.0399999999998863,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.003,
+      "delays": [
+        0.4230000000000003,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 206.26385602802912,
+      "dense1msMinimumPx": 206.26394642053384,
+      "denseMinimumTimeSeconds": 2.249999999999863,
+      "denseAtLeast6px": true,
+      "case": 0,
+      "delayStepSeconds": 0.003,
+      "delays": [
+        0.4230000000000003,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 18.426406871192853,
+      "dense1msMinimumPx": 25.455844122715707,
+      "denseMinimumTimeSeconds": 1.6999999999999236,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.5,
+      "delays": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 228.18534509832193,
+      "dense1msMinimumPx": 230.28894893155424,
+      "denseMinimumTimeSeconds": 2.950999999999786,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.5,
+      "delays": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 225.80033641691932,
+      "dense1msMinimumPx": 225.80084217041025,
+      "denseMinimumTimeSeconds": 2.6999999999998137,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.5,
+      "delays": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 6.751113596491016,
+      "dense1msMinimumPx": 6.752416064068886,
+      "denseMinimumTimeSeconds": 1.0649999999999935,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.1,
+      "delays": [
+        0.2,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 228.18534509832193,
+      "dense1msMinimumPx": 230.28894893155424,
+      "denseMinimumTimeSeconds": 2.150999999999874,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.1,
+      "delays": [
+        0.2,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 225.80033641691932,
+      "dense1msMinimumPx": 225.80084217041025,
+      "denseMinimumTimeSeconds": 2.6999999999998137,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.1,
+      "delays": [
+        0.2,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 6.517669753992129,
+      "dense1msMinimumPx": 6.519025254139756,
+      "denseMinimumTimeSeconds": 1.0619999999999938,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.013,
+      "delays": [
+        0.19500000000000006,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 228.18534509832193,
+      "dense1msMinimumPx": 230.28894893155424,
+      "denseMinimumTimeSeconds": 2.1459999999998747,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.013,
+      "delays": [
+        0.19500000000000006,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 225.80033641691932,
+      "dense1msMinimumPx": 225.80084217041025,
+      "denseMinimumTimeSeconds": 2.6999999999998137,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.013,
+      "delays": [
+        0.19500000000000006,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 6.2375371429934665,
+      "dense1msMinimumPx": 6.238863517814521,
+      "denseMinimumTimeSeconds": 1.0589999999999942,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.007,
+      "delays": [
+        0.1890000000000001,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 228.18534509832193,
+      "dense1msMinimumPx": 230.28894893155424,
+      "denseMinimumTimeSeconds": 2.1399999999998753,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.007,
+      "delays": [
+        0.1890000000000001,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 225.80033641691932,
+      "dense1msMinimumPx": 225.80084217041025,
+      "denseMinimumTimeSeconds": 2.6999999999998137,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.007,
+      "delays": [
+        0.1890000000000001,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 6.097470837494141,
+      "dense1msMinimumPx": 6.098817279637097,
+      "denseMinimumTimeSeconds": 1.0579999999999943,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.003,
+      "delays": [
+        0.1860000000000001,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 228.18534509832193,
+      "dense1msMinimumPx": 230.28894893155424,
+      "denseMinimumTimeSeconds": 2.1369999999998757,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.003,
+      "delays": [
+        0.1860000000000001,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 225.80033641691932,
+      "dense1msMinimumPx": 225.80084217041025,
+      "denseMinimumTimeSeconds": 2.6999999999998137,
+      "denseAtLeast6px": true,
+      "case": 1,
+      "delayStepSeconds": 0.003,
+      "delays": [
+        0.1860000000000001,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 8.912380565629583,
+      "dense1msMinimumPx": 14.839078101459199,
+      "denseMinimumTimeSeconds": 1.5629999999999387,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.5,
+      "delays": [
+        0.5,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 197.87969947884605,
+      "dense1msMinimumPx": 199.28124544005863,
+      "denseMinimumTimeSeconds": 3.1839999999997604,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.5,
+      "delays": [
+        0.5,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 221.92455669894036,
+      "dense1msMinimumPx": 221.92462346852574,
+      "denseMinimumTimeSeconds": 2.73299999999981,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.5,
+      "delays": [
+        0.5,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 6.15913954902129,
+      "dense1msMinimumPx": 10.19902889543096,
+      "denseMinimumTimeSeconds": 1.5129999999999442,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.1,
+      "delays": [
+        0.4,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 197.87969947884605,
+      "dense1msMinimumPx": 199.28124544005863,
+      "denseMinimumTimeSeconds": 3.0839999999997714,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.1,
+      "delays": [
+        0.4,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 221.92455669894036,
+      "dense1msMinimumPx": 221.92462346852574,
+      "denseMinimumTimeSeconds": 2.73299999999981,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.1,
+      "delays": [
+        0.4,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 6.021050557830829,
+      "dense1msMinimumPx": 6.115790165541758,
+      "denseMinimumTimeSeconds": 1.468999999999949,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.013,
+      "delays": [
+        0.31200000000000017,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 197.87969947884605,
+      "dense1msMinimumPx": 199.28124544005863,
+      "denseMinimumTimeSeconds": 2.995999999999781,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.013,
+      "delays": [
+        0.31200000000000017,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 221.92455669894036,
+      "dense1msMinimumPx": 221.92462346852574,
+      "denseMinimumTimeSeconds": 2.73299999999981,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.013,
+      "delays": [
+        0.31200000000000017,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 6.057654873502898,
+      "dense1msMinimumPx": 6.255013248287557,
+      "denseMinimumTimeSeconds": 1.4709999999999488,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.007,
+      "delays": [
+        0.3150000000000002,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 197.87969947884605,
+      "dense1msMinimumPx": 199.28124544005863,
+      "denseMinimumTimeSeconds": 2.9989999999997807,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.007,
+      "delays": [
+        0.3150000000000002,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 221.92455669894036,
+      "dense1msMinimumPx": 221.92462346852574,
+      "denseMinimumTimeSeconds": 2.73299999999981,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.007,
+      "delays": [
+        0.3150000000000002,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AB",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 6.021050557830829,
+      "dense1msMinimumPx": 6.115790165541758,
+      "denseMinimumTimeSeconds": 1.468999999999949,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.003,
+      "delays": [
+        0.3120000000000002,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "AC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 197.87969947884605,
+      "dense1msMinimumPx": 199.28124544005863,
+      "denseMinimumTimeSeconds": 2.995999999999781,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.003,
+      "delays": [
+        0.3120000000000002,
+        0,
+        0
+      ]
+    },
+    {
+      "pair": "BC",
+      "workerAccepted": true,
+      "workerLowerBoundPx": 221.92455669894036,
+      "dense1msMinimumPx": 221.92462346852574,
+      "denseMinimumTimeSeconds": 2.73299999999981,
+      "denseAtLeast6px": true,
+      "case": 2,
+      "delayStepSeconds": 0.003,
+      "delays": [
+        0.3120000000000002,
+        0,
+        0
+      ]
+    }
+  ]
+}
