@@ -1,0 +1,203 @@
+{
+  "testId": "No.299-bow-v-formation-and-shield-counter-check",
+  "date": "2026-12-13",
+  "scenario": {
+    "path": "docs/verification/scenarios/no299-route1-two-line-worker-verified.json",
+    "sha": "21c38be4f2eb0db5e8af0976850f5c34be8bcac0"
+  },
+  "html": {
+    "path": "integrated-simulator.html",
+    "sha": "b3e864bac7c0096b6afa9b637a1e67632a750489"
+  },
+  "worker": {
+    "path": "integrated-global-movement-worker.js",
+    "sha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2"
+  },
+  "execution": "Current HTML loadScenario(), previewFormationLines(), confirmFormationPreview(), requestGlobalMoveSchedule() and update() executed in V8 DOM/Canvas mock. Actual current movement Worker source executed through synchronous Worker-scope stub. Fixed seed, 1/60s updates, 600s cap, one trial per condition. Not Chromium or real Dedicated Worker.",
+  "fixed": {
+    "A": "infantry",
+    "B": "shield",
+    "playerGeneral": "defensive",
+    "enemyGeneral": "defensive",
+    "enemyDifficulty": "normal",
+    "moveSpeed": 72,
+    "turnSpeed": 1.25,
+    "clearancePx": 6
+  },
+  "shieldCounter": [
+    {
+      "id": "C-bow-vs-all-red-shield",
+      "C": "bow",
+      "red": {
+        "X": "shield",
+        "Y": "shield",
+        "Z": "shield"
+      },
+      "winner": "blue",
+      "elapsedSeconds": 305.567,
+      "ticks": 18334,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ],
+      "reservation": {
+        "status": "scheduled",
+        "delaysSeconds": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.06746458450948
+      }
+    },
+    {
+      "id": "C-spear-vs-all-red-shield",
+      "C": "spear",
+      "red": {
+        "X": "shield",
+        "Y": "shield",
+        "Z": "shield"
+      },
+      "winner": "red",
+      "elapsedSeconds": 401.567,
+      "ticks": 24094,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "reservation": {
+        "status": "scheduled",
+        "delaysSeconds": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.034523603022166
+      }
+    }
+  ],
+  "cFormationCross": [
+    {
+      "id": "C-spear-two-line",
+      "C": "spear",
+      "shape": "two-line default",
+      "winner": "red",
+      "elapsedSeconds": 476.417,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "reservationMinGapPx": 6.034523603022166
+    },
+    {
+      "id": "C-spear-V",
+      "C": "spear",
+      "shape": "V polyline",
+      "winner": "blue",
+      "elapsedSeconds": 336.733,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Y"
+      ],
+      "layout": {
+        "slots": 15,
+        "invalid": 0,
+        "minGapPx": 10.999999999999988,
+        "sectionCounts": [
+          5
+        ]
+      },
+      "polyline": [
+        {
+          "x": 75,
+          "y": 160
+        },
+        {
+          "x": 120,
+          "y": 248
+        },
+        {
+          "x": 165,
+          "y": 160
+        }
+      ],
+      "reservation": {
+        "status": "scheduled",
+        "delaysSeconds": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.0891130179418695
+      }
+    },
+    {
+      "id": "C-bow-two-line",
+      "C": "bow",
+      "shape": "two-line default",
+      "winner": "blue",
+      "elapsedSeconds": 229.4,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ],
+      "reservationMinGapPx": 6.06746458450948
+    },
+    {
+      "id": "C-bow-V",
+      "C": "bow",
+      "shape": "V polyline",
+      "winner": "blue",
+      "elapsedSeconds": 240.717,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Y"
+      ],
+      "layout": {
+        "slots": 15,
+        "invalid": 0,
+        "minGapPx": 10.999999999999988,
+        "sectionCounts": [
+          5
+        ]
+      },
+      "polyline": [
+        {
+          "x": 75,
+          "y": 160
+        },
+        {
+          "x": 120,
+          "y": 248
+        },
+        {
+          "x": 165,
+          "y": 160
+        }
+      ],
+      "reservation": {
+        "status": "scheduled",
+        "delaysSeconds": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.061830284925037
+      }
+    }
+  ],
+  "interpretation": "The all-shield enemy lineup still loses to C bow while it beats C spear in the same two-line setup. This suggests the current shield profile/interaction is not a reliable counter to the ranged advantage in this specific scenario. Changing only C from the default two-line shape to a V polyline flips the C spear result from red victory to blue victory; C bow wins in both shapes. Formation shape itself therefore has a major effect and the bow effect remains present in both tested C shapes.",
+  "limitations": [
+    "Representative tests only; no full troop/formation matrix.",
+    "One fixed seed and one trial per condition.",
+    "The V shape is applied only to C; A and B remain unchanged.",
+    "No projectile travel, line-of-sight obstruction, distance falloff or arrow interception model was added.",
+    "No production balance values changed."
+  ]
+}
