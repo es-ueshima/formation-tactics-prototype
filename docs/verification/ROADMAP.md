@@ -3916,7 +3916,7 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 ### No.299：route1両側2本・12条件フル戦闘の独立再試行（§219、2026-12-12）
 
 - [x] §218の12条件を同じシナリオ/HTML/Workerで2回目実行
-- [x] 12/12条件で移動予約成功・1回目と勝敗/敗走部隊/予約条件が一致
+- [x] 12/12条件で移動予約成功・1回目と勝敗/敗走部隊/予約条件が一致、決着時間差は最大0.003秒（1/60秒tick以内）
 - [x] 決着時間差1ms未満、時間上限3条件も一致
 - [x] 結果JSON保存（[12条件の独立再試行](data/no299-route1-two-line-12-battle-repeatability.json)）
 - [ ] route1残る非対角24条件の正規再実行・36条件JSON再生成
