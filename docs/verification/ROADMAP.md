@@ -3784,3 +3784,17 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §209](299-first-playtest-protocol.md#209-2026-12-12監査route1両側前後2本36条件jsonの再実行済み12条件との不一致を確定)。
+
+
+### No.299：移動Workerの非整列遅延サンプル境界監査（§210、2026-12-12）
+
+- [x] 1/60秒サンプル・stateAt補間・arcSagitta補正を監査
+- [x] 既定0.5秒刻みが30tick単位で整列することを確認
+- [x] 任意delayStepでは軌道サンプル境界がずれ、pivot折れ曲がりをまたぐ潜在条件を特定
+- [ ] safePair()をA/Bの軌道サンプル境界の和集合で分割
+- [ ] 非整列delayStepの折れ曲がり軌道テスト
+- [ ] 既定条件の回帰テスト
+- [ ] 実Chromium統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §210](299-first-playtest-protocol.md#210-2026-12-12静的コード監査workerの時間サンプル境界と遅延刻み)。
