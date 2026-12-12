@@ -3672,3 +3672,16 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間による初見プレイ（ユーザー指示によりスキップ。未実施・合格扱いしない）
 
 詳細：[No.299検証 §139](299-first-playtest-protocol.md#139-2026-12-12追試経路条件1の兵種組合せ36-36完了)。
+
+
+### No.299：連続時間衝突の保守評価（2026-12-12）
+
+- [x] 現行WorkerがDT=1/60、SAMPLE_STEPS=1であることを確認
+- [x] tick間の掃引線分＋旋回sagitta上界補正を監査
+- [x] 独立数値プロパティ試験30,000区間ペア、下界過大評価0
+- [ ] Worker本体の境界値・極端座標テスト
+- [ ] clearance=6px直上のケースに追加安全マージンを設定するか比較
+- [ ] 実Chromium E2E
+- [ ] 人間による初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.299検証 §140](299-first-playtest-protocol.md#140-2026-12-12監査現行workerの連続時間衝突保守評価)。
