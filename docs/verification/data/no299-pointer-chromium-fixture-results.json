@@ -1,0 +1,88 @@
+{
+  "testId": "No.299-real-chromium-pointer-fixture",
+  "date": "2026-12-12",
+  "scope": "The repository's dedicated no299-pointer-chromium-harness.html and no299-pointer-chromium-test.py fixture only. This is real headless Chromium input testing of the isolated pointer-handler fixture, not the integrated-simulator.html application.",
+  "sourceFiles": {
+    "harness": {
+      "path": "no299-pointer-chromium-harness.html",
+      "sha": "04847192bb61bc98da0b8a935d0a2d7c02d929b3"
+    },
+    "test": {
+      "path": "no299-pointer-chromium-test.py",
+      "sha": "c173e603a6069f2d1c4912fe55ede3c63a9aa7e0",
+      "note": "Executed with only executable_path=/usr/bin/chromium added to launch for this environment; removing that one environment-specific argument reproduces the exact repository blob SHA."
+    }
+  },
+  "runtime": {
+    "browser": "Chromium 144.0.7559.96",
+    "headless": true,
+    "automation": "Playwright Python",
+    "pageErrors": []
+  },
+  "results": [
+    {
+      "pointermoveDistancePx": 0.5,
+      "routeDraft": false,
+      "pointCount": 0
+    },
+    {
+      "pointermoveDistancePx": 0.6,
+      "routeDraft": false,
+      "pointCount": 0
+    },
+    {
+      "pointermoveDistancePx": 6,
+      "routeDraft": false,
+      "pointCount": 0
+    },
+    {
+      "pointermoveDistancePx": 7,
+      "routeDraft": false,
+      "pointCount": 0
+    },
+    {
+      "pointermoveDistancePx": 7.1,
+      "routeDraft": true,
+      "pointCount": 1
+    },
+    {
+      "pointermoveDistancePx": 8,
+      "routeDraft": true,
+      "pointCount": 1
+    },
+    {
+      "pointermoveDistancePx": 15,
+      "routeDraft": true,
+      "pointCount": 1
+    },
+    {
+      "pointermoveAtPx": 8,
+      "pointerupDeltaPx": 5,
+      "routePointCount": 1
+    },
+    {
+      "pointermoveAtPx": 8,
+      "pointerupDeltaPx": 8,
+      "routePointCount": 2
+    },
+    {
+      "case": "pointerup-only 8px",
+      "routeDraft": true
+    },
+    {
+      "case": "route-edit pointerup-only",
+      "routeDraft": true,
+      "point": {
+        "x": 232.53493013972056,
+        "y": 143.52159468438538
+      }
+    },
+    {
+      "case": "pointercancel",
+      "dragCleared": true,
+      "routeDraft": null
+    }
+  ],
+  "assertions": "All script assertions passed; no page errors.",
+  "conclusion": "The isolated Chromium fixture confirms the >7px pointermove sampling threshold, pointerup endpoint inclusion behavior, pointerup-only route creation, route-edit pointerup handling, and pointercancel cleanup in Chromium. It does not verify the actual integrated simulator, movement Worker thread, combat loop, or game UI."
+}
