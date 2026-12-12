@@ -3593,3 +3593,17 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §194](299-first-playtest-protocol.md#194-2026-12-12追試敵ai複合陣形の接触ペア区画圧力の統合計測)。
+
+
+### No.299：支援切断AI ON/OFFフル試合・目標遷移比較（§195、2026-12-12）
+
+- [x] 同じ複合陣形・敵条件でsupportCutAI OFF/ONを比較
+- [x] 敵目標遷移・敗走・生存兵数・スコアを記録
+- [x] OFF赤勝利、ON青勝利を確認
+- [ ] 支援切断AIの切替条件・ヒステリシス・最小滞在時間を評価
+- [ ] 支援切断中の接触・圧力・攻撃ペアを分析
+- [ ] UI操作と実AI挙動の一致を確認
+- [ ] 実Chromium Canvas/Pointer/別スレッドWorker E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §195](299-first-playtest-protocol.md#195-2026-12-12追試敵aiの支援切断狙いonoffと目標遷移)。
