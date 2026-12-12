@@ -3885,3 +3885,15 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §216](299-first-playtest-protocol.md#216-2026-12-12統合追試現行html現行workerでroute2の600秒フル戦闘)。
+
+### No.299：route2兵種変更フル戦闘（§217、2026-12-12）
+
+- [x] 通常歩兵/盾兵/槍兵の10分フル戦闘・独立2回一致（§216）
+- [x] 弓兵/騎兵/槍兵のフル戦闘、敵2部隊敗走で味方勝利
+- [x] 軽騎兵/盾兵/弓兵のフル戦闘、味方2部隊敗走で敵勝利
+- [ ] 各兵種構成の独立再試行
+- [ ] route1正規36戦闘fixture再構成・残る24条件再実行
+- [ ] 実Dedicated Workerスレッド・Chromium Canvas/Pointer統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §217](299-first-playtest-protocol.md#217-2026-12-12追試route2の兵種変更フル戦闘3条件)。
