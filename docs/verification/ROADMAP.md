@@ -3917,7 +3917,7 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 
 - [x] §218の12条件を同じシナリオ/HTML/Workerで2回目実行
 - [x] 12/12条件で移動予約成功・1回目と勝敗/敗走部隊/予約条件が一致、決着時間差は最大0.003秒（1/60秒tick以内）
-- [x] 決着時間差1ms未満、時間上限3条件も一致
+- [x] 決着時間差は最大0.003秒（1/60秒tick以内）、時間上限3条件も一致
 - [x] 結果JSON保存（[12条件の独立再試行](data/no299-route1-two-line-12-battle-repeatability.json)）
 - [ ] route1残る非対角24条件の正規再実行・36条件JSON再生成
 - [ ] §211の非整列delayStep動的境界テスト・高密度基準比較
@@ -3933,10 +3933,24 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [x] 36/36移動予約成功、勝敗・敗走または600秒上限を記録
 - [x] 味方勝利16・敵勝利20（時間上限4）、minGap 6.0017〜6.2337px
 - [x] 全ケースとソース/シナリオSHAをJSON保存（[現行Worker 36条件](data/no299-route1-two-line-36-matchups-current-worker.json)）
-- [ ] 36条件全ての独立再試行
+- [x] 36条件全ての独立再試行・36/36結果一致（§221）
 - [ ] minGap 6px近傍の余裕を増やすclearance/ルート感度検証
 - [ ] 旧Worker/現行Workerの同一入力比較
 - [ ] 実Dedicated Workerスレッド・Chromium Canvas/Pointer統合E2E
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §220](299-first-playtest-protocol.md#220-2026-12-12追試route1両側2本陣形現行workerで36兵種組合せフル戦闘)。
+
+
+### No.299：route1両側2本・36兵種組合せの独立再試行（§221、2026-12-12）
+
+- [x] A/B各6兵種×C槍兵固定の36条件をそれぞれ2回実行
+- [x] 36/36で勝敗・敗走部隊・予約順/遅延/minGapが一致
+- [x] 経過時間差は最大0.003秒（1/60秒tick以内）
+- [x] 2回目と照合結果を保存（[36条件の独立再試行](data/no299-route1-two-line-36-matchups-repeatability.json)）
+- [ ] clearance 6px近傍の安全余裕改善と別ルート交差検証
+- [ ] 既定0.5秒刻みの旧Worker/現行Worker同一入力比較
+- [ ] 実Dedicated Workerスレッド・Chromium Canvas/Pointer統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §221](299-first-playtest-protocol.md#221-2026-12-12追試route1両側2本陣形36兵種組合せの独立再試行)。
