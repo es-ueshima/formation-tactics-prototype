@@ -8434,7 +8434,7 @@ inward/alternatingの生値は6pxを約2〜6×10⁻¹⁵px下回る浮動小数�
 
 ## 188. 2026-12-12追試：A/B/C全隊形を同時に変えた15人統一フル試合
 
-§187までの試験はA/B/Cのうち1部隊だけを変更していた。今回はgapExpand=20で各部隊15人を確保し、3部隊すべての陣形を同時に変更した2条件を、敵将軍aggressive・baseline敵配置・現行update(FIXED_DT=1/60)で600秒または敗走まで実行した。各陣形は現行computeFormationLayout()→previewFormationLines()→confirmFormationPreview()で生成した。
+§187までの試験はA/B/Cのうち1部隊だけを変更していた。今回はgapExpand=20で各部隊15人を確保し、3部隊すべての陣形を同時に変更した2条件を、敵将軍defensive（シナリオ既定値）・baseline敵配置・現行update(FIXED_DT=1/60)で600秒または敗走まで実行した。各陣形は現行computeFormationLayout()→previewFormationLines()→confirmFormationPreview()で生成した。
 
 ### 結果
 
@@ -8453,7 +8453,7 @@ inward/alternatingの生値は6pxを約2〜6×10⁻¹⁵px下回る浮動小数�
 
 ### 制限
 
-- 変更したのは味方A/B/Cの形成線。敵X/Y/Zの陣形・兵種・配置・aggressive方針は固定。
+- 変更したのは味方A/B/Cの形成線。敵X/Y/Zの陣形・兵種・配置・defensive方針は固定。
 - gapExpand=20は15人を揃えるための条件で、baseline既定値とは異なる。
 - 600.017秒は時間上限による評価であり、敗走決着ではない。
 - V8 DOM/Canvasモックで現行HTMLのフル戦闘updateを実行。実Chromium Canvas/Pointer/別スレッドWorker E2Eではない。
@@ -8475,7 +8475,7 @@ inward/alternatingの生値は6pxを約2〜6×10⁻¹⁵px下回る浮動小数�
 
 ## 189. 2026-12-12追試：既定gapExpand=36でA/B/C複合陣形を再確認
 
-§188は兵数を15人へ揃えるためgapExpand=20を使用した。今回は現行UI既定値gapExpand=36へ戻し、A深奥行き2本・B広幅2本・C-V字の複合陣形を1試合実行した。各部隊の陣形は現行生成関数で配置し、敵将軍aggressive・baseline敵配置・現行update(FIXED_DT=1/60)を使って600秒上限まで進行した。
+§188は兵数を15人へ揃えるためgapExpand=20を使用した。今回は現行UI既定値gapExpand=36へ戻し、A深奥行き2本・B広幅2本・C-V字の複合陣形を1試合実行した。各部隊の陣形は現行生成関数で配置し、敵将軍defensive（シナリオ既定値）・baseline敵配置・現行update(FIXED_DT=1/60)を使って600秒上限まで進行した。
 
 ### 結果
 
@@ -8510,3 +8510,37 @@ inward/alternatingの生値は6pxを約2〜6×10⁻¹⁵px下回る浮動小数�
 - [ ] 人間による初見プレイ（ユーザー指示によりスキップ。未実施・合格扱いしない）
 
 **結論：** 既定gapExpand=36でも、A深奥行き・B広幅・C-V字の複合陣形は配置成立し、600秒上限まで戦闘を継続して青勝利となった。gapExpand=20と同じ勝者だが、Bの生存兵数・スコアには差が出た。
+
+
+## 190. 2026-12-12追試：A/B/C複合陣形に対する敵将軍方針の交差比較
+
+§189と同じA深奥行き2本・B広幅2本・C-V字、UI既定gapExpand=36、敵配置・兵種・難易度を固定し、敵将軍方針をdefensive/maneuver/aggressiveへ切り替えた。3条件ともA=15人/B=14人/C=15人、配置不能0件。各条件は現行update(FIXED_DT=1/60)で600秒上限まで実行した。
+
+### 結果
+
+| 敵将軍方針 | 終了時刻 | 敗走 | 青生存人数(A/B/C) | 青スコア | 赤スコア | 勝者 |
+|---|---:|---|---|---:|---:|---|
+| defensive | 600.017秒 | 敵Y | 12/11/15 | 80.560 | 56.971 | 青 |
+| maneuver | 600.017秒 | 敵X | 12/11/15 | 80.872 | 62.011 | 青 |
+| aggressive | 600.017秒 | なし | 12/11/15 | 78.229 | 86.078 | 赤 |
+
+### 評価
+
+- defensive/maneuverは青勝利、aggressiveは赤勝利。隊形・兵数・初期配置を固定しても、敵将軍方針で勝者が反転した。
+- defensiveとmaneuverは青生存人数が同じだが、敗走した敵部隊とスコアが異なる。
+- aggressiveは敵の敗走がなく、赤スコアが青を上回った。敵AI方針の違いが戦闘結果へ影響している。
+- いずれも各1試行・600秒上限。一般的な勝率やAI方針の強弱は断定しない。
+- ここでのdefensive/maneuver/aggressiveはHTMLのenemyGeneral選択値を直接設定して確認した。§188/§189の実行ではシナリオ既定値defensiveを使用していたため、記録上のaggressive表記を訂正した。
+
+### 判定
+
+- [x] A/B/C複合陣形・既定gapExpand=36を固定
+- [x] 敵将軍defensive/maneuver/aggressiveの3方針を設定値で確認
+- [x] 各条件を600秒上限まで実行
+- [x] 勝敗・敗走・生存人数・スコアを比較
+- [ ] 敵陣形・兵種・難易度との追加交差比較
+- [ ] 敵AIの目標変更・接触区画・支援切断の時系列を比較
+- [ ] 実Chromium Canvas/Pointer/別スレッドWorker E2E
+- [ ] 人間による初見プレイ（ユーザー指示によりスキップ。未実施・合格扱いしない）
+
+**結論：** 同一の味方複合陣形に対して敵将軍方針を変えると、defensive/maneuverは青勝利、aggressiveは赤勝利となった。敵AI方針は明確に戦術環境を変える。§188/§189の敵方針記録はシナリオ既定値defensiveへ訂正し、§190で3方針を直接指定した比較を追加。
