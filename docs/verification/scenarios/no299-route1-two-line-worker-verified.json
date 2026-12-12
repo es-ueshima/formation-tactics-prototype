@@ -79,7 +79,8 @@
           }
         ],
         "finalAngle": 0,
-        "globalStartAt": 0
+        "globalStartAt": 0,
+        "anchorSection": 2
       },
       "targetId": null,
       "target": null,
@@ -480,7 +481,8 @@
           }
         ],
         "finalAngle": -0.19739555984988075,
-        "globalStartAt": 1
+        "globalStartAt": 1,
+        "anchorSection": 2
       },
       "targetId": null,
       "target": null,
@@ -865,7 +867,8 @@
           }
         ],
         "finalAngle": 0,
-        "globalStartAt": 0.5
+        "globalStartAt": 0.5,
+        "anchorSection": 2
       },
       "targetId": null,
       "target": null,
