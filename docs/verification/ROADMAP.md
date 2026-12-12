@@ -3709,3 +3709,14 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間による初見プレイ（ユーザー指示によりスキップ）
 
 詳細：[No.299検証 §142](299-first-playtest-protocol.md#142-2026-12-12追試clearance追加マージン66全組合せ比較)。
+
+
+### No.299：clearance=7px代表戦闘（2026-12-12）
+
+- [x] clearance=7pxで代表3条件を戦闘まで実行
+- [x] 最小余裕が小さかった軽騎兵対盾・槍で勝敗と所要時間が6px時から不変
+- [ ] 7px設定での全36条件戦闘比較（全件は未実施）
+- [ ] 経路オフセット／迂回形状の戦闘品質比較
+- [ ] 人間による初見プレイ（ユーザー指示によりスキップ）
+
+詳細：[No.299検証 §143](299-first-playtest-protocol.md#143-2026-12-12追試clearance7pxの代表3戦闘)。
