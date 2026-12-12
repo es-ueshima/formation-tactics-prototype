@@ -3698,3 +3698,14 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間による初見プレイ（ユーザー指示によりスキップ）
 
 詳細：[No.299検証 §141](299-first-playtest-protocol.md#141-2026-12-12追試worker境界値clearance境界と入力制限)。
+
+
+### No.299：clearance追加マージン比較（2026-12-12）
+
+- [x] 経路条件1の36組合せをclearance=6／6.25／6.5／7pxで予約検査
+- [x] 4設定すべて36/36成功、最大予約完了時刻7.75秒
+- [ ] clearance=7pxの代表戦闘結果比較
+- [ ] clearance=7pxを別経路形状で検査
+- [ ] 人間による初見プレイ（ユーザー指示によりスキップ）
+
+詳細：[No.299検証 §142](299-first-playtest-protocol.md#142-2026-12-12追試clearance追加マージン66全組合せ比較)。
