@@ -3798,3 +3798,17 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §210](299-first-playtest-protocol.md#210-2026-12-12静的コード監査workerの時間サンプル境界と遅延刻み)。
+
+
+### No.299：Worker比較区間をA/B軌道サンプル境界で分割（§211、2026-12-12）
+
+- [x] safePair()を両軌道の次サンプル境界で分割する実装をmainへ反映
+- [x] 更新後Workerの静的検査
+- [ ] 非整列delayStepの動的境界テスト
+- [ ] 既定0.5秒刻み36条件の修正前後回帰
+- [ ] 連続時間の高密度基準との比較
+- [ ] route1残る24条件再実行・正規36条件JSON生成
+- [ ] 実Chromium統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §211](299-first-playtest-protocol.md#211-2026-12-12実装worker比較区間を両軌道のサンプル境界に分割)。
