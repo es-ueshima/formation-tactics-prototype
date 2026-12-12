@@ -14,11 +14,11 @@
   "matchDefinition": "Same winner, finish type, routed units, reservation order, delays and minGap within 1e-8px. Elapsed time compared separately; original 12-case JSON rounded elapsed to 0.01s.",
   "summary": {
     "conditions": 36,
-    "coreMatches": 35,
-    "coreMismatches": 1,
+    "coreMatches": 36,
+    "coreMismatches": 0,
     "elapsedWithinOneTick": 36,
     "maxElapsedDeltaSeconds": 0.003,
-    "maxMinGapDeltaPx": null
+    "maxMinGapDeltaPx": 4.099831585335778e-11
   },
   "cases": [
     {
@@ -929,18 +929,22 @@
         "finish": "rout",
         "blueRouted": [],
         "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
           "A",
           "B",
           "C"
         ],
-        "order": [
+        "delays": [
           0,
           1,
           0.5
         ],
-        "delays": 6.034523603022166
+        "minGapPx": 6.034523603022166
       },
-      "coreMatch": false,
+      "coreMatch": true,
       "elapsedDeltaSeconds": 0
     },
     {
