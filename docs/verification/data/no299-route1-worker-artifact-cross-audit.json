@@ -1,0 +1,54 @@
+{
+  "testId": "No.299-route1-matrix-and-worker-boundary-cross-audit",
+  "date": "2026-12-12",
+  "method": "Parsed the three committed JSON artifacts in an isolated JavaScript runtime; recomputed aggregate counts and cross-checked every repeatability case against the selected 36-case matrix entry. No HTML/Worker execution or browser test was performed in this audit.",
+  "sources": {
+    "matrix": {
+      "path": "docs/verification/data/no299-route1-two-line-36-matchups-current-worker.json",
+      "sha": "5aa3737062edd248e95c882bc2205835029200dc"
+    },
+    "repeatability": {
+      "path": "docs/verification/data/no299-route1-two-line-36-matchups-repeatability.json",
+      "sha": "213a078dd4c8fde3db7e0252f68d9b488012213d"
+    },
+    "denseReference": {
+      "path": "docs/verification/data/no299-worker-delay-boundary-dense-reference.json",
+      "sha": "cc3a3dd75d2d3f9d3f36d584aff5aa63776c4e59"
+    }
+  },
+  "matrixAudit": {
+    "caseCount": 36,
+    "uniqueCaseIds": 36,
+    "scheduled": 36,
+    "blueWins": 16,
+    "enemyWins": 20,
+    "timeouts": 4,
+    "minGapPx": {
+      "min": 6.001710863759001,
+      "max": 6.233735078422342
+    },
+    "maxIndividualDelaySeconds": 2.5,
+    "summaryMatchesRecalculation": true
+  },
+  "repeatabilityAudit": {
+    "caseCount": 36,
+    "uniqueCaseIds": 36,
+    "selectedTrialMatchesMatrix": 36,
+    "coreMatches": 36,
+    "coreMismatches": 0,
+    "elapsedWithinOneTick": 36,
+    "maxElapsedDeltaSeconds": 0.003,
+    "maxMinGapDeltaPx": 4.099831585335778,
+    "sourceHtmlWorkerScenarioHashesMatch": true
+  },
+  "denseReferenceAudit": {
+    "delayStepCases": 15,
+    "pairChecks": 45,
+    "workerAndDenseAtLeastClearance": 45,
+    "violations": 0,
+    "workerBoundNeverAboveDenseSample": true,
+    "minWorkerLowerBoundPx": 6.021050557830829,
+    "minDense1msSamplePx": 6.0387632340770345
+  },
+  "conclusion": "The committed JSON artifacts are internally consistent for the audited 36-case matrix/repeatability relationship and the 45-pair dense-reference result. This does not establish continuous-time safety, real browser behavior, or Dedicated Worker thread correctness."
+}
