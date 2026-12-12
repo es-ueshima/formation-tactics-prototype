@@ -3541,3 +3541,17 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §190](299-first-playtest-protocol.md#190-2026-12-12追試abc複合陣形に対する敵将軍方針の交差比較)。
+
+
+### No.299：A/B/C複合陣形×敵難易度比較（§191、2026-12-12）
+
+- [x] 味方複合陣形・gapExpand・敵将軍aggressive・敵初期条件を固定
+- [x] easy/hardの各600秒または敗走までのフル試合を実行
+- [x] easy青勝利、hard赤勝利を確認
+- [ ] easy/normal/hardの3段階を同一条件で比較
+- [ ] 敵兵種・敵陣形・敵将軍方針との交差比較
+- [ ] 敵AI目標・接触区画・損耗の時系列分析
+- [ ] 実Chromium Canvas/Pointer/別スレッドWorker E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §191](299-first-playtest-protocol.md#191-2026-12-12追試abc複合陣形敵難易度の交差比較)。
