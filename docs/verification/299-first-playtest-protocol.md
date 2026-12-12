@@ -10123,3 +10123,39 @@ route1両側2本陣形の既存36兵種組合せで、Workerのclearanceを6px�
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ。未実施・合格扱いしない）
 
 **結論：** clearance=16pxは今回の2つの保存経路で予約成立した共通候補だが、戦闘結果と経路形状の網羅検証が未完了のため、ゲーム既定値6pxはまだ変更しない。
+
+
+## 225. 2026-12-12追試：旧Workerと現行Workerのroute1同一入力36条件比較
+
+### 目的
+§214以降のWorker変更が、予約成立率・順序・開始遅延・移動完了時刻へ与えた影響を、旧Workerと現行Workerへ同じ入力を与えて比較する。
+
+### 実行条件
+- シナリオ：`no299-route1-two-line-worker-verified.json`（SHA `21c38be4f2eb0db5e8af0976850f5c34be8bcac0`）。
+- 旧Worker：blob SHA `0b819a10d549e09819397439c7850c4bfd396b6d`。
+- 現行Worker：`integrated-global-movement-worker.js` SHA `aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2`。
+- A/B各6兵種×C槍兵固定の36組合せ。A/B/Cの位置・角度・formationSlots・経路を共通化。
+- 移動速度72、旋回速度1.25、守勢型将軍補正、clearance=6px、maxDelay=20秒、delayStep=0.5秒、優先順A→B→C。
+- 両Workerの実ソースをJavaScriptランタイムで直接評価。各条件1回。実ブラウザやDedicated Workerスレッドではない。
+
+### 結果
+- [x] 旧Worker・現行Workerとも36/36条件で予約成功
+- [x] 予約順が変わった条件：2/36（infantry-lightCavalry、spear-lightCavalry）
+- [x] 開始遅延ベクトルが変わった条件：11/36
+- [x] 現行Workerの予約完了時刻は旧Workerより最大0.5833秒短い（最小差はほぼ0秒）
+- [x] 結果JSON：[旧/現行Worker同一入力36条件](data/no299-route1-old-current-worker-regression.json)
+
+### 評価
+- 両Workerともこのroute1固定36条件では予約を成立させた。現行Workerの変更は予約成功率を落とさず、11条件で開始遅延を変え、2条件で予約順を変えた。
+- 現行Workerは1/60秒単位の軌道サンプル、A/B軌道のサンプル境界分割、同時刻の相対運動距離、旋回弧の偏差補正を使う。旧Workerは0.1秒単位の軌道サンプルと、時間区間内の線分同士の距離を使う。
+- 旧Workerの`minGap`は非同期な線分同士の最短距離、現行Workerの値は同期相対運動に基づく下限値であり、定義が異なる。旧Workerの数値が大きいことを「実際の安全余裕が大きい」と解釈しない。
+- 今回はclearance=6px・1つのroute1形状に限る。別経路、clearance変更、実際の戦闘、実ブラウザのWorker通信の同等性は未確認。
+
+### 判定
+- [x] clearance=6pxの旧/現行Worker同一入力36条件
+- [ ] clearance=16pxでの旧/現行Worker同一入力回帰（前回の36条件試行は時間切れで未完了）
+- [ ] 別経路・別陣形の旧/現行Worker比較
+- [ ] 実Dedicated Workerスレッド・Chromium Canvas/Pointer統合E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ。未実施・合格扱いしない）
+
+**結論：** route1固定条件のclearance=6pxでは、旧/現行Workerとも36/36予約成功。現行Workerは一部条件の順序・遅延を変更し、最大0.583秒早く予約全体を完了した。別条件への一般化とブラウザ統合は未完了。
