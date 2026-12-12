@@ -3925,3 +3925,18 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §219](299-first-playtest-protocol.md#219-route1両側2本陣形12条件フル戦闘の独立再試行)。
+
+
+### No.299：route1両側2本・36兵種組合せフル戦闘（§220、2026-12-12）
+
+- [x] A/B各6兵種×C槍兵固定の36組合せを現行HTML/Workerで実行
+- [x] 36/36移動予約成功、勝敗・敗走または600秒上限を記録
+- [x] 味方勝利16・敵勝利20（時間上限4）、minGap 6.0017〜6.2337px
+- [x] 全ケースとソース/シナリオSHAをJSON保存（[現行Worker 36条件](data/no299-route1-two-line-36-matchups-current-worker.json)）
+- [ ] 36条件全ての独立再試行
+- [ ] minGap 6px近傍の余裕を増やすclearance/ルート感度検証
+- [ ] 旧Worker/現行Workerの同一入力比較
+- [ ] 実Dedicated Workerスレッド・Chromium Canvas/Pointer統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §220](299-first-playtest-protocol.md#220-2026-12-12追試route1両側2本陣形現行workerで36兵種組合せフル戦闘)。
