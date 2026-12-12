@@ -1,0 +1,38 @@
+{
+  "testId": "No.299-route1-old-current-worker-clearance16-regression",
+  "date": "2026-12-12",
+  "method": "Follow-up to §225. Same committed route1 scenario and identical reconstructed 36 A/B troop-pair inputs; both actual Worker sources executed directly in an isolated JavaScript runtime. clearance16px, maxDelay20s, delayStep0.5s, A-B-C preferred order. Old/current comparisons were executed in six batches of six to avoid runtime timeout. Reservation only; no battle update or real browser Worker thread.",
+  "scenarioSha": "21c38be4f2eb0db5e8af0976850f5c34be8bcac0",
+  "oldWorkerSha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+  "currentWorkerSha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2",
+  "clearancePx": 16,
+  "conditions": 36,
+  "oldWorker": {
+    "scheduled": 36,
+    "failed": 0,
+    "maxIndividualDelaySeconds": 3.5,
+    "maxPlanEndSeconds": 8.1
+  },
+  "currentWorker": {
+    "scheduled": 36,
+    "failed": 0,
+    "minSynchronousLowerBoundPx": 16.00150432994053,
+    "maxSynchronousLowerBoundPx": 16.304833733858374,
+    "maxIndividualDelaySeconds": 3,
+    "maxPlanEndSeconds": 7.866666666666666
+  },
+  "delayVectorsChanged": 10,
+  "changedPairs": [
+    "infantry-bow",
+    "infantry-cavalry",
+    "shield-lightCavalry",
+    "shield-cavalry",
+    "spear-cavalry",
+    "bow-shield",
+    "bow-lightCavalry",
+    "bow-cavalry",
+    "cavalry-lightCavalry",
+    "cavalry-cavalry"
+  ],
+  "interpretation": "Both Worker versions schedule all 36 cases at clearance16px. Current Worker retains the full acceptance rate and reduces the maximum individual start delay from 3.5s to 3.0s in this batch set; ten cases use different delay vectors. Old/current minGap values are not compared because their collision metrics differ."
+}
