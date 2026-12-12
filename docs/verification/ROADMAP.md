@@ -3580,3 +3580,16 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §193](299-first-playtest-protocol.md#193-2026-12-12追試複合陣形で敵aiの戦略目標と接触対象の分離を時系列記録)。
+
+
+### No.299：接触ペア・攻撃ペア・区画圧力の統合計測（§194、2026-12-12）
+
+- [x] 複合陣形・aggressive/normalの600秒フル試合
+- [x] 9組の敵×味方について毎tick contactPairs/attackPairsを計測
+- [x] 初接触時刻・最大接触/攻撃ペア数・区画分布を集計
+- [ ] 攻撃角度・strategicTargetSection・区画圧力の統合ログ
+- [ ] 支援接続・切断と敵目標切替の因果比較
+- [ ] 実Chromium Canvas/Pointer/別スレッドWorker E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §194](299-first-playtest-protocol.md#194-2026-12-12追試敵ai複合陣形の接触ペア区画圧力の統合計測)。
