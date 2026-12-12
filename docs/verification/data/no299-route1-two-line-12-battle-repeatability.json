@@ -1,0 +1,363 @@
+{
+  "testId": "No.299-route1-two-line-A-B-trooptype-repeatability",
+  "date": "2026-12-12",
+  "scenario": "docs/verification/scenarios/no299-route1-two-line-worker-verified.json",
+  "scenarioSha": "21c38be4f2eb0db5e8af0976850f5c34be8bcac0",
+  "htmlSha": "b3e864bac7c0096b6afa9b637a1e67632a750489",
+  "workerSha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2",
+  "sourceTrial": "docs/verification/data/no299-route1-two-line-12-battle-results.json",
+  "sourceTrialSha": "44f6c329cfc45026e00ee945048b652509e39d63",
+  "execution": "Same current HTML and Worker sources as trial 1. V8 DOM/Canvas mock; actual movement Worker source in synchronous Worker-scope stub; update() called at 1/60s. Not Chromium or real Dedicated Worker.",
+  "fixed": {
+    "AFormation": "two-line",
+    "BFormation": "two-line",
+    "C": "spear",
+    "enemyTypes": "scenario defaults",
+    "workerClearancePx": 6,
+    "delayStepSeconds": 0.5,
+    "maxDelaySeconds": 2,
+    "runLimitSeconds": 600,
+    "repeatPerCondition": 1
+  },
+  "summary": {
+    "conditions": 12,
+    "exactMatchWithTrial1": 5,
+    "mismatch": 7,
+    "blueWins": 3,
+    "enemyWins": 9,
+    "timeouts": 3,
+    "maxElapsedDeltaSeconds": 0.003,
+    "maxMinGapDeltaPx": 0
+  },
+  "cases": [
+    {
+      "a": "infantry",
+      "b": "infantry",
+      "elapsed": 502.083,
+      "result": "enemy",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1,
+        0
+      ],
+      "minGapPx": 6.008197680882304,
+      "repeatTrial": 2,
+      "matchWithTrial1": false,
+      "elapsedDeltaSeconds": 0.003,
+      "minGapDeltaPx": 0
+    },
+    {
+      "a": "infantry",
+      "b": "shield",
+      "elapsed": 476.417,
+      "result": "enemy",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1,
+        0.5
+      ],
+      "minGapPx": 6.034523603022166,
+      "repeatTrial": 2,
+      "matchWithTrial1": false,
+      "elapsedDeltaSeconds": -0.003,
+      "minGapDeltaPx": 0
+    },
+    {
+      "a": "infantry",
+      "b": "spear",
+      "elapsed": 398.45,
+      "result": "enemy",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1,
+        0.5
+      ],
+      "minGapPx": 6.001710863759001,
+      "repeatTrial": 2,
+      "matchWithTrial1": true,
+      "elapsedDeltaSeconds": 0,
+      "minGapDeltaPx": 0
+    },
+    {
+      "a": "infantry",
+      "b": "bow",
+      "elapsed": 206.567,
+      "result": "blue",
+      "finish": "rout",
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1,
+        0
+      ],
+      "minGapPx": 6.005166981230232,
+      "repeatTrial": 2,
+      "matchWithTrial1": false,
+      "elapsedDeltaSeconds": -0.003,
+      "minGapDeltaPx": 0
+    },
+    {
+      "a": "infantry",
+      "b": "lightCavalry",
+      "elapsed": 590.5,
+      "result": "blue",
+      "finish": "rout",
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [
+        "X",
+        "Y"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        2,
+        0
+      ],
+      "minGapPx": 6.059784783984782,
+      "repeatTrial": 2,
+      "matchWithTrial1": true,
+      "elapsedDeltaSeconds": 0,
+      "minGapDeltaPx": 0
+    },
+    {
+      "a": "infantry",
+      "b": "cavalry",
+      "elapsed": 364.733,
+      "result": "enemy",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1.5,
+        0
+      ],
+      "minGapPx": 6.0149996384202495,
+      "repeatTrial": 2,
+      "matchWithTrial1": false,
+      "elapsedDeltaSeconds": 0.003,
+      "minGapDeltaPx": 0
+    },
+    {
+      "a": "shield",
+      "b": "infantry",
+      "elapsed": 600.017,
+      "result": "enemy",
+      "finish": "timeout",
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1.5,
+        0.5
+      ],
+      "minGapPx": 6.004958169878833,
+      "repeatTrial": 2,
+      "matchWithTrial1": false,
+      "elapsedDeltaSeconds": -0.003,
+      "minGapDeltaPx": 0
+    },
+    {
+      "a": "shield",
+      "b": "shield",
+      "elapsed": 600.017,
+      "result": "enemy",
+      "finish": "timeout",
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1.5,
+        1
+      ],
+      "minGapPx": 6.034523603022166,
+      "repeatTrial": 2,
+      "matchWithTrial1": false,
+      "elapsedDeltaSeconds": -0.003,
+      "minGapDeltaPx": 0
+    },
+    {
+      "a": "shield",
+      "b": "spear",
+      "elapsed": 600.017,
+      "result": "enemy",
+      "finish": "timeout",
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [
+        "Y"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1.5,
+        1
+      ],
+      "minGapPx": 6.001710863759001,
+      "repeatTrial": 2,
+      "matchWithTrial1": false,
+      "elapsedDeltaSeconds": -0.003,
+      "minGapDeltaPx": 0
+    },
+    {
+      "a": "shield",
+      "b": "bow",
+      "elapsed": 266.3,
+      "result": "blue",
+      "finish": "rout",
+      "blueRouted": [],
+      "redRouted": [
+        "Y",
+        "Z"
+      ],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        1.5,
+        0.5
+      ],
+      "minGapPx": 6.005166981230232,
+      "repeatTrial": 2,
+      "matchWithTrial1": true,
+      "elapsedDeltaSeconds": 0,
+      "minGapDeltaPx": 0
+    },
+    {
+      "a": "shield",
+      "b": "lightCavalry",
+      "elapsed": 472.1,
+      "result": "enemy",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "order": [
+        "B",
+        "A",
+        "C"
+      ],
+      "delays": [
+        0.5,
+        0,
+        0.5
+      ],
+      "minGapPx": 6.018591821867972,
+      "repeatTrial": 2,
+      "matchWithTrial1": true,
+      "elapsedDeltaSeconds": 0,
+      "minGapDeltaPx": 0
+    },
+    {
+      "a": "shield",
+      "b": "cavalry",
+      "elapsed": 501.5,
+      "result": "enemy",
+      "finish": "rout",
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "delays": [
+        0,
+        2.5,
+        1
+      ],
+      "minGapPx": 6.0149996384202495,
+      "repeatTrial": 2,
+      "matchWithTrial1": true,
+      "elapsedDeltaSeconds": 0,
+      "minGapDeltaPx": 0
+    }
+  ]
+}
