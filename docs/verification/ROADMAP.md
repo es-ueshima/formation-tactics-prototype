@@ -4089,3 +4089,19 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.299 §228](299-first-playtest-protocol.md#228-2026-12-12追試clearance16pxの旧現行worker同一入力36条件回帰)。
+
+
+### No.299：実ChromiumでPointer入力専用fixtureを検証（§229、2026-12-12）
+
+- [x] リポジトリのPointer harness/test scriptのblob SHAを照合
+- [x] headless Chromium 144でPointer距離0.5/0.6/6/7/7.1/8/15pxを実行
+- [x] pointerup終点5/8px、pointerup-only、route-edit、pointercancelを実行
+- [x] 全assertion PASS、pageErrors 0
+- [x] 結果JSON：[Chromium Pointer fixture結果](data/no299-pointer-chromium-fixture-results.json)
+- [ ] integrated-simulator.html本体のCanvas/Pointer/Worker/戦闘E2E
+- [ ] 実Dedicated Workerスレッドのキャンセル・再予約・別スレッド実行
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+**範囲制限：** 実Chromiumで確認したのは専用Pointer fixtureのみ。統合ゲーム本体のE2E PASSとは扱わない。
+
+詳細：[No.299 §229](299-first-playtest-protocol.md#229-2026-12-12追試実chromiumでpointer入力専用fixtureを実行)。
