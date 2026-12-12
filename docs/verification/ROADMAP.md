@@ -3840,3 +3840,20 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §213](299-first-playtest-protocol.md#213-2026-12-12追試workerメッセージ入口を通した非整列delaystepの動的確認)。
+
+### No.299：同時刻の相対運動距離による衝突判定へ修正（§214、2026-12-12）
+
+- [x] 独立線分間距離を同時刻の相対運動距離へ置換（中心・兵士スロット）
+- [x] 非整列境界分割・arcSagitta補正を維持
+- [x] 決定論的反例：旧方式0pxで拒否、新方式10pxで予約成功（clearance6px）
+- [x] 7,200比較で独立同期基準に対する誤ブロック33→0、見逃し0
+- [x] 高密度5,001時点基準240組で見逃し0
+- [x] 旧線分距離ヘルパー削除・Worker構文検査
+- [x] Fake Worker responseを含む保存シナリオを、実Worker正規fixtureから除外
+- [ ] 既定0.5秒刻み正規route1・36条件の旧Worker/最終Worker同一入力回帰
+- [ ] 実Workerで予約成功するroute1入力の再構成・残り24条件再実行
+- [ ] 正規36条件JSON・summary再生成
+- [ ] 実Dedicated Workerスレッド・Chromium Canvas/Pointer統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §214](299-first-playtest-protocol.md#214-2026-12-12修正衝突判定を同時刻の相対運動距離へ変更)。
