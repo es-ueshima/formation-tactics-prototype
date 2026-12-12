@@ -3967,3 +3967,15 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §220](299-first-playtest-protocol.md#220-route1両側2本陣形騎兵系a部隊12条件のフル戦闘再実行)。
+
+
+### No.299：Worker非整列delayStep・高密度基準比較（§220、2026-12-12）
+
+- [x] delayStep 0.5/0.1/0.013/0.007/0.003秒×3経路形状を実行
+- [x] 45/45ペアでWorker下限値・1ms高密度基準とも6px以上
+- [x] 結果JSON：[45ペアの境界・高密度照合](data/no299-worker-delay-boundary-dense-reference.json)
+- [ ] 実ゲーム由来36条件・追加形状での回帰
+- [ ] 実Chromium Canvas/Pointer/Dedicated Worker統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §220](299-first-playtest-protocol.md#220-worker非整列delaystep高密度基準比較)。
