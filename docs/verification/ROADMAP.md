@@ -3527,3 +3527,17 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §189](299-first-playtest-protocol.md#189-2026-12-12追試既定gapexpand36でabc複合陣形を再確認)。
+
+
+### No.299：A/B/C複合陣形×敵将軍方針の交差比較（§190、2026-12-12）
+
+- [x] 味方複合陣形・兵数・敵初期配置を固定
+- [x] 敵将軍defensive/maneuver/aggressiveを直接設定し、各600秒試合
+- [x] defensive/maneuver青勝利、aggressive赤勝利を確認
+- [x] §188/§189の方針記録をシナリオ既定値defensiveへ訂正
+- [ ] 敵陣形・兵種・難易度の追加交差比較
+- [ ] 敵AI目標変更・接触区画・支援切断の時系列比較
+- [ ] 実Chromium Canvas/Pointer/別スレッドWorker E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §190](299-first-playtest-protocol.md#190-2026-12-12追試abc複合陣形に対する敵将軍方針の交差比較)。
