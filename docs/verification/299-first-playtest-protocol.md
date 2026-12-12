@@ -10159,3 +10159,35 @@ route1両側2本陣形の既存36兵種組合せで、Workerのclearanceを6px�
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ。未実施・合格扱いしない）
 
 **結論：** route1固定条件のclearance=6pxでは、旧/現行Workerとも36/36予約成功。現行Workerは一部条件の順序・遅延を変更し、最大0.583秒早く予約全体を完了した。別条件への一般化とブラウザ統合は未完了。
+
+
+## 226. 2026-12-12追試：clearance16pxの旧/現行Worker同一入力36条件回帰
+
+### 目的
+§225でclearance=6pxの旧/現行Worker同一入力を比較した後、共通候補clearance=16pxでも旧Workerの予約成立性が維持されるか確認する。
+
+### 方法
+- §225と同じroute1保存シナリオ・A/B各6兵種×C槍兵固定の36条件。
+- 旧Worker SHA `0b819a10d549e09819397439c7850c4bfd396b6d`、現行Worker SHA `aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2`。
+- clearance=16px、maxDelay=20秒、delayStep=0.5秒、優先順A→B→C。
+- 旧/現行Workerを各6条件ずつの6バッチで実行し、タイムアウトを回避。予約判定のみ。
+
+### 結果
+- [x] 旧Worker：36/36予約成功、失敗0
+- [x] 現行Worker：36/36予約成功、失敗0
+- [x] 開始遅延ベクトル変更：10/36
+- [x] 最大個別開始遅延：旧Worker3.5秒、現行Worker3.0秒
+- [x] 現行Workerの同期相対運動下限：16.0015〜16.3048px
+- [x] 結果JSON：[clearance16旧/現行Worker回帰](data/no299-route1-old-current-worker-clearance16.json)
+
+### 評価
+clearance=16pxでも旧Worker・現行Workerの双方が36条件すべてを予約できた。現行Workerは10条件で開始遅延を変え、最大個別開始遅延は3.5秒から3.0秒へ短縮した。旧/現行のminGapは衝突距離の計測定義が異なるため比較しない。これはroute1固定の予約検証であり、戦闘結果・別経路・ブラウザスレッドの同等性を示すものではない。
+
+### 判定
+- [x] clearance=16pxの旧/現行Worker同一入力36条件
+- [ ] 別経路・別陣形の旧/現行Worker比較
+- [ ] clearance変更後のフル戦闘比較
+- [ ] 実Dedicated Workerスレッド・Chromium Canvas/Pointer統合E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ。未実施・合格扱いしない）
+
+**結論：** clearance=16pxでも旧/現行Workerは36/36予約成功。現行Workerの遅延ベクトルは10条件で変わり、最大個別遅延は短縮した。別経路・実戦闘・実ブラウザ検証は継続する。
