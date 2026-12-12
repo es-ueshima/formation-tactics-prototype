@@ -9542,3 +9542,46 @@ GitHub mainから更新後Workerを再取得し、以下を確認した。
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 **結論：** route2安全移動シナリオでは、最終Workerが全216兵種組合せを4種類の遅延刻みで予約できることを確認した。clearance=16pxでも既定刻みで全件成功するため、6px固定の安全余裕を見直す候補が得られた。route1の戦闘マトリクスとは別検証として扱う。
+
+
+## 216. 2026-12-12統合追試：現行HTML＋現行Workerでroute2の600秒フル戦闘
+
+§215の216兵種予約試験に続き、`no299-three-unit-safe-movement.json` の基準兵種（A通常歩兵/B盾兵/C槍兵）で、現行integrated-simulator.htmlと最終WorkerをV8 DOM/Canvas mock上で統合実行した。HTML側の実際のloadScenario()・requestGlobalMoveSchedule()・update()・勝敗判定を通し、Workerだけを同一V8内の同期Worker stubで実行した。
+
+### 移動予約
+
+- Worker予約：成功
+- 順序：A→B→C
+- 開始遅延：0 / 0 / 0秒
+- 移動時間：A 5.483秒、B 6.217秒、C 6.083秒
+- 最小間隔：6.069px（clearance=6px）
+- 3部隊すべて経路を完了
+
+### 600秒戦闘結果
+
+<badge color="danger">敵軍勝利</badge>
+
+- 終了時間：600.0167秒（10分上限判定）
+- 味方残存兵力：55%
+- 敵残存兵力：93%
+- 敗走：味方Bのみ（前線崩壊）
+- 味方A/C、敵X/Y/Zは敗走せず
+- 10分経過時のtimeoutWinner()で敵軍勝利。敗走による即時決着ではない
+
+### 既存シナリオmetadataとの差
+
+シナリオ内の古いverificationMeta.expectedBattleには、557.12秒・味方A/B敗走・青46.8%／赤63.1%と記録されている。今回の現行HTML＋最終Worker実行では、600秒上限・Bのみ敗走・青55%／赤93%となった。ソース更新後の再実行値を正として記録し、古いmetadataを現行期待値として扱わない。
+
+### 判定・制限
+
+- [x] 現行HTMLのloadScenario()から現行Worker予約までを通す
+- [x] 現行WorkerでA/B/C全経路の予約成功を確認
+- [x] update()を1/60秒で36,001tick実行し、10分上限判定まで到達
+- [x] 敗走と時間上限の勝敗判定を区別
+- [ ] 同一条件の独立2回目で全結果の完全一致を確認
+- [ ] 他兵種のroute2フル戦闘
+- [ ] route1前後2本36戦闘の正規fixture再構成・残る24条件再実行
+- [ ] 実Dedicated Workerスレッド・実Chromium Canvas/Pointer統合E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+**結論：** 最終Workerの予約結果をHTMLの実戦闘更新へ接続し、route2の10分フル戦闘とtimeoutWinner()まで動作することを確認した。現行結果は旧metadataの戦闘結果とは異なるため、同一条件の独立再実行と他兵種戦闘で再現性を確認する。これはV8 DOM/Canvas mock＋同期Worker stubであり、実ブラウザDedicated Worker統合ではない。
