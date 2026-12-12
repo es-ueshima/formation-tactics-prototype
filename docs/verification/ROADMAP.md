@@ -3871,3 +3871,17 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §215](299-first-playtest-protocol.md#215-2026-12-12追試最終workerで3部隊全兵種216通りの移動予約を再検証)。
+
+### No.299：現行HTML＋最終Workerでroute2フル戦闘（§216、2026-12-12）
+
+- [x] loadScenario()から実Worker予約・戦闘update()までをV8 DOM/Canvas mockで接続
+- [x] A/B/C移動予約成功（A→B→C、遅延0/0/0秒、最小間隔6.069px）
+- [x] 1/60秒更新36,001tickで10分上限判定まで実行
+- [x] 時間上限で敵勝利、味方Bのみ敗走を記録
+- [ ] 同一条件の独立2回目で完全一致を確認
+- [ ] 他兵種のroute2フル戦闘
+- [ ] route1正規36戦闘fixture再構成・残る24条件再実行
+- [ ] 実Dedicated Workerスレッド・Chromium Canvas/Pointer統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §216](299-first-playtest-protocol.md#216-2026-12-12統合追試現行html現行workerでroute2の600秒フル戦闘)。
