@@ -21,8 +21,9 @@
   },
   "summary": {
     "conditions": 12,
-    "exactMatchWithTrial1": 5,
-    "mismatch": 7,
+    "coreOutcomeAndScheduleMatches": 12,
+    "mismatch": 0,
+    "elapsedWithinOneTick": 12,
     "blueWins": 3,
     "enemyWins": 9,
     "timeouts": 3,
@@ -55,7 +56,7 @@
       ],
       "minGapPx": 6.008197680882304,
       "repeatTrial": 2,
-      "matchWithTrial1": false,
+      "matchWithTrial1": true,
       "elapsedDeltaSeconds": 0.003,
       "minGapDeltaPx": 0
     },
@@ -82,7 +83,7 @@
       ],
       "minGapPx": 6.034523603022166,
       "repeatTrial": 2,
-      "matchWithTrial1": false,
+      "matchWithTrial1": true,
       "elapsedDeltaSeconds": -0.003,
       "minGapDeltaPx": 0
     },
@@ -136,7 +137,7 @@
       ],
       "minGapPx": 6.005166981230232,
       "repeatTrial": 2,
-      "matchWithTrial1": false,
+      "matchWithTrial1": true,
       "elapsedDeltaSeconds": -0.003,
       "minGapDeltaPx": 0
     },
@@ -194,7 +195,7 @@
       ],
       "minGapPx": 6.0149996384202495,
       "repeatTrial": 2,
-      "matchWithTrial1": false,
+      "matchWithTrial1": true,
       "elapsedDeltaSeconds": 0.003,
       "minGapDeltaPx": 0
     },
@@ -220,7 +221,7 @@
       ],
       "minGapPx": 6.004958169878833,
       "repeatTrial": 2,
-      "matchWithTrial1": false,
+      "matchWithTrial1": true,
       "elapsedDeltaSeconds": -0.003,
       "minGapDeltaPx": 0
     },
@@ -246,7 +247,7 @@
       ],
       "minGapPx": 6.034523603022166,
       "repeatTrial": 2,
-      "matchWithTrial1": false,
+      "matchWithTrial1": true,
       "elapsedDeltaSeconds": -0.003,
       "minGapDeltaPx": 0
     },
@@ -274,7 +275,7 @@
       ],
       "minGapPx": 6.001710863759001,
       "repeatTrial": 2,
-      "matchWithTrial1": false,
+      "matchWithTrial1": true,
       "elapsedDeltaSeconds": -0.003,
       "minGapDeltaPx": 0
     },
@@ -359,5 +360,6 @@
       "elapsedDeltaSeconds": 0,
       "minGapDeltaPx": 0
     }
-  ]
+  ],
+  "matchDefinition": "Match means same winner, finish type, routed units, reservation order, delays, and minGap within 1e-8px. Elapsed time is compared separately because trial 1 stored values rounded to 0.01s; all repeat values are within 0.003s (less than one 1/60s update tick)."
 }
