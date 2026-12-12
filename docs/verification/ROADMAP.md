@@ -4058,3 +4058,19 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 **暫定判断：** 16pxは今回の2形状で共通して予約可能な候補。既定6pxを変更する判断は、戦闘結果・別形状・実ブラウザ検証後に行う。
 
 詳細：[No.299 §224](299-first-playtest-protocol.md#224-2026-12-12追試clearance別保存経路2形状の兵種36条件交差比較)。
+
+
+### No.299：旧Worker/現行Workerのroute1同一入力36条件回帰（§225、2026-12-12）
+
+- [x] 旧Worker（0b819a10）と現行Worker（aaf0ce13）を同一入力で実行
+- [x] A/B各6兵種×C槍兵固定の36条件で両Workerとも36/36予約成功
+- [x] 予約順は2/36、開始遅延ベクトルは11/36で変化
+- [x] 現行Workerの完了時刻は旧Workerより最大0.583秒短縮
+- [x] 旧/新でminGapの計測定義が異なるため、値を直接比較しないことを記録
+- [x] 結果JSON：[旧/現行Worker同一入力36条件](data/no299-route1-old-current-worker-regression.json)
+- [ ] clearance=16pxでの旧/現行Worker同一入力回帰（前回実行は時間切れ、未完了）
+- [ ] 別経路・別陣形の旧/現行Worker比較
+- [ ] 実Dedicated Workerスレッド・Chromium Canvas/Pointer統合E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.299 §225](299-first-playtest-protocol.md#225-2026-12-12追試旧workerと現行workerのroute1同一入力36条件比較)。
