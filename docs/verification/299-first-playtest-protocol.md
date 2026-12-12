@@ -9572,16 +9572,20 @@ GitHub mainから更新後Workerを再取得し、以下を確認した。
 
 シナリオ内の古いverificationMeta.expectedBattleには、557.12秒・味方A/B敗走・青46.8%／赤63.1%と記録されている。今回の現行HTML＋最終Worker実行では、600秒上限・Bのみ敗走・青55%／赤93%となった。ソース更新後の再実行値を正として記録し、古いmetadataを現行期待値として扱わない。
 
+### 再現性追試
+
+同じscenario JSON・HTML・Worker・V8 DOM/Canvas mockを使って独立した2回目を実行。2回とも36,001tick、600.016666666秒、敵軍勝利、青55%／赤93%、味方Bのみ敗走、各部隊のsection HP配列、Worker順序・遅延・duration・minGapまで完全一致した。
+
 ### 判定・制限
 
 - [x] 現行HTMLのloadScenario()から現行Worker予約までを通す
 - [x] 現行WorkerでA/B/C全経路の予約成功を確認
 - [x] update()を1/60秒で36,001tick実行し、10分上限判定まで到達
 - [x] 敗走と時間上限の勝敗判定を区別
-- [ ] 同一条件の独立2回目で全結果の完全一致を確認
+- [x] 同一条件の独立2回目で全結果の完全一致を確認（2/2）
 - [ ] 他兵種のroute2フル戦闘
 - [ ] route1前後2本36戦闘の正規fixture再構成・残る24条件再実行
 - [ ] 実Dedicated Workerスレッド・実Chromium Canvas/Pointer統合E2E
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
-**結論：** 最終Workerの予約結果をHTMLの実戦闘更新へ接続し、route2の10分フル戦闘とtimeoutWinner()まで動作することを確認した。現行結果は旧metadataの戦闘結果とは異なるため、同一条件の独立再実行と他兵種戦闘で再現性を確認する。これはV8 DOM/Canvas mock＋同期Worker stubであり、実ブラウザDedicated Worker統合ではない。
+**結論：** 最終Workerの予約結果をHTMLの実戦闘更新へ接続し、route2の10分フル戦闘とtimeoutWinner()まで動作することを確認した。現行結果は旧metadataの戦闘結果とは異なるため、同一条件の独立2回で全結果一致を確認した。次は他兵種戦闘で条件依存性を確認する。これはV8 DOM/Canvas mock＋同期Worker stubであり、実ブラウザDedicated Worker統合ではない。
