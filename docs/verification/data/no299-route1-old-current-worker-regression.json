@@ -1,0 +1,1608 @@
+{
+  "testId": "No.299-route1-old-current-worker-same-input-regression",
+  "date": "2026-12-12",
+  "method": "Both actual Worker sources were evaluated directly in the same JavaScript runtime against inputs reconstructed from the same committed route1 scenario. A/B all 6x6 troop combinations, C spear; 72px movement, 1.25 turn speed, defensive general modifiers, clearance6, maxDelay20, delayStep0.5, preferred A-B-C. One deterministic plan per pair. This is reservation-only, not battle or browser-thread execution.",
+  "scenario": {
+    "path": "docs/verification/scenarios/no299-route1-two-line-worker-verified.json",
+    "sha": "21c38be4f2eb0db5e8af0976850f5c34be8bcac0"
+  },
+  "workers": {
+    "old": {
+      "sha": "0b819a10d549e09819397439c7850c4bfd396b6d",
+      "sampleIntervalSeconds": 0.1,
+      "collisionMetric": "unsynchronized segment-to-segment distance"
+    },
+    "current": {
+      "sha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2",
+      "sampleIntervalSeconds": 0.016666666666666666,
+      "collisionMetric": "synchronized relative-motion distance with sample-boundary splitting and arc-deviation correction"
+    }
+  },
+  "summary": {
+    "conditions": 36,
+    "oldAccepted": 36,
+    "currentAccepted": 36,
+    "orderChanged": [
+      "infantry-lightCavalry",
+      "spear-lightCavalry"
+    ],
+    "delayChanged": [
+      "infantry-infantry",
+      "infantry-lightCavalry",
+      "shield-infantry",
+      "spear-shield",
+      "spear-lightCavalry",
+      "spear-cavalry",
+      "bow-bow",
+      "bow-lightCavalry",
+      "lightCavalry-spear",
+      "lightCavalry-cavalry",
+      "cavalry-bow"
+    ],
+    "delayChangedCount": 11,
+    "oldReportedMinGapPx": {
+      "min": 6.4469021881371615,
+      "max": 22.344082844961168
+    },
+    "currentSynchronousLowerBoundPx": {
+      "min": 6.001710863759001,
+      "max": 6.233735078422342
+    },
+    "currentEndMinusOldEndSeconds": {
+      "min": -0.5833333333333339,
+      "max": -8.881784197001252e-16
+    },
+    "maxCurrentIndividualDelaySeconds": 2.5
+  },
+  "interpretation": "Both workers schedule all 36 cases. The current Worker changes order in 2 cases and delay vectors in 11 cases, generally reducing unnecessary separation delay and end time. The old reported minGap is not directly comparable with the current synchronous lower bound because the metrics differ. Do not treat the old larger values as a stronger physical safety guarantee.",
+  "cases": [
+    {
+      "id": "infantry-infantry",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "durations": [
+          5.800000000000001,
+          5.6000000000000005,
+          6.1000000000000005
+        ],
+        "end": 7.1000000000000005,
+        "reportedMinGapPx": 17.915044183717583
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "durations": [
+          5.8,
+          5.566666666666666,
+          6.033333333333333
+        ],
+        "end": 6.566666666666666,
+        "synchronousLowerBoundPx": 6.008197680882304
+      }
+    },
+    {
+      "id": "infantry-shield",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "durations": [
+          5.800000000000001,
+          6.4,
+          6.1000000000000005
+        ],
+        "end": 7.4,
+        "reportedMinGapPx": 12.70412315061917
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "durations": [
+          5.8,
+          6.316666666666666,
+          6.033333333333333
+        ],
+        "end": 7.316666666666666,
+        "synchronousLowerBoundPx": 6.034523603022166
+      }
+    },
+    {
+      "id": "infantry-spear",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "durations": [
+          5.800000000000001,
+          6.2,
+          6.1000000000000005
+        ],
+        "end": 7.2,
+        "reportedMinGapPx": 16.27120571810239
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "durations": [
+          5.8,
+          6.183333333333334,
+          6.033333333333333
+        ],
+        "end": 7.183333333333334,
+        "synchronousLowerBoundPx": 6.001710863759001
+      }
+    },
+    {
+      "id": "infantry-bow",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "durations": [
+          5.800000000000001,
+          5.9,
+          6.1000000000000005
+        ],
+        "end": 6.9,
+        "reportedMinGapPx": 10.038721839528122
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "durations": [
+          5.8,
+          5.866666666666666,
+          6.033333333333333
+        ],
+        "end": 6.866666666666666,
+        "synchronousLowerBoundPx": 6.005166981230232
+      }
+    },
+    {
+      "id": "infantry-lightCavalry",
+      "old": {
+        "ok": true,
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "delays": [
+          0.5,
+          0,
+          0.5
+        ],
+        "durations": [
+          5.800000000000001,
+          4.2,
+          6.1000000000000005
+        ],
+        "end": 6.6000000000000005,
+        "reportedMinGapPx": 7.091237362015475
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          2,
+          0
+        ],
+        "durations": [
+          5.8,
+          4.15,
+          6.033333333333333
+        ],
+        "end": 6.15,
+        "synchronousLowerBoundPx": 6.059784783984782
+      }
+    },
+    {
+      "id": "infantry-cavalry",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0
+        ],
+        "durations": [
+          5.800000000000001,
+          4.9,
+          6.1000000000000005
+        ],
+        "end": 6.4,
+        "reportedMinGapPx": 8.964663337324472
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0
+        ],
+        "durations": [
+          5.8,
+          4.85,
+          6.033333333333333
+        ],
+        "end": 6.35,
+        "synchronousLowerBoundPx": 6.0149996384202495
+      }
+    },
+    {
+      "id": "shield-infantry",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          2,
+          1
+        ],
+        "durations": [
+          6.6000000000000005,
+          5.6000000000000005,
+          6.1000000000000005
+        ],
+        "end": 7.6000000000000005,
+        "reportedMinGapPx": 17.9150441837176
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "durations": [
+          6.6,
+          5.566666666666666,
+          6.033333333333333
+        ],
+        "end": 7.066666666666666,
+        "synchronousLowerBoundPx": 6.004958169878833
+      }
+    },
+    {
+      "id": "shield-shield",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          1
+        ],
+        "durations": [
+          6.6000000000000005,
+          6.4,
+          6.1000000000000005
+        ],
+        "end": 7.9,
+        "reportedMinGapPx": 12.704123150619196
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          1
+        ],
+        "durations": [
+          6.6,
+          6.316666666666666,
+          6.033333333333333
+        ],
+        "end": 7.816666666666666,
+        "synchronousLowerBoundPx": 6.034523603022166
+      }
+    },
+    {
+      "id": "shield-spear",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          1
+        ],
+        "durations": [
+          6.6000000000000005,
+          6.2,
+          6.1000000000000005
+        ],
+        "end": 7.7,
+        "reportedMinGapPx": 16.271205718102408
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          1
+        ],
+        "durations": [
+          6.6,
+          6.183333333333334,
+          6.033333333333333
+        ],
+        "end": 7.683333333333334,
+        "synchronousLowerBoundPx": 6.001710863759001
+      }
+    },
+    {
+      "id": "shield-bow",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "durations": [
+          6.6000000000000005,
+          5.9,
+          6.1000000000000005
+        ],
+        "end": 7.4,
+        "reportedMinGapPx": 10.038721839528174
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "durations": [
+          6.6,
+          5.866666666666666,
+          6.033333333333333
+        ],
+        "end": 7.366666666666666,
+        "synchronousLowerBoundPx": 6.005166981230232
+      }
+    },
+    {
+      "id": "shield-lightCavalry",
+      "old": {
+        "ok": true,
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "delays": [
+          0.5,
+          0,
+          0.5
+        ],
+        "durations": [
+          6.6000000000000005,
+          4.2,
+          6.1000000000000005
+        ],
+        "end": 7.1000000000000005,
+        "reportedMinGapPx": 10.577190191122613
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "delays": [
+          0.5,
+          0,
+          0.5
+        ],
+        "durations": [
+          6.6,
+          4.15,
+          6.033333333333333
+        ],
+        "end": 7.1,
+        "synchronousLowerBoundPx": 6.018591821867972
+      }
+    },
+    {
+      "id": "shield-cavalry",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          2.5,
+          1
+        ],
+        "durations": [
+          6.6000000000000005,
+          4.9,
+          6.1000000000000005
+        ],
+        "end": 7.4,
+        "reportedMinGapPx": 14.397979224681904
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          2.5,
+          1
+        ],
+        "durations": [
+          6.6,
+          4.85,
+          6.033333333333333
+        ],
+        "end": 7.35,
+        "synchronousLowerBoundPx": 6.0149996384202495
+      }
+    },
+    {
+      "id": "spear-infantry",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "durations": [
+          6.5,
+          5.6000000000000005,
+          6.1000000000000005
+        ],
+        "end": 7.1000000000000005,
+        "reportedMinGapPx": 8.253931655254918
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "durations": [
+          6.45,
+          5.566666666666666,
+          6.033333333333333
+        ],
+        "end": 7.066666666666666,
+        "synchronousLowerBoundPx": 6.008197680882304
+      }
+    },
+    {
+      "id": "spear-shield",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          1
+        ],
+        "durations": [
+          6.5,
+          6.4,
+          6.1000000000000005
+        ],
+        "end": 7.9,
+        "reportedMinGapPx": 12.704123150619196
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "durations": [
+          6.45,
+          6.316666666666666,
+          6.033333333333333
+        ],
+        "end": 7.316666666666666,
+        "synchronousLowerBoundPx": 6.034523603022166
+      }
+    },
+    {
+      "id": "spear-spear",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          1
+        ],
+        "durations": [
+          6.5,
+          6.2,
+          6.1000000000000005
+        ],
+        "end": 7.7,
+        "reportedMinGapPx": 16.271205718102408
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          1
+        ],
+        "durations": [
+          6.45,
+          6.183333333333334,
+          6.033333333333333
+        ],
+        "end": 7.683333333333334,
+        "synchronousLowerBoundPx": 6.001710863759001
+      }
+    },
+    {
+      "id": "spear-bow",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "durations": [
+          6.5,
+          5.9,
+          6.1000000000000005
+        ],
+        "end": 7.4,
+        "reportedMinGapPx": 10.038721839528174
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "durations": [
+          6.45,
+          5.866666666666666,
+          6.033333333333333
+        ],
+        "end": 7.366666666666666,
+        "synchronousLowerBoundPx": 6.005166981230232
+      }
+    },
+    {
+      "id": "spear-lightCavalry",
+      "old": {
+        "ok": true,
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "delays": [
+          0.5,
+          0,
+          0.5
+        ],
+        "durations": [
+          6.5,
+          4.2,
+          6.1000000000000005
+        ],
+        "end": 7,
+        "reportedMinGapPx": 10.632112951145212
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          2.5,
+          0.5
+        ],
+        "durations": [
+          6.45,
+          4.15,
+          6.033333333333333
+        ],
+        "end": 6.65,
+        "synchronousLowerBoundPx": 6.0053164818529154
+      }
+    },
+    {
+      "id": "spear-cavalry",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          2.5,
+          1
+        ],
+        "durations": [
+          6.5,
+          4.9,
+          6.1000000000000005
+        ],
+        "end": 7.4,
+        "reportedMinGapPx": 14.397979224681904
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          2,
+          0.5
+        ],
+        "durations": [
+          6.45,
+          4.85,
+          6.033333333333333
+        ],
+        "end": 6.85,
+        "synchronousLowerBoundPx": 6.0149996384202495
+      }
+    },
+    {
+      "id": "bow-infantry",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "durations": [
+          6.1000000000000005,
+          5.6000000000000005,
+          6.1000000000000005
+        ],
+        "end": 7.1000000000000005,
+        "reportedMinGapPx": 17.915044183717583
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "durations": [
+          6.1,
+          5.566666666666666,
+          6.033333333333333
+        ],
+        "end": 7.066666666666666,
+        "synchronousLowerBoundPx": 6.008197680882304
+      }
+    },
+    {
+      "id": "bow-shield",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "durations": [
+          6.1000000000000005,
+          6.4,
+          6.1000000000000005
+        ],
+        "end": 7.4,
+        "reportedMinGapPx": 12.70412315061917
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "durations": [
+          6.1,
+          6.316666666666666,
+          6.033333333333333
+        ],
+        "end": 7.316666666666666,
+        "synchronousLowerBoundPx": 6.034523603022166
+      }
+    },
+    {
+      "id": "bow-spear",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "durations": [
+          6.1000000000000005,
+          6.2,
+          6.1000000000000005
+        ],
+        "end": 7.2,
+        "reportedMinGapPx": 9.097883777406626
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "durations": [
+          6.1,
+          6.183333333333334,
+          6.033333333333333
+        ],
+        "end": 7.183333333333334,
+        "synchronousLowerBoundPx": 6.001710863759001
+      }
+    },
+    {
+      "id": "bow-bow",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "durations": [
+          6.1000000000000005,
+          5.9,
+          6.1000000000000005
+        ],
+        "end": 7.4,
+        "reportedMinGapPx": 10.038721839528174
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "durations": [
+          6.1,
+          5.866666666666666,
+          6.033333333333333
+        ],
+        "end": 6.866666666666666,
+        "synchronousLowerBoundPx": 6.005166981230232
+      }
+    },
+    {
+      "id": "bow-lightCavalry",
+      "old": {
+        "ok": true,
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "delays": [
+          0.5,
+          0,
+          0.5
+        ],
+        "durations": [
+          6.1000000000000005,
+          4.2,
+          6.1000000000000005
+        ],
+        "end": 6.6000000000000005,
+        "reportedMinGapPx": 10.41243420605294
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "delays": [
+          0.5,
+          0,
+          0
+        ],
+        "durations": [
+          6.1,
+          4.15,
+          6.033333333333333
+        ],
+        "end": 6.6,
+        "synchronousLowerBoundPx": 6.233735078422342
+      }
+    },
+    {
+      "id": "bow-cavalry",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          2,
+          0.5
+        ],
+        "durations": [
+          6.1000000000000005,
+          4.9,
+          6.1000000000000005
+        ],
+        "end": 6.9,
+        "reportedMinGapPx": 14.397979224681825
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          2,
+          0.5
+        ],
+        "durations": [
+          6.1,
+          4.85,
+          6.033333333333333
+        ],
+        "end": 6.85,
+        "synchronousLowerBoundPx": 6.0149996384202495
+      }
+    },
+    {
+      "id": "lightCavalry-infantry",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durations": [
+          4.4,
+          5.6000000000000005,
+          6.1000000000000005
+        ],
+        "end": 6.1000000000000005,
+        "reportedMinGapPx": 22.32161072485511
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durations": [
+          4.35,
+          5.566666666666666,
+          6.033333333333333
+        ],
+        "end": 6.066666666666666,
+        "synchronousLowerBoundPx": 6.2073289254379205
+      }
+    },
+    {
+      "id": "lightCavalry-shield",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0,
+          0
+        ],
+        "durations": [
+          4.4,
+          6.4,
+          6.1000000000000005
+        ],
+        "end": 6.4,
+        "reportedMinGapPx": 6.4469021881371615
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0,
+          0
+        ],
+        "durations": [
+          4.35,
+          6.316666666666666,
+          6.033333333333333
+        ],
+        "end": 6.316666666666666,
+        "synchronousLowerBoundPx": 6.018060164931214
+      }
+    },
+    {
+      "id": "lightCavalry-spear",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durations": [
+          4.4,
+          6.2,
+          6.1000000000000005
+        ],
+        "end": 6.7,
+        "reportedMinGapPx": 16.271205718102433
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0,
+          0
+        ],
+        "durations": [
+          4.35,
+          6.183333333333334,
+          6.033333333333333
+        ],
+        "end": 6.183333333333334,
+        "synchronousLowerBoundPx": 6.028626526182052
+      }
+    },
+    {
+      "id": "lightCavalry-bow",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durations": [
+          4.4,
+          5.9,
+          6.1000000000000005
+        ],
+        "end": 6.4,
+        "reportedMinGapPx": 22.344082844961168
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durations": [
+          4.35,
+          5.866666666666666,
+          6.033333333333333
+        ],
+        "end": 6.366666666666666,
+        "synchronousLowerBoundPx": 6.220425633748789
+      }
+    },
+    {
+      "id": "lightCavalry-lightCavalry",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "durations": [
+          4.4,
+          4.2,
+          6.1000000000000005
+        ],
+        "end": 6.1000000000000005,
+        "reportedMinGapPx": 22.322166275698066
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "durations": [
+          4.35,
+          4.15,
+          6.033333333333333
+        ],
+        "end": 6.033333333333333,
+        "synchronousLowerBoundPx": 6.1335854946577655
+      }
+    },
+    {
+      "id": "lightCavalry-cavalry",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "durations": [
+          4.4,
+          4.9,
+          6.1000000000000005
+        ],
+        "end": 6.1000000000000005,
+        "reportedMinGapPx": 22.330250940340207
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durations": [
+          4.35,
+          4.85,
+          6.033333333333333
+        ],
+        "end": 6.033333333333333,
+        "synchronousLowerBoundPx": 6.023794264474006
+      }
+    },
+    {
+      "id": "cavalry-infantry",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "durations": [
+          5.1000000000000005,
+          5.6000000000000005,
+          6.1000000000000005
+        ],
+        "end": 6.6000000000000005,
+        "reportedMinGapPx": 17.915044183717583
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "durations": [
+          5.083333333333333,
+          5.566666666666666,
+          6.033333333333333
+        ],
+        "end": 6.566666666666666,
+        "synchronousLowerBoundPx": 6.008197680882304
+      }
+    },
+    {
+      "id": "cavalry-shield",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durations": [
+          5.1000000000000005,
+          6.4,
+          6.1000000000000005
+        ],
+        "end": 6.9,
+        "reportedMinGapPx": 12.704123150619193
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durations": [
+          5.083333333333333,
+          6.316666666666666,
+          6.033333333333333
+        ],
+        "end": 6.816666666666666,
+        "synchronousLowerBoundPx": 6.034523603022166
+      }
+    },
+    {
+      "id": "cavalry-spear",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durations": [
+          5.1000000000000005,
+          6.2,
+          6.1000000000000005
+        ],
+        "end": 6.7,
+        "reportedMinGapPx": 16.271205718102433
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durations": [
+          5.083333333333333,
+          6.183333333333334,
+          6.033333333333333
+        ],
+        "end": 6.683333333333334,
+        "synchronousLowerBoundPx": 6.001710863759001
+      }
+    },
+    {
+      "id": "cavalry-bow",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "durations": [
+          5.1000000000000005,
+          5.9,
+          6.1000000000000005
+        ],
+        "end": 6.9,
+        "reportedMinGapPx": 10.038721839528122
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "durations": [
+          5.083333333333333,
+          5.866666666666666,
+          6.033333333333333
+        ],
+        "end": 6.366666666666666,
+        "synchronousLowerBoundPx": 6.012420770411325
+      }
+    },
+    {
+      "id": "cavalry-lightCavalry",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0
+        ],
+        "durations": [
+          5.1000000000000005,
+          4.2,
+          6.1000000000000005
+        ],
+        "end": 6.1000000000000005,
+        "reportedMinGapPx": 22.252239757315444
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1.5,
+          0
+        ],
+        "durations": [
+          5.083333333333333,
+          4.15,
+          6.033333333333333
+        ],
+        "end": 6.033333333333333,
+        "synchronousLowerBoundPx": 6.046137026891884
+      }
+    },
+    {
+      "id": "cavalry-cavalry",
+      "old": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "durations": [
+          5.1000000000000005,
+          4.9,
+          6.1000000000000005
+        ],
+        "end": 6.1000000000000005,
+        "reportedMinGapPx": 17.855604467282124
+      },
+      "current": {
+        "ok": true,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "durations": [
+          5.083333333333333,
+          4.85,
+          6.033333333333333
+        ],
+        "end": 6.033333333333333,
+        "synchronousLowerBoundPx": 6.178264882288872
+      }
+    }
+  ]
+}
