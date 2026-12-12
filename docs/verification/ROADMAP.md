@@ -3954,3 +3954,16 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §221](299-first-playtest-protocol.md#221-2026-12-12追試route1両側2本陣形36兵種組合せの独立再試行)。
+
+
+### No.299：騎兵系A部隊のroute1 12条件（§220、2026-12-12）
+
+- [x] 軽騎兵A・騎兵A × B全6兵種、12条件をフル戦闘
+- [x] 12/12移動予約成功、結果JSON保存（[騎兵系12条件](data/no299-route1-two-line-cavalry-12-battles.json)）
+- [ ] 槍兵A・弓兵Aの残る12条件
+- [ ] 正規36条件一次ログ・JSON再生成
+- [ ] §211の非整列delayStep動的境界テスト・高密度基準比較
+- [ ] 実Chromium Canvas/Pointer/Worker E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §220](299-first-playtest-protocol.md#220-route1両側2本陣形騎兵系a部隊12条件のフル戦闘再実行)。
