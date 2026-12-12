@@ -4024,3 +4024,20 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.299 §224](299-first-playtest-protocol.md#224-2026-12-12追試弓兵1212勝利に対する戦闘コード静的監査)。
+
+
+### No.299：route1両側2本陣形のclearance感度36条件（§223、2026-12-12）
+
+- [x] A/B各6兵種×C槍兵固定の36条件でclearance=12/16/20/22pxを各1回実行
+- [x] 12/16/20/22pxは各36/36で予約成功
+- [x] 22.5/23/24pxは各0/36（no-safe-order）
+- [x] clearance上昇に伴う最小間隔・開始遅延の変化を記録
+- [x] 結果JSON：[route1 clearance感度36条件](data/no299-route1-clearance-sensitivity.json)
+- [ ] 別ルート・別陣形・兵数/陣形幅を変えたclearance交差検証
+- [ ] clearance変更後のフル戦闘・勝敗/接敵/支援評価
+- [ ] 実Chromium Canvas/Pointer/Dedicated Worker統合E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+**暫定判断：** route1固定条件では22pxまで予約可能だが、23px以上は全条件で予約不能。安全余裕改善の可能性はあるものの、既定clearance=6pxは変更しない。別ルート・実戦闘への影響確認が先。
+
+詳細：[No.299 §223](299-first-playtest-protocol.md#223-2026-12-12追試route1両側2本陣形のclearance感度36条件)。
