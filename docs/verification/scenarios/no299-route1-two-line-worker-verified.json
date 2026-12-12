@@ -1,0 +1,1958 @@
+{
+  "schemaVersion": 1,
+  "seed": 1,
+  "elapsed": 0,
+  "selected": "B",
+  "supportCutAI": false,
+  "aiClock": 0,
+  "collapseTimers": {
+    "blue": 0,
+    "red": 0
+  },
+  "gapExpand": 36,
+  "moveSpeed": "72",
+  "turnSpeed": "1.25",
+  "timeScale": 1,
+  "playerGeneral": "defensive",
+  "enemyGeneral": "defensive",
+  "enemyDifficulty": "normal",
+  "units": [
+    {
+      "id": "A",
+      "side": "blue",
+      "troopType": "infantry",
+      "x": 220,
+      "y": 204.00000000000003,
+      "angle": 0,
+      "sectionAngles": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hp": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "sectionPressure": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sectionDisorder": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "breakthroughRisk": 0,
+      "routReason": null,
+      "breachTargetId": null,
+      "breachGapIndex": null,
+      "breachPhase": null,
+      "engagedIds": [],
+      "routed": false,
+      "route": {
+        "pivot": {
+          "x": 248,
+          "y": 204.00000000000003
+        },
+        "anchor": {
+          "x": 28,
+          "y": 0
+        },
+        "points": [
+          {
+            "x": 450,
+            "y": 204
+          },
+          {
+            "x": 600,
+            "y": 154
+          }
+        ],
+        "finalAngle": 0,
+        "globalStartAt": 0
+      },
+      "targetId": null,
+      "target": null,
+      "formBuff": true,
+      "formationLag": 0,
+      "formationSlots": [
+        {
+          "x": 207.5,
+          "y": 160,
+          "section": 0,
+          "row": 0,
+          "id": "A:0:0",
+          "alive": true
+        },
+        {
+          "x": 196.5,
+          "y": 160,
+          "section": 0,
+          "row": 1,
+          "id": "A:0:1",
+          "alive": true
+        },
+        {
+          "x": 185.5,
+          "y": 160,
+          "section": 0,
+          "row": 2,
+          "id": "A:0:2",
+          "alive": true
+        },
+        {
+          "x": 207.5,
+          "y": 204,
+          "section": 1,
+          "row": 0,
+          "id": "A:1:0",
+          "alive": true
+        },
+        {
+          "x": 196.5,
+          "y": 204,
+          "section": 1,
+          "row": 1,
+          "id": "A:1:1",
+          "alive": true
+        },
+        {
+          "x": 185.5,
+          "y": 204,
+          "section": 1,
+          "row": 2,
+          "id": "A:1:2",
+          "alive": true
+        },
+        {
+          "x": 207.5,
+          "y": 248,
+          "section": 2,
+          "row": 0,
+          "id": "A:2:0",
+          "alive": true
+        },
+        {
+          "x": 196.5,
+          "y": 248,
+          "section": 2,
+          "row": 1,
+          "id": "A:2:1",
+          "alive": true
+        },
+        {
+          "x": 185.5,
+          "y": 248,
+          "section": 2,
+          "row": 2,
+          "id": "A:2:2",
+          "alive": true
+        },
+        {
+          "x": 252.5,
+          "y": 160,
+          "section": 3,
+          "row": 0,
+          "id": "A:3:0",
+          "alive": true
+        },
+        {
+          "x": 241.5,
+          "y": 160,
+          "section": 3,
+          "row": 1,
+          "id": "A:3:1",
+          "alive": true
+        },
+        {
+          "x": 230.5,
+          "y": 160,
+          "section": 3,
+          "row": 2,
+          "id": "A:3:2",
+          "alive": true
+        },
+        {
+          "x": 252.5,
+          "y": 248,
+          "section": 4,
+          "row": 0,
+          "id": "A:4:0",
+          "alive": true
+        },
+        {
+          "x": 241.5,
+          "y": 248,
+          "section": 4,
+          "row": 1,
+          "id": "A:4:1",
+          "alive": true
+        },
+        {
+          "x": 230.5,
+          "y": 248,
+          "section": 4,
+          "row": 2,
+          "id": "A:4:2",
+          "alive": true
+        }
+      ],
+      "formationLines": [
+        {
+          "pts": [
+            {
+              "x": 197.5,
+              "y": 160
+            },
+            {
+              "x": 197.5,
+              "y": 248
+            }
+          ]
+        },
+        {
+          "pts": [
+            {
+              "x": 242.5,
+              "y": 160
+            },
+            {
+              "x": 242.5,
+              "y": 248
+            }
+          ]
+        }
+      ],
+      "reformState": null,
+      "sections": [
+        {
+          "id": "A:section:0",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 196.5,
+            "y": 160
+          },
+          "slotIds": [
+            "A:0:0",
+            "A:0:1",
+            "A:0:2"
+          ]
+        },
+        {
+          "id": "A:section:1",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 196.5,
+            "y": 204
+          },
+          "slotIds": [
+            "A:1:0",
+            "A:1:1",
+            "A:1:2"
+          ]
+        },
+        {
+          "id": "A:section:2",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 196.5,
+            "y": 248
+          },
+          "slotIds": [
+            "A:2:0",
+            "A:2:1",
+            "A:2:2"
+          ]
+        },
+        {
+          "id": "A:section:3",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 241.5,
+            "y": 160
+          },
+          "slotIds": [
+            "A:3:0",
+            "A:3:1",
+            "A:3:2"
+          ]
+        },
+        {
+          "id": "A:section:4",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 241.5,
+            "y": 248
+          },
+          "slotIds": [
+            "A:4:0",
+            "A:4:1",
+            "A:4:2"
+          ]
+        }
+      ],
+      "initialSoldierCount": 15,
+      "lastSupporterId": "C",
+      "supportLossFrom": null,
+      "breakthroughSource": null,
+      "formationTemplate": [
+        {
+          "id": "A:0:0",
+          "local": {
+            "x": -12.5,
+            "y": -44.00000000000003
+          }
+        },
+        {
+          "id": "A:0:1",
+          "local": {
+            "x": -23.5,
+            "y": -44.00000000000003
+          }
+        },
+        {
+          "id": "A:0:2",
+          "local": {
+            "x": -34.5,
+            "y": -44.00000000000003
+          }
+        },
+        {
+          "id": "A:1:0",
+          "local": {
+            "x": -12.5,
+            "y": -2.842170943040401e-14
+          }
+        },
+        {
+          "id": "A:1:1",
+          "local": {
+            "x": -23.5,
+            "y": -2.842170943040401e-14
+          }
+        },
+        {
+          "id": "A:1:2",
+          "local": {
+            "x": -34.5,
+            "y": -2.842170943040401e-14
+          }
+        },
+        {
+          "id": "A:2:0",
+          "local": {
+            "x": -12.5,
+            "y": 43.99999999999997
+          }
+        },
+        {
+          "id": "A:2:1",
+          "local": {
+            "x": -23.5,
+            "y": 43.99999999999997
+          }
+        },
+        {
+          "id": "A:2:2",
+          "local": {
+            "x": -34.5,
+            "y": 43.99999999999997
+          }
+        },
+        {
+          "id": "A:3:0",
+          "local": {
+            "x": 32.5,
+            "y": -44.00000000000003
+          }
+        },
+        {
+          "id": "A:3:1",
+          "local": {
+            "x": 21.5,
+            "y": -44.00000000000003
+          }
+        },
+        {
+          "id": "A:3:2",
+          "local": {
+            "x": 10.5,
+            "y": -44.00000000000003
+          }
+        },
+        {
+          "id": "A:4:0",
+          "local": {
+            "x": 32.5,
+            "y": 43.99999999999997
+          }
+        },
+        {
+          "id": "A:4:1",
+          "local": {
+            "x": 21.5,
+            "y": 43.99999999999997
+          }
+        },
+        {
+          "id": "A:4:2",
+          "local": {
+            "x": 10.5,
+            "y": 43.99999999999997
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "side": "blue",
+      "troopType": "shield",
+      "x": 220,
+      "y": 324,
+      "angle": 0,
+      "sectionAngles": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hp": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "sectionPressure": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sectionDisorder": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "breakthroughRisk": 0,
+      "routReason": null,
+      "breachTargetId": null,
+      "breachGapIndex": null,
+      "breachPhase": null,
+      "engagedIds": [],
+      "routed": false,
+      "route": {
+        "pivot": {
+          "x": 248,
+          "y": 324
+        },
+        "anchor": {
+          "x": 28,
+          "y": 0
+        },
+        "points": [
+          {
+            "x": 450,
+            "y": 280
+          },
+          {
+            "x": 600,
+            "y": 265
+          }
+        ],
+        "finalAngle": -0.19739555984988075,
+        "globalStartAt": 1
+      },
+      "targetId": null,
+      "target": null,
+      "formBuff": true,
+      "formationLag": 0,
+      "formationSlots": [
+        {
+          "x": 207.5,
+          "y": 280,
+          "section": 0,
+          "row": 0,
+          "id": "B:0:0",
+          "alive": true
+        },
+        {
+          "x": 196.5,
+          "y": 280,
+          "section": 0,
+          "row": 1,
+          "id": "B:0:1",
+          "alive": true
+        },
+        {
+          "x": 207.5,
+          "y": 324,
+          "section": 1,
+          "row": 0,
+          "id": "B:1:0",
+          "alive": true
+        },
+        {
+          "x": 196.5,
+          "y": 324,
+          "section": 1,
+          "row": 1,
+          "id": "B:1:1",
+          "alive": true
+        },
+        {
+          "x": 185.5,
+          "y": 324,
+          "section": 1,
+          "row": 2,
+          "id": "B:1:2",
+          "alive": true
+        },
+        {
+          "x": 207.5,
+          "y": 368,
+          "section": 2,
+          "row": 0,
+          "id": "B:2:0",
+          "alive": true
+        },
+        {
+          "x": 196.5,
+          "y": 368,
+          "section": 2,
+          "row": 1,
+          "id": "B:2:1",
+          "alive": true
+        },
+        {
+          "x": 185.5,
+          "y": 368,
+          "section": 2,
+          "row": 2,
+          "id": "B:2:2",
+          "alive": true
+        },
+        {
+          "x": 252.5,
+          "y": 280,
+          "section": 3,
+          "row": 0,
+          "id": "B:3:0",
+          "alive": true
+        },
+        {
+          "x": 241.5,
+          "y": 280,
+          "section": 3,
+          "row": 1,
+          "id": "B:3:1",
+          "alive": true
+        },
+        {
+          "x": 230.5,
+          "y": 280,
+          "section": 3,
+          "row": 2,
+          "id": "B:3:2",
+          "alive": true
+        },
+        {
+          "x": 252.5,
+          "y": 368,
+          "section": 4,
+          "row": 0,
+          "id": "B:4:0",
+          "alive": true
+        },
+        {
+          "x": 241.5,
+          "y": 368,
+          "section": 4,
+          "row": 1,
+          "id": "B:4:1",
+          "alive": true
+        },
+        {
+          "x": 230.5,
+          "y": 368,
+          "section": 4,
+          "row": 2,
+          "id": "B:4:2",
+          "alive": true
+        }
+      ],
+      "formationLines": [
+        {
+          "pts": [
+            {
+              "x": 197.5,
+              "y": 280
+            },
+            {
+              "x": 197.5,
+              "y": 368
+            }
+          ]
+        },
+        {
+          "pts": [
+            {
+              "x": 242.5,
+              "y": 280
+            },
+            {
+              "x": 242.5,
+              "y": 368
+            }
+          ]
+        }
+      ],
+      "reformState": null,
+      "sections": [
+        {
+          "id": "B:section:0",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 202,
+            "y": 280
+          },
+          "slotIds": [
+            "B:0:0",
+            "B:0:1"
+          ]
+        },
+        {
+          "id": "B:section:1",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 196.5,
+            "y": 324
+          },
+          "slotIds": [
+            "B:1:0",
+            "B:1:1",
+            "B:1:2"
+          ]
+        },
+        {
+          "id": "B:section:2",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 196.5,
+            "y": 368
+          },
+          "slotIds": [
+            "B:2:0",
+            "B:2:1",
+            "B:2:2"
+          ]
+        },
+        {
+          "id": "B:section:3",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 241.5,
+            "y": 280
+          },
+          "slotIds": [
+            "B:3:0",
+            "B:3:1",
+            "B:3:2"
+          ]
+        },
+        {
+          "id": "B:section:4",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 241.5,
+            "y": 368
+          },
+          "slotIds": [
+            "B:4:0",
+            "B:4:1",
+            "B:4:2"
+          ]
+        }
+      ],
+      "initialSoldierCount": 14,
+      "breakthroughSource": null,
+      "formationTemplate": [
+        {
+          "id": "B:0:0",
+          "local": {
+            "x": -12.5,
+            "y": -44
+          }
+        },
+        {
+          "id": "B:0:1",
+          "local": {
+            "x": -23.5,
+            "y": -44
+          }
+        },
+        {
+          "id": "B:1:0",
+          "local": {
+            "x": -12.5,
+            "y": 0
+          }
+        },
+        {
+          "id": "B:1:1",
+          "local": {
+            "x": -23.5,
+            "y": 0
+          }
+        },
+        {
+          "id": "B:1:2",
+          "local": {
+            "x": -34.5,
+            "y": 0
+          }
+        },
+        {
+          "id": "B:2:0",
+          "local": {
+            "x": -12.5,
+            "y": 44
+          }
+        },
+        {
+          "id": "B:2:1",
+          "local": {
+            "x": -23.5,
+            "y": 44
+          }
+        },
+        {
+          "id": "B:2:2",
+          "local": {
+            "x": -34.5,
+            "y": 44
+          }
+        },
+        {
+          "id": "B:3:0",
+          "local": {
+            "x": 32.5,
+            "y": -44
+          }
+        },
+        {
+          "id": "B:3:1",
+          "local": {
+            "x": 21.5,
+            "y": -44
+          }
+        },
+        {
+          "id": "B:3:2",
+          "local": {
+            "x": 10.5,
+            "y": -44
+          }
+        },
+        {
+          "id": "B:4:0",
+          "local": {
+            "x": 32.5,
+            "y": 44
+          }
+        },
+        {
+          "id": "B:4:1",
+          "local": {
+            "x": 21.5,
+            "y": 44
+          }
+        },
+        {
+          "id": "B:4:2",
+          "local": {
+            "x": 10.5,
+            "y": 44
+          }
+        }
+      ],
+      "lastSupporterId": "A",
+      "supportLossFrom": null
+    },
+    {
+      "id": "C",
+      "side": "blue",
+      "troopType": "spear",
+      "x": 120,
+      "y": 204.00000000000003,
+      "angle": 0,
+      "sectionAngles": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hp": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "sectionPressure": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sectionDisorder": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "breakthroughRisk": 0,
+      "routReason": null,
+      "breachTargetId": null,
+      "breachGapIndex": null,
+      "breachPhase": null,
+      "engagedIds": [],
+      "routed": false,
+      "route": {
+        "pivot": {
+          "x": 148,
+          "y": 204.00000000000003
+        },
+        "anchor": {
+          "x": 28,
+          "y": 0
+        },
+        "points": [
+          {
+            "x": 350,
+            "y": 204
+          },
+          {
+            "x": 500,
+            "y": 204
+          }
+        ],
+        "finalAngle": 0,
+        "globalStartAt": 0.5
+      },
+      "targetId": null,
+      "target": null,
+      "formBuff": true,
+      "formationLag": 0,
+      "formationSlots": [
+        {
+          "x": 126,
+          "y": 172.00000000000003,
+          "section": 0,
+          "row": 0,
+          "id": "C:0:0",
+          "alive": true
+        },
+        {
+          "x": 115,
+          "y": 172.00000000000003,
+          "section": 0,
+          "row": 1,
+          "id": "C:0:1",
+          "alive": true
+        },
+        {
+          "x": 104,
+          "y": 172.00000000000003,
+          "section": 0,
+          "row": 2,
+          "id": "C:0:2",
+          "alive": true
+        },
+        {
+          "x": 140,
+          "y": 188.00000000000003,
+          "section": 1,
+          "row": 0,
+          "id": "C:1:0",
+          "alive": true
+        },
+        {
+          "x": 129,
+          "y": 188.00000000000003,
+          "section": 1,
+          "row": 1,
+          "id": "C:1:1",
+          "alive": true
+        },
+        {
+          "x": 118,
+          "y": 188.00000000000003,
+          "section": 1,
+          "row": 2,
+          "id": "C:1:2",
+          "alive": true
+        },
+        {
+          "x": 148,
+          "y": 204.00000000000003,
+          "section": 2,
+          "row": 0,
+          "id": "C:2:0",
+          "alive": true
+        },
+        {
+          "x": 137,
+          "y": 204.00000000000003,
+          "section": 2,
+          "row": 1,
+          "id": "C:2:1",
+          "alive": true
+        },
+        {
+          "x": 126,
+          "y": 204.00000000000003,
+          "section": 2,
+          "row": 2,
+          "id": "C:2:2",
+          "alive": true
+        },
+        {
+          "x": 140,
+          "y": 220.00000000000003,
+          "section": 3,
+          "row": 0,
+          "id": "C:3:0",
+          "alive": true
+        },
+        {
+          "x": 129,
+          "y": 220.00000000000003,
+          "section": 3,
+          "row": 1,
+          "id": "C:3:1",
+          "alive": true
+        },
+        {
+          "x": 118,
+          "y": 220.00000000000003,
+          "section": 3,
+          "row": 2,
+          "id": "C:3:2",
+          "alive": true
+        },
+        {
+          "x": 126,
+          "y": 236.00000000000003,
+          "section": 4,
+          "row": 0,
+          "id": "C:4:0",
+          "alive": true
+        },
+        {
+          "x": 115,
+          "y": 236.00000000000003,
+          "section": 4,
+          "row": 1,
+          "id": "C:4:1",
+          "alive": true
+        },
+        {
+          "x": 104,
+          "y": 236.00000000000003,
+          "section": 4,
+          "row": 2,
+          "id": "C:4:2",
+          "alive": true
+        }
+      ],
+      "formationLines": [
+        {
+          "pts": [
+            {
+              "x": 116,
+              "y": 172.00000000000003
+            },
+            {
+              "x": 130,
+              "y": 188.00000000000003
+            },
+            {
+              "x": 138,
+              "y": 204.00000000000003
+            },
+            {
+              "x": 130,
+              "y": 220.00000000000003
+            },
+            {
+              "x": 116,
+              "y": 236.00000000000003
+            }
+          ]
+        }
+      ],
+      "reformState": null,
+      "sections": [
+        {
+          "id": "C:section:0",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 115,
+            "y": 172.00000000000003
+          },
+          "slotIds": [
+            "C:0:0",
+            "C:0:1",
+            "C:0:2"
+          ]
+        },
+        {
+          "id": "C:section:1",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 129,
+            "y": 188.00000000000003
+          },
+          "slotIds": [
+            "C:1:0",
+            "C:1:1",
+            "C:1:2"
+          ]
+        },
+        {
+          "id": "C:section:2",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 137,
+            "y": 204.00000000000003
+          },
+          "slotIds": [
+            "C:2:0",
+            "C:2:1",
+            "C:2:2"
+          ]
+        },
+        {
+          "id": "C:section:3",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 129,
+            "y": 220.00000000000003
+          },
+          "slotIds": [
+            "C:3:0",
+            "C:3:1",
+            "C:3:2"
+          ]
+        },
+        {
+          "id": "C:section:4",
+          "hp": 100,
+          "angle": 0,
+          "center": {
+            "x": 115,
+            "y": 236.00000000000003
+          },
+          "slotIds": [
+            "C:4:0",
+            "C:4:1",
+            "C:4:2"
+          ]
+        }
+      ],
+      "initialSoldierCount": 15,
+      "breakthroughSource": null
+    },
+    {
+      "id": "X",
+      "side": "red",
+      "troopType": "infantry",
+      "x": 760,
+      "y": 204.00000000000003,
+      "angle": 3.141592653589793,
+      "sectionAngles": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "hp": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "sectionPressure": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sectionDisorder": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "breakthroughRisk": 0,
+      "routReason": null,
+      "breachTargetId": null,
+      "breachGapIndex": null,
+      "breachPhase": null,
+      "engagedIds": [],
+      "routed": false,
+      "route": null,
+      "targetId": "A",
+      "target": null,
+      "formBuff": true,
+      "formationLag": 0,
+      "formationSlots": [
+        {
+          "x": 754,
+          "y": 236.00000000000003,
+          "section": 0,
+          "row": 0,
+          "id": "X:0:0",
+          "alive": true
+        },
+        {
+          "x": 765,
+          "y": 236.00000000000003,
+          "section": 0,
+          "row": 1,
+          "id": "X:0:1",
+          "alive": true
+        },
+        {
+          "x": 776,
+          "y": 236.00000000000003,
+          "section": 0,
+          "row": 2,
+          "id": "X:0:2",
+          "alive": true
+        },
+        {
+          "x": 740,
+          "y": 220.00000000000003,
+          "section": 1,
+          "row": 0,
+          "id": "X:1:0",
+          "alive": true
+        },
+        {
+          "x": 751,
+          "y": 220.00000000000003,
+          "section": 1,
+          "row": 1,
+          "id": "X:1:1",
+          "alive": true
+        },
+        {
+          "x": 762,
+          "y": 220.00000000000003,
+          "section": 1,
+          "row": 2,
+          "id": "X:1:2",
+          "alive": true
+        },
+        {
+          "x": 732,
+          "y": 204.00000000000003,
+          "section": 2,
+          "row": 0,
+          "id": "X:2:0",
+          "alive": true
+        },
+        {
+          "x": 743,
+          "y": 204.00000000000003,
+          "section": 2,
+          "row": 1,
+          "id": "X:2:1",
+          "alive": true
+        },
+        {
+          "x": 754,
+          "y": 204.00000000000003,
+          "section": 2,
+          "row": 2,
+          "id": "X:2:2",
+          "alive": true
+        },
+        {
+          "x": 740,
+          "y": 188.00000000000003,
+          "section": 3,
+          "row": 0,
+          "id": "X:3:0",
+          "alive": true
+        },
+        {
+          "x": 751,
+          "y": 188.00000000000003,
+          "section": 3,
+          "row": 1,
+          "id": "X:3:1",
+          "alive": true
+        },
+        {
+          "x": 762,
+          "y": 188.00000000000003,
+          "section": 3,
+          "row": 2,
+          "id": "X:3:2",
+          "alive": true
+        },
+        {
+          "x": 754,
+          "y": 172.00000000000003,
+          "section": 4,
+          "row": 0,
+          "id": "X:4:0",
+          "alive": true
+        },
+        {
+          "x": 765,
+          "y": 172.00000000000003,
+          "section": 4,
+          "row": 1,
+          "id": "X:4:1",
+          "alive": true
+        },
+        {
+          "x": 776,
+          "y": 172.00000000000003,
+          "section": 4,
+          "row": 2,
+          "id": "X:4:2",
+          "alive": true
+        }
+      ],
+      "formationLines": [
+        {
+          "pts": [
+            {
+              "x": 764,
+              "y": 236.00000000000003
+            },
+            {
+              "x": 750,
+              "y": 220.00000000000003
+            },
+            {
+              "x": 742,
+              "y": 204.00000000000003
+            },
+            {
+              "x": 750,
+              "y": 188.00000000000003
+            },
+            {
+              "x": 764,
+              "y": 172.00000000000003
+            }
+          ]
+        }
+      ],
+      "reformState": null,
+      "baseTargetId": "A",
+      "strategicTargetId": "A",
+      "interceptTargetId": null,
+      "sections": [
+        {
+          "id": "X:section:0",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 765,
+            "y": 236.00000000000003
+          },
+          "slotIds": [
+            "X:0:0",
+            "X:0:1",
+            "X:0:2"
+          ]
+        },
+        {
+          "id": "X:section:1",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 751,
+            "y": 220.00000000000003
+          },
+          "slotIds": [
+            "X:1:0",
+            "X:1:1",
+            "X:1:2"
+          ]
+        },
+        {
+          "id": "X:section:2",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 743,
+            "y": 204.00000000000003
+          },
+          "slotIds": [
+            "X:2:0",
+            "X:2:1",
+            "X:2:2"
+          ]
+        },
+        {
+          "id": "X:section:3",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 751,
+            "y": 188.00000000000003
+          },
+          "slotIds": [
+            "X:3:0",
+            "X:3:1",
+            "X:3:2"
+          ]
+        },
+        {
+          "id": "X:section:4",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 765,
+            "y": 172.00000000000003
+          },
+          "slotIds": [
+            "X:4:0",
+            "X:4:1",
+            "X:4:2"
+          ]
+        }
+      ],
+      "initialSoldierCount": 15,
+      "breakthroughSource": null
+    },
+    {
+      "id": "Y",
+      "side": "red",
+      "troopType": "shield",
+      "x": 770,
+      "y": 252,
+      "angle": 3.141592653589793,
+      "sectionAngles": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "hp": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "sectionPressure": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sectionDisorder": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "breakthroughRisk": 0,
+      "routReason": null,
+      "breachTargetId": null,
+      "breachGapIndex": null,
+      "breachPhase": null,
+      "engagedIds": [],
+      "routed": false,
+      "route": null,
+      "targetId": "B",
+      "target": null,
+      "formBuff": true,
+      "formationLag": 0,
+      "formationSlots": [
+        {
+          "x": 764,
+          "y": 284,
+          "section": 0,
+          "row": 0,
+          "id": "Y:0:0",
+          "alive": true
+        },
+        {
+          "x": 775,
+          "y": 284,
+          "section": 0,
+          "row": 1,
+          "id": "Y:0:1",
+          "alive": true
+        },
+        {
+          "x": 786,
+          "y": 284,
+          "section": 0,
+          "row": 2,
+          "id": "Y:0:2",
+          "alive": true
+        },
+        {
+          "x": 750,
+          "y": 268,
+          "section": 1,
+          "row": 0,
+          "id": "Y:1:0",
+          "alive": true
+        },
+        {
+          "x": 761,
+          "y": 268,
+          "section": 1,
+          "row": 1,
+          "id": "Y:1:1",
+          "alive": true
+        },
+        {
+          "x": 772,
+          "y": 268,
+          "section": 1,
+          "row": 2,
+          "id": "Y:1:2",
+          "alive": true
+        },
+        {
+          "x": 742,
+          "y": 252,
+          "section": 2,
+          "row": 0,
+          "id": "Y:2:0",
+          "alive": true
+        },
+        {
+          "x": 753,
+          "y": 252,
+          "section": 2,
+          "row": 1,
+          "id": "Y:2:1",
+          "alive": true
+        },
+        {
+          "x": 764,
+          "y": 252,
+          "section": 2,
+          "row": 2,
+          "id": "Y:2:2",
+          "alive": true
+        },
+        {
+          "x": 750,
+          "y": 236,
+          "section": 3,
+          "row": 0,
+          "id": "Y:3:0",
+          "alive": true
+        },
+        {
+          "x": 761,
+          "y": 236,
+          "section": 3,
+          "row": 1,
+          "id": "Y:3:1",
+          "alive": true
+        },
+        {
+          "x": 772,
+          "y": 236,
+          "section": 3,
+          "row": 2,
+          "id": "Y:3:2",
+          "alive": true
+        },
+        {
+          "x": 764,
+          "y": 220,
+          "section": 4,
+          "row": 0,
+          "id": "Y:4:0",
+          "alive": true
+        },
+        {
+          "x": 775,
+          "y": 220,
+          "section": 4,
+          "row": 1,
+          "id": "Y:4:1",
+          "alive": true
+        },
+        {
+          "x": 786,
+          "y": 220,
+          "section": 4,
+          "row": 2,
+          "id": "Y:4:2",
+          "alive": true
+        }
+      ],
+      "formationLines": [
+        {
+          "pts": [
+            {
+              "x": 774,
+              "y": 284
+            },
+            {
+              "x": 760,
+              "y": 268
+            },
+            {
+              "x": 752,
+              "y": 252
+            },
+            {
+              "x": 760,
+              "y": 236
+            },
+            {
+              "x": 774,
+              "y": 220
+            }
+          ]
+        }
+      ],
+      "reformState": null,
+      "baseTargetId": "B",
+      "strategicTargetId": "B",
+      "interceptTargetId": null,
+      "sections": [
+        {
+          "id": "Y:section:0",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 775,
+            "y": 284
+          },
+          "slotIds": [
+            "Y:0:0",
+            "Y:0:1",
+            "Y:0:2"
+          ]
+        },
+        {
+          "id": "Y:section:1",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 761,
+            "y": 268
+          },
+          "slotIds": [
+            "Y:1:0",
+            "Y:1:1",
+            "Y:1:2"
+          ]
+        },
+        {
+          "id": "Y:section:2",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 753,
+            "y": 252
+          },
+          "slotIds": [
+            "Y:2:0",
+            "Y:2:1",
+            "Y:2:2"
+          ]
+        },
+        {
+          "id": "Y:section:3",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 761,
+            "y": 236
+          },
+          "slotIds": [
+            "Y:3:0",
+            "Y:3:1",
+            "Y:3:2"
+          ]
+        },
+        {
+          "id": "Y:section:4",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 775,
+            "y": 220
+          },
+          "slotIds": [
+            "Y:4:0",
+            "Y:4:1",
+            "Y:4:2"
+          ]
+        }
+      ],
+      "initialSoldierCount": 15,
+      "breakthroughSource": null
+    },
+    {
+      "id": "Z",
+      "side": "red",
+      "troopType": "spear",
+      "x": 870,
+      "y": 306,
+      "angle": 3.141592653589793,
+      "sectionAngles": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "hp": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "sectionPressure": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sectionDisorder": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "breakthroughRisk": 0,
+      "routReason": null,
+      "breachTargetId": null,
+      "breachGapIndex": null,
+      "breachPhase": null,
+      "engagedIds": [],
+      "routed": false,
+      "route": null,
+      "targetId": "C",
+      "target": null,
+      "formBuff": true,
+      "formationLag": 0,
+      "formationSlots": [
+        {
+          "x": 864,
+          "y": 338,
+          "section": 0,
+          "row": 0,
+          "id": "Z:0:0",
+          "alive": true
+        },
+        {
+          "x": 875,
+          "y": 338,
+          "section": 0,
+          "row": 1,
+          "id": "Z:0:1",
+          "alive": true
+        },
+        {
+          "x": 886,
+          "y": 338,
+          "section": 0,
+          "row": 2,
+          "id": "Z:0:2",
+          "alive": true
+        },
+        {
+          "x": 850,
+          "y": 322,
+          "section": 1,
+          "row": 0,
+          "id": "Z:1:0",
+          "alive": true
+        },
+        {
+          "x": 861,
+          "y": 322,
+          "section": 1,
+          "row": 1,
+          "id": "Z:1:1",
+          "alive": true
+        },
+        {
+          "x": 872,
+          "y": 322,
+          "section": 1,
+          "row": 2,
+          "id": "Z:1:2",
+          "alive": true
+        },
+        {
+          "x": 842,
+          "y": 306,
+          "section": 2,
+          "row": 0,
+          "id": "Z:2:0",
+          "alive": true
+        },
+        {
+          "x": 853,
+          "y": 306,
+          "section": 2,
+          "row": 1,
+          "id": "Z:2:1",
+          "alive": true
+        },
+        {
+          "x": 864,
+          "y": 306,
+          "section": 2,
+          "row": 2,
+          "id": "Z:2:2",
+          "alive": true
+        },
+        {
+          "x": 850,
+          "y": 290,
+          "section": 3,
+          "row": 0,
+          "id": "Z:3:0",
+          "alive": true
+        },
+        {
+          "x": 861,
+          "y": 290,
+          "section": 3,
+          "row": 1,
+          "id": "Z:3:1",
+          "alive": true
+        },
+        {
+          "x": 872,
+          "y": 290,
+          "section": 3,
+          "row": 2,
+          "id": "Z:3:2",
+          "alive": true
+        },
+        {
+          "x": 864,
+          "y": 274,
+          "section": 4,
+          "row": 0,
+          "id": "Z:4:0",
+          "alive": true
+        },
+        {
+          "x": 875,
+          "y": 274,
+          "section": 4,
+          "row": 1,
+          "id": "Z:4:1",
+          "alive": true
+        },
+        {
+          "x": 886,
+          "y": 274,
+          "section": 4,
+          "row": 2,
+          "id": "Z:4:2",
+          "alive": true
+        }
+      ],
+      "formationLines": [
+        {
+          "pts": [
+            {
+              "x": 874,
+              "y": 338
+            },
+            {
+              "x": 860,
+              "y": 322
+            },
+            {
+              "x": 852,
+              "y": 306
+            },
+            {
+              "x": 860,
+              "y": 290
+            },
+            {
+              "x": 874,
+              "y": 274
+            }
+          ]
+        }
+      ],
+      "reformState": null,
+      "baseTargetId": "C",
+      "strategicTargetId": "C",
+      "interceptTargetId": null,
+      "sections": [
+        {
+          "id": "Z:section:0",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 875,
+            "y": 338
+          },
+          "slotIds": [
+            "Z:0:0",
+            "Z:0:1",
+            "Z:0:2"
+          ]
+        },
+        {
+          "id": "Z:section:1",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 861,
+            "y": 322
+          },
+          "slotIds": [
+            "Z:1:0",
+            "Z:1:1",
+            "Z:1:2"
+          ]
+        },
+        {
+          "id": "Z:section:2",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 853,
+            "y": 306
+          },
+          "slotIds": [
+            "Z:2:0",
+            "Z:2:1",
+            "Z:2:2"
+          ]
+        },
+        {
+          "id": "Z:section:3",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 861,
+            "y": 290
+          },
+          "slotIds": [
+            "Z:3:0",
+            "Z:3:1",
+            "Z:3:2"
+          ]
+        },
+        {
+          "id": "Z:section:4",
+          "hp": 100,
+          "angle": 3.141592653589793,
+          "center": {
+            "x": 875,
+            "y": 274
+          },
+          "slotIds": [
+            "Z:4:0",
+            "Z:4:1",
+            "Z:4:2"
+          ]
+        }
+      ],
+      "initialSoldierCount": 15,
+      "breakthroughSource": null
+    }
+  ],
+  "verificationMeta": {
+    "name": "No.299 route1 A/B both two-line, real Worker-reserved fixture",
+    "formation": {
+      "A": "two-line",
+      "B": "two-line",
+      "AUnits": 15,
+      "BUnits": 14,
+      "C": "spear"
+    },
+    "routeAdjustment": {
+      "AEndY": -50,
+      "BEndY": 15
+    },
+    "workerResponse": {
+      "status": "scheduled",
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "delays": [
+        0,
+        1,
+        0.5
+      ],
+      "durations": [
+        5.8,
+        6.316666666666666,
+        6.033333333333333
+      ],
+      "minGapPx": 6.034523603022166,
+      "clearancePx": 6,
+      "delayStepSeconds": 0.5,
+      "maxDelaySeconds": 2
+    },
+    "execution": "Generated through current HTML previewFormationLines/confirmFormationPreview; actual movement Worker source executed in V8 Worker-scope stub; not real Chromium."
+  }
+}
