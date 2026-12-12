@@ -3878,7 +3878,7 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [x] A/B/C移動予約成功（A→B→C、遅延0/0/0秒、最小間隔6.069px）
 - [x] 1/60秒更新36,001tickで10分上限判定まで実行
 - [x] 時間上限で敵勝利、味方Bのみ敗走を記録
-- [ ] 同一条件の独立2回目で完全一致を確認
+- [x] 同一条件の独立2回目で完全一致（2/2）
 - [ ] 他兵種のroute2フル戦闘
 - [ ] route1正規36戦闘fixture再構成・残る24条件再実行
 - [ ] 実Dedicated Workerスレッド・Chromium Canvas/Pointer統合E2E
