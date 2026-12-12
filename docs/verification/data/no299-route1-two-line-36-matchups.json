@@ -5,7 +5,9 @@
     "§136",
     "§138",
     "§139",
-    "§140"
+    "§140",
+    "§141",
+    "§142"
   ],
   "environment": {
     "scenario": "no299-current-main-player-order-baseline.json",
