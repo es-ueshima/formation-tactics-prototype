@@ -1,0 +1,368 @@
+{
+  "testId": "No.299-route1-bow-mirror-support-and-range-sensitivity",
+  "date": "2026-12-13",
+  "scenario": {
+    "path": "docs/verification/scenarios/no299-route1-two-line-worker-verified.json",
+    "sha": "21c38be4f2eb0db5e8af0976850f5c34be8bcac0"
+  },
+  "html": {
+    "path": "integrated-simulator.html",
+    "sha": "b3e864bac7c0096b6afa9b637a1e67632a750489"
+  },
+  "movementWorker": {
+    "path": "integrated-global-movement-worker.js",
+    "sha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2"
+  },
+  "execution": "Current HTML loadScenario()/update() and current movement Worker source executed in a V8 DOM/Canvas mock with synchronous Worker-scope stub. Fixed seed/scenario, 1/60s simulation updates, 600s cap. One deterministic run per condition. Not Chromium or a real Dedicated Worker.",
+  "fixed": {
+    "formationA": "two-line",
+    "formationB": "two-line",
+    "clearancePx": 6,
+    "moveSpeed": 72,
+    "turnSpeed": 1.25,
+    "playerGeneral": "defensive",
+    "enemyGeneral": "defensive",
+    "enemyDifficulty": "normal",
+    "timeoutSeconds": 600,
+    "blueBase": {
+      "A": "infantry",
+      "B": "shield",
+      "C": "spear"
+    },
+    "redBase": {
+      "X": "infantry",
+      "Y": "shield",
+      "Z": "spear"
+    }
+  },
+  "mirrorAndSupport": [
+    {
+      "id": "blue-B-bow",
+      "blue": {
+        "A": "infantry",
+        "B": "bow",
+        "C": "spear"
+      },
+      "red": {
+        "X": "infantry",
+        "Y": "shield",
+        "Z": "spear"
+      },
+      "winner": "blue",
+      "elapsedSeconds": 206.567,
+      "ticks": 12394,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ],
+      "reservation": {
+        "status": "scheduled",
+        "delaysSeconds": [
+          0,
+          1,
+          0
+        ],
+        "minGapPx": 6.005166981230232
+      }
+    },
+    {
+      "id": "red-Y-bow-mirror",
+      "blue": {
+        "A": "infantry",
+        "B": "shield",
+        "C": "spear"
+      },
+      "red": {
+        "X": "infantry",
+        "Y": "bow",
+        "Z": "spear"
+      },
+      "winner": "red",
+      "elapsedSeconds": 415.15,
+      "ticks": 24909,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "reservation": {
+        "status": "scheduled",
+        "delaysSeconds": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.034523603022166
+      }
+    },
+    {
+      "id": "blue-C-bow",
+      "blue": {
+        "A": "infantry",
+        "B": "shield",
+        "C": "bow"
+      },
+      "red": {
+        "X": "infantry",
+        "Y": "shield",
+        "Z": "spear"
+      },
+      "winner": "blue",
+      "elapsedSeconds": 229.4,
+      "ticks": 13764,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ],
+      "reservation": {
+        "status": "scheduled",
+        "delaysSeconds": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.06746458450948
+      }
+    },
+    {
+      "id": "red-Z-bow-mirror",
+      "blue": {
+        "A": "infantry",
+        "B": "shield",
+        "C": "spear"
+      },
+      "red": {
+        "X": "infantry",
+        "Y": "shield",
+        "Z": "bow"
+      },
+      "winner": "red",
+      "elapsedSeconds": 305.633,
+      "ticks": 18338,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "reservation": {
+        "status": "scheduled",
+        "delaysSeconds": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.034523603022166
+      }
+    }
+  ],
+  "cSupportTypeCross": [
+    {
+      "C": "spear",
+      "winner": "red",
+      "elapsedSeconds": 476.417,
+      "ticks": 28585,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "delaysSeconds": [
+        0,
+        1,
+        0.5
+      ],
+      "minGapPx": 6.034523603022166
+    },
+    {
+      "C": "infantry",
+      "winner": "red",
+      "elapsedSeconds": 600.017,
+      "ticks": 36001,
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [],
+      "timeout": true,
+      "delaysSeconds": [
+        0,
+        1,
+        1
+      ],
+      "minGapPx": 6.064764491123881
+    },
+    {
+      "C": "shield",
+      "winner": "red",
+      "elapsedSeconds": 600.017,
+      "ticks": 36001,
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [],
+      "timeout": true,
+      "delaysSeconds": [
+        0,
+        1,
+        0.5
+      ],
+      "minGapPx": 6.013455996037365
+    },
+    {
+      "C": "lightCavalry",
+      "winner": "red",
+      "elapsedSeconds": 600.017,
+      "ticks": 36001,
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [],
+      "timeout": true,
+      "delaysSeconds": [
+        0,
+        1,
+        2.5
+      ],
+      "minGapPx": 6.0891130179418695
+    },
+    {
+      "C": "cavalry",
+      "winner": "red",
+      "elapsedSeconds": 600.017,
+      "ticks": 36001,
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [],
+      "timeout": true,
+      "delaysSeconds": [
+        0,
+        1,
+        1.5
+      ],
+      "minGapPx": 6.034196302682702
+    },
+    {
+      "C": "bow",
+      "winner": "blue",
+      "elapsedSeconds": 229.4,
+      "ticks": 13764,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ],
+      "delaysSeconds": [
+        0,
+        1,
+        0.5
+      ],
+      "minGapPx": 6.06746458450948
+    }
+  ],
+  "bowRangeSensitivity": [
+    {
+      "reach": 130,
+      "attack": 0.82,
+      "winner": "blue",
+      "elapsedSeconds": 229.4,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ]
+    },
+    {
+      "reach": 90,
+      "attack": 0.82,
+      "winner": "blue",
+      "elapsedSeconds": 298.817,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ]
+    },
+    {
+      "reach": 60,
+      "attack": 0.82,
+      "winner": "blue",
+      "elapsedSeconds": 502.783,
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [
+        "X",
+        "Y"
+      ]
+    },
+    {
+      "reach": 55,
+      "attack": 0.82,
+      "winner": "blue",
+      "elapsedSeconds": 502.017,
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [
+        "X",
+        "Y"
+      ]
+    },
+    {
+      "reach": 50,
+      "attack": 0.82,
+      "winner": "red",
+      "elapsedSeconds": 488.667,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": []
+    },
+    {
+      "reach": 45,
+      "attack": 0.82,
+      "winner": "red",
+      "elapsedSeconds": 458.667,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": []
+    },
+    {
+      "reach": 40,
+      "attack": 0.82,
+      "winner": "red",
+      "elapsedSeconds": 479.317,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": []
+    },
+    {
+      "reach": 130,
+      "attack": 0.6,
+      "winner": "blue",
+      "elapsedSeconds": 262.983,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ]
+    }
+  ],
+  "interpretation": "The advantage follows the side assigned the bow: moving bow from blue B to red Y reverses the winner, and assigning bow to blue support C also reverses the baseline result; moving bow to red support Z makes red win. In the fixed A infantry/B shield/C bow case, lowering bow reach from 130 to 90 and 60 delays the blue win; 55 still yields a blue win, while 50 and below yield a red win. Reducing attack from 0.82 to 0.60 at reach130 still yields a blue win. This is a strong signal that long range/early pressure, rather than attack scalar alone, is central in this scenario. It is not a universal balance threshold: one seed, one route/formation, one trial per setting, no randomized replication. No production profile values changed.",
+  "limitations": [
+    "One fixed route1 two-line scenario and seed.",
+    "One trial per condition; no confidence interval or randomized seed sweep.",
+    "The red and blue positions/AI are not a perfect geometric mirror; the side-swap cases are representative role mirrors, not a complete 6x6 matrix.",
+    "Range thresholds around 50-60 are local to this setup and must not be used as a production default without other formations and repeated seeds.",
+    "V8 DOM/Canvas mock, not real Chromium or real Dedicated Worker."
+  ]
+}
