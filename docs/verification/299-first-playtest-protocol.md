@@ -10191,3 +10191,37 @@ clearance=16pxでも旧Worker・現行Workerの双方が36条件すべてを予�
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ。未実施・合格扱いしない）
 
 **結論：** clearance=16pxでも旧/現行Workerは36/36予約成功。現行Workerの遅延ベクトルは10条件で変わり、最大個別遅延は短縮した。別経路・実戦闘・実ブラウザ検証は継続する。
+
+
+## 229. 2026-12-12追試：実ChromiumでPointer入力専用fixtureを実行
+
+### 目的
+実ブラウザのPointerイベント配送・終点処理・キャンセル処理を確認する。現行統合ゲーム本体ではなく、リポジトリに保存された専用Pointer fixtureを対象とする。
+
+### 実行環境・ソース
+- Browser：headless Chromium 144.0.7559.96。
+- Automation：Python Playwright。
+- Harness：no299-pointer-chromium-harness.html、blob SHA 04847192bb61bc98da0b8a935d0a2d7c02d929b3。
+- Test script：no299-pointer-chromium-test.py、blob SHA c173e603a6069f2d1c4912fe55ede3c63a9aa7e0。この環境での実行時のみChromium executable pathを指定し、それ以外の試験内容は同一。
+- 実行ログ：[Chromium Pointer fixture結果](data/no299-pointer-chromium-fixture-results.json)。
+
+### 結果
+- [x] pointermove距離0.5/0.6/6/7pxではrouteDraftを生成しない
+- [x] 7.1/8/15pxではrouteDraftを生成
+- [x] pointermove 8px後のpointerup終点差5pxは既存点を補正、8pxは追加点として格納
+- [x] pointerup-only 8pxでrouteDraftを生成
+- [x] route-editのpointerup-onlyで終点を格納
+- [x] pointercancelでdrag状態を解除
+- [x] 全assertion PASS、pageErrors 0
+
+### 評価・制限
+実Chromium上で、専用fixtureの7pxサンプリング閾値、pointerup終点、pointerup-only、route-edit、pointercancelを確認できた。これは実ブラウザでの入力イベント確認であり、実ゲームのCanvas描画、integrated-simulator.html本体のPointer処理、実Dedicated Worker、戦闘update、GitHub Pages配信を通した統合E2Eではない。したがってNo.299全体のブラウザE2E完了とはしない。
+
+### 判定
+- [x] 実ChromiumのPointer fixture
+- [ ] integrated-simulator.html本体のCanvas/Pointer/Worker/戦闘E2E
+- [ ] 実Dedicated Workerスレッドのキャンセル・再予約・別スレッド実行
+- [ ] GitHub Pagesの実配信URLでの表示・操作
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ。未実施・合格扱いしない）
+
+**結論：** Pointer専用fixtureは実Chromiumで全項目PASS。ゲーム本体の統合E2Eとは区別し、残課題として維持する。
