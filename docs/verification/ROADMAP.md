@@ -4074,3 +4074,18 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.299 §225](299-first-playtest-protocol.md#225-2026-12-12追試旧workerと現行workerのroute1同一入力36条件比較)。
+
+
+### No.299：clearance=16pxの旧/現行Worker同一入力36条件回帰（§226、2026-12-12）
+
+- [x] 旧Worker/現行Workerを同一入力で36条件実行（6件ずつ分割）
+- [x] 両Workerとも36/36予約成功
+- [x] 開始遅延ベクトルが変わる条件10/36
+- [x] 最大個別開始遅延は旧3.5秒→現行3.0秒
+- [x] 結果JSON：[clearance16旧/現行Worker回帰](data/no299-route1-old-current-worker-clearance16.json)
+- [ ] 別経路・別陣形の旧/現行Worker比較
+- [ ] clearance変更後のフル戦闘比較
+- [ ] 実Dedicated Workerスレッド・Chromium Canvas/Pointer統合E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.299 §226](299-first-playtest-protocol.md#226-2026-12-12追試clearance16pxの旧現行worker同一入力36条件回帰)。
