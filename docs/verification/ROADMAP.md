@@ -3567,3 +3567,16 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §192](299-first-playtest-protocol.md#192-2026-12-12追試aggressive敵将軍下のeasy-normal-hard難易度を同一条件で統合)。
+
+
+### No.299：敵AIの戦略目標と接触対象の分離ログ（§193、2026-12-12）
+
+- [x] 複合陣形・aggressive/normalで600秒フル試合
+- [x] 敵X/Y/ZのtargetIdとstrategicTargetIdの変更時刻を記録
+- [x] 戦略目標と接触対象が別になる状態を確認
+- [ ] 攻撃ペア・接触区画・区画圧力・HP変化の統合時系列
+- [ ] 支援切断と敵目標変更の因果分析
+- [ ] 実Chromium Canvas/Pointer/別スレッドWorker E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §193](299-first-playtest-protocol.md#193-2026-12-12追試複合陣形で敵aiの戦略目標と接触対象の分離を時系列記録)。
