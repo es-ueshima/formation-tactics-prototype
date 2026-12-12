@@ -3827,3 +3827,16 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（指示によりスキップ、未実施）
 
 詳細：[No.299 §212](299-first-playtest-protocol.md#212-2026-12-12動的検証非整列遅延の境界分割連続時間基準との比較)。
+
+
+### No.299：Workerメッセージ入口の非整列遅延追試（§213、2026-12-12）
+
+- [x] Workerのonmessage入力からplan()まで4条件（0.5 / 0.1 / 0.013 / 0.007秒）を動的確認
+- [x] 経路なしC部隊を含む3部隊入力でtaskId・予約結果を確認
+- [ ] 実Dedicated WorkerスレッドのpostMessage・終了・キャンセル
+- [ ] 正規36条件の旧Worker・現行Worker回帰
+- [ ] route1残る非対角24条件再実行・正規JSON生成
+- [ ] 実Chromium Canvas/Pointer/Worker統合E2E
+- [ ] 人間初見プレイ（指示によりスキップ、未実施）
+
+詳細：[No.299 §213](299-first-playtest-protocol.md#213-2026-12-12追試workerメッセージ入口を通した非整列delaystepの動的確認)。
