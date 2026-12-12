@@ -1,0 +1,154 @@
+{
+  "testId": "No.299-route1-clearance-sensitivity",
+  "date": "2026-12-12",
+  "method": "Actual integrated-global-movement-worker.js source evaluated in an isolated JavaScript runtime. Reconstructed the A/B/C Worker inputs from the committed route1 scenario fixture, its formationSlots, route geometry, 72px/1.25 turn-speed settings, defensive general modifiers, and the six troop speed/turn modifiers. One deterministic reservation run per A/B troop-type pair; C fixed as spear. This tests reservation only, not battle outcomes or browser threading.",
+  "workerSha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2",
+  "scenarioSha": "21c38be4f2eb0db5e8af0976850f5c34be8bcac0",
+  "fixed": {
+    "formationA": "two-line",
+    "formationB": "two-line",
+    "formationC": "V-shaped fixture",
+    "troopPairs": "A/B all 6x6 combinations",
+    "CType": "spear",
+    "moveSpeed": 72,
+    "turnSpeed": 1.25,
+    "general": "defensive",
+    "maxDelaySeconds": 20,
+    "delayStepSeconds": 0.5,
+    "preferredOrder": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  "results": [
+    {
+      "clearancePx": 12,
+      "conditions": 36,
+      "scheduled": 36,
+      "failed": 0,
+      "minGapPx": 12.004478897928948,
+      "maxGapPx": 12.19198678256133,
+      "maxIndividualDelaySeconds": 3
+    },
+    {
+      "clearancePx": 16,
+      "conditions": 36,
+      "scheduled": 36,
+      "failed": 0,
+      "minGapPx": 16.00150432994053,
+      "maxGapPx": 16.304833733858374,
+      "maxIndividualDelaySeconds": 3,
+      "maxSumOfUnitDelaysSeconds": 4.5
+    },
+    {
+      "clearancePx": 20,
+      "conditions": 36,
+      "scheduled": 36,
+      "failed": 0,
+      "minGapPx": 20.000266612225033,
+      "maxGapPx": 20.344547624635226,
+      "maxIndividualDelaySeconds": 3.5,
+      "maxSumOfUnitDelaysSeconds": 5.5
+    },
+    {
+      "clearancePx": 22,
+      "conditions": 36,
+      "scheduled": 36,
+      "failed": 0,
+      "minGapPx": 22.003461644866064,
+      "maxGapPx": 22.211680182900302,
+      "maxIndividualDelaySeconds": 3.5
+    },
+    {
+      "clearancePx": 22.5,
+      "conditions": 36,
+      "scheduled": 0,
+      "failed": 36,
+      "reason": "no-safe-order"
+    },
+    {
+      "clearancePx": 23,
+      "conditions": 36,
+      "scheduled": 0,
+      "failed": 36,
+      "reason": "no-safe-order"
+    },
+    {
+      "clearancePx": 24,
+      "conditions": 36,
+      "scheduled": 0,
+      "failed": 36,
+      "reason": "no-safe-order"
+    }
+  ],
+  "spotChecks": [
+    {
+      "pair": "infantry-shield",
+      "clearancePx": 6,
+      "scheduled": true,
+      "minGapPx": 6.034523603022166,
+      "delays": [
+        0,
+        1,
+        0.5
+      ]
+    },
+    {
+      "pair": "spear-spear",
+      "clearancePx": 6,
+      "scheduled": true,
+      "minGapPx": 6.001710863759001,
+      "delays": [
+        0,
+        1.5,
+        1
+      ]
+    },
+    {
+      "pair": "bow-bow",
+      "clearancePx": 6,
+      "scheduled": true,
+      "minGapPx": 6.005166981230232,
+      "delays": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "pair": "lightCavalry-cavalry",
+      "clearancePx": 6,
+      "scheduled": true,
+      "minGapPx": 6.023794264474006,
+      "delays": [
+        0,
+        0.5,
+        0
+      ]
+    },
+    {
+      "pair": "cavalry-cavalry",
+      "clearancePx": 6,
+      "scheduled": true,
+      "minGapPx": 6.178264882288872,
+      "delays": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "pair": "shield-spear",
+      "clearancePx": 6,
+      "scheduled": true,
+      "minGapPx": 6.001710863759001,
+      "delays": [
+        0,
+        1.5,
+        1
+      ]
+    }
+  ],
+  "conclusion": "For this fixed route1 fixture and 0.5s delay grid, clearances 12, 16, 20 and 22px schedule all 36 matchups; 22.5px and above schedule none. Increasing clearance raises the minimum reserved separation but does not prove better combat outcomes or generalize to other routes/formations. Do not change the game's default 6px on this evidence alone."
+}
