@@ -4041,3 +4041,20 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 **暫定判断：** route1固定条件では22pxまで予約可能だが、23px以上は全条件で予約不能。安全余裕改善の可能性はあるものの、既定clearance=6pxは変更しない。別ルート・実戦闘への影響確認が先。
 
 詳細：[No.299 §223](299-first-playtest-protocol.md#223-2026-12-12追試route1両側2本陣形のclearance感度36条件)。
+
+
+### No.299：clearance別保存経路2形状の兵種36条件交差比較（§224、2026-12-12）
+
+- [x] route1両側2本陣形でclearance=6/12/16/20/22pxを36兵種組合せ比較
+- [x] 別保存経路（no299-three-unit-safe-movement）でclearance=6/12/16/18/20pxを36兵種組合せ比較
+- [x] 両形状でclearance=16pxは36/36予約成功
+- [x] 代替形状では20pxが0/36失敗。route1では22pxまで成功し22.5pxで失敗
+- [x] 結果JSON：[2形状のclearance交差比較](data/no299-clearance-cross-scenario-sensitivity.json)
+- [ ] clearance=16pxでの両形状フル戦闘・勝敗/接敵/支援接続比較
+- [ ] 非対称/V字/横長/折れ曲がり経路での追加交差検証
+- [ ] 実Chromium Canvas/Pointer/Dedicated Worker統合E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+**暫定判断：** 16pxは今回の2形状で共通して予約可能な候補。既定6pxを変更する判断は、戦闘結果・別形状・実ブラウザ検証後に行う。
+
+詳細：[No.299 §224](299-first-playtest-protocol.md#224-2026-12-12追試clearance別保存経路2形状の兵種36条件交差比較)。
