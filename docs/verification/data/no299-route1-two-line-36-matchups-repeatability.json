@@ -1,0 +1,1709 @@
+{
+  "testId": "No.299-route1-two-line-36-matchups-repeatability",
+  "date": "2026-12-12",
+  "sourceMatrix": "docs/verification/data/no299-route1-two-line-36-matchups-current-worker.json",
+  "sourceMatrixSha": "5aa3737062edd248e95c882bc2205835029200dc",
+  "first12Trial1": "docs/verification/data/no299-route1-two-line-12-battle-results.json",
+  "first12Trial1Sha": "3522fbd4989abf4f3f603eb48122dc84200727fe",
+  "first12Trial2": "docs/verification/data/no299-route1-two-line-12-battle-repeatability.json",
+  "first12Trial2Sha": "0eb92197712809135e5debaee8990aebb7b7f3d3",
+  "scenarioSha": "21c38be4f2eb0db5e8af0976850f5c34be8bcac0",
+  "htmlSha": "b3e864bac7c0096b6afa9b637a1e67632a750489",
+  "workerSha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2",
+  "execution": "V8 DOM/Canvas mock; current HTML and current movement Worker source in synchronous Worker-scope stub. 1/60s update. Not real Chromium or a Dedicated Worker thread.",
+  "matchDefinition": "Same winner, finish type, routed units, reservation order, delays and minGap within 1e-8px. Elapsed time compared separately; original 12-case JSON rounded elapsed to 0.01s.",
+  "summary": {
+    "conditions": 36,
+    "coreMatches": 35,
+    "coreMismatches": 1,
+    "elapsedWithinOneTick": 36,
+    "maxElapsedDeltaSeconds": 0.003,
+    "maxMinGapDeltaPx": null
+  },
+  "cases": [
+    {
+      "id": "infantry|infantry",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "minGapPx": 6.0081976809
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "minGapPx": 6.008197680882304
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0.003
+    },
+    {
+      "id": "infantry|shield",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.034523603
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.034523603022166
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": -0.003
+    },
+    {
+      "id": "infantry|spear",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.0017108638
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.001710863759001
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "infantry|bow",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "minGapPx": 6.0051669812
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "minGapPx": 6.005166981230232
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": -0.003
+    },
+    {
+      "id": "infantry|lightCavalry",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [
+          "B"
+        ],
+        "redRouted": [
+          "X",
+          "Y"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          2,
+          0
+        ],
+        "minGapPx": 6.059784784
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [
+          "B"
+        ],
+        "redRouted": [
+          "X",
+          "Y"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          2,
+          0
+        ],
+        "minGapPx": 6.059784783984782
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "infantry|cavalry",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          0
+        ],
+        "minGapPx": 6.0149996384
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          0
+        ],
+        "minGapPx": 6.0149996384202495
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0.003
+    },
+    {
+      "id": "shield|infantry",
+      "trial1": {
+        "result": "enemy",
+        "finish": "timeout",
+        "blueRouted": [
+          "B"
+        ],
+        "redRouted": [],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "minGapPx": 6.0049581699
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "timeout",
+        "blueRouted": [
+          "B"
+        ],
+        "redRouted": [],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "minGapPx": 6.004958169878833
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": -0.003
+    },
+    {
+      "id": "shield|shield",
+      "trial1": {
+        "result": "enemy",
+        "finish": "timeout",
+        "blueRouted": [
+          "B"
+        ],
+        "redRouted": [],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          1
+        ],
+        "minGapPx": 6.034523603
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "timeout",
+        "blueRouted": [
+          "B"
+        ],
+        "redRouted": [],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          1
+        ],
+        "minGapPx": 6.034523603022166
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": -0.003
+    },
+    {
+      "id": "shield|spear",
+      "trial1": {
+        "result": "enemy",
+        "finish": "timeout",
+        "blueRouted": [
+          "B"
+        ],
+        "redRouted": [
+          "Y"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          1
+        ],
+        "minGapPx": 6.0017108638
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "timeout",
+        "blueRouted": [
+          "B"
+        ],
+        "redRouted": [
+          "Y"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          1
+        ],
+        "minGapPx": 6.001710863759001
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": -0.003
+    },
+    {
+      "id": "shield|bow",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "Y",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "minGapPx": 6.0051669812
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "Y",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "minGapPx": 6.005166981230232
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "shield|lightCavalry",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [],
+        "order": [
+          "B",
+          "A",
+          "C"
+        ],
+        "delays": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapPx": 6.0185918219
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [],
+        "order": [
+          "B",
+          "A",
+          "C"
+        ],
+        "delays": [
+          0.5,
+          0,
+          0.5
+        ],
+        "minGapPx": 6.018591821867972
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "shield|cavalry",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          2.5,
+          1
+        ],
+        "minGapPx": 6.0149996384
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          2.5,
+          1
+        ],
+        "minGapPx": 6.0149996384202495
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "spear|infantry",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [
+          "B"
+        ],
+        "redRouted": [
+          "X",
+          "Y"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "minGapPx": 6.008197680882304
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [
+          "B"
+        ],
+        "redRouted": [
+          "X",
+          "Y"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "minGapPx": 6.008197680882304
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "spear|shield",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.034523603022166
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.034523603022166
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "spear|spear",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Y"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          1
+        ],
+        "minGapPx": 6.001710863759001
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Y"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          1
+        ],
+        "minGapPx": 6.001710863759001
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "spear|bow",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "minGapPx": 6.005166981230232
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "minGapPx": 6.005166981230232
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "spear|lightCavalry",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          2.5,
+          0.5
+        ],
+        "minGapPx": 6.0053164818529154
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          2.5,
+          0.5
+        ],
+        "minGapPx": 6.0053164818529154
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "spear|cavalry",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          2,
+          0.5
+        ],
+        "minGapPx": 6.0149996384202495
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          2,
+          0.5
+        ],
+        "minGapPx": 6.0149996384202495
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "bow|infantry",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "minGapPx": 6.008197680882304
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          0.5
+        ],
+        "minGapPx": 6.008197680882304
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "bow|shield",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.034523603022166
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "A",
+          "B",
+          "C"
+        ],
+        "order": [
+          0,
+          1,
+          0.5
+        ],
+        "delays": 6.034523603022166
+      },
+      "coreMatch": false,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "bow|spear",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.001710863759001
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0.5
+        ],
+        "minGapPx": 6.001710863759001
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "bow|bow",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "minGapPx": 6.005166981230232
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "minGapPx": 6.005166981230232
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "bow|lightCavalry",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "B",
+          "A",
+          "C"
+        ],
+        "delays": [
+          0.5,
+          0,
+          0
+        ],
+        "minGapPx": 6.233735078422342
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "B",
+          "A",
+          "C"
+        ],
+        "delays": [
+          0.5,
+          0,
+          0
+        ],
+        "minGapPx": 6.233735078422342
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "bow|cavalry",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          2,
+          0.5
+        ],
+        "minGapPx": 6.0149996384202495
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          2,
+          0.5
+        ],
+        "minGapPx": 6.0149996384202495
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "lightCavalry|infantry",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapPx": 6.2073289254379205
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapPx": 6.2073289254379205
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "lightCavalry|shield",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0,
+          0
+        ],
+        "minGapPx": 6.018060164931214
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0,
+          0
+        ],
+        "minGapPx": 6.018060164931214
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "lightCavalry|spear",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0,
+          0
+        ],
+        "minGapPx": 6.028626526182052
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0,
+          0
+        ],
+        "minGapPx": 6.028626526182052
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "lightCavalry|bow",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [
+          "A"
+        ],
+        "redRouted": [
+          "Y",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapPx": 6.220425633748789
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [
+          "A"
+        ],
+        "redRouted": [
+          "Y",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapPx": 6.220425633748789
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "lightCavalry|lightCavalry",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "minGapPx": 6.1335854946577655
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "minGapPx": 6.1335854946577655
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "lightCavalry|cavalry",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapPx": 6.023794264474006
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapPx": 6.023794264474006
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "cavalry|infantry",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "minGapPx": 6.008197680882304
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "minGapPx": 6.008197680882304
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "cavalry|shield",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapPx": 6.034523603022166
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapPx": 6.034523603022166
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "cavalry|spear",
+      "trial1": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapPx": 6.001710863759001
+      },
+      "trial2": {
+        "result": "enemy",
+        "finish": "rout",
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapPx": 6.001710863759001
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "cavalry|bow",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapPx": 6.012420770411325
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [],
+        "redRouted": [
+          "X",
+          "Z"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          0.5,
+          0
+        ],
+        "minGapPx": 6.012420770411325
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "cavalry|lightCavalry",
+      "trial1": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [
+          "B"
+        ],
+        "redRouted": [
+          "X",
+          "Y"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          0
+        ],
+        "minGapPx": 6.046137026891884
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "rout",
+        "blueRouted": [
+          "B"
+        ],
+        "redRouted": [
+          "X",
+          "Y"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1.5,
+          0
+        ],
+        "minGapPx": 6.046137026891884
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    },
+    {
+      "id": "cavalry|cavalry",
+      "trial1": {
+        "result": "blue",
+        "finish": "timeout",
+        "blueRouted": [
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "minGapPx": 6.178264882288872
+      },
+      "trial2": {
+        "result": "blue",
+        "finish": "timeout",
+        "blueRouted": [
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "delays": [
+          0,
+          1,
+          0
+        ],
+        "minGapPx": 6.178264882288872
+      },
+      "coreMatch": true,
+      "elapsedDeltaSeconds": 0
+    }
+  ]
+}
