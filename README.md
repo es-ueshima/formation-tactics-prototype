@@ -114,4 +114,5 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証259：速度変化検出と標的切替時の速度履歴](docs/verification/259-projectile-lead-velocity-change-and-target-switch.md)
 - [検証258：弓兵の先読み時間上限と標的急変時の命中率](docs/verification/258-projectile-lead-horizon-sensitivity.md)
 - [検証257：標的の停止・反転・旋回時の先読み安定性](docs/verification/257-projectile-leading-maneuver-stability.md)
+- [2026-12-14継続作業チェックポイント](docs/verification/CONTINUATION-2026-12-14.md)
 - [検証256：移動標的・盾列・味方遮蔽を含む個別矢比較](docs/verification/256-moving-target-projectile-and-shield-interception.md)
