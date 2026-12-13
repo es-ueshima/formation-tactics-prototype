@@ -4208,3 +4208,19 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.258](258-projectile-lead-horizon-sensitivity.md)。
+
+
+### No.299：速度変化検出と標的切替時の速度履歴（No.259、2026-12-14）
+
+- [x] 停止・反転・90度旋回×速度20/40px/s×検出遅延を比較（18条件、5,400射）
+- [x] 即時検出は約90〜95%、1秒遅延は約80〜85%、検出なしは約10〜56%
+- [x] 標的切替時に旧速度を引き継ぐと命中率0%、履歴リセット＋観測更新は遅延0秒で100%
+- [x] 結果JSON：[速度変化検出・標的切替](data/no299-lead-change-detection-target-switch-v30.json)
+- [x] 製品コード・製品値は未変更
+- [ ] 観測ノイズ・速度推定窓を加えた誤検知／遅延比較
+- [ ] 標的切替イベントと速度履歴リセットの統合ソース接続点監査
+- [ ] 現行即時圧力方式と個別矢方式の同一保存済み3対3フルマッチ比較
+- [ ] 実Chromium統合HTMLのCanvas/Pointer/Worker/戦闘E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.259](259-projectile-lead-velocity-change-and-target-switch.md)。
