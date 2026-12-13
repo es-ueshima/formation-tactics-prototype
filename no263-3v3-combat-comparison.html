@@ -4,8 +4,8 @@ body{margin:0;background:#17212b;color:#e8eef3;font:14px/1.55 system-ui,sans-ser
  const dt=.05,duration=180,interval=.5,arrowSpeed=120,hitRadius=8,unitIds=["A","B","C","X","Y","Z"];
  const troops={A:"bow",B:"shield",C:"spear",X:"bow",Y:"shield",Z:"spear"};
  const prof={bow:{attack:.82,defense:.82,reach:130,flank:1,frontGuard:1,ranged:true},shield:{attack:.9,defense:1,reach:14,flank:.9,frontGuard:.68,ranged:false},spear:{attack:1.12,defense:.92,reach:22,flank:1.05,frontGuard:1,ranged:false}};
- const positions={A:{x:400,y:300,side:"blue",angle:0},B:{x:420,y:180,side:"blue",angle:0},C:{x:420,y:420,side:"blue",angle:0},X:{x:520,y:300,side:"red",angle:Math.PI},Y:{x:430,y:180,side:"red",angle:Math.PI},Z:{x:430,y:420,side:"red",angle:Math.PI}};
- const units=unitIds.map(id=>{const p=positions[id];return{id,side:p.side,troop:troops[id],x:p.x,y:p.y,angle:p.angle,hp:Array(5).fill(100),slots:Array.from({length:15},(_,k)=>{const section=Math.floor(k/3),row=k%3;return{id:id+":"+section+":"+row,section,row,x:p.x+[-4,10,18,10,-4][section],y:p.y+[-32,-16,0,16,32][section]+(row-1)*11,alive:true}}),routed:false}});
+ const positions={A:{x:400,y:300,side:"blue",angle:0},B:{x:420,y:180,side:"blue",angle:0},C:{x:420,y:420,side:"blue",angle:0},X:{x:500,y:300,side:"red",angle:Math.PI},Y:{x:480,y:180,side:"red",angle:Math.PI},Z:{x:480,y:420,side:"red",angle:Math.PI}};
+ const units=unitIds.map(id=>{const p=positions[id];return{id,side:p.side,troop:troops[id],x:p.x,y:p.y,angle:p.angle,hp:Array(5).fill(100),slots:Array.from({length:15},(_,k)=>{const section=Math.floor(k/3),row=k%3;return{id:id+":"+section+":"+row,section,row,x:p.x+(p.side==="blue"?1:-1)*[-4,10,18,10,-4][section],y:p.y+[-32,-16,0,16,32][section]+(row-1)*11,alive:true}}),routed:false}});
  const projectiles=[],history=new Map(),stats={launched:0,hit:0,miss:0,blocked:0,damage:0,shots:0};
  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const aliveSlots=u=>u.slots.filter(s=>u.hp[s.section]>0&&s.alive);
