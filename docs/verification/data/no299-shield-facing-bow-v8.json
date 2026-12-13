@@ -1,0 +1,32 @@
+{
+  "testId": "No.299-shield-facing-vs-bow-pressure",
+  "date": "2026-12-13",
+  "html": {
+    "path": "integrated-simulator.html",
+    "sha": "b3e864bac7c0096b6afa9b637a1e67632a750489"
+  },
+  "execution": "Current buildAttackResolution() executed directly in V8 DOM/Canvas mock. One bow attacker slot at (0,100), one shield defender slot at (60,100), no friendly blocker/support, same formation/general state. Only defender section angle changed. One calculation per angle.",
+  "results": [
+    {
+      "shieldFacing": "toward-bow",
+      "angleRadians": 3.141592653589793,
+      "pressure": 0.318456512
+    },
+    {
+      "shieldFacing": "away-from-bow",
+      "angleRadians": 0,
+      "pressure": 0.635008
+    },
+    {
+      "shieldFacing": "sideways",
+      "angleRadians": 1.5707963267948966,
+      "pressure": 0.635008
+    }
+  ],
+  "interpretation": "Shield facing toward the bow reduces incoming frontal pressure to 0.68 of the unguarded value. Facing away or sideways removes that frontGuard reduction and approximately doubles pressure (0.635008 vs 0.318456512). This confirms shield orientation is a meaningful local defense against ranged attacks, but the reduction is only 32%, not immunity. In the route1 all-shield battle the red shields already face the blue bow, yet blue still wins, so orientation alone is insufficient under that specific pressure model.",
+  "limitations": [
+    "One attacker and one defender slot, one formula evaluation per angle.",
+    "No full match or multiple sections/formation orientations.",
+    "No production values changed."
+  ]
+}
