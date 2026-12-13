@@ -1,0 +1,42 @@
+{
+  "id": "No.299-254",
+  "date": "2026-12-13",
+  "title": "現行戦闘tickへの個別矢モデル接続境界監査",
+  "source": {
+    "path": "integrated-simulator.html",
+    "sha": "b3e864bac7c0096b6afa9b637a1e67632a750489"
+  },
+  "executionOrder": [
+    "update(dt): elapsed/AI → blue/red movement and formation-slot transforms",
+    "engagedSlotIds()",
+    "updateGlobalReform(dt) may early-return",
+    "syncSlotLife() and updateFormationBuff()",
+    "resolveCombatTick(dt)",
+    "updateFrontlineDisorder(dt) and updateBreakthroughRisk(dt)",
+    "syncSlotLife(), rout/collapse/victory/timeout"
+  ],
+  "hooks": {
+    "attackPairs(a,d)": "Enumerates living slot pairs inside troop reach. Current bow reach is 130px; no projectile or flight state.",
+    "buildAttackResolution(attackerSide,defenderSide,dt)": "Selects nearest eligible enemy per attacker using attackPairs; aggregates pair directions/counts into immediate section pressure. Bow is not separated from melee in the batch contract.",
+    "findFriendlyFireBlocker(attacker,target,sectionIndex)": "Checks any same-side ally unit center against attacker-center→target-section-center segment; t in (0.05,0.95), radius 24px.",
+    "applyAttackResolutions(batches)": "Applies frontline push, then section HP pressure, then friendly-fire damage. Both sides' attacks are built before application through resolveCombatTick().",
+    "scenarioSnapshot()/loadScenario()": "Persists six units, positions, HP, formation slots, routes, timers and settings; no projectile collection or in-flight event state."
+  },
+  "comparisonRequirements": [
+    "Keep movement, enemy AI, unit target-selection policy, troop/general modifiers, frontline push, disorder, breakthrough, rout and victory logic identical.",
+    "Keep melee units on the current immediate pressure resolver; only replace bow attack resolution in the candidate branch.",
+    "Use the same nearest eligible target and section-selection policy for both bow models; document any range/target eligibility difference.",
+    "Current model computes both sides' attack batches before applying either side's HP damage. Candidate projectile launches must also be generated from the same pre-damage tick snapshot for both sides.",
+    "Candidate projectile state must persist across ticks and be included in deterministic test checkpoints; otherwise flight-time effects and replay cannot be compared.",
+    "Calibrate cadence × per-arrow damage against stationary, unobstructed current-bow DPS before match-level tactical comparisons. Do not equate one arrow per slot per tick with current pressure.",
+    "Separate ordinary body collision from shield-front protection; the latter depends on incoming vector and shield facing. Shield arc, collision radius, projectile speed, cadence and damage remain experimental parameters.",
+    "Record projectile launches, in-flight count, body hits, shield-front stops, misses, friendly hits, section HP, routs, winner and elapsed time."
+  ],
+  "risks": [
+    "A direct replacement of attackPairs() would unintentionally alter melee contact and ranged target eligibility across the game.",
+    "Immediate per-tick pressure has no cadence or delayed impact; introducing arrows changes timing and target motion response even if average DPS is matched.",
+    "Current scenarioSnapshot() does not preserve projectile state, so a mid-match save/load would not be deterministic unless a separate test harness serializes it.",
+    "Current friendly-fire damage uses one centerline blocker and a fixed 0.35 target-pressure multiplier; candidate slot-level collisions need an explicit damage-conservation rule to avoid double-counting."
+  ],
+  "decision": "Do not patch product code yet. Build a separate, switchable bow-combat adapter in the test harness. First verify stationary DPS parity and deterministic replay with projectile state; only then run the same saved 3v3 scenario under current-pressure and projectile modes."
+}
