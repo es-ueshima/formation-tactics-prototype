@@ -11409,3 +11409,12 @@ No.254〜255で整理・校正したテスト用個別矢モデルに、一定�
 結果：[No.261レポート](261-projectile-target-selection-integration-audit.md)／[JSON](data/no299-target-selection-projectile-contract-v32.json)。
 
 次はこの契約に沿ったテスト用弓兵アダプターと矢状態スナップショットを作り、同一3対3シナリオ比較へ進む。
+
+
+## 262. 2026-12-14追試：個別矢アダプター契約テスト
+
+独立したテスト用HTML `no262-projectile-adapter-test.html` を追加。最近傍射程内標的選択、X→Y／Y→X切替時の速度履歴リセット、標的なし時の履歴消去、発射済み矢の標的固定、矢・速度履歴の保存再開、両陣営の同時発射を確認し、V8上のロジック試験は**7/7 PASS**。実Chromiumでのページ表示・操作、実戦闘コードへの接続は未実施。製品コードは未変更。
+
+結果：[No.262レポート](262-projectile-adapter-state-tests.md)／[テストページ](../../no262-projectile-adapter-test.html)。
+
+次はこの契約を3対3戦闘シナリオの比較ハーネスへ拡張する。
