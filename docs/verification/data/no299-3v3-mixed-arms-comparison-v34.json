@@ -1,0 +1,61 @@
+{
+  "id": "No.299-264",
+  "date": "2026-12-14",
+  "title": "混成3対3における弓兵個別矢＋近接即時圧力ハイブリッド比較",
+  "harness": "no264-3v3-mixed-arms-comparison.html",
+  "scenario": {
+    "unitsPerSide": 3,
+    "composition": "弓兵1・盾歩兵1・槍歩兵1",
+    "totalUnits": 6,
+    "slotsPerUnit": 15,
+    "totalSlots": 90,
+    "layout": "左右対称3レーン。弓兵同士は100px間隔、盾同士・槍同士は10px間隔",
+    "targetMotion": "弓兵部隊が5〜9秒に上下移動して停止",
+    "matchLimitSeconds": 180,
+    "unitRout": "4/5区画喪失",
+    "armyRout": "2/3部隊敗走",
+    "fixedDeterministicScenario": true
+  },
+  "modes": {
+    "immediate": "全兵種が現行即時圧力方式",
+    "hybrid": "弓兵は個別矢（0.5秒間隔、速度120px/s、0.5秒速度履歴、命中半径8px）。盾・槍は現行即時圧力方式"
+  },
+  "results": {
+    "immediate": {
+      "winner": "draw",
+      "elapsedSeconds": 78.45,
+      "blueRouted": 2,
+      "redRouted": 2,
+      "blueRemainingPercent": 8.24,
+      "redRemainingPercent": 8.24,
+      "launched": 0
+    },
+    "hybrid": {
+      "winner": "draw",
+      "elapsedSeconds": 78.8,
+      "blueRouted": 2,
+      "redRouted": 2,
+      "blueRemainingPercent": 8.13,
+      "redRemainingPercent": 8.13,
+      "launched": 4734,
+      "hit": 4710,
+      "miss": 0,
+      "hitRatePercent": 99.49,
+      "arrowDamage": 1000.4,
+      "remainingProjectiles": 24
+    }
+  },
+  "interpretation": [
+    "混成3対3でも両方式とも2/3部隊敗走による引き分け。決着時間差は0.35秒。",
+    "弓兵個別矢は4,734射中4,710命中、命中率99.49%。24本は決着時に飛翔中で、外れは0。",
+    "近接兵は両方式で同じ即時圧力方式を使い、方式差を弓兵に限定した。"
+  ],
+  "limitations": [
+    "独立簡略モデルであり統合HTMLへ未接続。",
+    "盾正面防御係数を反映したが、盾の実際の前面スロット配置・盾列による矢遮蔽は未実装。",
+    "味方誤射・味方部隊による矢の遮蔽・地形・将軍・敵AI移動・プレイヤー陣形操作は未実装。",
+    "固定条件1回。seedによる統計的反復ではない。",
+    "矢ダメージは現行圧力式から換算した仮値であり、製品バランス値ではない。"
+  ],
+  "decision": "混成3対3でも弓兵個別矢＋近接即時圧力のハイブリッドは、固定条件で現行方式とほぼ同じ決着時間・勝敗になった。製品採用は保留。次は盾列・味方遮蔽・味方誤射・標的切替を加え、弓兵の個別矢化で戦術的な差が生じるかを調べる。"
+}
