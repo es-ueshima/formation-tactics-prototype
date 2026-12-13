@@ -1,0 +1,1659 @@
+{
+  "id": "No.299-253",
+  "date": "2026-12-13",
+  "title": "陣形横幅・射線角度・盾向きの組合せ比較",
+  "sourceHtmlSha": "b3e864bac7c0096b6afa9b637a1e67632a750489",
+  "sourceGeometry": {
+    "sectionLocal": [
+      [
+        -4,
+        -32
+      ],
+      [
+        10,
+        -16
+      ],
+      [
+        18,
+        0
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        -4,
+        32
+      ]
+    ],
+    "rowDepths": [
+      10,
+      -1,
+      -12
+    ],
+    "slotsPerUnit": 15
+  },
+  "setup": {
+    "widthScales": [
+      0.5,
+      1,
+      1.5
+    ],
+    "incomingAnglesDegrees": [
+      -60,
+      -30,
+      0,
+      30,
+      60
+    ],
+    "shieldFacingRelativeToIncomingDegrees": [
+      -180,
+      -120,
+      -90,
+      -60,
+      -30,
+      0,
+      30,
+      60,
+      90,
+      120,
+      180
+    ],
+    "arrowsPerCase": 15,
+    "arrowTarget": "nearest target slot",
+    "collisionRadiusPx": 8,
+    "shieldFrontArcCandidateDegrees": 60,
+    "geometry": "Static 2D straight-segment geometry; shooter, shield, and target use the same lateral-width scale"
+  },
+  "summary": {
+    "totalCases": 165,
+    "bodyInterceptRange": [
+      11,
+      15
+    ],
+    "byWidth": [
+      {
+        "width": 0.5,
+        "cases": 55,
+        "meanBody": 15
+      },
+      {
+        "width": 1,
+        "cases": 55,
+        "meanBody": 15
+      },
+      {
+        "width": 1.5,
+        "cases": 55,
+        "meanBody": 14.45
+      }
+    ],
+    "byFacing": [
+      {
+        "relativeFacing": -180,
+        "meanBody": 15,
+        "frontInterceptedArrows": 0,
+        "frontArcGateActive": false
+      },
+      {
+        "relativeFacing": -120,
+        "meanBody": 15,
+        "frontInterceptedArrows": 0,
+        "frontArcGateActive": false
+      },
+      {
+        "relativeFacing": -90,
+        "meanBody": 14.67,
+        "frontInterceptedArrows": 0,
+        "frontArcGateActive": false
+      },
+      {
+        "relativeFacing": -60,
+        "meanBody": 15,
+        "frontInterceptedArrows": 225,
+        "frontArcGateActive": true
+      },
+      {
+        "relativeFacing": -30,
+        "meanBody": 15,
+        "frontInterceptedArrows": 225,
+        "frontArcGateActive": true
+      },
+      {
+        "relativeFacing": 0,
+        "meanBody": 13.67,
+        "frontInterceptedArrows": 205,
+        "frontArcGateActive": true
+      },
+      {
+        "relativeFacing": 30,
+        "meanBody": 15,
+        "frontInterceptedArrows": 225,
+        "frontArcGateActive": true
+      },
+      {
+        "relativeFacing": 60,
+        "meanBody": 15,
+        "frontInterceptedArrows": 225,
+        "frontArcGateActive": true
+      },
+      {
+        "relativeFacing": 90,
+        "meanBody": 14.67,
+        "frontInterceptedArrows": 0,
+        "frontArcGateActive": false
+      },
+      {
+        "relativeFacing": 120,
+        "meanBody": 15,
+        "frontInterceptedArrows": 0,
+        "frontArcGateActive": false
+      },
+      {
+        "relativeFacing": 180,
+        "meanBody": 15,
+        "frontInterceptedArrows": 0,
+        "frontArcGateActive": false
+      }
+    ]
+  },
+  "findings": [
+    "The ordinary body-slot collision count changes with formation width and, in the widest formation, with discrete lattice alignment; this creates potential firing-lane variation without changing troop count.",
+    "Body-slot interception is independent of shield facing. The same body collision only counts as shield-front protection when relative facing is within the candidate ±60° arc.",
+    "The candidate front arc separates physical obstruction from directional shield protection; the same body collision may occur from any side, but shield-specific protection is directional.",
+    "The 5×3 slot lattice is discrete, so oblique approach angles and formation width can create gaps; the effect is geometric and not proven tactical balance."
+  ],
+  "limitations": [
+    "Static geometry only; no arrow flight time, moving target, per-tick firing cadence, hit points, shield equipment footprint, penetration, or match outcome.",
+    "The ±60° front arc and 8px collision radius are candidate assumptions, not current product parameters.",
+    "Synthetic placement derived from current slot geometry; not integrated 3v3 or Chromium."
+  ],
+  "decision": "No product code or parameters changed. Preserve the distinction between body obstruction and directional shield protection as a candidate model; compare its effect in the same 3v3 match before selecting any value.",
+  "cases": [
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 0.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 14,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 11,
+      "frontShieldInterceptions": 11,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 14,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -60,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 14,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 11,
+      "frontShieldInterceptions": 11,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 14,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": -30,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 14,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 11,
+      "frontShieldInterceptions": 11,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 14,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 0,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 14,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 11,
+      "frontShieldInterceptions": 11,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 14,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 30,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -90,
+      "arrows": 15,
+      "bodySlotInterceptions": 14,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": -30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 0,
+      "arrows": 15,
+      "bodySlotInterceptions": 11,
+      "frontShieldInterceptions": 11,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 30,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 60,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 90,
+      "arrows": 15,
+      "bodySlotInterceptions": 14,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 120,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "formationWidthScale": 1.5,
+      "incomingAngleDegrees": 60,
+      "shieldFacingRelativeToIncomingDegrees": 180,
+      "arrows": 15,
+      "bodySlotInterceptions": 15,
+      "frontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    }
+  ]
+}
