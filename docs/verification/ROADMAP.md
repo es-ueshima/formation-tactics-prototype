@@ -4224,3 +4224,19 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.259](259-projectile-lead-velocity-change-and-target-switch.md)。
+
+
+### No.299：速度推定窓・位置ノイズ・検出閾値（No.260、2026-12-14）
+
+- [x] 推定窓3値×位置ノイズ4値×閾値3値×停止/反転×速度2値＝144条件を各10 seedで比較（302,400射）
+- [x] 0.5秒窓・位置ノイズ1pxは平均命中率85.34%、誤更新0回
+- [x] 0.2秒窓はノイズ増幅に弱く、1秒窓は追従遅延とのトレードオフを確認
+- [x] 結果JSON：[速度推定ノイズ・窓・閾値](data/no299-lead-noise-window-threshold-v31.json)
+- [x] 製品コード・製品値は未変更
+- [ ] 統合HTMLの敵AI標的変更イベントと速度履歴ID境界のコード監査
+- [ ] 標的切替時の履歴リセット単体テスト
+- [ ] 現行即時圧力方式と個別矢方式の同一保存済み3対3フルマッチ比較
+- [ ] 実Chromium統合HTMLのCanvas/Pointer/Worker/戦闘E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.260](260-projectile-velocity-estimation-noise-window.md)。
