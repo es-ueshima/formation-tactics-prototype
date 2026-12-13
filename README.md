@@ -108,6 +108,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 検証済み項目、結果、検証方法、未確認事項は[検証記録一覧](docs/verification/README.md)と各レポートに記録します。Canvas/DOMを模擬したロジック試験と、実ブラウザでの手動確認は区別して記録します。
 
 
+- [検証266：兵士スロット・盾列の遮蔽幾何](docs/verification/266-shield-slot-geometry.md)
 - [検証265：盾スクリーン・味方遮蔽・誤射の比較](docs/verification/265-shield-screen-friendly-fire-comparison.md)
 - [検証264：混成3対3・弓兵個別矢＋近接即時圧力方式の比較](docs/verification/264-3v3-mixed-arms-comparison.md)
 - [検証263：3対3弓兵戦闘・即時圧力方式と個別矢方式の比較](docs/verification/263-3v3-bow-combat-comparison.md)
