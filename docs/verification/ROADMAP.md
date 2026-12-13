@@ -4105,3 +4105,17 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 **範囲制限：** 実Chromiumで確認したのは専用Pointer fixtureのみ。統合ゲーム本体のE2E PASSとは扱わない。
 
 詳細：[No.299 §229](299-first-playtest-protocol.md#229-2026-12-12追試実chromiumでpointer入力専用fixtureを実行)。
+
+### No.299：経路変更後の先読み抑制時間・旋回角度比較（§249、2026-12-13）
+
+- [x] 現行moveBlue式を1/60秒で再生し、経路方向6値×速度履歴2値×抑制時間4値を比較（48条件・768発）
+- [x] 0.1秒履歴では基準91/96、0.1秒抑制92/96。差は1発で一律採用根拠には不足
+- [x] 60/90度条件では抑制延長が命中を減らし、120/150/180度条件では一部の即時射撃を救済
+- [x] 一律抑制は採用せず、製品コード・製品値未変更
+- [x] 結果JSON：[経路変更後の先読み抑制感度](data/no299-route-edit-lead-suppression-v16.json)
+- [ ] 実弓兵・個別スロット・標的選択・盾遮蔽の複合比較
+- [ ] 旧式圧力モデルとの同一シナリオ比較
+- [ ] 実Chromium統合HTMLのCanvas/Pointer/Worker/戦闘E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.299 §249](299-first-playtest-protocol.md#249-2026-12-13追試経路変更後の先読み抑制時間旋回角度の比較)。
