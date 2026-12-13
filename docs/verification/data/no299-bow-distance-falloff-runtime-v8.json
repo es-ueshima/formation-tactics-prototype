@@ -1,0 +1,318 @@
+{
+  "testId": "No.299-bow-distance-falloff-runtime-only-sweep",
+  "date": "2026-12-13",
+  "sources": {
+    "html": {
+      "path": "integrated-simulator.html",
+      "sha": "b3e864bac7c0096b6afa9b637a1e67632a750489"
+    },
+    "worker": {
+      "path": "integrated-global-movement-worker.js",
+      "sha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2"
+    },
+    "scenario": {
+      "path": "docs/verification/scenarios/no299-route1-two-line-worker-verified.json",
+      "sha": "21c38be4f2eb0db5e8af0976850f5c34be8bcac0"
+    }
+  },
+  "execution": "Current integrated HTML application source was patched only in memory for each trial by multiplying ranged attack pressure by a candidate distance factor. Actual loadScenario()/update() and actual Worker source ran in V8 DOM/Canvas mock with synchronous Worker-scope stub. A=infantry, B=shield, C=bow; enemy X/Y/Z=shield; two-line route1 scenario; defensive generals; normal enemy; 1/60s; 600s cap; one trial per formula. No repository production code changed.",
+  "formulas": [
+    {
+      "name": "current-no-falloff",
+      "factor": "1",
+      "winner": "blue",
+      "elapsedSeconds": 305.567,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ],
+      "blueHp": {
+        "A": [
+          59.8,
+          29.5,
+          72.5,
+          50.7,
+          83.5
+        ],
+        "B": [
+          85.4,
+          11.8,
+          20.4,
+          42.5,
+          0
+        ],
+        "C": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "redHp": {
+        "X": [
+          0,
+          0,
+          10.9,
+          45.4,
+          61.1
+        ],
+        "Y": [
+          77.1,
+          54.5,
+          43.5,
+          62.6,
+          33
+        ],
+        "Z": [
+          95.2,
+          84.9,
+          63.7,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "linear-zero-at-range",
+      "factor": "max(0, 1 - avgDistance/130)",
+      "winner": "red",
+      "elapsedSeconds": 419.3,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "blueHp": {
+        "A": [
+          0,
+          0,
+          30.1,
+          16.7,
+          71.7
+        ],
+        "B": [
+          76.9,
+          27.9,
+          0,
+          36,
+          0
+        ],
+        "C": [
+          100,
+          99.3,
+          97.7,
+          95.1,
+          95.4
+        ]
+      },
+      "redHp": {
+        "X": [
+          0.4,
+          5.4,
+          11.8,
+          52.1,
+          25.5
+        ],
+        "Y": [
+          78,
+          51.4,
+          37.4,
+          62,
+          44.8
+        ],
+        "Z": [
+          99.4,
+          99,
+          98.5,
+          96.3,
+          90.5
+        ]
+      }
+    },
+    {
+      "name": "half-falloff-floor-0.5",
+      "factor": "max(0.5, 1 - 0.5*avgDistance/130)",
+      "winner": "blue",
+      "elapsedSeconds": 351.15,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ],
+      "blueHp": {
+        "A": [
+          44.3,
+          8.2,
+          62.5,
+          32.9,
+          77.8
+        ],
+        "B": [
+          83.8,
+          0,
+          7.6,
+          38.5,
+          0
+        ],
+        "C": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "redHp": {
+        "X": [
+          0,
+          0,
+          14.3,
+          48.9,
+          57.8
+        ],
+        "Y": [
+          79.7,
+          59.7,
+          53.5,
+          68.4,
+          45.3
+        ],
+        "Z": [
+          96,
+          87.4,
+          70.9,
+          11.5,
+          0
+        ]
+      }
+    },
+    {
+      "name": "linear-floor-0.25",
+      "factor": "max(0.25, 1 - avgDistance/130)",
+      "winner": "red",
+      "elapsedSeconds": 419.3,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "blueHp": {
+        "A": [
+          0,
+          0,
+          36.6,
+          14.5,
+          71
+        ],
+        "B": [
+          76.9,
+          27.9,
+          0,
+          36,
+          0
+        ],
+        "C": [
+          100,
+          99.3,
+          97.7,
+          95.1,
+          95.4
+        ]
+      },
+      "redHp": {
+        "X": [
+          0,
+          0.5,
+          0,
+          24.9,
+          0.3
+        ],
+        "Y": [
+          78,
+          51.3,
+          37.4,
+          62,
+          44.8
+        ],
+        "Z": [
+          99.4,
+          99,
+          98.5,
+          96.3,
+          90.5
+        ]
+      }
+    },
+    {
+      "name": "linear-floor-0.35",
+      "factor": "max(0.35, 1 - avgDistance/130)",
+      "winner": "red",
+      "elapsedSeconds": 419.283,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [],
+      "blueHp": {
+        "A": [
+          0,
+          0,
+          52.3,
+          11.8,
+          63.8
+        ],
+        "B": [
+          76.9,
+          27.9,
+          0,
+          36,
+          0
+        ],
+        "C": [
+          100,
+          99.3,
+          97.7,
+          95.1,
+          95.4
+        ]
+      },
+      "redHp": {
+        "X": [
+          0,
+          0,
+          0,
+          1.5,
+          0.5
+        ],
+        "Y": [
+          77.9,
+          51.2,
+          37.4,
+          62,
+          44.8
+        ],
+        "Z": [
+          99.4,
+          99,
+          98.5,
+          96.3,
+          90.5
+        ]
+      }
+    }
+  ],
+  "interpretation": [
+    "In this one route1 all-shield matchup, current no-falloff bows win; full linear falloff and linear factors with floors 0.25 or 0.35 cause red to win; a gentler half-falloff with minimum 0.5 still lets blue win.",
+    "The red wins occur because blue A/B rout before the enemy army collapses; C bow remains mostly intact. The change is therefore not simply that bows deal less damage: it changes whether the frontline can hold while the support archer stays safe.",
+    "The observed flip between floor 0.35 and floor 0.5 is only a local sensitivity bracket for this single route/seed/formation, not a recommended production coefficient. It must not be generalized.",
+    "This test adds an experimental distance multiplier to the current instantaneous attack model. It does not simulate projectile travel time, accuracy, arrow count, or obstruction."
+  ],
+  "limitations": [
+    "One fixed scenario, one seed, one run per formula.",
+    "Runtime-only source patch; no production HTML or profile values changed.",
+    "No actual projectile entities or flight delay.",
+    "V8 DOM/Canvas mock and synchronous Worker stub, not real Chromium or Dedicated Worker."
+  ]
+}
