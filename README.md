@@ -108,6 +108,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 検証済み項目、結果、検証方法、未確認事項は[検証記録一覧](docs/verification/README.md)と各レポートに記録します。Canvas/DOMを模擬したロジック試験と、実ブラウザでの手動確認は区別して記録します。
 
 
+- [検証262：個別矢アダプターの標的履歴・飛翔状態テスト](docs/verification/262-projectile-adapter-state-tests.md)
 - [検証261：統合戦闘の標的選択と速度履歴の接続監査](docs/verification/261-projectile-target-selection-integration-audit.md)
 - [検証260：速度推定窓・位置ノイズ・検出閾値](docs/verification/260-projectile-velocity-estimation-noise-window.md)
 - [検証259：速度変化検出と標的切替時の速度履歴](docs/verification/259-projectile-lead-velocity-change-and-target-switch.md)
