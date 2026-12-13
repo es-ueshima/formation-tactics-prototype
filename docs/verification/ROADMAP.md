@@ -4177,3 +4177,18 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.256](256-moving-target-projectile-and-shield-interception.md)。
+
+
+### No.299：標的の停止・反転・旋回時の先読み安定性（No.257、2026-12-14）
+
+- [x] 速度10/20/40px/s×一定移動・停止・反転・90度旋回の60条件を比較
+- [x] 15スロット×60条件＝900射。一定速度では先読みあり100%、なし0%
+- [x] 早期の停止・反転・旋回では長時間先読みが現在位置狙いより悪化する条件を確認
+- [x] 結果JSON：[先読みと標的の急な運動変化](data/no299-projectile-lead-maneuver-v28.json)
+- [x] 製品コード・製品値は未変更
+- [ ] 先読み時間上限0／0.25／0.5／0.75／1.0秒の比較
+- [ ] 現行即時圧力方式と個別矢方式の同一保存済み3対3フルマッチ比較
+- [ ] 実Chromium統合HTMLのCanvas/Pointer/Worker/戦闘E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.257](257-projectile-leading-maneuver-stability.md)。
