@@ -1,0 +1,59 @@
+{
+  "id": "No.299-250",
+  "date": "2026-12-13",
+  "title": "現行弓兵の攻撃更新・標的選択・味方誤射処理のコード監査",
+  "sourceHtmlSha": "b3e864bac7c0096b6afa9b637a1e67632a750489",
+  "sourceFunctions": [
+    "TROOP_PROFILES",
+    "attackPairs()",
+    "buildAttackResolution()",
+    "findFriendlyFireBlocker()",
+    "applyFriendlyFireDamage()",
+    "applyAttackResolutions()"
+  ],
+  "findings": [
+    {
+      "area": "弓兵兵種値",
+      "detail": "attack=0.82, defense=0.82, speed=0.95, turn=0.92, reach=130, ranged=true."
+    },
+    {
+      "area": "攻撃ペア生成",
+      "detail": "attackPairs() enumerates living soldier slots in both formations and includes every pair whose Euclidean distance is below reach (130px for bow). No projectile object, flight path, travel time, or impact event is created."
+    },
+    {
+      "area": "標的選択",
+      "detail": "buildAttackResolution() finds enemy units with at least one attack pair, then selects the nearest eligible unit by unit-center distance. Each attacker contributes to one selected target in that tick."
+    },
+    {
+      "area": "圧力・ダメージ",
+      "detail": "Pressure is aggregated by target section from pair counts and direction. applyAttackResolutions() immediately subtracts spread pressure multiplied by dt from section HP; there is no fire cadence or delayed impact."
+    },
+    {
+      "area": "近距離補正",
+      "detail": "For ranged attackers, bowMelee is 0.45 when average pair distance for a target section is below 24px; otherwise 1."
+    },
+    {
+      "area": "味方誤射",
+      "detail": "findFriendlyFireBlocker() checks the line segment from attacker unit center to target section center. A same-side unit center projected between t=0.05 and 0.95 and within 24px is selected as blocker. It does not trace arrows against individual soldier slots."
+    },
+    {
+      "area": "誤射結果",
+      "detail": "A blocker reduces target-section pressure via fireFactor=0.35 and schedules applyFriendlyFireDamage(); friendly damage is pressure*0.18*dt to the ally section nearest the projected blocker point."
+    },
+    {
+      "area": "既存テスト",
+      "detail": "Embedded troop/general tests include bow attacking at range without contact, friendly-fire damage for an ally on the line, and no friendly-fire blocker for an ally off the line."
+    }
+  ],
+  "absentFromCurrentImplementation": [
+    "Arrow entities/projectiles",
+    "Projectile speed and flight time",
+    "Projectile collision against soldier slots or shield slots",
+    "Moving-target lead/intercept",
+    "Shot cadence/reload",
+    "Miss/evasion after launch",
+    "Shield direction/coverage against incoming arrows"
+  ],
+  "implication": "§242-§249 virtual arrow-flight studies are candidate-model research only. They do not measure current product bow hit rate, and their lead/suppression results must not be used as current-game balance conclusions.",
+  "decision": "Before extending projectile work, decide whether actual arrows with travel time and slot-level collision are a desired product mechanic. Until then, keep current immediate pressure model unchanged and compare it against any future projectile prototype on the same battle scenario."
+}
