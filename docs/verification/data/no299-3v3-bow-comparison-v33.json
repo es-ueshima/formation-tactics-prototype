@@ -1,0 +1,67 @@
+{
+  "id": "No.299-263",
+  "date": "2026-12-14",
+  "title": "3対3弓兵戦闘：即時圧力方式と個別矢方式の固定条件比較",
+  "source": {
+    "integratedSimulator": "integrated-simulator.html",
+    "blobSha": "b3e864bac7c0096b6afa9b637a1e67632a750489",
+    "harness": "no263-3v3-combat-comparison.html"
+  },
+  "scenario": {
+    "unitsPerSide": 3,
+    "composition": "弓兵×3（各部隊5区画×3列=15スロット）",
+    "totalUnits": 6,
+    "totalSlots": 90,
+    "initialPositions": "左右対称の3レーン。両軍同じHP・向き・配置間隔",
+    "targetMotion": "5〜9秒に上下移動して停止する回避パルス",
+    "matchLimitSeconds": 180,
+    "winCondition": "2/3部隊が4/5区画を喪失して敗走",
+    "fixedDeterministicScenario": true
+  },
+  "projectile": {
+    "intervalSeconds": 0.5,
+    "speedPxPerSecond": 120,
+    "velocityHistoryWindowSeconds": 0.5,
+    "hitRadiusPx": 8,
+    "damageCalibration": "同じ弓兵圧力式の1射分を各区画3射手へ配分",
+    "simultaneousImpactBatch": true
+  },
+  "results": {
+    "immediate": {
+      "winner": "draw",
+      "elapsedSeconds": 78.45,
+      "blueRouted": 3,
+      "redRouted": 3,
+      "blueRemainingPercent": 0,
+      "redRemainingPercent": 0,
+      "launched": 0
+    },
+    "projectile": {
+      "winner": "draw",
+      "elapsedSeconds": 79.1,
+      "blueRouted": 3,
+      "redRouted": 3,
+      "blueRemainingPercent": 0.12,
+      "redRemainingPercent": 0.12,
+      "launched": 14238,
+      "hit": 14118,
+      "miss": 24,
+      "hitRatePercent": 99.16,
+      "arrowDamage": 2998.66,
+      "remainingProjectiles": 96
+    }
+  },
+  "interpretation": [
+    "固定条件の弓兵3対3では、両方式とも同時敗走による引き分け。決着時間差は0.65秒。",
+    "個別矢方式は14,238射中14,118命中、命中率99.16%。24射は外れ、96射は決着時に飛翔中。",
+    "この結果だけでは方式の優劣を決められない。個別矢は飛翔遅延と命中の可視化を持つ一方、圧力式を射撃ダメージへ変換した校正モデルである。"
+  ],
+  "limitations": [
+    "これは統合HTMLへ接続した実戦闘ではなく、独立した簡略モデル。",
+    "3対3全員弓兵の遠距離戦に限定。盾歩兵・槍歩兵・近接攻撃・味方遮蔽・盾正面防御・地形・将軍・AI移動・陣形操作は未検証。",
+    "seedは固定シナリオの再現用ラベルで、複数seedの統計的反復ではない。",
+    "矢ダメージは現行圧力式から換算した候補値であり、製品バランス値ではない。",
+    "180秒の時間上限より前に両軍3部隊が敗走した。"
+  ],
+  "decision": "No.263は弓兵3対3の接続前パイロット。個別矢方式の命中処理・同時着弾処理は動作したが、勝敗と決着時間は現行方式とほぼ同等。製品採用は保留し、次は盾・槍を含む混成3対3、遮蔽、標的切替、実際のAI移動を加えた比較へ進む。"
+}
