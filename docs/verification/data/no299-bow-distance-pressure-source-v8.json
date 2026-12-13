@@ -1,0 +1,69 @@
+{
+  "testId": "No.299-bow-distance-pressure-source-audit",
+  "date": "2026-12-13",
+  "html": {
+    "path": "integrated-simulator.html",
+    "sha": "b3e864bac7c0096b6afa9b637a1e67632a750489"
+  },
+  "execution": "Current HTML buildAttackResolution()/attackPairs() executed directly in V8 DOM/Canvas mock. Constructed one-slot bow attacker and one-slot shield defender, defender facing attacker, no friendly blocker/support. One deterministic calculation per distance; this is a combat-formula unit test, not a full battle.",
+  "bowAgainstShield": [
+    {
+      "distancePx": 10,
+      "attackPairs": 1,
+      "sectionPressure": 0.14330543
+    },
+    {
+      "distancePx": 23,
+      "attackPairs": 1,
+      "sectionPressure": 0.14330543
+    },
+    {
+      "distancePx": 24,
+      "attackPairs": 1,
+      "sectionPressure": 0.318456512
+    },
+    {
+      "distancePx": 25,
+      "attackPairs": 1,
+      "sectionPressure": 0.318456512
+    },
+    {
+      "distancePx": 30,
+      "attackPairs": 1,
+      "sectionPressure": 0.318456512
+    },
+    {
+      "distancePx": 60,
+      "attackPairs": 1,
+      "sectionPressure": 0.318456512
+    },
+    {
+      "distancePx": 100,
+      "attackPairs": 1,
+      "sectionPressure": 0.318456512
+    },
+    {
+      "distancePx": 129,
+      "attackPairs": 1,
+      "sectionPressure": 0.318456512
+    }
+  ],
+  "sourceAudit": {
+    "attackPairs": "For ranged troop reach=130, each attacker/defender soldier pair is included whenever distance < 130. No line-of-sight or terrain test occurs in attackPairs.",
+    "distanceModifier": "buildAttackResolution computes avgDistance but only uses it for bowMelee = ranged && avgDistance < 24 ? 0.45 : 1.0. There is no distance falloff for ranged attacks at distances 24..129.",
+    "pressure": "Pressure otherwise uses attack, flank, friendly-fire, crowd, support, formation buff, general, defender defense/frontGuard, contact density and disorder multipliers. No projectile travel time or ammunition/arrow interception is represented in this resolution.",
+    "friendlyFire": "findFriendlyFireBlocker checks only other friendly units between attacker center and target section center, using a 24px corridor. It does not test terrain or enemy units as projectile blockers.",
+    "shield": "Defender frontGuard is applied as 1 - frontRatio*(1-frontGuard). Shield frontGuard=0.68 therefore reduces front-facing pressure to 0.68 of otherwise identical infantry (32% reduction), but does not negate ranged pressure."
+  },
+  "interpretation": [
+    "From 24px through 129px, the one-slot bow's calculated pressure is identical. The range currently behaves as an on/off eligibility radius rather than a projectile range with distance-based effectiveness.",
+    "There is a discontinuity at 24px: bow pressure rises from 0.14330543 at 23px to 0.318456512 at 24px because the close-range bowMelee penalty (0.45) switches off. This is counterintuitive and worth reviewing; the current condition models a melee penalty, not a smooth range curve.",
+    "Shield reduces frontal incoming pressure by 32% compared with standard infantry, but cannot provide a hard ranged counter. This explains why all-shield formations can still lose to bows in some route/engagement configurations.",
+    "The previous full-match results are therefore consistent with a long-range, no-falloff, immediate-pressure model, but route and support conditions can still make the bow side lose."
+  ],
+  "limitations": [
+    "No arrow projectile, travel time, hit probability, cover, terrain or enemy interception.",
+    "One-slot formula test; full formation contact density and support effects are not represented.",
+    "No production values changed."
+  ]
+}
