@@ -1,0 +1,169 @@
+{
+  "id": "No.299-240",
+  "date": "2026-12-13",
+  "title": "個別矢の幾何モデル・飛翔中移動・遮蔽の独立検証",
+  "scope": "Standalone geometric prototype only. Not integrated into integrated-simulator.html; no product values changed.",
+  "parameters": {
+    "tickSeconds": 0.016666666666666666,
+    "arrowSpeedPxPerSecond": 120,
+    "collisionRadiusPx": 7,
+    "maxTravelDistancePx": 130
+  },
+  "baseCases": [
+    {
+      "name": "静止標的",
+      "expected": "target",
+      "actual": "target",
+      "hitTimeSeconds": 0.7,
+      "pass": true
+    },
+    {
+      "name": "横移動で射線外へ離脱",
+      "expected": "miss",
+      "actual": "miss",
+      "hitTimeSeconds": null,
+      "pass": true
+    },
+    {
+      "name": "射程外へ一時離脱した標的が飛翔中に射線へ戻る",
+      "expected": "target",
+      "actual": "target",
+      "hitTimeSeconds": 0.7,
+      "pass": true
+    },
+    {
+      "name": "射手と標的の間の盾兵が先に遮る",
+      "expected": "shield",
+      "actual": "shield",
+      "hitTimeSeconds": 0.3,
+      "pass": true
+    },
+    {
+      "name": "飛翔中に横切る兵士が矢を受ける",
+      "expected": "crossing",
+      "actual": "crossing",
+      "hitTimeSeconds": 0.3167,
+      "pass": true
+    },
+    {
+      "name": "射線から離れた盾兵は遮らない",
+      "expected": "target",
+      "actual": "target",
+      "hitTimeSeconds": 0.7,
+      "pass": true
+    }
+  ],
+  "tickRateCases": [
+    {
+      "hz": 30,
+      "scenario": "static",
+      "expected": "target",
+      "actual": "target",
+      "hitTimeSeconds": 0.7,
+      "pass": true
+    },
+    {
+      "hz": 30,
+      "scenario": "evade",
+      "expected": "miss",
+      "actual": "miss",
+      "hitTimeSeconds": null,
+      "pass": true
+    },
+    {
+      "hz": 30,
+      "scenario": "crossing",
+      "expected": "crossing",
+      "actual": "crossing",
+      "hitTimeSeconds": 0.33333,
+      "pass": true
+    },
+    {
+      "hz": 30,
+      "scenario": "shield",
+      "expected": "shield",
+      "actual": "shield",
+      "hitTimeSeconds": 0.3,
+      "pass": true
+    },
+    {
+      "hz": 60,
+      "scenario": "static",
+      "expected": "target",
+      "actual": "target",
+      "hitTimeSeconds": 0.7,
+      "pass": true
+    },
+    {
+      "hz": 60,
+      "scenario": "evade",
+      "expected": "miss",
+      "actual": "miss",
+      "hitTimeSeconds": null,
+      "pass": true
+    },
+    {
+      "hz": 60,
+      "scenario": "crossing",
+      "expected": "crossing",
+      "actual": "crossing",
+      "hitTimeSeconds": 0.31667,
+      "pass": true
+    },
+    {
+      "hz": 60,
+      "scenario": "shield",
+      "expected": "shield",
+      "actual": "shield",
+      "hitTimeSeconds": 0.3,
+      "pass": true
+    },
+    {
+      "hz": 120,
+      "scenario": "static",
+      "expected": "target",
+      "actual": "target",
+      "hitTimeSeconds": 0.69167,
+      "pass": true
+    },
+    {
+      "hz": 120,
+      "scenario": "evade",
+      "expected": "miss",
+      "actual": "miss",
+      "hitTimeSeconds": null,
+      "pass": true
+    },
+    {
+      "hz": 120,
+      "scenario": "crossing",
+      "expected": "crossing",
+      "actual": "crossing",
+      "hitTimeSeconds": 0.30833,
+      "pass": true
+    },
+    {
+      "hz": 120,
+      "scenario": "shield",
+      "expected": "shield",
+      "actual": "shield",
+      "hitTimeSeconds": 0.29167,
+      "pass": true
+    }
+  ],
+  "summary": {
+    "basePassed": 6,
+    "baseTotal": 6,
+    "tickRatePassed": 12,
+    "tickRateTotal": 12
+  },
+  "method": "For each tick, compute relative motion between projectile segment and target/blocker movement segment; use closest-point distance to detect swept-circle collision and earliest time of impact. Candidates are compared so the first object along the flight path receives the arrow.",
+  "limitations": [
+    "No connection to the product combat loop or soldier/section HP application.",
+    "No firing cadence, ammo, shooter animation, accuracy/spread, terrain height, shields' directional armor, or damage values.",
+    "Straight-line constant-speed arrows; no gravity, wind, homing, or projectile-projectile interaction.",
+    "Tick-rate outcomes are all correct by category, but impact time varies slightly with discrete stepping.",
+    "The six base cases and twelve tick-rate cases are deterministic geometry checks, not balance evidence."
+  ],
+  "decision": "Accept this as a minimal geometry proof for the next integration prototype. Do not alter bow balance or mark No.299 complete."
+}
