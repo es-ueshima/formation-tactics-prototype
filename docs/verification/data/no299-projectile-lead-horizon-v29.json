@@ -69,37 +69,37 @@
       "horizon": 0,
       "meanHitRate": 0.4444,
       "constant": 0,
-      "maneuvers": 0.1646
+      "maneuvers": 0.4938
     },
     {
       "horizon": 0.25,
       "meanHitRate": 0.5444,
       "constant": 0,
-      "maneuvers": 0.2016
+      "maneuvers": 0.6048
     },
     {
       "horizon": 0.5,
       "meanHitRate": 0.6556,
-      "constant": 0.1111,
-      "maneuvers": 0.2305
+      "constant": 0.3333,
+      "maneuvers": 0.6915
     },
     {
       "horizon": 0.75,
       "meanHitRate": 0.5222,
-      "constant": 0.1481,
-      "maneuvers": 0.177
+      "constant": 0.4443,
+      "maneuvers": 0.531
     },
     {
       "horizon": 1,
       "meanHitRate": 0.4111,
-      "constant": 0.2593,
-      "maneuvers": 0.1235
+      "constant": 0.7779,
+      "maneuvers": 0.3705
     },
     {
       "horizon": "full",
       "meanHitRate": 0.2889,
-      "constant": 0.3333,
-      "maneuvers": 0.07
+      "constant": 0.9999,
+      "maneuvers": 0.21
     }
   ],
   "results": [
