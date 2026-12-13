@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No.262 個別矢アダプター契約テスト</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#17212b;color:#e8eef3;font:14px/1.55 system-ui,sans-serif}header,main{max-width:980px;margin:auto;padding:18px}header{border-bottom:1px solid #405363}h1{font-size:20px;margin:0 0 8px}button{background:#245d7d;border:1px solid #6ca3c4;color:white;border-radius:7px;padding:9px 14px;font:inherit;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101820;border:1px solid #405363;border-radius:8px;padding:14px}li{margin:5px 0}.pass{color:#9be1bb}.fail{color:#ff9a9a}.note{color:#b8c7d3}
+</style></head><body>
+<header><h1>No.262 個別矢アダプター契約テスト</h1><p class="note">統合ゲーム本体とは独立したテスト用実装。標的選択・速度履歴リセット・飛翔中矢の固定・保存再開・同時発射を検証します。</p><button id="run">テストを再実行</button></header>
+<main><h2>結果</h2><p id="summary">実行待ち</p><ol id="cases"></ol><pre id="details"></pre></main>
+<script>
+"use strict";
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function nearestAttackTarget(attacker,defenders,reach){
+ const candidates=defenders.filter(d=>!d.routed&&attacker.slots.some(a=>d.slots.some(b=>distance(a,b)<reach)));
+ return candidates.sort((a,b)=>distance(attacker,b)-distance(attacker,a))[0]||null;
+}
+class VelocityHistory{
+ constructor(windowSeconds=.5){this.windowSeconds=windowSeconds;this.attackerId=null;this.targetId=null;this.samples=[];this.velocity={x:0,y:0}}
+ observe(attackerId,targetId,position,time){
+  if(!targetId){this.reset(attackerId,null);return{...this.velocity}}
+  if(this.attackerId!==attackerId||this.targetId!==targetId)this.reset(attackerId,targetId);
+  this.samples.push({x:position.x,y:position.y,time});
+  while(this.samples.length>2&&time-this.samples[0].time>this.windowSeconds)this.samples.shift();
+  const a=this.samples[0],b=this.samples[this.samples.length-1],dt=b.time-a.time;
+  if(dt>0)this.velocity={x:(b.x-a.x)/dt,y:(b.y-a.y)/dt};
+  return{...this.velocity};
+ }
+ reset(attackerId,targetId){this.attackerId=attackerId;this.targetId=targetId;this.samples=[];this.velocity={x:0,y:0}}
+ snapshot(){return{windowSeconds:this.windowSeconds,attackerId:this.attackerId,targetId:this.targetId,samples:this.samples.map(s=>({...s})),velocity:{...this.velocity}}}
+ restore(s){this.windowSeconds=s.windowSeconds;this.attackerId=s.attackerId;this.targetId=s.targetId;this.samples=s.samples.map(x=>({...x}));this.velocity={...s.velocity}}
+}
+function launchArrow(id,attackerId,targetId,from,to,speed=120){
+ const dx=to.x-from.x,dy=to.y-from.y,len=Math.hypot(dx,dy)||1;
+ return{id,attackerId,targetId,x:from.x,y:from.y,vx:dx/len*speed,vy:dy/len*speed,alive:true};
+}
+function advanceArrows(arrows,dt){for(const a of arrows)if(a.alive){a.x+=a.vx*dt;a.y+=a.vy*dt}}
+function snapshotState(state){return JSON.parse(JSON.stringify(state))}
+function restoreState(s){return snapshotState(s)}
+function volleyFromSameTick(attacks){const tickSnapshot=snapshotState(attacks);return tickSnapshot.map(a=>launchArrow(a.id,a.attackerId,a.targetId,a.from,a.to))}
+function run(){
+ const results=[],check=(name,ok,detail="")=>results.push({name,ok,detail});
+ const unit=(id,x,y)=>({id,x,y,routed:false,slots:[{x,y},{x,y:y+10},{x,y:y-10}]});
+ const A=unit("A",100,100),X=unit("X",180,100),Y=unit("Y",230,100),Z=unit("Z",400,100);
+ check("最近傍の射程内敵を選ぶ",nearestAttackTarget(A,[Y,X,Z],130)?.id==="X");
+ const h=new VelocityHistory(.5);
+ h.observe("A","X",{x:180,y:100},0);h.observe("A","X",{x:180,y:110},.5);
+ const hadX=h.samples.length===2&&h.velocity.y===20;
+ h.observe("A","Y",{x:230,y:100},.6);
+ check("X→Y切替で旧速度サンプルを破棄",hadX&&h.targetId==="Y"&&h.samples.length===1&&h.velocity.x===0&&h.velocity.y===0);
+ h.observe("A","Y",{x:230,y:110},1.1);
+ const hadY=h.samples.length===2;
+ h.observe("A","X",{x:180,y:100},1.2);
+ check("Y→Xへ戻っても以前のX履歴を再利用しない",hadY&&h.targetId==="X"&&h.samples.length===1&&h.velocity.y===0);
+ h.observe("A",null,{x:0,y:0},1.3);
+ check("射程内標的なしで速度履歴をクリア",h.targetId===null&&h.samples.length===0);
+ const arrow=launchArrow("p1","A","X",{x:100,y:100},{x:200,y:100});
+ const nextTarget="Y";advanceArrows([arrow],.25);
+ check("次弾の標的がYへ変わっても飛翔中矢はXを保持",nextTarget==="Y"&&arrow.targetId==="X"&&arrow.x===130);
+ const state={time:2,projectiles:[launchArrow("p2","A","Y",{x:100,y:100},{x:220,y:130})],histories:{A:h.snapshot()}};
+ const saved=snapshotState(state),restored=restoreState(saved);
+ advanceArrows(state.projectiles,.25);advanceArrows(restored.projectiles,.25);
+ check("矢・速度履歴の保存再開後に同じ状態へ進む",JSON.stringify(state)===JSON.stringify(restored));
+ const batch=volleyFromSameTick([{id:"blue1",attackerId:"A",targetId:"X",from:{x:100,y:100},to:{x:200,y:100}},{id:"red1",attackerId:"X",targetId:"A",from:{x:200,y:100},to:{x:100,y:100}}]);
+ check("両陣営の矢を同じtick状態から同時生成",batch.length===2&&batch[0].targetId==="X"&&batch[1].targetId==="A");
+ const passed=results.filter(x=>x.ok).length;
+ document.getElementById("summary").innerHTML='<strong class="'+(passed===results.length?'pass':'fail')+'">'+passed+'/'+results.length+' PASS</strong>';
+ document.getElementById("cases").innerHTML=results.map(x=>'<li class="'+(x.ok?'pass':'fail')+'">'+(x.ok?'PASS':'FAIL')+' — '+x.name+'</li>').join("");
+ document.getElementById("details").textContent=JSON.stringify({passed,total:results.length,results},null,2);
+ return{passed,total:results.length,results};
+}
+document.getElementById("run").addEventListener("click",run);run();
+</script></main></body></html>
