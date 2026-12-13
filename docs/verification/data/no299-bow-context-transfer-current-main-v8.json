@@ -1,0 +1,408 @@
+{
+  "testId": "No.299-bow-context-transfer-current-main-route",
+  "date": "2026-12-13",
+  "sources": {
+    "html": {
+      "path": "integrated-simulator.html",
+      "sha": "b3e864bac7c0096b6afa9b637a1e67632a750489"
+    },
+    "worker": {
+      "path": "integrated-global-movement-worker.js",
+      "sha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2"
+    },
+    "route1Scenario": {
+      "path": "docs/verification/scenarios/no299-route1-two-line-worker-verified.json",
+      "sha": "21c38be4f2eb0db5e8af0976850f5c34be8bcac0"
+    },
+    "playerOrderScenario": {
+      "path": "docs/verification/scenarios/no299-current-main-player-order-baseline.json",
+      "sha": "02dc5a946ed603d544341c8bc124dba3a5cef838"
+    }
+  },
+  "execution": "Current integrated-simulator.html loadScenario()/update() and current movement Worker source executed in V8 DOM/Canvas mock with synchronous Worker-scope stub. Fixed 1/60s updates, 600s cap, one trial per condition. Not Chromium or a real Dedicated Worker.",
+  "route1SeedCheck": [
+    {
+      "scenarioSeed": 1,
+      "condition": "C bow vs all-red-shield",
+      "winner": "blue",
+      "elapsedSeconds": 305.567,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ]
+    },
+    {
+      "scenarioSeed": 2,
+      "condition": "C bow vs all-red-shield",
+      "winner": "blue",
+      "elapsedSeconds": 305.567,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ]
+    },
+    {
+      "scenarioSeed": 1,
+      "condition": "C spear vs all-red-shield",
+      "winner": "red",
+      "elapsedSeconds": 401.567,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": []
+    },
+    {
+      "scenarioSeed": 2,
+      "condition": "C spear vs all-red-shield",
+      "winner": "red",
+      "elapsedSeconds": 401.567,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": []
+    }
+  ],
+  "playerOrderBaseline": {
+    "scenario": "no299-current-main-player-order-baseline.json; all three player routes already present; current route/formation geometry differs from route1 two-line test.",
+    "defaultEnemy": [
+      {
+        "C": "bow",
+        "winner": "red",
+        "elapsedSeconds": 442.283,
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "blueHp": {
+          "A": [
+            6.1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "B": [
+            70.7,
+            0,
+            0,
+            0,
+            0
+          ],
+          "C": [
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        "redHp": {
+          "X": [
+            44.6,
+            0,
+            0,
+            3.1,
+            0
+          ],
+          "Y": [
+            0,
+            0,
+            17.1,
+            54.5,
+            84.3
+          ],
+          "Z": [
+            97.3,
+            99.1,
+            100,
+            100,
+            100
+          ]
+        }
+      },
+      {
+        "C": "spear",
+        "winner": "red",
+        "elapsedSeconds": 556.483,
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [],
+        "blueHp": {
+          "A": [
+            55.8,
+            0,
+            0,
+            0.2,
+            53.3
+          ],
+          "B": [
+            36,
+            0,
+            0,
+            0,
+            0
+          ],
+          "C": [
+            100,
+            100,
+            99.9,
+            99.7,
+            99.1
+          ]
+        },
+        "redHp": {
+          "X": [
+            47.9,
+            0,
+            0,
+            24.3,
+            0
+          ],
+          "Y": [
+            0,
+            29.1,
+            39.4,
+            76.1,
+            95.9
+          ],
+          "Z": [
+            85.7,
+            95.3,
+            99.7,
+            99.9,
+            100
+          ]
+        }
+      }
+    ],
+    "allEnemyShield": [
+      {
+        "C": "bow",
+        "winner": "red",
+        "elapsedSeconds": 458.517,
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "blueHp": {
+          "A": [
+            0,
+            0,
+            0,
+            0,
+            55.1
+          ],
+          "B": [
+            75.8,
+            0,
+            0,
+            0,
+            0
+          ],
+          "C": [
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        "redHp": {
+          "X": [
+            0,
+            0,
+            0,
+            0,
+            0.1
+          ],
+          "Y": [
+            1.4,
+            20.1,
+            24.4,
+            62.2,
+            65
+          ],
+          "Z": [
+            98.3,
+            94.5,
+            96.9,
+            98.4,
+            98.5
+          ]
+        }
+      },
+      {
+        "C": "spear",
+        "winner": "red",
+        "elapsedSeconds": 600.017,
+        "blueRouted": [],
+        "redRouted": [],
+        "blueHp": {
+          "A": [
+            7.4,
+            0,
+            0,
+            0,
+            44.5
+          ],
+          "B": [
+            79,
+            7.8,
+            0,
+            0,
+            0
+          ],
+          "C": [
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        "redHp": {
+          "X": [
+            19.8,
+            9,
+            15.7,
+            73,
+            100
+          ],
+          "Y": [
+            9.9,
+            25.6,
+            33,
+            72.3,
+            92.4
+          ],
+          "Z": [
+            96.9,
+            92,
+            90,
+            93.1,
+            95.4
+          ]
+        }
+      }
+    ],
+    "allEnemyCavalry": [
+      {
+        "C": "bow",
+        "winner": "red",
+        "elapsedSeconds": 405.8,
+        "blueRouted": [
+          "A",
+          "B"
+        ],
+        "redRouted": [
+          "X"
+        ],
+        "blueHp": {
+          "A": [
+            25.2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "B": [
+            79.9,
+            0,
+            0,
+            0,
+            0
+          ],
+          "C": [
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        "redHp": {
+          "X": [
+            35.1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Y": [
+            0,
+            0,
+            0,
+            43.9,
+            71.8
+          ],
+          "Z": [
+            98.2,
+            90.7,
+            85.2,
+            92.4,
+            97.9
+          ]
+        }
+      }
+    ]
+  },
+  "formationCross": [
+    {
+      "formationUnit": "C",
+      "C": "spear",
+      "shape": "V",
+      "winner": "blue",
+      "elapsedSeconds": 336.733,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Y"
+      ],
+      "slots": 15,
+      "invalid": 0,
+      "minGapPx": 11
+    },
+    {
+      "formationUnit": "A",
+      "C": "spear",
+      "shape": "V",
+      "winner": "red",
+      "elapsedSeconds": 552.967,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "slots": 15,
+      "invalid": 0,
+      "minGapPx": 11
+    }
+  ],
+  "interpretation": [
+    "Changing only the scenario seed from 1 to 2 in the route1 shield matchup produced identical results. This does not establish statistical repeatability; it suggests the current tested path is deterministic or the seed field does not affect these battle calculations.",
+    "On the distinct saved current-main player-order route geometry, C bow did not produce a blue victory: it lost with the standard enemy mix, all enemy shield, and all enemy cavalry. C spear also lost to the standard and all-shield mixes.",
+    "The C V-shape advantage is not transferable by simply placing the same V shape on A: C spear V won in the earlier test, while A spear V still lost in this route1 condition.",
+    "Therefore the prior bow advantage and C-V advantage are conditional interactions among route geometry, placement, target engagement and support, not universal unit/formation dominance. This does not clear the bow balance; it narrows the problem to matchup/geometry interactions."
+  ],
+  "limitations": [
+    "One trial per condition; no true random-seed sweep or confidence intervals.",
+    "Saved current-main baseline predates current HTML SHA; it is loaded as scenario data into current HTML. The route coordinates are preserved, but this is not a claim that the old HTML was run.",
+    "V8 DOM/Canvas mock and synchronous Worker stub only.",
+    "No projectile travel, line-of-sight, cover, arrow interception or distance falloff model tested.",
+    "No production balance values changed."
+  ]
+}
