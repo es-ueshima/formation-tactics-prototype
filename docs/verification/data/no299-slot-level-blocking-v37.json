@@ -1,0 +1,58 @@
+{
+  "id": "No.299-267",
+  "date": "2026-12-14",
+  "title": "兵士スロット単位の味方遮蔽を混成3対3へ接続",
+  "harness": "no267-slot-level-projectile-blocking.html",
+  "scenario": {
+    "unitsPerSide": 3,
+    "composition": "弓兵1・盾歩兵1・槍歩兵1",
+    "totalUnits": 6,
+    "slotsPerUnit": 15,
+    "screen": "盾歩兵を弓兵と敵標的の間に配置",
+    "blockerRule": "射手スロットから予測着弾点への線分に対し、味方の生存スロット中心が8px以内なら最初のスロットで遮蔽",
+    "soldierRadiusPx": 6,
+    "arrowRadiusPx": 2,
+    "matchLimitSeconds": 180,
+    "fixedDeterministicScenario": true
+  },
+  "results": {
+    "immediate": {
+      "winner": "draw",
+      "elapsedSeconds": 180,
+      "blueRouted": 1,
+      "redRouted": 1,
+      "blueRemainingPercent": 44.58,
+      "redRemainingPercent": 44.58,
+      "blockedPressureSectionEvents": 35188,
+      "friendlyFireDamage": 225.04
+    },
+    "hybrid": {
+      "winner": "draw",
+      "elapsedSeconds": 180,
+      "blueRouted": 1,
+      "redRouted": 1,
+      "blueRemainingPercent": 58.97,
+      "redRemainingPercent": 58.97,
+      "launched": 10800,
+      "enemyHits": 6,
+      "blockedProjectiles": 10794,
+      "miss": 0,
+      "hitRatePercent": 0.06,
+      "friendlyFireDamage": 230.11,
+      "arrowDamage": 0.71
+    }
+  },
+  "interpretation": [
+    "部隊中心判定から兵士スロット単位へ変更すると、10,800射のうち10,794射が味方スロットで遮蔽され、6射は隊列の隙間を通過して敵へ命中。",
+    "個別矢の敵命中率は0.06%。味方誤射損害230.11。",
+    "現行圧力方式は同じ配置で遮蔽時の敵圧力を0.35倍残し、味方誤射損害225.04。両方式とも180秒時点で各軍1部隊敗走、引き分け。",
+    "No.265の部隊中心24px判定では全10,800射が遮蔽された。兵士スロット判定では6射が通過し、隊列の隙間を表現できる。"
+  ],
+  "limitations": [
+    "独立簡略モデルであり統合HTMLへ未接続。",
+    "スロット中心の8px線分判定。盾板の形状・幅・角度・アニメーション、押し合い、射手の回避は未実装。",
+    "個別矢は射手スロットごとの射線、現行方式は射手部隊中心から標的区画中心への区画単位圧力であり、完全に同じ攻撃モデルではない。",
+    "固定条件1回。地形・将軍・敵AI移動・プレイヤー陣形操作は未実装。"
+  ],
+  "decision": "スロット単位の遮蔽は部隊中心判定より隊列の隙間を表現でき、少数の矢が抜けることを確認。ただし現行方式は区画圧力、個別矢はスロット射線でモデル粒度が異なる。次は盾面の向き・射角と隙間射撃を分離し、両方式のダメージ校正を行う。製品採用は保留。"
+}
