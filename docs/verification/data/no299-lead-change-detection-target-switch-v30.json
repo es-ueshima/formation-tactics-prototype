@@ -1,0 +1,402 @@
+{
+  "id": "No.299-259",
+  "date": "2026-12-14",
+  "title": "速度変化の検出遅延と標的切替時の先読み履歴",
+  "assumptions": {
+    "projectileSpeedPxPerSecond": 120,
+    "collisionRadiusPx": 8,
+    "archerSlots": 15,
+    "targetSlots": 15,
+    "shotIntervalSeconds": 0.5,
+    "observationWindowSeconds": 10,
+    "targetEventAtSeconds": 2,
+    "targetSpeedsPxPerSecond": [
+      20,
+      40
+    ],
+    "manoeuvres": [
+      "stop",
+      "reverse",
+      "turn90"
+    ],
+    "detectionDelaysSeconds": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      1,
+      "never"
+    ],
+    "estimator": "use previous velocity until change is detected; then use new velocity",
+    "switchTest": "at t=4s switch from target moving +20px/s to target moving -20px/s; compare inheriting old velocity with resetting estimate to zero until observation delay expires"
+  },
+  "motionResults": [
+    {
+      "mode": "stop",
+      "speed": 20,
+      "detectionDelay": 0,
+      "fired": 300,
+      "hits": 285,
+      "hitRate": 0.95
+    },
+    {
+      "mode": "stop",
+      "speed": 20,
+      "detectionDelay": 0.1,
+      "fired": 300,
+      "hits": 270,
+      "hitRate": 0.9
+    },
+    {
+      "mode": "stop",
+      "speed": 20,
+      "detectionDelay": 0.25,
+      "fired": 300,
+      "hits": 270,
+      "hitRate": 0.9
+    },
+    {
+      "mode": "stop",
+      "speed": 20,
+      "detectionDelay": 0.5,
+      "fired": 300,
+      "hits": 270,
+      "hitRate": 0.9
+    },
+    {
+      "mode": "stop",
+      "speed": 20,
+      "detectionDelay": 1,
+      "fired": 300,
+      "hits": 255,
+      "hitRate": 0.85
+    },
+    {
+      "mode": "stop",
+      "speed": 20,
+      "detectionDelay": "never",
+      "fired": 300,
+      "hits": 45,
+      "hitRate": 0.15
+    },
+    {
+      "mode": "stop",
+      "speed": 40,
+      "detectionDelay": 0,
+      "fired": 300,
+      "hits": 274,
+      "hitRate": 0.9133
+    },
+    {
+      "mode": "stop",
+      "speed": 40,
+      "detectionDelay": 0.1,
+      "fired": 300,
+      "hits": 259,
+      "hitRate": 0.8633
+    },
+    {
+      "mode": "stop",
+      "speed": 40,
+      "detectionDelay": 0.25,
+      "fired": 300,
+      "hits": 259,
+      "hitRate": 0.8633
+    },
+    {
+      "mode": "stop",
+      "speed": 40,
+      "detectionDelay": 0.5,
+      "fired": 300,
+      "hits": 259,
+      "hitRate": 0.8633
+    },
+    {
+      "mode": "stop",
+      "speed": 40,
+      "detectionDelay": 1,
+      "fired": 300,
+      "hits": 244,
+      "hitRate": 0.8133
+    },
+    {
+      "mode": "stop",
+      "speed": 40,
+      "detectionDelay": "never",
+      "fired": 300,
+      "hits": 34,
+      "hitRate": 0.1133
+    },
+    {
+      "mode": "reverse",
+      "speed": 20,
+      "detectionDelay": 0,
+      "fired": 300,
+      "hits": 279,
+      "hitRate": 0.93
+    },
+    {
+      "mode": "reverse",
+      "speed": 20,
+      "detectionDelay": 0.1,
+      "fired": 300,
+      "hits": 264,
+      "hitRate": 0.88
+    },
+    {
+      "mode": "reverse",
+      "speed": 20,
+      "detectionDelay": 0.25,
+      "fired": 300,
+      "hits": 264,
+      "hitRate": 0.88
+    },
+    {
+      "mode": "reverse",
+      "speed": 20,
+      "detectionDelay": 0.5,
+      "fired": 300,
+      "hits": 264,
+      "hitRate": 0.88
+    },
+    {
+      "mode": "reverse",
+      "speed": 20,
+      "detectionDelay": 1,
+      "fired": 300,
+      "hits": 249,
+      "hitRate": 0.83
+    },
+    {
+      "mode": "reverse",
+      "speed": 20,
+      "detectionDelay": "never",
+      "fired": 300,
+      "hits": 39,
+      "hitRate": 0.13
+    },
+    {
+      "mode": "reverse",
+      "speed": 40,
+      "detectionDelay": 0,
+      "fired": 300,
+      "hits": 270,
+      "hitRate": 0.9
+    },
+    {
+      "mode": "reverse",
+      "speed": 40,
+      "detectionDelay": 0.1,
+      "fired": 300,
+      "hits": 255,
+      "hitRate": 0.85
+    },
+    {
+      "mode": "reverse",
+      "speed": 40,
+      "detectionDelay": 0.25,
+      "fired": 300,
+      "hits": 255,
+      "hitRate": 0.85
+    },
+    {
+      "mode": "reverse",
+      "speed": 40,
+      "detectionDelay": 0.5,
+      "fired": 300,
+      "hits": 255,
+      "hitRate": 0.85
+    },
+    {
+      "mode": "reverse",
+      "speed": 40,
+      "detectionDelay": 1,
+      "fired": 300,
+      "hits": 240,
+      "hitRate": 0.8
+    },
+    {
+      "mode": "reverse",
+      "speed": 40,
+      "detectionDelay": "never",
+      "fired": 300,
+      "hits": 30,
+      "hitRate": 0.1
+    },
+    {
+      "mode": "turn90",
+      "speed": 20,
+      "detectionDelay": 0,
+      "fired": 300,
+      "hits": 285,
+      "hitRate": 0.95
+    },
+    {
+      "mode": "turn90",
+      "speed": 20,
+      "detectionDelay": 0.1,
+      "fired": 300,
+      "hits": 270,
+      "hitRate": 0.9
+    },
+    {
+      "mode": "turn90",
+      "speed": 20,
+      "detectionDelay": 0.25,
+      "fired": 300,
+      "hits": 270,
+      "hitRate": 0.9
+    },
+    {
+      "mode": "turn90",
+      "speed": 20,
+      "detectionDelay": 0.5,
+      "fired": 300,
+      "hits": 270,
+      "hitRate": 0.9
+    },
+    {
+      "mode": "turn90",
+      "speed": 20,
+      "detectionDelay": 1,
+      "fired": 300,
+      "hits": 255,
+      "hitRate": 0.85
+    },
+    {
+      "mode": "turn90",
+      "speed": 20,
+      "detectionDelay": "never",
+      "fired": 300,
+      "hits": 167,
+      "hitRate": 0.5567
+    },
+    {
+      "mode": "turn90",
+      "speed": 40,
+      "detectionDelay": 0,
+      "fired": 300,
+      "hits": 280,
+      "hitRate": 0.9333
+    },
+    {
+      "mode": "turn90",
+      "speed": 40,
+      "detectionDelay": 0.1,
+      "fired": 300,
+      "hits": 265,
+      "hitRate": 0.8833
+    },
+    {
+      "mode": "turn90",
+      "speed": 40,
+      "detectionDelay": 0.25,
+      "fired": 300,
+      "hits": 265,
+      "hitRate": 0.8833
+    },
+    {
+      "mode": "turn90",
+      "speed": 40,
+      "detectionDelay": 0.5,
+      "fired": 300,
+      "hits": 265,
+      "hitRate": 0.8833
+    },
+    {
+      "mode": "turn90",
+      "speed": 40,
+      "detectionDelay": 1,
+      "fired": 300,
+      "hits": 250,
+      "hitRate": 0.8333
+    },
+    {
+      "mode": "turn90",
+      "speed": 40,
+      "detectionDelay": "never",
+      "fired": 300,
+      "hits": 82,
+      "hitRate": 0.2733
+    }
+  ],
+  "switchResults": [
+    {
+      "detectionDelay": 0,
+      "strategy": "inherit-old-velocity",
+      "fired": 180,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "detectionDelay": 0,
+      "strategy": "reset-then-observe",
+      "fired": 180,
+      "hits": 15,
+      "hitRate": 0.0833
+    },
+    {
+      "detectionDelay": 0.25,
+      "strategy": "inherit-old-velocity",
+      "fired": 180,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "detectionDelay": 0.25,
+      "strategy": "reset-then-observe",
+      "fired": 180,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "detectionDelay": 0.5,
+      "strategy": "inherit-old-velocity",
+      "fired": 180,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "detectionDelay": 0.5,
+      "strategy": "reset-then-observe",
+      "fired": 180,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "detectionDelay": 1,
+      "strategy": "inherit-old-velocity",
+      "fired": 180,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "detectionDelay": 1,
+      "strategy": "reset-then-observe",
+      "fired": 180,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "detectionDelay": "never",
+      "strategy": "inherit-old-velocity",
+      "fired": 180,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "detectionDelay": "never",
+      "strategy": "reset-then-observe",
+      "fired": 180,
+      "hits": 0,
+      "hitRate": 0
+    }
+  ],
+  "limitations": [
+    "Independent kinematic model, not integrated game combat or Chromium E2E.",
+    "Velocity change is detected after a fixed delay; no noisy sampling, acceleration estimation or hysteresis.",
+    "Target switch test uses a simplified new target position and fixed velocity; no dynamic target-selection AI.",
+    "No friendly-fire, shield, HP or melee."
+  ],
+  "decision": "Reset velocity history on target switch; never apply the prior target's velocity to a new target. For a continuing target, use a change detector and re-estimate velocity after a maneuver rather than keeping a stale long-horizon prediction."
+}
