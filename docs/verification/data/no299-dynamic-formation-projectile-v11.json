@@ -1,0 +1,959 @@
+{
+  "id": "No.299-244",
+  "date": "2026-12-13",
+  "title": "実formationSlots形状による動的飛翔・盾列角度・標的移動走査",
+  "sourceScenario": "docs/verification/scenarios/no299-current-main-player-order-baseline.json",
+  "formationTemplates": {
+    "bow": "A, 15 live slots used as geometric bow template only",
+    "shield": "B, 14 live shield slots",
+    "target": "X, 15 live slots"
+  },
+  "layout": {
+    "bowCenter": {
+      "x": 300,
+      "y": 204
+    },
+    "shieldCenterX": 360,
+    "targetCenter": {
+      "x": 420,
+      "y": 204
+    },
+    "arrowSpeedPxPerSecond": 120,
+    "rangePx": 130,
+    "collisionRadiusPx": 9,
+    "tickSeconds": 0.008333333333333333
+  },
+  "sweep": {
+    "shieldAnglesDegrees": [
+      -60,
+      -45,
+      -30,
+      -15,
+      0,
+      15,
+      30,
+      45,
+      60
+    ],
+    "shieldLateralOffsetsPx": [
+      0,
+      22,
+      44,
+      66
+    ],
+    "targetLateralSpeedsPxPerSecond": [
+      0,
+      20,
+      50
+    ],
+    "cases": 108
+  },
+  "matrix": [
+    {
+      "angleDeg": -60,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 0,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -60,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -60,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -60,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 0,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -60,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -60,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -60,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 0,
+      "hits": 10,
+      "blocked": 5,
+      "misses": 0
+    },
+    {
+      "angleDeg": -60,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 5,
+      "misses": 10
+    },
+    {
+      "angleDeg": -60,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 5,
+      "misses": 10
+    },
+    {
+      "angleDeg": -60,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 0,
+      "hits": 12,
+      "blocked": 3,
+      "misses": 0
+    },
+    {
+      "angleDeg": -60,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 3,
+      "misses": 12
+    },
+    {
+      "angleDeg": -60,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 3,
+      "misses": 12
+    },
+    {
+      "angleDeg": -45,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 0,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -45,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -45,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -45,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 0,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -45,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -45,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -45,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 0,
+      "hits": 8,
+      "blocked": 7,
+      "misses": 0
+    },
+    {
+      "angleDeg": -45,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 7,
+      "misses": 8
+    },
+    {
+      "angleDeg": -45,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 7,
+      "misses": 8
+    },
+    {
+      "angleDeg": -45,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 0,
+      "hits": 10,
+      "blocked": 5,
+      "misses": 0
+    },
+    {
+      "angleDeg": -45,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 5,
+      "misses": 10
+    },
+    {
+      "angleDeg": -45,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 5,
+      "misses": 10
+    },
+    {
+      "angleDeg": -30,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 0,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -30,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -30,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -30,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 0,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -30,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -30,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -30,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 0,
+      "hits": 9,
+      "blocked": 6,
+      "misses": 0
+    },
+    {
+      "angleDeg": -30,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 6,
+      "misses": 9
+    },
+    {
+      "angleDeg": -30,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 6,
+      "misses": 9
+    },
+    {
+      "angleDeg": -30,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 0,
+      "hits": 9,
+      "blocked": 6,
+      "misses": 0
+    },
+    {
+      "angleDeg": -30,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 6,
+      "misses": 9
+    },
+    {
+      "angleDeg": -30,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 6,
+      "misses": 9
+    },
+    {
+      "angleDeg": -15,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 0,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -15,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -15,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -15,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 0,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -15,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -15,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": -15,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 0,
+      "hits": 11,
+      "blocked": 4,
+      "misses": 0
+    },
+    {
+      "angleDeg": -15,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 4,
+      "misses": 11
+    },
+    {
+      "angleDeg": -15,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 4,
+      "misses": 11
+    },
+    {
+      "angleDeg": -15,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 0,
+      "hits": 7,
+      "blocked": 8,
+      "misses": 0
+    },
+    {
+      "angleDeg": -15,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 8,
+      "misses": 7
+    },
+    {
+      "angleDeg": -15,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 8,
+      "misses": 7
+    },
+    {
+      "angleDeg": 0,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 0,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 0,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 0,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 0,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 0,
+      "hits": 3,
+      "blocked": 12,
+      "misses": 0
+    },
+    {
+      "angleDeg": 0,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 12,
+      "misses": 3
+    },
+    {
+      "angleDeg": 0,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 12,
+      "misses": 3
+    },
+    {
+      "angleDeg": 0,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 0,
+      "hits": 15,
+      "blocked": 0,
+      "misses": 0
+    },
+    {
+      "angleDeg": 0,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 0,
+      "misses": 15
+    },
+    {
+      "angleDeg": 0,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 0,
+      "misses": 15
+    },
+    {
+      "angleDeg": 0,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 0,
+      "hits": 3,
+      "blocked": 12,
+      "misses": 0
+    },
+    {
+      "angleDeg": 0,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 12,
+      "misses": 3
+    },
+    {
+      "angleDeg": 0,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 12,
+      "misses": 3
+    },
+    {
+      "angleDeg": 15,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 0,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 15,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 15,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 15,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 0,
+      "hits": 6,
+      "blocked": 9,
+      "misses": 0
+    },
+    {
+      "angleDeg": 15,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 9,
+      "misses": 6
+    },
+    {
+      "angleDeg": 15,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 9,
+      "misses": 6
+    },
+    {
+      "angleDeg": 15,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 0,
+      "hits": 15,
+      "blocked": 0,
+      "misses": 0
+    },
+    {
+      "angleDeg": 15,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 0,
+      "misses": 15
+    },
+    {
+      "angleDeg": 15,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 0,
+      "misses": 15
+    },
+    {
+      "angleDeg": 15,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 0,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 15,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 15,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 30,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 0,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 30,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 30,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 30,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 0,
+      "hits": 6,
+      "blocked": 9,
+      "misses": 0
+    },
+    {
+      "angleDeg": 30,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 9,
+      "misses": 6
+    },
+    {
+      "angleDeg": 30,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 9,
+      "misses": 6
+    },
+    {
+      "angleDeg": 30,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 0,
+      "hits": 15,
+      "blocked": 0,
+      "misses": 0
+    },
+    {
+      "angleDeg": 30,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 1,
+      "misses": 14
+    },
+    {
+      "angleDeg": 30,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 1,
+      "misses": 14
+    },
+    {
+      "angleDeg": 30,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 0,
+      "hits": 6,
+      "blocked": 9,
+      "misses": 0
+    },
+    {
+      "angleDeg": 30,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 30,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 45,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 0,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 45,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 45,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 45,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 0,
+      "hits": 9,
+      "blocked": 6,
+      "misses": 0
+    },
+    {
+      "angleDeg": 45,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 6,
+      "misses": 9
+    },
+    {
+      "angleDeg": 45,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 6,
+      "misses": 9
+    },
+    {
+      "angleDeg": 45,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 0,
+      "hits": 15,
+      "blocked": 0,
+      "misses": 0
+    },
+    {
+      "angleDeg": 45,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 45,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 45,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 0,
+      "hits": 15,
+      "blocked": 0,
+      "misses": 0
+    },
+    {
+      "angleDeg": 45,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 0,
+      "misses": 15
+    },
+    {
+      "angleDeg": 45,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 0,
+      "misses": 15
+    },
+    {
+      "angleDeg": 60,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 0,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 60,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 60,
+      "shieldOffsetPx": 0,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 15,
+      "misses": 0
+    },
+    {
+      "angleDeg": 60,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 0,
+      "hits": 9,
+      "blocked": 6,
+      "misses": 0
+    },
+    {
+      "angleDeg": 60,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 9,
+      "misses": 6
+    },
+    {
+      "angleDeg": 60,
+      "shieldOffsetPx": 22,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 9,
+      "misses": 6
+    },
+    {
+      "angleDeg": 60,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 0,
+      "hits": 15,
+      "blocked": 0,
+      "misses": 0
+    },
+    {
+      "angleDeg": 60,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 9,
+      "misses": 6
+    },
+    {
+      "angleDeg": 60,
+      "shieldOffsetPx": 44,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 9,
+      "misses": 6
+    },
+    {
+      "angleDeg": 60,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 0,
+      "hits": 15,
+      "blocked": 0,
+      "misses": 0
+    },
+    {
+      "angleDeg": 60,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 20,
+      "hits": 0,
+      "blocked": 0,
+      "misses": 15
+    },
+    {
+      "angleDeg": 60,
+      "shieldOffsetPx": 66,
+      "targetLateralSpeedPxS": 50,
+      "hits": 0,
+      "blocked": 0,
+      "misses": 15
+    }
+  ],
+  "summaries": [
+    {
+      "targetSpeed": 0,
+      "avgHits": 6.19,
+      "avgBlocked": 8.81,
+      "avgMisses": 0,
+      "cases": 36
+    },
+    {
+      "targetSpeed": 20,
+      "avgHits": 0,
+      "avgBlocked": 9.75,
+      "avgMisses": 5.25,
+      "cases": 36
+    },
+    {
+      "targetSpeed": 50,
+      "avgHits": 0,
+      "avgBlocked": 9.75,
+      "avgMisses": 5.25,
+      "cases": 36
+    }
+  ],
+  "controlNoShield": {
+    "shots": 15,
+    "allHitsWhenTargetStatic": true
+  },
+  "interpretation": [
+    "正面整列・盾列が射線を横切る配置では、盾角度を変えても遮蔽が強く残る条件が多い。",
+    "盾列の横ずれと角度の組合せにより15射線のうち0〜15本が標的へ到達し、射線の抜け道が生まれる。",
+    "固定照準の矢は標的の横移動に弱い。標的移動速度20px/sでも飛翔中の変位が衝突半径を超え、多くの条件で標的に届かずmissになる。",
+    "この結果は発射時に標的の現在位置へ向ける非追尾・非先読みモデルの特性であり、実際の弓兵性能や妥当な矢速を決める根拠ではない。"
+  ],
+  "limitations": [
+    "A is an infantry formation template used only as a bow-slot geometry stand-in.",
+    "Synthetic firing corridor; not original battle coordinates.",
+    "No damage/HP or production combat integration.",
+    "No shield directional armor; shield slots are geometric blockers from all directions.",
+    "No lead aiming or target prediction.",
+    "No terrain, elevation, friendly-fire or projectile penetration."
+  ],
+  "decision": "Fixed aim without lead is a useful baseline but may over-reward lateral movement. Next compare no-lead, constant-velocity lead aim, and limited lead cap across arrow speeds before deciding targeting rules. Keep all product values unchanged."
+}
