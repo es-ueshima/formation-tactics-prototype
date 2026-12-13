@@ -11,7 +11,7 @@
 function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function nearestAttackTarget(attacker,defenders,reach){
  const candidates=defenders.filter(d=>!d.routed&&attacker.slots.some(a=>d.slots.some(b=>distance(a,b)<reach)));
- return candidates.sort((a,b)=>distance(attacker,b)-distance(attacker,a))[0]||null;
+ return candidates.sort((a,b)=>distance(attacker,a)-distance(attacker,b))[0]||null;
 }
 class VelocityHistory{
  constructor(windowSeconds=.5){this.windowSeconds=windowSeconds;this.attackerId=null;this.targetId=null;this.samples=[];this.velocity={x:0,y:0}}
