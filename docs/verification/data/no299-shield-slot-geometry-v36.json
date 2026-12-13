@@ -1,0 +1,220 @@
+{
+  "id": "No.299-266",
+  "date": "2026-12-14",
+  "title": "兵士スロット・盾列の遮蔽幾何と盾向き",
+  "parameters": {
+    "rowCounts": [
+      1,
+      2,
+      3
+    ],
+    "sectionSpacingPx": [
+      12,
+      16,
+      24
+    ],
+    "anglesDegrees": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75
+    ],
+    "laneSamples": 61,
+    "soldierRadiusPx": 6,
+    "arrowRadiusPx": 2,
+    "frontGuardAngleDegrees": 50.4,
+    "frontGuardMultiplier": 0.68,
+    "rowDepthPx": 11
+  },
+  "results": [
+    {
+      "rowCount": 1,
+      "sectionSpacingPx": 12,
+      "facing": "toward",
+      "totalRays": 366,
+      "blockedRays": 88,
+      "coveragePercent": 24.04,
+      "frontProtectedRays": 88,
+      "meanShieldDamageMultiplier": 0.68
+    },
+    {
+      "rowCount": 1,
+      "sectionSpacingPx": 12,
+      "facing": "away",
+      "totalRays": 366,
+      "blockedRays": 88,
+      "coveragePercent": 24.04,
+      "frontProtectedRays": 0,
+      "meanShieldDamageMultiplier": 1
+    },
+    {
+      "rowCount": 1,
+      "sectionSpacingPx": 16,
+      "facing": "toward",
+      "totalRays": 366,
+      "blockedRays": 110,
+      "coveragePercent": 30.05,
+      "frontProtectedRays": 110,
+      "meanShieldDamageMultiplier": 0.68
+    },
+    {
+      "rowCount": 1,
+      "sectionSpacingPx": 16,
+      "facing": "away",
+      "totalRays": 366,
+      "blockedRays": 110,
+      "coveragePercent": 30.05,
+      "frontProtectedRays": 0,
+      "meanShieldDamageMultiplier": 1
+    },
+    {
+      "rowCount": 1,
+      "sectionSpacingPx": 24,
+      "facing": "toward",
+      "totalRays": 366,
+      "blockedRays": 111,
+      "coveragePercent": 30.33,
+      "frontProtectedRays": 111,
+      "meanShieldDamageMultiplier": 0.68
+    },
+    {
+      "rowCount": 1,
+      "sectionSpacingPx": 24,
+      "facing": "away",
+      "totalRays": 366,
+      "blockedRays": 111,
+      "coveragePercent": 30.33,
+      "frontProtectedRays": 0,
+      "meanShieldDamageMultiplier": 1
+    },
+    {
+      "rowCount": 2,
+      "sectionSpacingPx": 12,
+      "facing": "toward",
+      "totalRays": 366,
+      "blockedRays": 89,
+      "coveragePercent": 24.32,
+      "frontProtectedRays": 89,
+      "meanShieldDamageMultiplier": 0.68
+    },
+    {
+      "rowCount": 2,
+      "sectionSpacingPx": 12,
+      "facing": "away",
+      "totalRays": 366,
+      "blockedRays": 89,
+      "coveragePercent": 24.32,
+      "frontProtectedRays": 0,
+      "meanShieldDamageMultiplier": 1
+    },
+    {
+      "rowCount": 2,
+      "sectionSpacingPx": 16,
+      "facing": "toward",
+      "totalRays": 366,
+      "blockedRays": 110,
+      "coveragePercent": 30.05,
+      "frontProtectedRays": 110,
+      "meanShieldDamageMultiplier": 0.68
+    },
+    {
+      "rowCount": 2,
+      "sectionSpacingPx": 16,
+      "facing": "away",
+      "totalRays": 366,
+      "blockedRays": 110,
+      "coveragePercent": 30.05,
+      "frontProtectedRays": 0,
+      "meanShieldDamageMultiplier": 1
+    },
+    {
+      "rowCount": 2,
+      "sectionSpacingPx": 24,
+      "facing": "toward",
+      "totalRays": 366,
+      "blockedRays": 128,
+      "coveragePercent": 34.97,
+      "frontProtectedRays": 128,
+      "meanShieldDamageMultiplier": 0.68
+    },
+    {
+      "rowCount": 2,
+      "sectionSpacingPx": 24,
+      "facing": "away",
+      "totalRays": 366,
+      "blockedRays": 128,
+      "coveragePercent": 34.97,
+      "frontProtectedRays": 0,
+      "meanShieldDamageMultiplier": 1
+    },
+    {
+      "rowCount": 3,
+      "sectionSpacingPx": 12,
+      "facing": "toward",
+      "totalRays": 366,
+      "blockedRays": 90,
+      "coveragePercent": 24.59,
+      "frontProtectedRays": 90,
+      "meanShieldDamageMultiplier": 0.68
+    },
+    {
+      "rowCount": 3,
+      "sectionSpacingPx": 12,
+      "facing": "away",
+      "totalRays": 366,
+      "blockedRays": 90,
+      "coveragePercent": 24.59,
+      "frontProtectedRays": 0,
+      "meanShieldDamageMultiplier": 1
+    },
+    {
+      "rowCount": 3,
+      "sectionSpacingPx": 16,
+      "facing": "toward",
+      "totalRays": 366,
+      "blockedRays": 110,
+      "coveragePercent": 30.05,
+      "frontProtectedRays": 110,
+      "meanShieldDamageMultiplier": 0.68
+    },
+    {
+      "rowCount": 3,
+      "sectionSpacingPx": 16,
+      "facing": "away",
+      "totalRays": 366,
+      "blockedRays": 110,
+      "coveragePercent": 30.05,
+      "frontProtectedRays": 0,
+      "meanShieldDamageMultiplier": 1
+    },
+    {
+      "rowCount": 3,
+      "sectionSpacingPx": 24,
+      "facing": "toward",
+      "totalRays": 366,
+      "blockedRays": 135,
+      "coveragePercent": 36.89,
+      "frontProtectedRays": 135,
+      "meanShieldDamageMultiplier": 0.68
+    },
+    {
+      "rowCount": 3,
+      "sectionSpacingPx": 24,
+      "facing": "away",
+      "totalRays": 366,
+      "blockedRays": 135,
+      "coveragePercent": 36.89,
+      "frontProtectedRays": 0,
+      "meanShieldDamageMultiplier": 1
+    }
+  ],
+  "limitations": [
+    "独立した静的幾何モデル。実ゲームの盾アニメーション・押し合い・移動・兵士の回避は含まない。",
+    "遮蔽半径は兵士6px＋矢2px。ゲーム内実測値ではなく検証仮定。",
+    "行列は5区画、列の奥行き11px、区画間隔12/16/24px。実ゲームの陣形幅・GapExpandとの完全一致は未確認。",
+    "遮蔽率は指定した6射角×61レーンの幾何サンプルに対する比率であり、実戦命中率ではない。"
+  ],
+  "decision": "区画間隔24px・3列はこの角度・レーン条件で最大36.89%の遮蔽率。盾の向きは物理遮蔽率ではなく、遮蔽された矢を受ける際の正面防御係数に影響。製品値として採用しない。"
+}
