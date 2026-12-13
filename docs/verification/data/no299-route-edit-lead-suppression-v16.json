@@ -1410,10 +1410,10 @@
     }
   ],
   "findings": [
-    "Across six route-heading scenarios, 0.1s history baseline accumulated 91/96 hits; 0.25s history baseline accumulated 84/96 hits.",
-    "For the 0.1s history, suppression 0.1s gave 92/96; 0.2s gave 90/96; 0.3s gave 89/96. A small aggregate gain at 0.1s is not enough to establish a general rule.",
-    "The benefit was angle-dependent: on route headings 120/150/180 degrees, 0.1s suppression recovered some shots launched at the edit instant; on 60/90-degree cases, longer suppression reduced hits.",
-    "The 0.25s history baseline had 84/96; 0.1s suppression gave 85/96, while 0.3s gave 82/96. Shorter history remained better overall in this setup."
+    "Across six route-heading scenarios, 0.1s history baseline accumulated 91/96 hits; 0.25s history baseline accumulated 85/96 hits.",
+    "For the 0.1s history, suppression 0.1s gave 92/96, 0.2s gave 90/96, and 0.3s gave 88/96. The best gain over baseline is one hit.",
+    "For the 0.25s history, suppression 0.1s and 0.2s each gave 87/96, while 0.3s gave 85/96. This is a two-hit gain over baseline but not a robust general rule.",
+    "The effect depends on turn direction: some abrupt reversals benefit from suppressing the stale lead at the edit instant, while moderate turns can lose hits when suppression persists into the new trajectory."
   ],
   "limitations": [
     "Standalone deterministic replay of current movement equation, not integrated Chromium UI or actual browser Worker thread.",
@@ -1421,5 +1421,5 @@
     "No real archer fire cadence, target selection, shield blocking, damage, section HP, terrain, or opposing unit movement.",
     "Each heading scenario is one deterministic path and one 16-shot sequence; results are not statistical win rates or product balance."
   ],
-  "decision": "Do not implement blanket post-route-edit lead suppression. Keep product code and parameters unchanged. If a future implementation needs it, gate a very short suppression by a measured abrupt heading discontinuity and validate with real archer/slot collision."
+  "decision": "Do not implement blanket post-route-edit lead suppression. The best tested changes are small (one or two shots over 96) and vary by history window and route heading. Keep product code and parameters unchanged; any future adaptive rule requires real archer/slot/shield integration and broader trajectories."
 }
