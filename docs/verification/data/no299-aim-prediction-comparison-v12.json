@@ -1,0 +1,388 @@
+{
+  "id": "No.299-245",
+  "date": "2026-12-13",
+  "title": "固定照準・速度先読み・先読み上限の比較",
+  "sourceScenario": "docs/verification/scenarios/no299-current-main-player-order-baseline.json",
+  "formationTemplates": {
+    "archers": "A's 15 live formationSlots used as bow geometry template",
+    "targets": "X's 15 live formationSlots"
+  },
+  "layout": {
+    "archerCenter": {
+      "x": 300,
+      "y": 204
+    },
+    "targetCenter": {
+      "x": 420,
+      "y": 204
+    },
+    "rangePx": 130,
+    "collisionRadiusPx": 9,
+    "tickSeconds": 0.008333333333333333,
+    "arrowSpeedsPxPerSecond": [
+      120,
+      180,
+      240
+    ],
+    "targetLateralSpeedsPxPerSecond": [
+      20,
+      50
+    ],
+    "aimModes": [
+      "none",
+      "cap0.5",
+      "full"
+    ],
+    "movementModes": [
+      "constant",
+      "reverseAt0.7"
+    ]
+  },
+  "aimDefinition": {
+    "none": "aim at current target position",
+    "cap0_5": "predict constant velocity but cap lead time to 0.5s",
+    "full": "predict constant velocity to the exact linear intercept time"
+  },
+  "movementDefinition": {
+    "constant": "target maintains lateral velocity for entire flight",
+    "reverseAt0_7": "target moves at stated lateral speed until t=0.7s, then reverses at same speed"
+  },
+  "matrix": [
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "none",
+      "movement": "constant",
+      "hits": 0,
+      "misses": 15
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "none",
+      "movement": "reverseAt0.7",
+      "hits": 1,
+      "misses": 14
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "cap0.5",
+      "movement": "constant",
+      "hits": 14,
+      "misses": 1
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "cap0.5",
+      "movement": "reverseAt0.7",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "full",
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "full",
+      "movement": "reverseAt0.7",
+      "hits": 14,
+      "misses": 1
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "none",
+      "movement": "constant",
+      "hits": 0,
+      "misses": 15
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "none",
+      "movement": "reverseAt0.7",
+      "hits": 0,
+      "misses": 15
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "cap0.5",
+      "movement": "constant",
+      "hits": 3,
+      "misses": 12
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "cap0.5",
+      "movement": "reverseAt0.7",
+      "hits": 14,
+      "misses": 1
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "full",
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "full",
+      "movement": "reverseAt0.7",
+      "hits": 7,
+      "misses": 8
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "none",
+      "movement": "constant",
+      "hits": 5,
+      "misses": 10
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "none",
+      "movement": "reverseAt0.7",
+      "hits": 5,
+      "misses": 10
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "cap0.5",
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "cap0.5",
+      "movement": "reverseAt0.7",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "full",
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "full",
+      "movement": "reverseAt0.7",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "none",
+      "movement": "constant",
+      "hits": 0,
+      "misses": 15
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "none",
+      "movement": "reverseAt0.7",
+      "hits": 0,
+      "misses": 15
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "cap0.5",
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "cap0.5",
+      "movement": "reverseAt0.7",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "full",
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "full",
+      "movement": "reverseAt0.7",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 240,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "none",
+      "movement": "constant",
+      "hits": 14,
+      "misses": 1
+    },
+    {
+      "arrowSpeedPxPerSecond": 240,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "none",
+      "movement": "reverseAt0.7",
+      "hits": 14,
+      "misses": 1
+    },
+    {
+      "arrowSpeedPxPerSecond": 240,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "cap0.5",
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 240,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "cap0.5",
+      "movement": "reverseAt0.7",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 240,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "full",
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 240,
+      "targetLateralSpeedPxPerSecond": 20,
+      "aimMode": "full",
+      "movement": "reverseAt0.7",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 240,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "none",
+      "movement": "constant",
+      "hits": 0,
+      "misses": 15
+    },
+    {
+      "arrowSpeedPxPerSecond": 240,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "none",
+      "movement": "reverseAt0.7",
+      "hits": 0,
+      "misses": 15
+    },
+    {
+      "arrowSpeedPxPerSecond": 240,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "cap0.5",
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 240,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "cap0.5",
+      "movement": "reverseAt0.7",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 240,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "full",
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 240,
+      "targetLateralSpeedPxPerSecond": 50,
+      "aimMode": "full",
+      "movement": "reverseAt0.7",
+      "hits": 15,
+      "misses": 0
+    }
+  ],
+  "summary": {
+    "cases": 36,
+    "arrowSpeed120": {
+      "target20": {
+        "none": {
+          "constant": 0,
+          "reverse": 1
+        },
+        "cap0_5": {
+          "constant": 14,
+          "reverse": 15
+        },
+        "full": {
+          "constant": 15,
+          "reverse": 14
+        }
+      },
+      "target50": {
+        "none": {
+          "constant": 0,
+          "reverse": 0
+        },
+        "cap0_5": {
+          "constant": 3,
+          "reverse": 14
+        },
+        "full": {
+          "constant": 15,
+          "reverse": 7
+        }
+      }
+    },
+    "arrowSpeeds180and240": "Capped and full lead reach 15/15 in all tested cases; at these speeds flight ends before or near the reversal point."
+  },
+  "conclusions": [
+    "No lead is extremely weak against lateral movement at slow projectile speed.",
+    "Full linear lead is excellent against constant velocity but can overshoot when target reverses during flight.",
+    "A 0.5s lead cap is more robust than full lead in the tested 120px/s reversal cases, especially target speed 50px/s (14/15 vs 7/15).",
+    "At higher arrow speeds (180/240px/s), the shorter flight reduces the practical difference; both lead methods reach 15/15 in this synthetic setup."
+  ],
+  "decision": "Do not lock the 0.5s cap as a product constant. The result suggests a bounded lead/prediction model may avoid both trivial evasion and overconfident long lead. Next test acceleration, curved movement, target reacquisition, and lead cap sensitivity (0.25/0.5/0.75s) before implementation.",
+  "limitations": [
+    "No shield in this aim comparison; isolates target prediction only.",
+    "A is an infantry formation template, not a real bow unit.",
+    "Target motion is a uniform translation shared by all target slots; reversal is abrupt and scripted.",
+    "No projectile damage, section HP, reload cycle, target selection policy or production integration.",
+    "Arrow speed values are hypothetical, not product values."
+  ]
+}
