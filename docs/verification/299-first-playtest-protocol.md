@@ -11400,3 +11400,12 @@ No.254〜255で整理・校正したテスト用個別矢モデルに、一定�
 結果：[No.260レポート](260-projectile-velocity-estimation-noise-window.md)／[JSON](data/no299-lead-noise-window-threshold-v31.json)。合成ノイズを用いた独立モデルであり、実際のゲーム座標ノイズではない。
 
 次は統合HTMLの敵AI標的変更イベントと速度履歴のID境界を監査し、切替時の履歴リセットを単体テストする。
+
+
+## 261. 2026-12-14追試：統合戦闘の標的選択と速度履歴の接続監査
+
+現行mainの統合HTMLを監査。敵AIの `strategicTargetId`／移動用 `targetId`／接触迎撃 `interceptTargetId` は別管理で、弓兵の実攻撃は `buildAttackResolution()` が各攻撃部隊について全生存敵の射程内ペアを作り、最近傍標的を戦闘tickごとに選ぶ。したがって個別矢の速度履歴は敵AIの戦略目標ではなく、各弓兵の実攻撃標的IDで管理する。標的切替時に履歴をリセットし、発射済み矢は発射時の標的ID・弾道を保持する。現行 `scenarioSnapshot()` は部隊フィールドを保存するが、飛翔中矢の状態は保存しないため、再現比較の前に保存契約拡張が必要。製品コードは未変更。
+
+結果：[No.261レポート](261-projectile-target-selection-integration-audit.md)／[JSON](data/no299-target-selection-projectile-contract-v32.json)。
+
+次はこの契約に沿ったテスト用弓兵アダプターと矢状態スナップショットを作り、同一3対3シナリオ比較へ進む。
