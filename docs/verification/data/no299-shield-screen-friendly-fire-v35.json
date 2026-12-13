@@ -1,0 +1,59 @@
+{
+  "id": "No.299-265",
+  "date": "2026-12-14",
+  "title": "盾スクリーンによる味方遮蔽・誤射比較",
+  "harness": "no265-shield-screen-comparison.html",
+  "scenario": {
+    "unitsPerSide": 3,
+    "composition": "弓兵1・盾歩兵1・槍歩兵1",
+    "totalUnits": 6,
+    "slotsPerUnit": 15,
+    "screenPlacement": "各軍の盾歩兵を弓兵と敵標的の間に配置。敵弓兵の最近傍標的は相手側盾歩兵",
+    "matchLimitSeconds": 180,
+    "winCondition": "4/5区画喪失で部隊敗走、2/3部隊敗走で軍敗北",
+    "blockerGeometry": "attacker center to target-section center; allied unit center within 24px of line segment blocks",
+    "friendlyFire": "blocked arrow hits nearest living allied slot; damage multiplier 0.18",
+    "fixedDeterministicScenario": true
+  },
+  "results": {
+    "immediate": {
+      "winner": "draw",
+      "elapsedSeconds": 180,
+      "blueRouted": 1,
+      "redRouted": 1,
+      "blueRemainingPercent": 44.61,
+      "redRemainingPercent": 44.61,
+      "blockedPressureSectionEvents": 35142,
+      "friendlyFireDamage": 224.75,
+      "enemyPressureMultiplierWhenBlocked": 0.35
+    },
+    "hybrid": {
+      "winner": "draw",
+      "elapsedSeconds": 180,
+      "blueRouted": 1,
+      "redRouted": 1,
+      "blueRemainingPercent": 58.99,
+      "redRemainingPercent": 58.99,
+      "launched": 10800,
+      "enemyHits": 0,
+      "blockedProjectiles": 10800,
+      "miss": 0,
+      "hitRatePercent": 0,
+      "friendlyFireDamage": 230.24,
+      "remainingProjectiles": 0
+    }
+  },
+  "interpretation": [
+    "盾が射線を横切る配置では、個別矢方式の10,800射すべてが味方スロットへ遮られ、敵への命中は0。",
+    "味方誤射損害は230.24。現行圧力方式は遮蔽時も敵への圧力を35%残し、味方誤射損害224.75。",
+    "両方式とも180秒で各軍1部隊敗走、引き分け。個別矢方式は敵への物理的な完全遮蔽、現行方式は部分的な圧力減衰というモデル差があるため、性能優劣ではなく遮蔽仕様差を示す結果。"
+  ],
+  "limitations": [
+    "独立簡略モデル。統合HTMLへ未接続。",
+    "遮蔽は部隊中心と射線の距離24pxで判定。兵士スロットの実際の円形衝突・盾面方向・矢の幅は未実装。",
+    "現行方式の0.35倍圧力と個別矢の完全停止は同一の物理モデルではない。比較前にどちらを仕様とするか決める必要がある。",
+    "味方誤射ダメージは0.18倍の簡易換算。区画の実際の被弾位置・盾防御は未反映。",
+    "固定条件1回。敵AI移動・地形・陣形再編・将軍補正は未実装。"
+  ],
+  "decision": "射線上に味方盾がいる場合、個別矢は遮蔽されて味方へ命中する一方、現行圧力方式は敵への圧力を0.35倍残す。これはゲーム上の重要な仕様差である。個別矢を製品実装する前に、遮蔽を完全停止とするか、貫通・散乱を許すか、盾の向き・隊列厚さで確率化するかを検証する。"
+}
