@@ -108,5 +108,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 検証済み項目、結果、検証方法、未確認事項は[検証記録一覧](docs/verification/README.md)と各レポートに記録します。Canvas/DOMを模擬したロジック試験と、実ブラウザでの手動確認は区別して記録します。
 
 
+- [検証258：弓兵の先読み時間上限と標的急変時の命中率](docs/verification/258-projectile-lead-horizon-sensitivity.md)
 - [検証257：標的の停止・反転・旋回時の先読み安定性](docs/verification/257-projectile-leading-maneuver-stability.md)
 - [検証256：移動標的・盾列・味方遮蔽を含む個別矢比較](docs/verification/256-moving-target-projectile-and-shield-interception.md)
