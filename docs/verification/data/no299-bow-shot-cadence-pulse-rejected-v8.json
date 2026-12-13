@@ -1,0 +1,93 @@
+{
+  "testId": "No.299-bow-shot-cadence-pulse-prototype-rejected",
+  "date": "2026-12-13",
+  "html": {
+    "path": "integrated-simulator.html",
+    "sha": "b3e864bac7c0096b6afa9b637a1e67632a750489"
+  },
+  "worker": {
+    "path": "integrated-global-movement-worker.js",
+    "sha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2"
+  },
+  "scenario": {
+    "path": "docs/verification/scenarios/no299-route1-two-line-worker-verified.json",
+    "sha": "21c38be4f2eb0db5e8af0976850f5c34be8bcac0"
+  },
+  "method": "Runtime-only attackPairs wrapper allowed each ranged soldier-pair to fire once per interval; pressure was multiplied by interval/(1/60) to preserve average nominal pressure. Current HTML update() and Worker source ran in V8 DOM/Canvas mock. C bow, standard enemy mix, route1. This is an exploratory pulse model, not production code.",
+  "results": [
+    {
+      "intervalSeconds": 0.5,
+      "winner": "red",
+      "elapsedSeconds": 63.467,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "bowHp": [
+        100,
+        99.5,
+        98.2,
+        96.7,
+        95.7
+      ]
+    },
+    {
+      "intervalSeconds": 1,
+      "winner": "red",
+      "elapsedSeconds": 56.6,
+      "blueRouted": [
+        "A",
+        "B"
+      ],
+      "redRouted": [
+        "X"
+      ],
+      "bowHp": [
+        100,
+        99.9,
+        99,
+        96.8,
+        96.2
+      ]
+    },
+    {
+      "intervalSeconds": 2,
+      "winner": "blue",
+      "elapsedSeconds": 51.083,
+      "blueRouted": [
+        "B"
+      ],
+      "redRouted": [
+        "X",
+        "Y"
+      ],
+      "bowHp": [
+        100,
+        100,
+        99.7,
+        98.9,
+        98.1
+      ]
+    }
+  ],
+  "baseline": {
+    "interval": "continuous current model",
+    "winner": "blue",
+    "elapsedSeconds": 229.4,
+    "blueRouted": [],
+    "redRouted": [
+      "X",
+      "Z"
+    ]
+  },
+  "rejectionReason": "The pulse implementation caused match duration to collapse from 229.4s to roughly 51-63s and produced a non-monotonic winner response (0.5s/1s red, 2s blue). This indicates the burst implementation interacts strongly with per-tick pressure caps, disorder updates and frontline damage thresholds; the pressure*interval/dt scaling is not an equivalent continuous-DPS transformation. Results are not used as evidence about a plausible arrow cadence.",
+  "nextMethod": "A valid model needs discrete projectile objects or a per-section shot accumulator that preserves average damage, pressure/disorder and timing separately; then compare with and without target movement, blockers and shot cadence.",
+  "limitations": [
+    "Exploratory invalid model; do not use the winner outputs as balance evidence.",
+    "No production code changed.",
+    "V8 DOM/Canvas mock and synchronous Worker stub."
+  ]
+}
