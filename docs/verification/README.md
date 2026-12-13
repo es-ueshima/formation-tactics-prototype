@@ -112,6 +112,7 @@
 | 269 | 動的再編シミュレーター＋Worker | 計画処理の分離・キャンセル | Worker関数・UI受け渡し・キャンセルをモック検証。計算自体は約6秒、実ブラウザ別スレッド動作は未確認 | [269-Worker・キャンセル](269-reform-worker-and-cancel.md)・[Workerスクリプト](../../time-reserved-reform-worker.js) |
 | 268 | 動的再編シミュレーター | イベント操作UI・応答性 | 初期計画・新規接敵・接敵解除・停止・新命令の操作成立。処理時間約0.6〜6.3秒。模擬DOM/Canvas、実ブラウザ未確認 | [268-動的イベントUI・性能](268-dynamic-reform-ui-and-performance.md)・[動的再編シミュレーター](../../time-reserved-reform-dynamic-test.html) |
 | 267 | 拡張全体再編プランナー | 新規接敵・解除・停止・新命令 | 4イベント18条件で18/18成立。探索範囲拡張・15°角度刻み・停止部隊の障害物化を検証。ページ接続・計算負荷は未確認 | [267-拡張探索・動的再計画](267-expanded-global-replan-dynamic-events.md)・[時間予約シミュレーター](../../time-reserved-reform-test.html) |
+| 267 | 兵士スロット単位の味方遮蔽 | 混成3対3で10,800射中10,794遮蔽、6射通過。命中率0.06% | [267-スロット単位遮蔽](267-slot-level-projectile-blocking.md) |
 | 266 | 独立時間予約モデル | 再編停止・新命令・全体再計画 | 50%進行時の横陣→両翼変更はA/B/C 3/3成立。A停止ではB/Cの2順とも再計画不成立。現在位置保持・障害物化が課題 | [266-停止・新命令](266-reform-stop-and-new-orders.md)・[時間予約シミュレーター](../../time-reserved-reform-test.html) |
 | 266 | 兵士スロット・盾列の遮蔽幾何 | 6,588レイ。24px間隔・3列で36.89%。盾向きは遮蔽率でなく正面防御へ影響 | [266-盾スロット遮蔽幾何](266-shield-slot-geometry.md) |
 | 265 | 独立時間予約モデル | 再編中の新規接敵・接敵解除 | 横陣・A→B→Cで新規接敵9条件7/9、接敵解除50%時3条件1/3成立。目標スロット数の動的変更が必要。独立数値ハーネス | [265-動的接敵・解除](265-reform-dynamic-contact-and-release.md)・[時間予約シミュレーター](../../time-reserved-reform-test.html) |
