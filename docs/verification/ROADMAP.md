@@ -4256,3 +4256,18 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.261](261-projectile-target-selection-integration-audit.md)。
+
+
+### No.299：個別矢アダプターの標的履歴・飛翔状態テスト（No.262、2026-12-14）
+
+- [x] 独立テスト用HTMLを追加：[No.262アダプターテスト](../../no262-projectile-adapter-test.html)
+- [x] 最近傍標的選択・X/Y切替・履歴消去・発射済み矢の標的固定を確認
+- [x] 矢状態・速度履歴の保存再開と両陣営同時発射を確認
+- [x] V8ロジック試験7/7 PASS
+- [x] 製品コードは未変更
+- [ ] テストページの実Chromium表示・操作
+- [ ] 3対3同一シナリオで現行即時圧力方式と個別矢方式を比較
+- [ ] 実Chromium統合HTMLのCanvas/Pointer/Worker/戦闘E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.262](262-projectile-adapter-state-tests.md)。
