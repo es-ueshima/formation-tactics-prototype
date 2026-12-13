@@ -1,0 +1,570 @@
+{
+  "id": "No.299-246",
+  "date": "2026-12-13",
+  "title": "先読み上限感度・加減速・反転への耐性",
+  "sourceScenario": "docs/verification/scenarios/no299-current-main-player-order-baseline.json",
+  "layout": {
+    "bowSlots": "A's saved 15 slots as geometry proxy",
+    "targetSlots": "X's saved 15 slots",
+    "rangePx": 130,
+    "collisionRadiusPx": 9,
+    "tickSeconds": 0.008333333333333333,
+    "arrowSpeedsPxPerSecond": [
+      120,
+      180
+    ],
+    "initialTargetSpeedsPxPerSecond": [
+      20,
+      50
+    ],
+    "leadCapsSeconds": [
+      0.25,
+      0.5,
+      0.75,
+      "full"
+    ]
+  },
+  "movementModels": {
+    "constant": "constant lateral velocity",
+    "reverse": "moves at initial speed until 0.7s then reverses at same speed",
+    "accelerate": "initial 20px/s accelerates at 50px/s² until 50px/s, then holds; for initial speed 50 the acceleration phase is zero",
+    "decelerate": "initial 50px/s decelerates at 50px/s² until 20px/s, then holds; for initial speed 20 the deceleration phase is zero"
+  },
+  "aimModel": "Aim uses initial measured lateral velocity; lead time is capped at the selected value or exact linear intercept time. It does not estimate acceleration.",
+  "matrix": [
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.25,
+      "movement": "constant",
+      "hits": 5,
+      "misses": 10
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.25,
+      "movement": "reverse",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.25,
+      "movement": "accelerate",
+      "hits": 0,
+      "misses": 15
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.25,
+      "movement": "decelerate",
+      "hits": 5,
+      "misses": 10
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.5,
+      "movement": "constant",
+      "hits": 14,
+      "misses": 1
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.5,
+      "movement": "reverse",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.5,
+      "movement": "accelerate",
+      "hits": 1,
+      "misses": 14
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.5,
+      "movement": "decelerate",
+      "hits": 14,
+      "misses": 1
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.75,
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.75,
+      "movement": "reverse",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.75,
+      "movement": "accelerate",
+      "hits": 2,
+      "misses": 13
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.75,
+      "movement": "decelerate",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": "full",
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": "full",
+      "movement": "reverse",
+      "hits": 14,
+      "misses": 1
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": "full",
+      "movement": "accelerate",
+      "hits": 2,
+      "misses": 13
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": "full",
+      "movement": "decelerate",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.25,
+      "movement": "constant",
+      "hits": 0,
+      "misses": 15
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.25,
+      "movement": "reverse",
+      "hits": 1,
+      "misses": 14
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.25,
+      "movement": "accelerate",
+      "hits": 0,
+      "misses": 15
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.25,
+      "movement": "decelerate",
+      "hits": 2,
+      "misses": 13
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.5,
+      "movement": "constant",
+      "hits": 3,
+      "misses": 12
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.5,
+      "movement": "reverse",
+      "hits": 14,
+      "misses": 1
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.5,
+      "movement": "accelerate",
+      "hits": 3,
+      "misses": 12
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.5,
+      "movement": "decelerate",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.75,
+      "movement": "constant",
+      "hits": 13,
+      "misses": 2
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.75,
+      "movement": "reverse",
+      "hits": 12,
+      "misses": 3
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.75,
+      "movement": "accelerate",
+      "hits": 13,
+      "misses": 2
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.75,
+      "movement": "decelerate",
+      "hits": 4,
+      "misses": 11
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": "full",
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": "full",
+      "movement": "reverse",
+      "hits": 7,
+      "misses": 8
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": "full",
+      "movement": "accelerate",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 120,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": "full",
+      "movement": "decelerate",
+      "hits": 1,
+      "misses": 14
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.25,
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.25,
+      "movement": "reverse",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.25,
+      "movement": "accelerate",
+      "hits": 4,
+      "misses": 11
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.25,
+      "movement": "decelerate",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.5,
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.5,
+      "movement": "reverse",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.5,
+      "movement": "accelerate",
+      "hits": 12,
+      "misses": 3
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.5,
+      "movement": "decelerate",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.75,
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.75,
+      "movement": "reverse",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.75,
+      "movement": "accelerate",
+      "hits": 14,
+      "misses": 1
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": 0.75,
+      "movement": "decelerate",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": "full",
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": "full",
+      "movement": "reverse",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": "full",
+      "movement": "accelerate",
+      "hits": 14,
+      "misses": 1
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 20,
+      "leadCapSeconds": "full",
+      "movement": "decelerate",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.25,
+      "movement": "constant",
+      "hits": 4,
+      "misses": 11
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.25,
+      "movement": "reverse",
+      "hits": 4,
+      "misses": 11
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.25,
+      "movement": "accelerate",
+      "hits": 4,
+      "misses": 11
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.25,
+      "movement": "decelerate",
+      "hits": 14,
+      "misses": 1
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.5,
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.5,
+      "movement": "reverse",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.5,
+      "movement": "accelerate",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.5,
+      "movement": "decelerate",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.75,
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.75,
+      "movement": "reverse",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.75,
+      "movement": "accelerate",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": 0.75,
+      "movement": "decelerate",
+      "hits": 13,
+      "misses": 2
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": "full",
+      "movement": "constant",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": "full",
+      "movement": "reverse",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": "full",
+      "movement": "accelerate",
+      "hits": 15,
+      "misses": 0
+    },
+    {
+      "arrowSpeedPxPerSecond": 180,
+      "initialTargetSpeedPxPerSecond": 50,
+      "leadCapSeconds": "full",
+      "movement": "decelerate",
+      "hits": 13,
+      "misses": 2
+    }
+  ],
+  "summary": {
+    "cases": 64,
+    "notable": [
+      "At arrow speed 120 and initial target speed 20, 0.5s lead cap hit 14/15 for constant motion and 15/15 for reversal, but only 1/15 when target accelerated from 20 to 50px/s.",
+      "At arrow speed 120 and initial speed 50, 0.75s cap hit 13/15 for constant motion and 12/15 for reversal; full lead hit 15/15 constant but only 7/15 after reversal.",
+      "At arrow speed 180, 0.5s cap hit 15/15 in all four movement models for initial speed 50; 0.25s was insufficient for constant 50px/s (4/15)."
+    ]
+  },
+  "conclusions": [
+    "No single fixed lead cap is robust across all movement profiles.",
+    "A cap limits over-leading after abrupt reversals, but under-leads fast or accelerating targets.",
+    "Velocity-only prediction cannot predict acceleration reliably; target motion changes during flight can make every aim mode miss.",
+    "Projectile speed and flight time strongly affect whether prediction is necessary."
+  ],
+  "decision": "Do not implement a fixed 0.5s lead cap as a final rule. If predictive aim is implemented, use short-window velocity estimate with bounded lead, update only at shot time, and allow misses under sharp maneuver. Consider a target-motion confidence factor: reduce lead when heading/velocity is changing. Next compare velocity estimation windows and confidence decay using actual unit movement traces from the simulator.",
+  "limitations": [
+    "Only synthetic translation and scripted velocity changes; not actual movement trace.",
+    "No shield or projectile damage in aim sensitivity test.",
+    "Bow formation is A's infantry slot geometry proxy.",
+    "No production target acquisition, projectile cadence, HP, or battle integration.",
+    "Arrow speeds and caps are test values, not production values."
+  ]
+}
