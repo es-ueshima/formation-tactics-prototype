@@ -1,0 +1,392 @@
+{
+  "id": "No.299-243",
+  "date": "2026-12-13",
+  "title": "保存済みformationSlots形状を用いた盾列の射線遮蔽走査",
+  "sourceScenario": "docs/verification/scenarios/no299-current-main-player-order-baseline.json",
+  "sourceUnits": {
+    "bowFormationTemplate": "A (15 live slots; reinterpreted as bow formation for geometry only)",
+    "shield": "B (14 live slots; shield formation)",
+    "target": "X (15 live slots)"
+  },
+  "layout": {
+    "bowCenter": {
+      "x": 300,
+      "y": 204
+    },
+    "shieldCenter": {
+      "x": 360,
+      "y": 204
+    },
+    "targetCenter": {
+      "x": 420,
+      "y": 204
+    },
+    "rangePx": 130,
+    "collisionRadiusPx": 9
+  },
+  "method": "Preserve the saved formationSlots local coordinates while translating the three formations into a 120px firing corridor. For each of 15 bow slots, choose the nearest target slot within range. Count the shot as blocked if any shield slot is within 9px of the segment from shooter to target. This is static line-of-sight geometry only; no projectile flight or damage is simulated.",
+  "sweep": {
+    "bowSpreadScales": [
+      0.6,
+      1,
+      1.4
+    ],
+    "shieldLateralOffsetsPx": [
+      0,
+      22,
+      44,
+      66
+    ],
+    "shieldSpreadScales": [
+      0.7,
+      1,
+      1.3
+    ],
+    "caseCount": 36
+  },
+  "matrix": [
+    {
+      "bowSpread": 0.6,
+      "shieldOffset": 0,
+      "shieldSpread": 0.7,
+      "shots": 15,
+      "open": 0,
+      "blocked": 15,
+      "openRatio": 0
+    },
+    {
+      "bowSpread": 0.6,
+      "shieldOffset": 0,
+      "shieldSpread": 1,
+      "shots": 15,
+      "open": 0,
+      "blocked": 15,
+      "openRatio": 0
+    },
+    {
+      "bowSpread": 0.6,
+      "shieldOffset": 0,
+      "shieldSpread": 1.3,
+      "shots": 15,
+      "open": 0,
+      "blocked": 15,
+      "openRatio": 0
+    },
+    {
+      "bowSpread": 0.6,
+      "shieldOffset": 22,
+      "shieldSpread": 0.7,
+      "shots": 15,
+      "open": 9,
+      "blocked": 6,
+      "openRatio": 0.6
+    },
+    {
+      "bowSpread": 0.6,
+      "shieldOffset": 22,
+      "shieldSpread": 1,
+      "shots": 15,
+      "open": 0,
+      "blocked": 15,
+      "openRatio": 0
+    },
+    {
+      "bowSpread": 0.6,
+      "shieldOffset": 22,
+      "shieldSpread": 1.3,
+      "shots": 15,
+      "open": 0,
+      "blocked": 15,
+      "openRatio": 0
+    },
+    {
+      "bowSpread": 0.6,
+      "shieldOffset": 44,
+      "shieldSpread": 0.7,
+      "shots": 15,
+      "open": 2,
+      "blocked": 13,
+      "openRatio": 0.133
+    },
+    {
+      "bowSpread": 0.6,
+      "shieldOffset": 44,
+      "shieldSpread": 1,
+      "shots": 15,
+      "open": 15,
+      "blocked": 0,
+      "openRatio": 1
+    },
+    {
+      "bowSpread": 0.6,
+      "shieldOffset": 44,
+      "shieldSpread": 1.3,
+      "shots": 15,
+      "open": 15,
+      "blocked": 0,
+      "openRatio": 1
+    },
+    {
+      "bowSpread": 0.6,
+      "shieldOffset": 66,
+      "shieldSpread": 0.7,
+      "shots": 15,
+      "open": 15,
+      "blocked": 0,
+      "openRatio": 1
+    },
+    {
+      "bowSpread": 0.6,
+      "shieldOffset": 66,
+      "shieldSpread": 1,
+      "shots": 15,
+      "open": 0,
+      "blocked": 15,
+      "openRatio": 0
+    },
+    {
+      "bowSpread": 0.6,
+      "shieldOffset": 66,
+      "shieldSpread": 1.3,
+      "shots": 15,
+      "open": 15,
+      "blocked": 0,
+      "openRatio": 1
+    },
+    {
+      "bowSpread": 1,
+      "shieldOffset": 0,
+      "shieldSpread": 0.7,
+      "shots": 15,
+      "open": 0,
+      "blocked": 15,
+      "openRatio": 0
+    },
+    {
+      "bowSpread": 1,
+      "shieldOffset": 0,
+      "shieldSpread": 1,
+      "shots": 15,
+      "open": 0,
+      "blocked": 15,
+      "openRatio": 0
+    },
+    {
+      "bowSpread": 1,
+      "shieldOffset": 0,
+      "shieldSpread": 1.3,
+      "shots": 15,
+      "open": 0,
+      "blocked": 15,
+      "openRatio": 0
+    },
+    {
+      "bowSpread": 1,
+      "shieldOffset": 22,
+      "shieldSpread": 0.7,
+      "shots": 15,
+      "open": 9,
+      "blocked": 6,
+      "openRatio": 0.6
+    },
+    {
+      "bowSpread": 1,
+      "shieldOffset": 22,
+      "shieldSpread": 1,
+      "shots": 15,
+      "open": 3,
+      "blocked": 12,
+      "openRatio": 0.2
+    },
+    {
+      "bowSpread": 1,
+      "shieldOffset": 22,
+      "shieldSpread": 1.3,
+      "shots": 15,
+      "open": 0,
+      "blocked": 15,
+      "openRatio": 0
+    },
+    {
+      "bowSpread": 1,
+      "shieldOffset": 44,
+      "shieldSpread": 0.7,
+      "shots": 15,
+      "open": 4,
+      "blocked": 11,
+      "openRatio": 0.267
+    },
+    {
+      "bowSpread": 1,
+      "shieldOffset": 44,
+      "shieldSpread": 1,
+      "shots": 15,
+      "open": 15,
+      "blocked": 0,
+      "openRatio": 1
+    },
+    {
+      "bowSpread": 1,
+      "shieldOffset": 44,
+      "shieldSpread": 1.3,
+      "shots": 15,
+      "open": 15,
+      "blocked": 0,
+      "openRatio": 1
+    },
+    {
+      "bowSpread": 1,
+      "shieldOffset": 66,
+      "shieldSpread": 0.7,
+      "shots": 15,
+      "open": 12,
+      "blocked": 3,
+      "openRatio": 0.8
+    },
+    {
+      "bowSpread": 1,
+      "shieldOffset": 66,
+      "shieldSpread": 1,
+      "shots": 15,
+      "open": 3,
+      "blocked": 12,
+      "openRatio": 0.2
+    },
+    {
+      "bowSpread": 1,
+      "shieldOffset": 66,
+      "shieldSpread": 1.3,
+      "shots": 15,
+      "open": 14,
+      "blocked": 1,
+      "openRatio": 0.933
+    },
+    {
+      "bowSpread": 1.4,
+      "shieldOffset": 0,
+      "shieldSpread": 0.7,
+      "shots": 15,
+      "open": 0,
+      "blocked": 15,
+      "openRatio": 0
+    },
+    {
+      "bowSpread": 1.4,
+      "shieldOffset": 0,
+      "shieldSpread": 1,
+      "shots": 15,
+      "open": 0,
+      "blocked": 15,
+      "openRatio": 0
+    },
+    {
+      "bowSpread": 1.4,
+      "shieldOffset": 0,
+      "shieldSpread": 1.3,
+      "shots": 15,
+      "open": 0,
+      "blocked": 15,
+      "openRatio": 0
+    },
+    {
+      "bowSpread": 1.4,
+      "shieldOffset": 22,
+      "shieldSpread": 0.7,
+      "shots": 15,
+      "open": 7,
+      "blocked": 8,
+      "openRatio": 0.467
+    },
+    {
+      "bowSpread": 1.4,
+      "shieldOffset": 22,
+      "shieldSpread": 1,
+      "shots": 15,
+      "open": 5,
+      "blocked": 10,
+      "openRatio": 0.333
+    },
+    {
+      "bowSpread": 1.4,
+      "shieldOffset": 22,
+      "shieldSpread": 1.3,
+      "shots": 15,
+      "open": 0,
+      "blocked": 15,
+      "openRatio": 0
+    },
+    {
+      "bowSpread": 1.4,
+      "shieldOffset": 44,
+      "shieldSpread": 0.7,
+      "shots": 15,
+      "open": 7,
+      "blocked": 8,
+      "openRatio": 0.467
+    },
+    {
+      "bowSpread": 1.4,
+      "shieldOffset": 44,
+      "shieldSpread": 1,
+      "shots": 15,
+      "open": 11,
+      "blocked": 4,
+      "openRatio": 0.733
+    },
+    {
+      "bowSpread": 1.4,
+      "shieldOffset": 44,
+      "shieldSpread": 1.3,
+      "shots": 15,
+      "open": 12,
+      "blocked": 3,
+      "openRatio": 0.8
+    },
+    {
+      "bowSpread": 1.4,
+      "shieldOffset": 66,
+      "shieldSpread": 0.7,
+      "shots": 15,
+      "open": 10,
+      "blocked": 5,
+      "openRatio": 0.667
+    },
+    {
+      "bowSpread": 1.4,
+      "shieldOffset": 66,
+      "shieldSpread": 1,
+      "shots": 15,
+      "open": 5,
+      "blocked": 10,
+      "openRatio": 0.333
+    },
+    {
+      "bowSpread": 1.4,
+      "shieldOffset": 66,
+      "shieldSpread": 1.3,
+      "shots": 15,
+      "open": 11,
+      "blocked": 4,
+      "openRatio": 0.733
+    }
+  ],
+  "controlNoShield": {
+    "shots": 15,
+    "open": 15,
+    "blocked": 0
+  },
+  "summary": {
+    "minimumOpenShots": 0,
+    "maximumOpenShots": 15,
+    "fullBlockCases": 14,
+    "fullOpenCases": 6,
+    "partialCases": 16
+  },
+  "limitations": [
+    "A is reinterpreted as a bow formation only for geometric ray testing; actual unit is infantry.",
+    "All three formations are translated into a synthetic 120px corridor; source positions are not the original battle positions.",
+    "No unit movement, firing cadence, projectile flight, section damage, shield facing, penetration, or terrain.",
+    "Nearest-target selection is geometric only and does not replicate product target-selection logic."
+  ],
+  "decision": "Formation spacing and lateral offset materially change the number of open firing lanes. The test supports a tactical interaction between bow line placement and shield screen placement, but it is not a damage/balance result. Next: add dynamic movement and projectile flight to these exact saved slot shapes, then compare frontal and oblique shield placements."
+}
