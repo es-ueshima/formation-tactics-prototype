@@ -1,0 +1,110 @@
+{
+  "id": "No.299-255",
+  "date": "2026-12-13",
+  "title": "現行弓兵DPS基準と個別矢の発射間隔校正",
+  "sourceHtmlSha": "b3e864bac7c0096b6afa9b637a1e67632a750489",
+  "setup": {
+    "bowSlots": 15,
+    "targetSlots": 15,
+    "bowCenter": {
+      "x": 100,
+      "y": 200
+    },
+    "targetCenter": {
+      "x": 230,
+      "y": 200
+    },
+    "targetTroop": "infantry",
+    "targetFacing": "toward bow",
+    "rangePx": 130,
+    "arrowSpeedPxPerSecond": 120,
+    "collisionRadiusPx": 8,
+    "dtSeconds": 0.016666666666666666,
+    "simulationSeconds": 30,
+    "playerGeneral": "defensive",
+    "enemyGeneral": "defensive",
+    "targetFormBuff": true,
+    "supportFactor": 1,
+    "blocker": null
+  },
+  "currentPressureReference": {
+    "attackPairs": 143,
+    "distinctAttackerSlotsByTargetSection": [
+      10,
+      14,
+      15,
+      14,
+      10
+    ],
+    "pressurePerTargetSection": 0.69890135,
+    "spreadPressurePerSection": [
+      0.69890135,
+      0.69890135,
+      0.69890135,
+      0.69890135,
+      0.69890135
+    ],
+    "totalDamagePerSecond": 3.49450675,
+    "calculation": "5.9 × 0.12 × bow attack 0.82 × target formBuff 0.8 × blue defensive attack 0.95 × red defensive incoming 0.88 × support 1 × target frontGuard 1 × contactDensity 1.8; five sections receive pressure"
+  },
+  "candidateCalibration": [
+    {
+      "interval": 0.5,
+      "damagePerArrow": 0.11648356,
+      "launches": 900,
+      "hits": 900,
+      "damage": 104.83520256,
+      "effectiveDps": 3.49450675,
+      "splitReplayIdentical": true
+    },
+    {
+      "interval": 0.75,
+      "damagePerArrow": 0.17472534,
+      "launches": 600,
+      "hits": 600,
+      "damage": 104.83520256,
+      "effectiveDps": 3.49450675,
+      "splitReplayIdentical": true
+    },
+    {
+      "interval": 1,
+      "damagePerArrow": 0.23296712,
+      "launches": 450,
+      "hits": 450,
+      "damage": 104.83520256,
+      "effectiveDps": 3.49450675,
+      "splitReplayIdentical": true
+    },
+    {
+      "interval": 1.5,
+      "damagePerArrow": 0.34945068,
+      "launches": 300,
+      "hits": 300,
+      "damage": 104.83520256,
+      "effectiveDps": 3.49450675,
+      "splitReplayIdentical": true
+    },
+    {
+      "interval": 2,
+      "damagePerArrow": 0.46593423,
+      "launches": 225,
+      "hits": 225,
+      "damage": 104.83520256,
+      "effectiveDps": 3.49450675,
+      "splitReplayIdentical": true
+    }
+  ],
+  "findings": [
+    "In this stationary unobstructed baseline, all five volley intervals reproduce the same 3.49450675 total damage/second after calibrating per-arrow damage to cadence.",
+    "A 0.5s volley interval needs 0.11648356 damage per arrow; a 2.0s interval needs 0.46593423. DPS parity alone therefore cannot determine cadence or per-arrow damage.",
+    "All five candidate intervals produced 100% hit rate in the stationary target geometry and exactly matched the baseline damage over 30s after draining in-flight arrows.",
+    "For every interval, a run split at 15s and resumed from a serialized projectile-state checkpoint produced identical launches, hits, damage, and remaining projectile state."
+  ],
+  "limitations": [
+    "This is a deterministic V8 calculation of the source pressure equation plus a separate straight-line projectile test adapter, not execution of integrated-simulator.html in Chromium.",
+    "The target is stationary, unobstructed, non-shield infantry; no moving targets, shield blocks, friendly fire, AI movement, frontline push, HP break, or victory logic.",
+    "The current integrated-simulator scenarioSnapshot()/loadScenario() still do not persist projectile state; checkpoint serialization here is test-adapter-only.",
+    "The five cadence values are equivalent on DPS, not selected as product values."
+  ],
+  "decision": "Keep all cadence values experimental. Select cadence only after moving-target/formation/obstruction match tests and visual readability review; preserve deterministic projectile checkpointing in the adapter. No product code or parameters changed."
+}
