@@ -1,0 +1,1553 @@
+{
+  "id": "No.299-258",
+  "date": "2026-12-14",
+  "title": "弓兵の先読み時間上限と標的急変時の命中率",
+  "assumptions": {
+    "projectileSpeedPxPerSecond": 120,
+    "collisionRadiusPx": 8,
+    "archerSlots": 15,
+    "targetSlots": 15,
+    "targetLateralSpeedsPxPerSecond": [
+      10,
+      20,
+      40
+    ],
+    "horizonsSeconds": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      "full"
+    ],
+    "maneuvers": [
+      {
+        "mode": "constant",
+        "delay": 99
+      },
+      {
+        "mode": "stop",
+        "delay": 0.25
+      },
+      {
+        "mode": "stop",
+        "delay": 0.5
+      },
+      {
+        "mode": "stop",
+        "delay": 0.75
+      },
+      {
+        "mode": "reverse",
+        "delay": 0.25
+      },
+      {
+        "mode": "reverse",
+        "delay": 0.5
+      },
+      {
+        "mode": "reverse",
+        "delay": 0.75
+      },
+      {
+        "mode": "turn90",
+        "delay": 0.25
+      },
+      {
+        "mode": "turn90",
+        "delay": 0.5
+      },
+      {
+        "mode": "turn90",
+        "delay": 0.75
+      }
+    ],
+    "method": "Aim toward target position extrapolated only up to selected horizon; full uses analytic constant-velocity intercept. Evaluate minimum relative distance throughout projectile flight."
+  },
+  "aggregate": [
+    {
+      "horizon": 0,
+      "meanHitRate": 0.4444,
+      "constant": 0,
+      "maneuvers": 0.1646
+    },
+    {
+      "horizon": 0.25,
+      "meanHitRate": 0.5444,
+      "constant": 0,
+      "maneuvers": 0.2016
+    },
+    {
+      "horizon": 0.5,
+      "meanHitRate": 0.6556,
+      "constant": 0.1111,
+      "maneuvers": 0.2305
+    },
+    {
+      "horizon": 0.75,
+      "meanHitRate": 0.5222,
+      "constant": 0.1481,
+      "maneuvers": 0.177
+    },
+    {
+      "horizon": 1,
+      "meanHitRate": 0.4111,
+      "constant": 0.2593,
+      "maneuvers": 0.1235
+    },
+    {
+      "horizon": "full",
+      "meanHitRate": 0.2889,
+      "constant": 0.3333,
+      "maneuvers": 0.07
+    }
+  ],
+  "results": [
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 10,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 10,
+      "horizon": 0.25,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 10,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 10,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 10,
+      "horizon": 1,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 10,
+      "horizon": "full",
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 20,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 20,
+      "horizon": 0.25,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 20,
+      "horizon": 0.5,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 20,
+      "horizon": 0.75,
+      "hits": 5,
+      "hitRate": 0.3333
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 20,
+      "horizon": 1,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 20,
+      "horizon": "full",
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 40,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 40,
+      "horizon": 0.25,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 40,
+      "horizon": 0.5,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 40,
+      "horizon": 0.75,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 40,
+      "horizon": 1,
+      "hits": 5,
+      "hitRate": 0.3333
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 40,
+      "horizon": "full",
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 0,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 1,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 0,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 0.75,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 0.5,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 0.75,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 0,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 1,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": "full",
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 0.25,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 0.75,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 0,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 1,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": "full",
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 0.25,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 1,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": "full",
+      "hits": 5,
+      "hitRate": 0.3333
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 0.25,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 0.5,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 0,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 0.25,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 0.5,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 0.75,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 0.25,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 0.5,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 0.75,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 0.25,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 0.5,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 0.75,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 0,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 0.75,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 0,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 0.25,
+      "hits": 5,
+      "hitRate": 0.3333
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 0.5,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 0.75,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 0,
+      "hits": 10,
+      "hitRate": 0.6667
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 0.25,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 0.5,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 0.75,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 0,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 1,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": "full",
+      "hits": 5,
+      "hitRate": 0.3333
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 0,
+      "hits": 10,
+      "hitRate": 0.6667
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 0.75,
+      "hits": 5,
+      "hitRate": 0.3333
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 0.5,
+      "hits": 10,
+      "hitRate": 0.6667
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 0.75,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 0,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": 1,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 10,
+      "horizon": "full",
+      "hits": 5,
+      "hitRate": 0.3333
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 0,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 0.75,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 20,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 0.75,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 40,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 0,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": 1,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 10,
+      "horizon": "full",
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 20,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 0.25,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": 1,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 40,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 0,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 0.25,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": 1,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 10,
+      "horizon": "full",
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 0.25,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 0.5,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": 1,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 20,
+      "horizon": "full",
+      "hits": 10,
+      "hitRate": 0.6667
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 0,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 0.25,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 0.5,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 0.75,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": 1,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 40,
+      "horizon": "full",
+      "hits": 0,
+      "hitRate": 0
+    }
+  ],
+  "limitations": [
+    "Independent kinematic model, not integrated game combat or Chromium E2E.",
+    "Target motion is one abrupt velocity change; no acceleration, noise, target switching or formation deformation.",
+    "15 slots and 8px hit radius are fixed; no friendly-fire or shield occlusion."
+  ],
+  "decision": "No single fixed lead horizon is selected. Full lead is strongest under constant velocity but can fail after abrupt maneuvers; short caps reduce overshoot in some cases but reduce constant-velocity accuracy. Next add measured velocity-change detection and target-switch reset rather than choosing one global cap."
+}
