@@ -332,8 +332,8 @@
       "detectionDelay": 0,
       "strategy": "reset-then-observe",
       "fired": 180,
-      "hits": 15,
-      "hitRate": 0.0833
+      "hits": 180,
+      "hitRate": 1
     },
     {
       "detectionDelay": 0.25,
@@ -346,8 +346,8 @@
       "detectionDelay": 0.25,
       "strategy": "reset-then-observe",
       "fired": 180,
-      "hits": 0,
-      "hitRate": 0
+      "hits": 165,
+      "hitRate": 0.9167
     },
     {
       "detectionDelay": 0.5,
@@ -360,8 +360,8 @@
       "detectionDelay": 0.5,
       "strategy": "reset-then-observe",
       "fired": 180,
-      "hits": 0,
-      "hitRate": 0
+      "hits": 165,
+      "hitRate": 0.9167
     },
     {
       "detectionDelay": 1,
@@ -374,8 +374,8 @@
       "detectionDelay": 1,
       "strategy": "reset-then-observe",
       "fired": 180,
-      "hits": 0,
-      "hitRate": 0
+      "hits": 150,
+      "hitRate": 0.8333
     },
     {
       "detectionDelay": "never",
