@@ -1,0 +1,203 @@
+{
+  "id": "No.299-252",
+  "date": "2026-12-13",
+  "title": "盾の向きと通常兵の身体遮蔽候補比較",
+  "sourceHtmlSha": "b3e864bac7c0096b6afa9b637a1e67632a750489",
+  "sourceFunctions": [
+    "findFriendlyFireBlocker()",
+    "soldierSlots()",
+    "TROOP_PROFILES.shield.frontGuard"
+  ],
+  "setup": {
+    "bowCenter": {
+      "x": 100,
+      "y": 300
+    },
+    "shieldCenter": {
+      "x": 160,
+      "y": 300
+    },
+    "targetCenter": {
+      "x": 230,
+      "y": 300
+    },
+    "arrowCount": 15,
+    "oneArrowPerBowSlot": true,
+    "nearestTargetSlot": true,
+    "slotCollisionRadiusPx": 8,
+    "shieldFacingAnglesDegrees": [
+      0,
+      90,
+      135,
+      180,
+      225,
+      270
+    ],
+    "lateralOffsetsPx": [
+      0,
+      24,
+      40
+    ],
+    "candidateShieldFrontArc": "±60° around the direction the shield faces; this is an experimental gate, not an existing source parameter"
+  },
+  "cases": [
+    {
+      "shieldFacingDegrees": 0,
+      "shieldLateralOffsetPx": 0,
+      "currentCenterLineBlocker": true,
+      "illustrativeBodySlotInterceptions": 15,
+      "illustrativeFrontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "shieldFacingDegrees": 0,
+      "shieldLateralOffsetPx": 24,
+      "currentCenterLineBlocker": false,
+      "illustrativeBodySlotInterceptions": 12,
+      "illustrativeFrontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "shieldFacingDegrees": 0,
+      "shieldLateralOffsetPx": 40,
+      "currentCenterLineBlocker": false,
+      "illustrativeBodySlotInterceptions": 6,
+      "illustrativeFrontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "shieldFacingDegrees": 90,
+      "shieldLateralOffsetPx": 0,
+      "currentCenterLineBlocker": true,
+      "illustrativeBodySlotInterceptions": 15,
+      "illustrativeFrontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "shieldFacingDegrees": 90,
+      "shieldLateralOffsetPx": 24,
+      "currentCenterLineBlocker": false,
+      "illustrativeBodySlotInterceptions": 6,
+      "illustrativeFrontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "shieldFacingDegrees": 90,
+      "shieldLateralOffsetPx": 40,
+      "currentCenterLineBlocker": false,
+      "illustrativeBodySlotInterceptions": 3,
+      "illustrativeFrontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "shieldFacingDegrees": 135,
+      "shieldLateralOffsetPx": 0,
+      "currentCenterLineBlocker": true,
+      "illustrativeBodySlotInterceptions": 15,
+      "illustrativeFrontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "shieldFacingDegrees": 135,
+      "shieldLateralOffsetPx": 24,
+      "currentCenterLineBlocker": false,
+      "illustrativeBodySlotInterceptions": 15,
+      "illustrativeFrontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "shieldFacingDegrees": 135,
+      "shieldLateralOffsetPx": 40,
+      "currentCenterLineBlocker": false,
+      "illustrativeBodySlotInterceptions": 9,
+      "illustrativeFrontShieldInterceptions": 9,
+      "frontArcGateActive": true
+    },
+    {
+      "shieldFacingDegrees": 180,
+      "shieldLateralOffsetPx": 0,
+      "currentCenterLineBlocker": true,
+      "illustrativeBodySlotInterceptions": 15,
+      "illustrativeFrontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "shieldFacingDegrees": 180,
+      "shieldLateralOffsetPx": 24,
+      "currentCenterLineBlocker": false,
+      "illustrativeBodySlotInterceptions": 12,
+      "illustrativeFrontShieldInterceptions": 12,
+      "frontArcGateActive": true
+    },
+    {
+      "shieldFacingDegrees": 180,
+      "shieldLateralOffsetPx": 40,
+      "currentCenterLineBlocker": false,
+      "illustrativeBodySlotInterceptions": 6,
+      "illustrativeFrontShieldInterceptions": 6,
+      "frontArcGateActive": true
+    },
+    {
+      "shieldFacingDegrees": 225,
+      "shieldLateralOffsetPx": 0,
+      "currentCenterLineBlocker": true,
+      "illustrativeBodySlotInterceptions": 15,
+      "illustrativeFrontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "shieldFacingDegrees": 225,
+      "shieldLateralOffsetPx": 24,
+      "currentCenterLineBlocker": false,
+      "illustrativeBodySlotInterceptions": 15,
+      "illustrativeFrontShieldInterceptions": 15,
+      "frontArcGateActive": true
+    },
+    {
+      "shieldFacingDegrees": 225,
+      "shieldLateralOffsetPx": 40,
+      "currentCenterLineBlocker": false,
+      "illustrativeBodySlotInterceptions": 6,
+      "illustrativeFrontShieldInterceptions": 6,
+      "frontArcGateActive": true
+    },
+    {
+      "shieldFacingDegrees": 270,
+      "shieldLateralOffsetPx": 0,
+      "currentCenterLineBlocker": true,
+      "illustrativeBodySlotInterceptions": 15,
+      "illustrativeFrontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "shieldFacingDegrees": 270,
+      "shieldLateralOffsetPx": 24,
+      "currentCenterLineBlocker": false,
+      "illustrativeBodySlotInterceptions": 13,
+      "illustrativeFrontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    },
+    {
+      "shieldFacingDegrees": 270,
+      "shieldLateralOffsetPx": 40,
+      "currentCenterLineBlocker": false,
+      "illustrativeBodySlotInterceptions": 6,
+      "illustrativeFrontShieldInterceptions": 0,
+      "frontArcGateActive": false
+    }
+  ],
+  "findings": [
+    "Current findFriendlyFireBlocker() is unchanged by ally troop type and facing; it only checks the ally unit center against the attacker-center to target-section-center segment.",
+    "The illustrative body-slot model intercepts arrows even when the shield faces away, because physical soldier slots occupy the line; this represents ordinary-body collision, not shield protection.",
+    "Adding a candidate ±60° shield-front gate makes front shield interception depend on facing: facing 180° toward the incoming bow blocks the body-intersecting arrows; facing 0/90/270° does not count as shield-front protection.",
+    "At offset 24px the current center-line blocker says no ally obstruction, but the candidate body/slot model still intercepts 12/15 arrows at 180° facing and 15/15 at 135° facing.",
+    "At offset 40px the current center-line blocker still says no obstruction, while candidate slot/body collision still catches 6/15 at 180° and 9/15 at 135°."
+  ],
+  "limitations": [
+    "The ±60° shield-front arc is a candidate assumption, not a value in the game source.",
+    "Body-slot interception is a geometric collision illustration, not an arrow entity or damage simulation.",
+    "Shield slots are represented by soldier slot centers; shield equipment width, shield durability, penetration, and back-facing body damage are not modeled.",
+    "Not a match-level balance result."
+  ],
+  "decision": "Do not change product code. If projectile mechanics are implemented, keep ordinary body collision separate from shield-front protection: body can intercept regardless of facing, while shield bonus/deflection should require the incoming direction to fall within a tested front arc. Test arc width and consequences in a full 3v3 match before choosing a value."
+}
