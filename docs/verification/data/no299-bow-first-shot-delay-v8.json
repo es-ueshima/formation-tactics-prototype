@@ -1,0 +1,101 @@
+{
+  "testId": "No.299-bow-first-shot-delay-proxy",
+  "date": "2026-12-13",
+  "html": {
+    "path": "integrated-simulator.html",
+    "sha": "b3e864bac7c0096b6afa9b637a1e67632a750489"
+  },
+  "worker": {
+    "path": "integrated-global-movement-worker.js",
+    "sha": "aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2"
+  },
+  "scenario": {
+    "path": "docs/verification/scenarios/no299-route1-two-line-worker-verified.json",
+    "sha": "21c38be4f2eb0db5e8af0976850f5c34be8bcac0"
+  },
+  "execution": "Runtime-only wrapper around attackPairs() records first time each ranged attacker-slot/defender-slot pair enters range and suppresses that pair until elapsed >= firstSeen + distance/projectileSpeed. After first activation, attack continues every tick as in current model. This is a first-shot/startup delay proxy, not actual projectile entities, not repeated arrow flight or target-leading. Current HTML update() and Worker source executed in V8 DOM/Canvas mock. C changed to bow; A infantry, B shield; default enemy mix; route1 scenario; 1/60s, 600s cap; one run per speed.",
+  "results": [
+    {
+      "projectileSpeedPxPerSecond": 65,
+      "maxRangeFlightSeconds": 2,
+      "winner": "blue",
+      "elapsedSeconds": 231.633,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ],
+      "bowHp": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    {
+      "projectileSpeedPxPerSecond": 130,
+      "maxRangeFlightSeconds": 1,
+      "winner": "blue",
+      "elapsedSeconds": 235.417,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ],
+      "bowHp": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    {
+      "projectileSpeedPxPerSecond": 260,
+      "maxRangeFlightSeconds": 0.5,
+      "winner": "blue",
+      "elapsedSeconds": 235.55,
+      "blueRouted": [],
+      "redRouted": [
+        "X",
+        "Z"
+      ],
+      "bowHp": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    }
+  ],
+  "baseline": {
+    "model": "current immediate attacks",
+    "winner": "blue",
+    "elapsedSeconds": 229.4,
+    "blueRouted": [],
+    "redRouted": [
+      "X",
+      "Z"
+    ],
+    "bowHp": [
+      100,
+      100,
+      100,
+      100,
+      100
+    ]
+  },
+  "interpretation": [
+    "A 0.5-2.0 second first-shot delay did not change the winner or rout outcome in this scenario; it shifted match duration by a few seconds.",
+    "The 1.0s and 0.5s cases were slightly slower than the 2.0s case, showing nonlinear battle/AI interaction; this is not a monotonic speed-response curve.",
+    "Because only first activation was delayed and sustained damage then continued each tick, this proxy is weaker than a true projectile system. It does not model per-shot cadence, moving-target interception, arrows remaining in flight after the target leaves range, or collision."
+  ],
+  "limitations": [
+    "Single route and enemy composition, one run per speed.",
+    "Only first attack activation delayed; not actual arrow entities or repeated flight.",
+    "V8 DOM/Canvas mock and synchronous Worker stub.",
+    "No production code changed."
+  ]
+}
