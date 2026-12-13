@@ -4240,3 +4240,19 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.260](260-projectile-velocity-estimation-noise-window.md)。
+
+
+### No.299：統合戦闘の標的選択・速度履歴接続監査（No.261、2026-12-14）
+
+- [x] `buildAttackResolution()` が敵AI戦略目標とは独立して、各攻撃部隊の最近傍射程内標的を選ぶことを確認
+- [x] `strategicTargetId`／`targetId`／`interceptTargetId` の役割を分離
+- [x] 標的ID変更時の速度履歴リセットと、発射済み矢の標的固定をアダプター契約化
+- [x] `scenarioSnapshot()` に飛翔中矢状態がないことを確認。保存契約拡張を比較前提に追加
+- [x] 結果JSON：[標的選択・矢状態契約](data/no299-target-selection-projectile-contract-v32.json)
+- [x] 製品コード・製品値は未変更
+- [ ] テスト用弓兵アダプターと矢状態スナップショットの実装
+- [ ] 現行即時圧力方式と個別矢方式の同一保存済み3対3フルマッチ比較
+- [ ] 実Chromium統合HTMLのCanvas/Pointer/Worker/戦闘E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.261](261-projectile-target-selection-integration-audit.md)。
