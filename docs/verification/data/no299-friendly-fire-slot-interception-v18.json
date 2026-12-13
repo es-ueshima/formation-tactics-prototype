@@ -1,0 +1,359 @@
+{
+  "id": "No.299-251",
+  "date": "2026-12-13",
+  "title": "現行味方誤射判定と個別スロット矢遮蔽の幾何比較",
+  "sourceHtmlSha": "b3e864bac7c0096b6afa9b637a1e67632a750489",
+  "sourceScenarioSha": "02dc5a946ed603d544341c8bc124dba3a5cef838",
+  "sourceFunctions": [
+    "attackPairs()",
+    "soldierSlots()",
+    "sectionCenter()",
+    "findFriendlyFireBlocker()",
+    "applyFriendlyFireDamage()"
+  ],
+  "setup": {
+    "bowCenter": {
+      "x": 100,
+      "y": 300
+    },
+    "shieldCenter": {
+      "x": 160,
+      "y": 300
+    },
+    "targetCenter": {
+      "x": 230,
+      "y": 300
+    },
+    "bowFacingRadians": 0,
+    "shieldFacingRadians": 3.141592653589793,
+    "targetFacingRadians": 3.141592653589793,
+    "formations": "15 slots each, using source sectionLocal x offsets [-4,10,18,10,-4], y offsets [-32,-16,0,16,32], row depths [10,-1,-12]",
+    "lateralOffsetsPx": [
+      0,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60
+    ],
+    "sourceBowReachPx": 130,
+    "currentBlockerRadiusPx": 24,
+    "currentBlockedPressureMultiplier": 0.35,
+    "illustrativeArrows": "One arrow per bow slot; each aimed at the nearest target slot; straight segment tested against all shield soldier slot centers",
+    "illustrativeSlotCollisionRadiiPx": [
+      5,
+      8,
+      10
+    ]
+  },
+  "cases": [
+    {
+      "shieldCenterLateralOffsetPx": 0,
+      "currentCenterLineBlocker": true,
+      "currentTargetPressureMultiplier": 0.35,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 11,
+        "8": 15,
+        "10": 15
+      }
+    },
+    {
+      "shieldCenterLateralOffsetPx": 8,
+      "currentCenterLineBlocker": true,
+      "currentTargetPressureMultiplier": 0.35,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 10,
+        "8": 12,
+        "10": 15
+      }
+    },
+    {
+      "shieldCenterLateralOffsetPx": 12,
+      "currentCenterLineBlocker": true,
+      "currentTargetPressureMultiplier": 0.35,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 13,
+        "8": 15,
+        "10": 15
+      }
+    },
+    {
+      "shieldCenterLateralOffsetPx": 16,
+      "currentCenterLineBlocker": true,
+      "currentTargetPressureMultiplier": 0.35,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 11,
+        "8": 15,
+        "10": 15
+      }
+    },
+    {
+      "shieldCenterLateralOffsetPx": 20,
+      "currentCenterLineBlocker": true,
+      "currentTargetPressureMultiplier": 0.35,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 15,
+        "8": 15,
+        "10": 15
+      }
+    },
+    {
+      "shieldCenterLateralOffsetPx": 24,
+      "currentCenterLineBlocker": false,
+      "currentTargetPressureMultiplier": 1,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 12,
+        "8": 12,
+        "10": 15
+      }
+    },
+    {
+      "shieldCenterLateralOffsetPx": 28,
+      "currentCenterLineBlocker": false,
+      "currentTargetPressureMultiplier": 1,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 15,
+        "8": 15,
+        "10": 15
+      }
+    },
+    {
+      "shieldCenterLateralOffsetPx": 32,
+      "currentCenterLineBlocker": false,
+      "currentTargetPressureMultiplier": 1,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 12,
+        "8": 14,
+        "10": 15
+      }
+    },
+    {
+      "shieldCenterLateralOffsetPx": 36,
+      "currentCenterLineBlocker": false,
+      "currentTargetPressureMultiplier": 1,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 9,
+        "8": 10,
+        "10": 12
+      }
+    },
+    {
+      "shieldCenterLateralOffsetPx": 40,
+      "currentCenterLineBlocker": false,
+      "currentTargetPressureMultiplier": 1,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 6,
+        "8": 6,
+        "10": 9
+      }
+    },
+    {
+      "shieldCenterLateralOffsetPx": 44,
+      "currentCenterLineBlocker": false,
+      "currentTargetPressureMultiplier": 1,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 6,
+        "8": 6,
+        "10": 6
+      }
+    },
+    {
+      "shieldCenterLateralOffsetPx": 48,
+      "currentCenterLineBlocker": false,
+      "currentTargetPressureMultiplier": 1,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 3,
+        "8": 5,
+        "10": 6
+      }
+    },
+    {
+      "shieldCenterLateralOffsetPx": 52,
+      "currentCenterLineBlocker": false,
+      "currentTargetPressureMultiplier": 1,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 1,
+        "8": 3,
+        "10": 3
+      }
+    },
+    {
+      "shieldCenterLateralOffsetPx": 56,
+      "currentCenterLineBlocker": false,
+      "currentTargetPressureMultiplier": 1,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 0,
+        "8": 1,
+        "10": 2
+      }
+    },
+    {
+      "shieldCenterLateralOffsetPx": 60,
+      "currentCenterLineBlocker": false,
+      "currentTargetPressureMultiplier": 1,
+      "sourceAttackPairsWithin130px": 143,
+      "pairsByTargetSection": [
+        18,
+        34,
+        39,
+        34,
+        18
+      ],
+      "illustrativeArrowCount": 15,
+      "illustrativeInterceptionsBySlotRadiusPx": {
+        "5": 0,
+        "8": 0,
+        "10": 0
+      }
+    }
+  ],
+  "findings": [
+    "Current attackPairs() produces 143 in-range bow-to-target slot pairs in every lateral-offset case; moving the shield ally does not change the target pair count.",
+    "Current friendly-fire blocker is binary on ally unit-center distance from the shooter-center to target-section-center segment: offsets below 24px apply a 0.35 target-pressure multiplier; offsets of 24px or more apply 1.0.",
+    "In the illustrative slot-ray model with 8px collision radius, shield interceptions vary with offset: 15/15 at 0px, 12/15 at 8px, 15/15 at 12-20px, 12/15 at 24px, 14/15 at 32px, 10/15 at 36px, 6/15 at 40-44px, 5/15 at 48px, 3/15 at 52px, 1/15 at 56px, and 0/15 at 60px.",
+    "At 24px lateral offset, current code has no blocker and applies full target pressure, while the illustrative slot-ray test still intercepts 12/15 arrows. At 40px, current code has no blocker but the illustrative test still intercepts 6/15.",
+    "The current blocker also checks any same-side unit, not specifically shield troop type or shield facing; it is a unit-center line approximation, not slot-level interception."
+  ],
+  "limitations": [
+    "This is a deterministic geometry comparison, not an integrated combat match or actual projectile simulation.",
+    "Illustrative projectile model uses one arrow per bow slot, nearest target slot, straight ray and a tunable collision radius; it does not model flight time, moving targets, arrow spread, shield HP, damage, or per-slot shield facing.",
+    "Slot layout is based on current source geometry, but scenario uses a normalized straight-line setup, not the full saved 3v3 match.",
+    "The result shows model disagreement, not proof that projectile interception should replace current pressure."
+  ],
+  "decision": "Do not change product combat yet. Preserve current pressure model as baseline. If projectile arrows are pursued, implement shield/slot collision as a separate candidate and compare match outcomes with the same 3v3 scenario; decide whether ordinary bodies, shield fronts, and shield backs have different interception rules."
+}
