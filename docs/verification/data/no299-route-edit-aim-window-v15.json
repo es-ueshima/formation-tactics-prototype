@@ -1,0 +1,2330 @@
+{
+  "id": "No.299-248",
+  "date": "2026-12-13",
+  "title": "現行moveBlue式での経路編集・急旋回時の照準履歴窓",
+  "sourceScenario": "docs/verification/scenarios/no299-current-main-player-order-baseline.json",
+  "sourceFunction": "moveBlue(u,dt), turnAngle(), rotate(), shield/general movement modifiers",
+  "movement": {
+    "initialRoute": {
+      "anchor": {
+        "x": 28,
+        "y": 0
+      },
+      "anchorSection": 2,
+      "pivot": {
+        "x": 248,
+        "y": 324
+      },
+      "points": [
+        {
+          "x": 450,
+          "y": 280
+        },
+        {
+          "x": 600,
+          "y": 250
+        }
+      ],
+      "index": 0,
+      "finalAngle": -0.19739555984988075,
+      "settling": false,
+      "globalStartAt": 0
+    },
+    "routeEditAtSeconds": 2,
+    "newRoutePoints": [
+      {
+        "x": 300,
+        "y": 450
+      },
+      {
+        "x": 500,
+        "y": 450
+      }
+    ],
+    "moveSpeed": 57.024,
+    "turnRate": 0.9562499999999999,
+    "tickSeconds": 0.016666666666666666,
+    "traceDurationSeconds": 10.033,
+    "routeEdited": true
+  },
+  "test": {
+    "syntheticShooter": "placed 50px behind current target center for each shot",
+    "target": "B center trajectory",
+    "arrowSpeed": 120,
+    "range": 130,
+    "collisionRadius": 9,
+    "launchTimes": [
+      0.5,
+      1,
+      1.5,
+      2,
+      2.25,
+      2.5,
+      3,
+      3.5,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "velocityHistoryWindows": [
+      0.1,
+      0.25,
+      0.5,
+      1
+    ],
+    "aimModes": [
+      "none",
+      "cap0.5",
+      "full"
+    ],
+    "attempts": 180
+  },
+  "summary": [
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "hits": 6,
+      "total": 15
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "hits": 14,
+      "total": 15
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "hits": 14,
+      "total": 15
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "hits": 6,
+      "total": 15
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "hits": 14,
+      "total": 15
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "hits": 14,
+      "total": 15
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "hits": 6,
+      "total": 15
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "hits": 11,
+      "total": 15
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "hits": 11,
+      "total": 15
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "hits": 6,
+      "total": 15
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "hits": 9,
+      "total": 15
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "hits": 9,
+      "total": 15
+    }
+  ],
+  "matrix": [
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 0.5,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 1,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 1.5,
+      "hit": true,
+      "impactTime": 2.083,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 2,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 2.25,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": -21.59,
+        "y": 26.27
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 2.5,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": -15.24,
+        "y": 26.88
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 3,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": -3.85,
+        "y": 32.45
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 3.5,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 3.69,
+        "y": 42.64
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 4,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 5.71,
+        "y": 55.15
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 5,
+      "hit": true,
+      "impactTime": 5.467,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 30.88,
+        "y": -4.75
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 6,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 37.23,
+        "y": 19.05
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 7,
+      "hit": true,
+      "impactTime": 7.667,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 8,
+      "hit": true,
+      "impactTime": 8.45,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 9,
+      "hit": true,
+      "impactTime": 9.35,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "none",
+      "launchSeconds": 10,
+      "hit": true,
+      "impactTime": 10.35,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 0.5,
+      "hit": true,
+      "impactTime": 1.15,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 1,
+      "hit": true,
+      "impactTime": 1.65,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 1.5,
+      "hit": true,
+      "impactTime": 2.067,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 2,
+      "hit": false,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 2.25,
+      "hit": true,
+      "impactTime": 2.567,
+      "leadSeconds": 0.361,
+      "estimatedVelocity": {
+        "x": -21.59,
+        "y": 26.27
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 2.5,
+      "hit": true,
+      "impactTime": 2.833,
+      "leadSeconds": 0.378,
+      "estimatedVelocity": {
+        "x": -15.24,
+        "y": 26.88
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 3,
+      "hit": true,
+      "impactTime": 3.367,
+      "leadSeconds": 0.419,
+      "estimatedVelocity": {
+        "x": -3.85,
+        "y": 32.45
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 3.5,
+      "hit": true,
+      "impactTime": 3.9,
+      "leadSeconds": 0.461,
+      "estimatedVelocity": {
+        "x": 3.69,
+        "y": 42.64
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 4,
+      "hit": true,
+      "impactTime": 4.383,
+      "leadSeconds": 0.496,
+      "estimatedVelocity": {
+        "x": 5.71,
+        "y": 55.15
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 5,
+      "hit": true,
+      "impactTime": 5.467,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 30.88,
+        "y": -4.75
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 6,
+      "hit": true,
+      "impactTime": 6.567,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 37.23,
+        "y": 19.05
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 7,
+      "hit": true,
+      "impactTime": 7.667,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 8,
+      "hit": true,
+      "impactTime": 8.45,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 9,
+      "hit": true,
+      "impactTime": 9.35,
+      "leadSeconds": 0.417,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 10,
+      "hit": true,
+      "impactTime": 10.35,
+      "leadSeconds": 0.417,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 0.5,
+      "hit": true,
+      "impactTime": 1.15,
+      "leadSeconds": 0.785,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 1,
+      "hit": true,
+      "impactTime": 1.65,
+      "leadSeconds": 0.785,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 1.5,
+      "hit": true,
+      "impactTime": 2.067,
+      "leadSeconds": 0.785,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 2,
+      "hit": false,
+      "leadSeconds": 0.785,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 2.25,
+      "hit": true,
+      "impactTime": 2.567,
+      "leadSeconds": 0.361,
+      "estimatedVelocity": {
+        "x": -21.59,
+        "y": 26.27
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 2.5,
+      "hit": true,
+      "impactTime": 2.833,
+      "leadSeconds": 0.378,
+      "estimatedVelocity": {
+        "x": -15.24,
+        "y": 26.88
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 3,
+      "hit": true,
+      "impactTime": 3.367,
+      "leadSeconds": 0.419,
+      "estimatedVelocity": {
+        "x": -3.85,
+        "y": 32.45
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 3.5,
+      "hit": true,
+      "impactTime": 3.9,
+      "leadSeconds": 0.461,
+      "estimatedVelocity": {
+        "x": 3.69,
+        "y": 42.64
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 4,
+      "hit": true,
+      "impactTime": 4.383,
+      "leadSeconds": 0.496,
+      "estimatedVelocity": {
+        "x": 5.71,
+        "y": 55.15
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 5,
+      "hit": true,
+      "impactTime": 5.467,
+      "leadSeconds": 0.562,
+      "estimatedVelocity": {
+        "x": 30.88,
+        "y": -4.75
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 6,
+      "hit": true,
+      "impactTime": 6.567,
+      "leadSeconds": 0.615,
+      "estimatedVelocity": {
+        "x": 37.23,
+        "y": 19.05
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 7,
+      "hit": true,
+      "impactTime": 7.667,
+      "leadSeconds": 0.794,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 8,
+      "hit": true,
+      "impactTime": 8.45,
+      "leadSeconds": 0.794,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 9,
+      "hit": true,
+      "impactTime": 9.35,
+      "leadSeconds": 0.417,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.1,
+      "aimMode": "full",
+      "launchSeconds": 10,
+      "hit": true,
+      "impactTime": 10.35,
+      "leadSeconds": 0.417,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 0.5,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 1,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 1.5,
+      "hit": true,
+      "impactTime": 2.083,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 2,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 2.25,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": -23.51,
+        "y": 26.44
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 2.5,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": -17.14,
+        "y": 26.59
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 3,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": -5.4,
+        "y": 31.32
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 3.5,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 2.84,
+        "y": 40.92
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 4,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 5.74,
+        "y": 53.23
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 5,
+      "hit": true,
+      "impactTime": 5.467,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 25.71,
+        "y": -1.82
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 6,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 36.03,
+        "y": 17.55
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 7,
+      "hit": true,
+      "impactTime": 7.667,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 56.78,
+        "y": 6.49
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 8,
+      "hit": true,
+      "impactTime": 8.45,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 9,
+      "hit": true,
+      "impactTime": 9.35,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "none",
+      "launchSeconds": 10,
+      "hit": true,
+      "impactTime": 10.35,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 0.5,
+      "hit": true,
+      "impactTime": 1.15,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 1,
+      "hit": true,
+      "impactTime": 1.65,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 1.5,
+      "hit": true,
+      "impactTime": 2.067,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 2,
+      "hit": false,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 2.25,
+      "hit": true,
+      "impactTime": 2.567,
+      "leadSeconds": 0.356,
+      "estimatedVelocity": {
+        "x": -23.51,
+        "y": 26.44
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 2.5,
+      "hit": true,
+      "impactTime": 2.833,
+      "leadSeconds": 0.373,
+      "estimatedVelocity": {
+        "x": -17.14,
+        "y": 26.59
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 3,
+      "hit": true,
+      "impactTime": 3.367,
+      "leadSeconds": 0.412,
+      "estimatedVelocity": {
+        "x": -5.4,
+        "y": 31.32
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 3.5,
+      "hit": true,
+      "impactTime": 3.9,
+      "leadSeconds": 0.455,
+      "estimatedVelocity": {
+        "x": 2.84,
+        "y": 40.92
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 4,
+      "hit": true,
+      "impactTime": 4.383,
+      "leadSeconds": 0.491,
+      "estimatedVelocity": {
+        "x": 5.74,
+        "y": 53.23
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 5,
+      "hit": true,
+      "impactTime": 5.467,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 25.71,
+        "y": -1.82
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 6,
+      "hit": true,
+      "impactTime": 6.567,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 36.03,
+        "y": 17.55
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 7,
+      "hit": true,
+      "impactTime": 7.667,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 56.78,
+        "y": 6.49
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 8,
+      "hit": true,
+      "impactTime": 8.45,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 9,
+      "hit": true,
+      "impactTime": 9.35,
+      "leadSeconds": 0.417,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "cap0.5",
+      "launchSeconds": 10,
+      "hit": true,
+      "impactTime": 10.35,
+      "leadSeconds": 0.417,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 0.5,
+      "hit": true,
+      "impactTime": 1.15,
+      "leadSeconds": 0.785,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 1,
+      "hit": true,
+      "impactTime": 1.65,
+      "leadSeconds": 0.785,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 1.5,
+      "hit": true,
+      "impactTime": 2.067,
+      "leadSeconds": 0.785,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 2,
+      "hit": false,
+      "leadSeconds": 0.785,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 2.25,
+      "hit": true,
+      "impactTime": 2.567,
+      "leadSeconds": 0.356,
+      "estimatedVelocity": {
+        "x": -23.51,
+        "y": 26.44
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 2.5,
+      "hit": true,
+      "impactTime": 2.833,
+      "leadSeconds": 0.373,
+      "estimatedVelocity": {
+        "x": -17.14,
+        "y": 26.59
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 3,
+      "hit": true,
+      "impactTime": 3.367,
+      "leadSeconds": 0.412,
+      "estimatedVelocity": {
+        "x": -5.4,
+        "y": 31.32
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 3.5,
+      "hit": true,
+      "impactTime": 3.9,
+      "leadSeconds": 0.455,
+      "estimatedVelocity": {
+        "x": 2.84,
+        "y": 40.92
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 4,
+      "hit": true,
+      "impactTime": 4.383,
+      "leadSeconds": 0.491,
+      "estimatedVelocity": {
+        "x": 5.74,
+        "y": 53.23
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 5,
+      "hit": true,
+      "impactTime": 5.467,
+      "leadSeconds": 0.53,
+      "estimatedVelocity": {
+        "x": 25.71,
+        "y": -1.82
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 6,
+      "hit": true,
+      "impactTime": 6.567,
+      "leadSeconds": 0.605,
+      "estimatedVelocity": {
+        "x": 36.03,
+        "y": 17.55
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 7,
+      "hit": true,
+      "impactTime": 7.667,
+      "leadSeconds": 0.793,
+      "estimatedVelocity": {
+        "x": 56.78,
+        "y": 6.49
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 8,
+      "hit": true,
+      "impactTime": 8.45,
+      "leadSeconds": 0.794,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 9,
+      "hit": true,
+      "impactTime": 9.35,
+      "leadSeconds": 0.417,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.25,
+      "aimMode": "full",
+      "launchSeconds": 10,
+      "hit": true,
+      "impactTime": 10.35,
+      "leadSeconds": 0.417,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 0.5,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 57,
+        "y": -0.22
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 1,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 1.5,
+      "hit": true,
+      "impactTime": 2.083,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 2,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 2.25,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 16.11,
+        "y": 7.15
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 2.5,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": -20.32,
+        "y": 26.51
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 3,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": -8.2,
+        "y": 29.79
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 3.5,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 1.06,
+        "y": 38.27
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 4,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 5.38,
+        "y": 50.07
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 5,
+      "hit": true,
+      "impactTime": 5.467,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 2.37,
+        "y": 25.6
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 6,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 34.37,
+        "y": 14.83
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 7,
+      "hit": true,
+      "impactTime": 7.667,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 54.42,
+        "y": 16.88
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 8,
+      "hit": true,
+      "impactTime": 8.45,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 9,
+      "hit": true,
+      "impactTime": 9.35,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "none",
+      "launchSeconds": 10,
+      "hit": true,
+      "impactTime": 10.35,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 0.5,
+      "hit": false,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 57,
+        "y": -0.22
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 1,
+      "hit": true,
+      "impactTime": 1.65,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 1.5,
+      "hit": true,
+      "impactTime": 2.067,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 2,
+      "hit": false,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 2.25,
+      "hit": true,
+      "impactTime": 2.583,
+      "leadSeconds": 0.482,
+      "estimatedVelocity": {
+        "x": 16.11,
+        "y": 7.15
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 2.5,
+      "hit": true,
+      "impactTime": 2.833,
+      "leadSeconds": 0.364,
+      "estimatedVelocity": {
+        "x": -20.32,
+        "y": 26.51
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 3,
+      "hit": true,
+      "impactTime": 3.367,
+      "leadSeconds": 0.402,
+      "estimatedVelocity": {
+        "x": -8.2,
+        "y": 29.79
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 3.5,
+      "hit": true,
+      "impactTime": 3.9,
+      "leadSeconds": 0.444,
+      "estimatedVelocity": {
+        "x": 1.06,
+        "y": 38.27
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 4,
+      "hit": true,
+      "impactTime": 4.383,
+      "leadSeconds": 0.482,
+      "estimatedVelocity": {
+        "x": 5.38,
+        "y": 50.07
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 5,
+      "hit": false,
+      "leadSeconds": 0.435,
+      "estimatedVelocity": {
+        "x": 2.37,
+        "y": 25.6
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 6,
+      "hit": true,
+      "impactTime": 6.583,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 34.37,
+        "y": 14.83
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 7,
+      "hit": false,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 54.42,
+        "y": 16.88
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 8,
+      "hit": true,
+      "impactTime": 8.45,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 9,
+      "hit": true,
+      "impactTime": 9.35,
+      "leadSeconds": 0.417,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "cap0.5",
+      "launchSeconds": 10,
+      "hit": true,
+      "impactTime": 10.35,
+      "leadSeconds": 0.417,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 0.5,
+      "hit": false,
+      "leadSeconds": 0.794,
+      "estimatedVelocity": {
+        "x": 57,
+        "y": -0.22
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 1,
+      "hit": true,
+      "impactTime": 1.65,
+      "leadSeconds": 0.785,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 1.5,
+      "hit": true,
+      "impactTime": 2.067,
+      "leadSeconds": 0.785,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 2,
+      "hit": false,
+      "leadSeconds": 0.785,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 2.25,
+      "hit": true,
+      "impactTime": 2.583,
+      "leadSeconds": 0.482,
+      "estimatedVelocity": {
+        "x": 16.11,
+        "y": 7.15
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 2.5,
+      "hit": true,
+      "impactTime": 2.833,
+      "leadSeconds": 0.364,
+      "estimatedVelocity": {
+        "x": -20.32,
+        "y": 26.51
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 3,
+      "hit": true,
+      "impactTime": 3.367,
+      "leadSeconds": 0.402,
+      "estimatedVelocity": {
+        "x": -8.2,
+        "y": 29.79
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 3.5,
+      "hit": true,
+      "impactTime": 3.9,
+      "leadSeconds": 0.444,
+      "estimatedVelocity": {
+        "x": 1.06,
+        "y": 38.27
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 4,
+      "hit": true,
+      "impactTime": 4.383,
+      "leadSeconds": 0.482,
+      "estimatedVelocity": {
+        "x": 5.38,
+        "y": 50.07
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 5,
+      "hit": false,
+      "leadSeconds": 0.435,
+      "estimatedVelocity": {
+        "x": 2.37,
+        "y": 25.6
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 6,
+      "hit": true,
+      "impactTime": 6.583,
+      "leadSeconds": 0.59,
+      "estimatedVelocity": {
+        "x": 34.37,
+        "y": 14.83
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 7,
+      "hit": false,
+      "leadSeconds": 0.777,
+      "estimatedVelocity": {
+        "x": 54.42,
+        "y": 16.88
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 8,
+      "hit": true,
+      "impactTime": 8.45,
+      "leadSeconds": 0.794,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 9,
+      "hit": true,
+      "impactTime": 9.35,
+      "leadSeconds": 0.417,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 0.5,
+      "aimMode": "full",
+      "launchSeconds": 10,
+      "hit": true,
+      "impactTime": 10.35,
+      "leadSeconds": 0.417,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 0.5,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 57,
+        "y": -0.22
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 1,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 56.36,
+        "y": -6.18
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 1.5,
+      "hit": true,
+      "impactTime": 2.083,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 2,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 2.25,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 35.91,
+        "y": -2.49
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 2.5,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 17.7,
+        "y": 7.19
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 3,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": -14.26,
+        "y": 28.15
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 3.5,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": -3.57,
+        "y": 34.03
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 4,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 3.22,
+        "y": 44.17
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 5,
+      "hit": true,
+      "impactTime": 5.467,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": -2.56,
+        "y": 41.05
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 6,
+      "hit": false,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 32.47,
+        "y": 8.85
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 7,
+      "hit": true,
+      "impactTime": 7.667,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 48.85,
+        "y": 20.29
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 8,
+      "hit": true,
+      "impactTime": 8.45,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 9,
+      "hit": true,
+      "impactTime": 9.35,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 11.4,
+        "y": 0.71
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "none",
+      "launchSeconds": 10,
+      "hit": true,
+      "impactTime": 10.35,
+      "leadSeconds": 0,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 0.5,
+      "hit": false,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 57,
+        "y": -0.22
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 1,
+      "hit": true,
+      "impactTime": 1.667,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 56.36,
+        "y": -6.18
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 1.5,
+      "hit": true,
+      "impactTime": 2.067,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 2,
+      "hit": false,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 2.25,
+      "hit": false,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 35.91,
+        "y": -2.49
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 2.5,
+      "hit": true,
+      "impactTime": 2.85,
+      "leadSeconds": 0.49,
+      "estimatedVelocity": {
+        "x": 17.7,
+        "y": 7.19
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 3,
+      "hit": true,
+      "impactTime": 3.367,
+      "leadSeconds": 0.382,
+      "estimatedVelocity": {
+        "x": -14.26,
+        "y": 28.15
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 3.5,
+      "hit": true,
+      "impactTime": 3.9,
+      "leadSeconds": 0.421,
+      "estimatedVelocity": {
+        "x": -3.57,
+        "y": 34.03
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 4,
+      "hit": true,
+      "impactTime": 4.383,
+      "leadSeconds": 0.461,
+      "estimatedVelocity": {
+        "x": 3.22,
+        "y": 44.17
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 5,
+      "hit": false,
+      "leadSeconds": 0.434,
+      "estimatedVelocity": {
+        "x": -2.56,
+        "y": 41.05
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 6,
+      "hit": false,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 32.47,
+        "y": 8.85
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 7,
+      "hit": false,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 48.85,
+        "y": 20.29
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 8,
+      "hit": true,
+      "impactTime": 8.45,
+      "leadSeconds": 0.5,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 9,
+      "hit": true,
+      "impactTime": 9.35,
+      "leadSeconds": 0.46,
+      "estimatedVelocity": {
+        "x": 11.4,
+        "y": 0.71
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "cap0.5",
+      "launchSeconds": 10,
+      "hit": true,
+      "impactTime": 10.35,
+      "leadSeconds": 0.417,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 0.5,
+      "hit": false,
+      "leadSeconds": 0.794,
+      "estimatedVelocity": {
+        "x": 57,
+        "y": -0.22
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 1,
+      "hit": true,
+      "impactTime": 1.667,
+      "leadSeconds": 0.788,
+      "estimatedVelocity": {
+        "x": 56.36,
+        "y": -6.18
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 1.5,
+      "hit": true,
+      "impactTime": 2.067,
+      "leadSeconds": 0.785,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 2,
+      "hit": false,
+      "leadSeconds": 0.785,
+      "estimatedVelocity": {
+        "x": 55.72,
+        "y": -12.14
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 2.25,
+      "hit": false,
+      "leadSeconds": 0.595,
+      "estimatedVelocity": {
+        "x": 35.91,
+        "y": -2.49
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 2.5,
+      "hit": true,
+      "impactTime": 2.85,
+      "leadSeconds": 0.49,
+      "estimatedVelocity": {
+        "x": 17.7,
+        "y": 7.19
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 3,
+      "hit": true,
+      "impactTime": 3.367,
+      "leadSeconds": 0.382,
+      "estimatedVelocity": {
+        "x": -14.26,
+        "y": 28.15
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 3.5,
+      "hit": true,
+      "impactTime": 3.9,
+      "leadSeconds": 0.421,
+      "estimatedVelocity": {
+        "x": -3.57,
+        "y": 34.03
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 4,
+      "hit": true,
+      "impactTime": 4.383,
+      "leadSeconds": 0.461,
+      "estimatedVelocity": {
+        "x": 3.22,
+        "y": 44.17
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 5,
+      "hit": false,
+      "leadSeconds": 0.434,
+      "estimatedVelocity": {
+        "x": -2.56,
+        "y": 41.05
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 6,
+      "hit": false,
+      "leadSeconds": 0.573,
+      "estimatedVelocity": {
+        "x": 32.47,
+        "y": 8.85
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 7,
+      "hit": false,
+      "leadSeconds": 0.72,
+      "estimatedVelocity": {
+        "x": 48.85,
+        "y": 20.29
+      },
+      "travelledPx": 130
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 8,
+      "hit": true,
+      "impactTime": 8.45,
+      "leadSeconds": 0.794,
+      "estimatedVelocity": {
+        "x": 57.01,
+        "y": 1.02
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 9,
+      "hit": true,
+      "impactTime": 9.35,
+      "leadSeconds": 0.46,
+      "estimatedVelocity": {
+        "x": 11.4,
+        "y": 0.71
+      }
+    },
+    {
+      "windowSeconds": 1,
+      "aimMode": "full",
+      "launchSeconds": 10,
+      "hit": true,
+      "impactTime": 10.35,
+      "leadSeconds": 0.417,
+      "estimatedVelocity": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "conclusion": "After a route edit at t=2s, a 0.1/0.25s velocity history window recovered the new direction more quickly than 0.5/1s windows. Capped/full lead hit 14/15 for 0.1/0.25s, 11/15 for 0.5s, and 9/15 for 1s. At the exact route-edit moment t=2.0, all lead modes still use pre-edit velocity and miss; by t=2.25 the short windows have adapted. This suggests velocity prediction should be confidence-weighted and should suppress lead immediately after a route change or sharp turn.",
+  "limitations": [
+    "Movement trace is reproduced from source algorithm, not executed in Chromium.",
+    "Route edit is a synthetic direct replacement at t=2s; not a real pointer/Worker transaction.",
+    "Target is unit center, not individual formation slot.",
+    "Synthetic shooter repositioned for each launch; no real bow unit or attack cadence.",
+    "No shield, damage, HP, or old pressure model."
+  ]
+}
