@@ -107,3 +107,5 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 検証済み項目、結果、検証方法、未確認事項は[検証記録一覧](docs/verification/README.md)と各レポートに記録します。Canvas/DOMを模擬したロジック試験と、実ブラウザでの手動確認は区別して記録します。
 
+
+- [検証256：移動標的・盾列・味方遮蔽を含む個別矢比較](docs/verification/256-moving-target-projectile-and-shield-interception.md)
