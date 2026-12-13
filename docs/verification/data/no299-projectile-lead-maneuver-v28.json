@@ -1,0 +1,795 @@
+{
+  "id": "No.299-257",
+  "date": "2026-12-14",
+  "title": "標的の停止・反転・90度旋回時における弓兵先読みの安定性",
+  "assumptions": {
+    "projectileSpeedPxPerSecond": 120,
+    "collisionRadiusPx": 8,
+    "archerSlots": 15,
+    "targetSlots": 15,
+    "targetLateralSpeedsPxPerSecond": [
+      10,
+      20,
+      40
+    ],
+    "manoeuvreModes": [
+      "constant",
+      "stop",
+      "reverse",
+      "turn90"
+    ],
+    "manoeuvreDelaysSeconds": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "lead": "constant-velocity analytic intercept at shot time",
+    "hitTest": "minimum relative distance between projectile and piecewise-moving target slot over flight",
+    "firingIntervalsForFollowup": [
+      0.5,
+      1,
+      1.5
+    ]
+  },
+  "results": [
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 10,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 10,
+      "lead": true,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 20,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 20,
+      "lead": true,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 40,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "constant",
+      "delay": 99,
+      "speed": 40,
+      "lead": true,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 10,
+      "lead": false,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 10,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 20,
+      "lead": false,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 20,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 40,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "speed": 40,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 10,
+      "lead": false,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 10,
+      "lead": true,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 20,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 20,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 40,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "speed": 40,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 10,
+      "lead": false,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 10,
+      "lead": true,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 20,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 20,
+      "lead": true,
+      "shots": 15,
+      "hits": 5,
+      "hitRate": 0.3333
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 40,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "speed": 40,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 10,
+      "lead": false,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 10,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 20,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 20,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 40,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "speed": 40,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 10,
+      "lead": false,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 10,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 20,
+      "lead": false,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 20,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 40,
+      "lead": false,
+      "shots": 15,
+      "hits": 10,
+      "hitRate": 0.6667
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "speed": 40,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 10,
+      "lead": false,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 10,
+      "lead": true,
+      "shots": 15,
+      "hits": 5,
+      "hitRate": 0.3333
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 20,
+      "lead": false,
+      "shots": 15,
+      "hits": 10,
+      "hitRate": 0.6667
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 20,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 40,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "speed": 40,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 10,
+      "lead": false,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 10,
+      "lead": true,
+      "shots": 15,
+      "hits": 5,
+      "hitRate": 0.3333
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 20,
+      "lead": false,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 20,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 40,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "speed": 40,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 10,
+      "lead": false,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 10,
+      "lead": true,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 20,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 20,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 40,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "speed": 40,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 10,
+      "lead": false,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 10,
+      "lead": true,
+      "shots": 15,
+      "hits": 15,
+      "hitRate": 1
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 20,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 20,
+      "lead": true,
+      "shots": 15,
+      "hits": 10,
+      "hitRate": 0.6667
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 40,
+      "lead": false,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "speed": 40,
+      "lead": true,
+      "shots": 15,
+      "hits": 0,
+      "hitRate": 0
+    }
+  ],
+  "summary": [
+    {
+      "mode": "constant",
+      "delay": 99,
+      "results": [
+        {
+          "speed": 10,
+          "noLead": 0,
+          "lead": 1
+        },
+        {
+          "speed": 20,
+          "noLead": 0,
+          "lead": 1
+        },
+        {
+          "speed": 40,
+          "noLead": 0,
+          "lead": 1
+        }
+      ]
+    },
+    {
+      "mode": "stop",
+      "delay": 0.25,
+      "results": [
+        {
+          "speed": 10,
+          "noLead": 1,
+          "lead": 0
+        },
+        {
+          "speed": 20,
+          "noLead": 1,
+          "lead": 0
+        },
+        {
+          "speed": 40,
+          "noLead": 0,
+          "lead": 0
+        }
+      ]
+    },
+    {
+      "mode": "stop",
+      "delay": 0.5,
+      "results": [
+        {
+          "speed": 10,
+          "noLead": 1,
+          "lead": 1
+        },
+        {
+          "speed": 20,
+          "noLead": 0,
+          "lead": 0
+        },
+        {
+          "speed": 40,
+          "noLead": 0,
+          "lead": 0
+        }
+      ]
+    },
+    {
+      "mode": "stop",
+      "delay": 0.75,
+      "results": [
+        {
+          "speed": 10,
+          "noLead": 1,
+          "lead": 1
+        },
+        {
+          "speed": 20,
+          "noLead": 0,
+          "lead": 0.3333
+        },
+        {
+          "speed": 40,
+          "noLead": 0,
+          "lead": 0
+        }
+      ]
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.25,
+      "results": [
+        {
+          "speed": 10,
+          "noLead": 1,
+          "lead": 0
+        },
+        {
+          "speed": 20,
+          "noLead": 0,
+          "lead": 0
+        },
+        {
+          "speed": 40,
+          "noLead": 0,
+          "lead": 0
+        }
+      ]
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.5,
+      "results": [
+        {
+          "speed": 10,
+          "noLead": 1,
+          "lead": 0
+        },
+        {
+          "speed": 20,
+          "noLead": 1,
+          "lead": 0
+        },
+        {
+          "speed": 40,
+          "noLead": 0.6667,
+          "lead": 0
+        }
+      ]
+    },
+    {
+      "mode": "reverse",
+      "delay": 0.75,
+      "results": [
+        {
+          "speed": 10,
+          "noLead": 1,
+          "lead": 0.3333
+        },
+        {
+          "speed": 20,
+          "noLead": 0.6667,
+          "lead": 0
+        },
+        {
+          "speed": 40,
+          "noLead": 0,
+          "lead": 0
+        }
+      ]
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.25,
+      "results": [
+        {
+          "speed": 10,
+          "noLead": 1,
+          "lead": 0.3333
+        },
+        {
+          "speed": 20,
+          "noLead": 1,
+          "lead": 0
+        },
+        {
+          "speed": 40,
+          "noLead": 0,
+          "lead": 0
+        }
+      ]
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.5,
+      "results": [
+        {
+          "speed": 10,
+          "noLead": 1,
+          "lead": 1
+        },
+        {
+          "speed": 20,
+          "noLead": 0,
+          "lead": 0
+        },
+        {
+          "speed": 40,
+          "noLead": 0,
+          "lead": 0
+        }
+      ]
+    },
+    {
+      "mode": "turn90",
+      "delay": 0.75,
+      "results": [
+        {
+          "speed": 10,
+          "noLead": 1,
+          "lead": 1
+        },
+        {
+          "speed": 20,
+          "noLead": 0,
+          "lead": 0.6667
+        },
+        {
+          "speed": 40,
+          "noLead": 0,
+          "lead": 0
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Independent kinematic test, not integrated game combat or Chromium E2E.",
+    "Only lateral target velocity and one abrupt maneuver are modeled; no acceleration curve or target-selection changes.",
+    "Each of 15 archer slots selects its nearest target slot at launch; formation and target positions are simplified.",
+    "No shielding or damage/HP resolution in this test."
+  ],
+  "decision": "Constant-velocity leading is excellent only while target velocity remains stable. Stop, reverse, and turn maneuvers can invalidate the predicted intercept; avoid assuming a long-horizon lead is always correct. Next test short-horizon velocity sampling and target-switch handling before 3v3 comparison."
+}
