@@ -4192,3 +4192,19 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.257](257-projectile-leading-maneuver-stability.md)。
+
+
+### No.299：先読み時間上限の比較（No.258、2026-12-14）
+
+- [x] 先読み0／0.25／0.5／0.75／1.0秒／完全迎撃の6候補を180条件・2,700射で比較
+- [x] 全条件平均は0.5秒上限65.56%で最大。ただし一定速度群は完全迎撃が約100%、急変群は0.5秒が69.15%
+- [x] 固定先読み時間では運動パターン間の最適が逆転することを確認
+- [x] 結果JSON：[先読み時間上限比較](data/no299-projectile-lead-horizon-v29.json)
+- [x] 製品コード・製品値は未変更
+- [ ] 速度変化の観測遅延・検出閾値の比較
+- [ ] 標的切替時の速度履歴リセット
+- [ ] 現行即時圧力方式と個別矢方式の同一保存済み3対3フルマッチ比較
+- [ ] 実Chromium統合HTMLのCanvas/Pointer/Worker/戦闘E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.258](258-projectile-lead-horizon-sensitivity.md)。
