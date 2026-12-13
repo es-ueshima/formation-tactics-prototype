@@ -1,0 +1,381 @@
+{
+  "id": "No.299-242",
+  "date": "2026-12-13",
+  "title": "仮想個別矢の射撃間隔・命中・遮蔽のパラメータ走査",
+  "status": "standalone proxy simulation; not integrated into production combat loop",
+  "parameters": {
+    "tickSeconds": 0.016666666666666666,
+    "arrowSpeedPxPerSecond": 120,
+    "collisionRadiusPx": 7,
+    "maxRangePx": 130,
+    "durationSeconds": 20,
+    "archerSlots": 5,
+    "targetSlots": 5,
+    "targetSectionHP": 100
+  },
+  "assumptions": [
+    "5射手が5つの標的スロットへ1対1で固定照準する",
+    "標的の5スロットは同一section HPを共有する",
+    "発射時に照準座標を取得し、その方向へ直線等速で飛翔する（追尾なし）",
+    "標的は静止、または横方向へ100px/sで移動し最大110px変位する",
+    "shield_screenでは標的と同じy列のx=50に盾遮蔽スロットを置く",
+    "矢の衝突は相対移動線分のswept collisionで判定し、同tickでは最初の衝突を採用する",
+    "射撃間隔・矢ダメージは仮想値であり製品値ではない"
+  ],
+  "matrix": [
+    {
+      "interval": 0.6,
+      "damage": 2,
+      "scenario": "stationary",
+      "fired": 56,
+      "hits": 50,
+      "blocked": 0,
+      "hitRate": 0.893,
+      "remainingHP": 0,
+      "killTime": 6.68
+    },
+    {
+      "interval": 0.6,
+      "damage": 4,
+      "scenario": "stationary",
+      "fired": 31,
+      "hits": 25,
+      "blocked": 0,
+      "hitRate": 0.806,
+      "remainingHP": 0,
+      "killTime": 3.68
+    },
+    {
+      "interval": 0.6,
+      "damage": 6,
+      "scenario": "stationary",
+      "fired": 23,
+      "hits": 17,
+      "blocked": 0,
+      "hitRate": 0.739,
+      "remainingHP": 0,
+      "killTime": 2.72
+    },
+    {
+      "interval": 0.9,
+      "damage": 2,
+      "scenario": "stationary",
+      "fired": 54,
+      "hits": 50,
+      "blocked": 0,
+      "hitRate": 0.926,
+      "remainingHP": 0,
+      "killTime": 9.63
+    },
+    {
+      "interval": 0.9,
+      "damage": 4,
+      "scenario": "stationary",
+      "fired": 29,
+      "hits": 25,
+      "blocked": 0,
+      "hitRate": 0.862,
+      "remainingHP": 0,
+      "killTime": 5.13
+    },
+    {
+      "interval": 0.9,
+      "damage": 6,
+      "scenario": "stationary",
+      "fired": 21,
+      "hits": 17,
+      "blocked": 0,
+      "hitRate": 0.81,
+      "remainingHP": 0,
+      "killTime": 3.67
+    },
+    {
+      "interval": 1.2,
+      "damage": 2,
+      "scenario": "stationary",
+      "fired": 53,
+      "hits": 50,
+      "blocked": 0,
+      "hitRate": 0.943,
+      "remainingHP": 0,
+      "killTime": 12.57
+    },
+    {
+      "interval": 1.2,
+      "damage": 4,
+      "scenario": "stationary",
+      "fired": 28,
+      "hits": 25,
+      "blocked": 0,
+      "hitRate": 0.893,
+      "remainingHP": 0,
+      "killTime": 6.57
+    },
+    {
+      "interval": 1.2,
+      "damage": 6,
+      "scenario": "stationary",
+      "fired": 20,
+      "hits": 17,
+      "blocked": 0,
+      "hitRate": 0.85,
+      "remainingHP": 0,
+      "killTime": 4.63
+    },
+    {
+      "interval": 0.6,
+      "damage": 2,
+      "scenario": "lateral_evasion",
+      "fired": 167,
+      "hits": 30,
+      "blocked": 0,
+      "hitRate": 0.18,
+      "remainingHP": 40,
+      "killTime": null
+    },
+    {
+      "interval": 0.6,
+      "damage": 4,
+      "scenario": "lateral_evasion",
+      "fired": 138,
+      "hits": 25,
+      "blocked": 0,
+      "hitRate": 0.181,
+      "remainingHP": 0,
+      "killTime": 16.55
+    },
+    {
+      "interval": 0.6,
+      "damage": 6,
+      "scenario": "lateral_evasion",
+      "fired": 98,
+      "hits": 17,
+      "blocked": 0,
+      "hitRate": 0.173,
+      "remainingHP": 0,
+      "killTime": 11.75
+    },
+    {
+      "interval": 0.9,
+      "damage": 2,
+      "scenario": "lateral_evasion",
+      "fired": 112,
+      "hits": 20,
+      "blocked": 0,
+      "hitRate": 0.179,
+      "remainingHP": 60,
+      "killTime": null
+    },
+    {
+      "interval": 0.9,
+      "damage": 4,
+      "scenario": "lateral_evasion",
+      "fired": 112,
+      "hits": 20,
+      "blocked": 0,
+      "hitRate": 0.179,
+      "remainingHP": 20,
+      "killTime": null
+    },
+    {
+      "interval": 0.9,
+      "damage": 6,
+      "scenario": "lateral_evasion",
+      "fired": 95,
+      "hits": 17,
+      "blocked": 0,
+      "hitRate": 0.179,
+      "remainingHP": 0,
+      "killTime": 17.1
+    },
+    {
+      "interval": 1.2,
+      "damage": 2,
+      "scenario": "lateral_evasion",
+      "fired": 84,
+      "hits": 14,
+      "blocked": 0,
+      "hitRate": 0.167,
+      "remainingHP": 72,
+      "killTime": null
+    },
+    {
+      "interval": 1.2,
+      "damage": 4,
+      "scenario": "lateral_evasion",
+      "fired": 84,
+      "hits": 14,
+      "blocked": 0,
+      "hitRate": 0.167,
+      "remainingHP": 44,
+      "killTime": null
+    },
+    {
+      "interval": 1.2,
+      "damage": 6,
+      "scenario": "lateral_evasion",
+      "fired": 84,
+      "hits": 14,
+      "blocked": 0,
+      "hitRate": 0.167,
+      "remainingHP": 16,
+      "killTime": null
+    },
+    {
+      "interval": 0.6,
+      "damage": 2,
+      "scenario": "shield_screen",
+      "fired": 131,
+      "hits": 50,
+      "blocked": 77,
+      "hitRate": 0.382,
+      "remainingHP": 0,
+      "killTime": 15.68
+    },
+    {
+      "interval": 0.6,
+      "damage": 4,
+      "scenario": "shield_screen",
+      "fired": 67,
+      "hits": 25,
+      "blocked": 39,
+      "hitRate": 0.373,
+      "remainingHP": 0,
+      "killTime": 8
+    },
+    {
+      "interval": 0.6,
+      "damage": 6,
+      "scenario": "shield_screen",
+      "fired": 47,
+      "hits": 17,
+      "blocked": 27,
+      "hitRate": 0.362,
+      "remainingHP": 0,
+      "killTime": 5.6
+    },
+    {
+      "interval": 0.9,
+      "damage": 2,
+      "scenario": "shield_screen",
+      "fired": 112,
+      "hits": 43,
+      "blocked": 66,
+      "hitRate": 0.384,
+      "remainingHP": 14,
+      "killTime": null
+    },
+    {
+      "interval": 0.9,
+      "damage": 4,
+      "scenario": "shield_screen",
+      "fired": 65,
+      "hits": 25,
+      "blocked": 38,
+      "hitRate": 0.385,
+      "remainingHP": 0,
+      "killTime": 11.6
+    },
+    {
+      "interval": 0.9,
+      "damage": 6,
+      "scenario": "shield_screen",
+      "fired": 45,
+      "hits": 17,
+      "blocked": 26,
+      "hitRate": 0.378,
+      "remainingHP": 0,
+      "killTime": 8
+    },
+    {
+      "interval": 1.2,
+      "damage": 2,
+      "scenario": "shield_screen",
+      "fired": 84,
+      "hits": 33,
+      "blocked": 49,
+      "hitRate": 0.393,
+      "remainingHP": 34,
+      "killTime": null
+    },
+    {
+      "interval": 1.2,
+      "damage": 4,
+      "scenario": "shield_screen",
+      "fired": 64,
+      "hits": 25,
+      "blocked": 37,
+      "hitRate": 0.391,
+      "remainingHP": 0,
+      "killTime": 15.2
+    },
+    {
+      "interval": 1.2,
+      "damage": 6,
+      "scenario": "shield_screen",
+      "fired": 44,
+      "hits": 17,
+      "blocked": 25,
+      "hitRate": 0.386,
+      "remainingHP": 0,
+      "killTime": 10.4
+    }
+  ],
+  "summary": {
+    "cases": 27,
+    "stationary": {
+      "hitRateRange": [
+        0.739,
+        0.943
+      ],
+      "allKill": true,
+      "killTimeRangeSeconds": [
+        2.72,
+        12.57
+      ]
+    },
+    "lateralEvasion": {
+      "hitRateRange": [
+        0.167,
+        0.181
+      ],
+      "kills": 3,
+      "notKilled": 6,
+      "remainingHP": [
+        0,
+        72
+      ]
+    },
+    "shieldScreen": {
+      "hitRateRange": [
+        0.362,
+        0.393
+      ],
+      "kills": 6,
+      "notKilled": 3,
+      "blockedArrowsRange": [
+        25,
+        77
+      ],
+      "remainingHP": [
+        0,
+        34
+      ]
+    }
+  },
+  "conclusions": [
+    "射撃間隔を短くするほど単純に有利になるが、移動・遮蔽で実命中率が大きく変わるため、DPSだけで調整すると戦術差が消える",
+    "標的の横移動で命中率は静止時約74-94%から約17-18%へ低下。発射時照準固定・追尾なしは回避行動に意味を持たせる",
+    "遮蔽で命中率は約36-39%へ低下し、盾列を越えて射撃するだけでは効率が落ちる。ただし全矢遮断ではなく、列間隔・射線角度で抜けが発生する",
+    "このモデルは5射手・5標的の抽象化であり、実際の15スロット配置、隊列角度、区画ごとのHP減衰や旧式圧力との比較を再現していない"
+  ],
+  "decision": "採用候補は固定照準・直線飛翔・非追尾・最初の衝突対象だけに着弾、という基本原則。数値（interval/damage/speed/radius）は未採用。次は現行 formationSlots の実座標と section HPへの割当てを用いて、陣形幅・列間隔・射線角度を走査する。旧式圧力モデルとの比較も必要。",
+  "limitations": [
+    "standalone deterministic proxy, not current integrated-simulator.js",
+    "does not reproduce actual attackPairs/buildAttackResolution damage scale",
+    "no target reacquisition, shooter movement, reload interruption, morale, general bonuses, terrain height, shield facing or penetration",
+    "firing schedule is per shooter, not production cadence",
+    "section HP is a shared pool; no individual soldier HP",
+    "no human first-play test"
+  ]
+}
