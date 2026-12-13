@@ -1,0 +1,70 @@
+{
+  "id": "No.299-261",
+  "date": "2026-12-14",
+  "title": "統合戦闘の標的選択と弓兵速度履歴の接続監査",
+  "source": {
+    "path": "integrated-simulator.html",
+    "blobSha": "b3e864bac7c0096b6afa9b637a1e67632a750489"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "name": "敵AI戦略目標と戦闘攻撃標的は別系統",
+      "detail": "strategicTargetId is assigned by refreshStrategicTargets on enemyPolicyInterval; update(dt) uses targetId for movement/interception. buildAttackResolution does not consult these IDs."
+    },
+    {
+      "id": "F2",
+      "name": "弓兵の実攻撃標的は戦闘tickごとに選択",
+      "detail": "buildAttackResolution builds attackPairs against every live defender in range and selects the nearest defender for each attacker. The selected target can change as positions/ranges change."
+    },
+    {
+      "id": "F3",
+      "name": "接触迎撃IDと戦略目標IDは独立",
+      "detail": "Enemy movement sets targetId to interceptTargetId while touching a different unit, then clears interceptTargetId and returns targetId to strategicTargetId when no longer touching."
+    },
+    {
+      "id": "F4",
+      "name": "scenarioSnapshot serializes unit fields but no projectile collection",
+      "detail": "scenarioSnapshot spreads each unit object, preserving targetId/strategicTargetId/interceptTargetId, but there is no top-level projectile state or per-arrow launch/flight state."
+    },
+    {
+      "id": "F5",
+      "name": "combat resolution is simultaneous across sides",
+      "detail": "resolveCombatTick builds both sides' attack resolutions before applyAttackResolutions; projectile adapter should preserve same-tick symmetric creation."
+    }
+  ],
+  "requiredAdapterContract": [
+    "Select the target for each new arrow using the same per-attacker nearest-in-range policy as buildAttackResolution, not enemy strategicTargetId.",
+    "Maintain velocity samples under (attackerId,targetId). On targetId change or no-target state, clear the attacker's current target estimator; never reuse the previous target's velocity.",
+    "An already launched arrow keeps its launch-time targetId and trajectory. Changing the next-shot target must not retarget an in-flight arrow unless homing behavior is explicitly designed.",
+    "Serialize active projectiles, target IDs, launch positions, velocities, remaining flight state, and deterministic IDs in scenarioSnapshot/loadScenario before using projectile mode for replay comparisons.",
+    "Create both sides' projectiles from the same post-movement tick state before applying damage, preserving the current simultaneous attack contract."
+  ],
+  "tests": [
+    {
+      "name": "nearest in-range defender is selected for each new shot",
+      "expected": "PASS contract"
+    },
+    {
+      "name": "target changes X→Y clears X velocity samples",
+      "expected": "PASS contract"
+    },
+    {
+      "name": "target changes Y→X does not resurrect old X samples",
+      "expected": "PASS contract"
+    },
+    {
+      "name": "no target in range clears active estimator",
+      "expected": "PASS contract"
+    },
+    {
+      "name": "in-flight arrow retains launch-time target ID after next-shot target changes",
+      "expected": "PASS contract"
+    },
+    {
+      "name": "scenario save/load includes active projectile state",
+      "expected": "NOT IMPLEMENTED in product source"
+    }
+  ],
+  "decision": "Do not connect projectile logic to enemy strategicTargetId. Use the target selected by the combat attack resolver for each shot, reset velocity history on per-attacker target changes, preserve in-flight arrow target identity, and extend scenario persistence before full-match comparisons. Product code remains unchanged."
+}
