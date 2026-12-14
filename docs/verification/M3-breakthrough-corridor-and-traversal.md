@@ -64,6 +64,15 @@ findBreachPlanは敵がgapCenterから20px未満になった時にphase='rear'�
 - 1tickの移動距離が速度上限内で、瞬間移動しない
 - 通過後に守備側の突破危険が100となり、突破敗走する
 
+### C. 実際のupdate(dt)移動ループ：4/4 PASS
+
+実際のupdate(dt)関数を抽出してV8実行し、敵の移動先選択・24px停止距離・速度上限・findBreachPlan・updateBreakthroughRiskを通した。接触・戦闘解決・UI・移動予約／再編Worker等はテスト用stub。
+
+- 実際のupdate(dt)で突破phaseがrearへ進む
+- 実際のupdate(dt)で穴の中心線を通過する
+- 実際のupdate(dt)で守備側が突破敗走する
+- 実際のupdate(dt)の移動量が速度上限内
+
 ### C. 既存敵AI突破テスト：9/9 PASS
 
 既存runEnemyBreachTestsをV8で実行。findBreachPlanは実コード。chooseArmyTargetsとtargetSectionForEnemyはテスト用stub。
@@ -101,7 +110,7 @@ findBreachPlanは敵がgapCenterから20px未満になった時にphase='rear'�
 
 ## 追加の横断回帰（2026-12-15）
 
-最新mainの製品関数をまとめて再抽出し、M2味方誤射slot 12/12、M3突破回廊9/9、敵突破通過5/5、既存敵AI突破9/9、統合戦闘フロー6/6を連続実行した。**合計41/41 PASS**。
+最新mainの製品関数をまとめて再抽出し、M2味方誤射slot 12/12、M3突破回廊9/9、敵突破通過5/5、実際のupdate(dt)移動ループ4/4、既存敵AI突破9/9、統合戦闘フロー6/6を連続実行した。**合計45/45 PASS**。
 
 結果：[M2/M3抽出ソース回帰JSON](data/M2-M3-extracted-source-regression-2026-12-15.json)
 
