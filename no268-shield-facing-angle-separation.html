@@ -19,7 +19,16 @@ function run(){
  const passed=lanes.length-blocked;for(const face of faces){const diff=wrap(angle-face.yaw),guard=diff<=50,coef=guard?.68:1;rows.push({spacing,angle,face:face.name,blocked,passed,rate:+(blocked/lanes.length*100).toFixed(1),coef});summary.conditions++;summary.rays+=lanes.length;summary.bySpacing[spacing].blocked+=blocked;summary.bySpacing[spacing].rays+=lanes.length;if(guard)summary.faceGuardCases++;}}
  }
  for(const angle of angles){const rs=rows.filter(x=>x.angle===angle);summary.byAngle[angle]={blocked:rs[0].blocked,passed:rs[0].passed,coverage:rs[0].rate};}
- document.getElementById("summary").textContent=summary.conditions+"条件 / "+summary.rays+"レイ。盾面方向を変えても同じ配置・射角の身体遮蔽数は不変。";
+ const checks=[
+ {name:"54条件",pass:rows.length===54},
+ {name:"810レイ",pass:summary.rays===810},
+ {name:"盾面方向で身体遮蔽数が変わらない",pass:spacings.every(sp=>angles.every(a=>{const q=rows.filter(x=>x.spacing===sp&&x.angle===a);return q.length===3&&q.every(x=>x.blocked===q[0].blocked&&x.passed===q[0].passed)}))},
+ {name:"正面は45度まで防御係数0.68",pass:angles.every(a=>rows.find(x=>x.spacing===12&&x.angle===a&&x.face==="正面").coef===(a<=45?.68:1))},
+ {name:"側面75度のみ防御係数0.68",pass:angles.every(a=>rows.find(x=>x.spacing===12&&x.angle===a&&x.face==="側面").coef===(a===75?.68:1))},
+ {name:"背面は全角度1.0",pass:rows.filter(x=>x.face==="背面").every(x=>x.coef===1)}
+];
+summary.checks=checks;
+document.getElementById("summary").textContent=summary.conditions+"条件 / "+summary.rays+"レイ。自己検査 "+checks.filter(x=>x.pass).length+"/"+checks.length+" PASS。盾面方向を変えても身体遮蔽数は不変。";
  document.getElementById("rows").innerHTML=rows.map(x=>"<tr><td>"+x.spacing+"px</td><td>"+x.angle+"°</td><td>"+x.face+"</td><td>"+x.blocked+"/15</td><td>"+x.passed+"/15</td><td>"+x.rate+"%</td><td>"+x.coef.toFixed(2)+"</td></tr>").join("");
  document.getElementById("details").textContent=JSON.stringify({assumptions:{soldierRadiusPx:6,arrowRadiusPx:2,blockRadiusPx:8,rowSpacingPx:11,rayTargetPlaneDistancePx:100,guardArcDegrees:50,frontDamageMultiplier:.68},summary,rows},null,2);return {summary,rows};
 }
