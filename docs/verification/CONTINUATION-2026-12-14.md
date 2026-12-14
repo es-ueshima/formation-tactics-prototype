@@ -236,3 +236,13 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 ## マスターロードマップ更新（2026-12-14）
 
 過去の設計資料・No.別検証記録・最新mainの実装状態を照合し、[統合残課題ロードマップ v2](MASTER-ROADMAP-2026-12-14.md) を作成。今後の実行順はM0〜M8で管理し、旧No.番号の重複・古いチェック欄に依存しない。次の着手はM1（統合HTMLの実ブラウザE2E環境確立）。人間による初見プレイテストはユーザー指示により引き続きスキップ。
+
+## M1 継続チェックポイント：Chromium E2Eランナー追加
+
+- 実行用Playwrightスクリプト：scripts/run-integrated-e2e.py
+- 手順・範囲・制約：docs/verification/M1-browser-e2e-runner.md
+- 同一originのlocalhost HTTP配信で、統合HTML／Canvas／Pointer／移動Worker／再編Worker／No.281（17項目）／No.282（4項目）をまとめて検査する構成を追加。
+- Pointerの起点座標は固定ピクセルではなく、Canvasの現在のCSS寸法から初期A部隊の前列slot位置を算出するようにした。
+- この実行環境ではChromiumのfile://およびlocalhost遷移がnet::ERR_BLOCKED_BY_ADMINISTRATORで拒否された。ゲーム側のテスト結果は未取得。PASSを付けない。
+- 次回再開時は、ブラウザ遷移可能な環境で python scripts/run-integrated-e2e.py を実行し、artifacts/browser-e2e/latest-report.json を確認する。
+- M1は未完了。10分戦闘・勝敗までの全通し、3 Workerの失敗／キャンセル／古いtaskId検査も残る。
