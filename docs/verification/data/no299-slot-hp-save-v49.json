@@ -5,7 +5,8 @@
     "path": "integrated-simulator.html",
     "schemaVersion": 1
   },
-  "candidateSchemaVersion": 2,
+  "candidateSchemaVersion": 1,
+  "schemaStrategy": "backward-compatible optional slot hp/maxHp/alive fields",
   "productCodeChanged": false,
   "legacyMigration": {
     "acceptSchemaVersion1": true,
@@ -22,7 +23,8 @@
     "sectionRange": "0..4",
     "slotIdsUniquePerUnit": true,
     "sectionHpEqualsSlotHpSum": true,
-    "sectionCenterIgnoresDeadSlots": true
+    "sectionCenterIgnoresDeadSlots": true,
+    "partialSlotHpFieldsRejected": true
   },
   "test": {
     "passed": 13,
@@ -30,7 +32,7 @@
     "execution": "V8 logic execution"
   },
   "next": [
-    "integrate slot hp fields into formationSlots",
+    "integrate optional slot hp fields into formationSlots while keeping schemaVersion 1",
     "update section center and slot life synchronization",
     "update scenarioSnapshot and parseScenarioData migration",
     "check Worker snapshot compatibility and run regression suite"
