@@ -1,0 +1,35 @@
+{
+  "id": 278,
+  "date": "2026-12-14",
+  "source": {
+    "path": "integrated-simulator.html",
+    "blobSha": "b3e864bac7c0096b6afa9b637a1e67632a750489"
+  },
+  "productCodeChanged": false,
+  "currentIntegrationFindings": {
+    "sectionCenterIgnoresAliveFalse": true,
+    "syncSlotLifeUsesSectionHpForAllSlots": true,
+    "soldierSlotsFiltersAliveFalse": true,
+    "sectionGapUsesSectionHpZero": true,
+    "unitRoutAtFourOfFiveSections": true,
+    "breakthroughRiskPerSecond": 24,
+    "breakthroughThreshold": 100,
+    "breakthroughRange": 115,
+    "supportRange": 105,
+    "supportIncomingFactor": 0.55,
+    "adjacentPressureSpreadFactor": 0.32,
+    "armyCollapseSurvivorRatio": 0.35,
+    "armyCollapseTimerSeconds": 12
+  },
+  "test": {
+    "passed": 12,
+    "total": 12,
+    "execution": "V8 logic execution"
+  },
+  "next": [
+    "add slot hp to integrated formationSlots candidate contract",
+    "fix alive-aware section center and slot-life synchronization",
+    "extend scenario save/load compatibility",
+    "connect projectile, melee, section pressure, support and rout in same tick"
+  ]
+}
