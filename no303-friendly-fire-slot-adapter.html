@@ -1,0 +1,51 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No.303 friendly fire slot adapter</title>
+<style>body{margin:0;background:#17212b;color:#e8eef3;font:14px/1.6 system-ui,sans-serif}header,main{max-width:980px;margin:auto;padding:18px}h1{font-size:21px}button{background:#245d7d;color:white;border:1px solid #6ca3c4;border-radius:7px;padding:9px 14px;font:inherit}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{padding:7px;border-bottom:1px solid #405363;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101820;border:1px solid #405363;border-radius:8px;padding:14px}.warn{color:#ffd18a}</style></head><body>
+<header><h1>No.303：即時圧力方式の味方誤射slot接続</h1>
+<p>現行のfindFriendlyFireBlocker／applyFriendlyFireDamageを最小変更し、遮蔽部隊の中心ではなく、射線を最初に遮る生存slotを返す候補を検査する。即時圧力0.35・味方誤射0.18は維持する。</p>
+<p class="warn">独立候補fixture。製品コード未変更。射手部隊中心→対象区画中心の既存抽象射線を維持し、弓兵の個別矢・飛翔状態は追加しない。</p><button id="run">テストを再実行</button></header>
+<main><h2>結果</h2><div id="summary">実行中</div><table><thead><tr><th>検査</th><th>結果</th><th>内容</th></tr></thead><tbody id="rows"></tbody></table><pre id="details"></pre></main>
+<script>
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function sectionCenter(u,i){const g=u.formationSlots.filter(s=>s.section===i&&u.hp[i]>0&&s.alive!==false&&s.hp>0);return g.length?{x:g.reduce((n,s)=>n+s.x,0)/g.length,y:g.reduce((n,s)=>n+s.y,0)/g.length}:{x:u.x,y:u.y};}
+function soldierSlots(u){return u.formationSlots.filter(s=>u.hp[s.section]>0&&s.alive!==false&&s.hp>0);}
+function ensureSlotHealth(u){const counts=Array.from({length:5},(_,i)=>u.formationSlots.filter(s=>s.section===i).length);for(const s of u.formationSlots){if(s.hp===undefined||s.maxHp===undefined){const count=Math.max(1,counts[s.section]);s.maxHp=100/count;s.hp=Math.max(0,u.hp[s.section]||0)/count;}s.hp=Math.max(0,Math.min(s.maxHp,Number(s.hp)||0));s.alive=s.hp>0;}}
+function syncSectionHpFromSlots(u){for(let i=0;i<5;i++){const g=u.formationSlots.filter(s=>s.section===i);if(g.length&&g.every(s=>Number.isFinite(s.hp)))u.hp[i]=g.reduce((n,s)=>n+s.hp,0);}}
+function syncUnitSections(u){u.sections=Array.from({length:5},(_,i)=>({id:u.id+":section:"+i,hp:u.hp[i],center:sectionCenter(u,i)}));}
+function applySectionDamage(u,section,damage,preferredIds=[]){if(!Number.isInteger(section)||section<0||section>4||!Number.isFinite(damage)||damage<=0)return 0;const slots=(u.formationSlots||[]).filter(s=>s.section===section);if(!slots.length){const before=u.hp[section];u.hp[section]=Math.max(0,before-damage);return before-u.hp[section];}ensureSlotHealth(u);const preferred=new Set(preferredIds),all=slots.filter(s=>s.hp>0&&s.alive!==false).sort((a,b)=>a.row-b.row||String(a.id).localeCompare(String(b.id))),picked=all.filter(s=>preferred.has(s.id)),frontRow=all.length?Math.min(...all.map(s=>s.row)):0,primary=picked.length?picked:all.filter(s=>s.row===frontRow);let rest=all.filter(s=>!primary.includes(s)),remaining=damage,active=primary;while(remaining>1e-9&&active.length){const live=active.filter(s=>s.hp>1e-9);if(!live.length){if(!rest.length)break;const nextRow=Math.min(...rest.map(s=>s.row));active=rest.filter(s=>s.row===nextRow);rest=rest.filter(s=>s.row!==nextRow);continue;}const share=remaining/live.length;let spent=0;for(const slot of live){const loss=Math.min(slot.hp,share);slot.hp=Math.max(0,slot.hp-loss);slot.alive=slot.hp>1e-9;spent+=loss;}if(spent<=1e-12)break;remaining-=spent;if(remaining>1e-9&&!active.some(s=>s.hp>1e-9)){if(rest.length){const nextRow=Math.min(...rest.map(s=>s.row));active=rest.filter(s=>s.row===nextRow);rest=rest.filter(s=>s.row!==nextRow);}else active=[];}}const before=u.hp[section];u.hp[section]=slots.reduce((n,s)=>n+s.hp,0);syncUnitSections(u);return before-u.hp[section];}
+function currentCenterBlocker(attacker,target,sectionIndex,units){const from={x:attacker.x,y:attacker.y},to=sectionCenter(target,sectionIndex),vx=to.x-from.x,vy=to.y-from.y,len2=vx*vx+vy*vy;if(len2<1)return null;let best=null;for(const ally of units.filter(u=>u.side===attacker.side&&u!==attacker&&!u.routed)){const t=((ally.x-from.x)*vx+(ally.y-from.y)*vy)/len2;if(t<=.05||t>=.95)continue;const point={x:from.x+vx*t,y:from.y+vy*t},distance=dist(ally,point);if(distance<24&&(!best||t<best.t))best={unit:ally,point,t};}return best;}
+function slotBlocker(attacker,target,sectionIndex,units,radius=8){const from={x:attacker.x,y:attacker.y},to=sectionCenter(target,sectionIndex),vx=to.x-from.x,vy=to.y-from.y,len2=vx*vx+vy*vy;if(len2<1)return null;let best=null;for(const ally of units.filter(u=>u.side===attacker.side&&u!==attacker&&!u.routed)){for(const slot of soldierSlots(ally)){const t=((slot.x-from.x)*vx+(slot.y-from.y)*vy)/len2;if(t<=.05||t>=.95)continue;const point={x:from.x+vx*t,y:from.y+vy*t},distance=dist(slot,point);if(distance<radius&&(!best||t<best.t-1e-10||(Math.abs(t-best.t)<=1e-10&&String(slot.id)<String(best.slot.id))))best={unit:ally,slot,point,t};}}return best;}
+function applyFriendlyFireDamageCandidate(blocker,pressure,dt){const ally=blocker.unit,section=Number.isInteger(blocker.slot?.section)?blocker.slot.section:(()=>{let bestSection=0,best=Infinity;for(let i=0;i<5;i++)if(ally.hp[i]>0){const d=dist(sectionCenter(ally,i),blocker.point);if(d<best){best=d;bestSection=i;}}return bestSection;})();const damage=pressure*.18*dt;applySectionDamage(ally,section,damage,[blocker.slot?.id].filter(Boolean));ally.sectionPressure[section]=Math.max(ally.sectionPressure[section]||0,pressure*.18);ally.sectionDisorder[section]=Math.min(100,(ally.sectionDisorder[section]||0)+damage*.45);}
+function makeUnit(id,side,x,y,slots){return{id,side,x,y,routed:false,hp:[100,100,100,100,100],sectionPressure:[0,0,0,0,0],sectionDisorder:[0,0,0,0,0],sectionAngles:[0,0,0,0,0],formationSlots:slots.map((s,i)=>({id:s.id||id+":"+s.section+":"+i,section:s.section,row:s.row,x:s.x,y:s.y,hp:s.hp??10,maxHp:s.maxHp??10,alive:s.alive??true}))};}
+function check(name,fn,detail){try{return{name,pass:!!fn(),detail}}catch(e){return{name,pass:false,detail:String(e)}}}
+function run(){
+ const checks=[];
+ const attacker=makeUnit("A","blue",0,0,[]),target=makeUnit("X","red",100,0,[{section:2,row:0,x:100,y:0}]);
+ let ally=makeUnit("B","blue",50,20,[{id:"B:2:0",section:2,row:0,x:50,y:0},{id:"B:2:1",section:2,row:1,x:50,y:14}]);
+ let units=[attacker,ally,target];
+ checks.push(check("中心が射線外でも実際のslotが射線上なら特定",()=>slotBlocker(attacker,target,2,units)?.slot.id==="B:2:0","部隊中心ではなくslot座標を判定"));
+ ally=makeUnit("B","blue",50,0,[{id:"B:2:0",section:2,row:0,x:50,y:20}]);units=[attacker,ally,target];
+ checks.push(check("部隊中心が射線上でもslotが外なら遮蔽しない",()=>slotBlocker(attacker,target,2,units)===null,"中心近似のfalse positiveを除外"));
+ ally=makeUnit("B","blue",50,20,[{id:"rear",section:2,row:1,x:70,y:0},{id:"front",section:2,row:0,x:40,y:0}]);units=[attacker,ally,target];
+ checks.push(check("最初に射線を横切るslotを返す",()=>slotBlocker(attacker,target,2,units)?.slot.id==="front","射線上のtが最小"));
+ ally=makeUnit("B","blue",50,20,[{id:"dead",section:2,row:0,x:40,y:0,hp:0,alive:false},{id:"live",section:2,row:1,x:70,y:0}]);units=[attacker,ally,target];
+ checks.push(check("死亡slotは遮蔽候補から除外",()=>slotBlocker(attacker,target,2,units)?.slot.id==="live","hp=0/alive=falseを除外"));
+ ally=makeUnit("B","blue",50,20,[{id:"z",section:2,row:0,x:40,y:0},{id:"a",section:2,row:0,x:40,y:0}]);units=[attacker,ally,target];
+ checks.push(check("同距離のslot選択は配列順不変",()=>slotBlocker(attacker,target,2,units)?.slot.id==="a"&&slotBlocker(attacker,target,2,[attacker,{...ally,formationSlots:ally.formationSlots.slice().reverse()},target])?.slot.id==="a","slotId辞書順で決定"));
+ ally=makeUnit("B","blue",50,20,[{id:"B:2:0",section:2,row:0,x:50,y:0,hp:10,maxHp:10},{id:"B:2:1",section:2,row:1,x:50,y:14,hp:10,maxHp:10}]);units=[attacker,ally,target];
+ const blocker=slotBlocker(attacker,target,2,units);applyFriendlyFireDamageCandidate(blocker,100,1);
+ checks.push(check("味方誤射0.18を具体slotへ適用",()=>ally.formationSlots[0].hp===0&&ally.formationSlots[1].hp===10&&ally.hp[2]===10,"damage=18は指定slot10を倒し、余剰8は次rankへ"));
+ checks.push(check("slotの所属区画を使って区画HP同期",()=>ally.hp[2]===10&&ally.formationSlots.filter(s=>s.section===2).reduce((n,s)=>n+s.hp,0)===10,"section indexはblocker.slot.section"));
+ ally=makeUnit("B","blue",50,20,[{id:"B:2:0",section:2,row:0,x:50,y:0,hp:10,maxHp:10},{id:"B:3:0",section:3,row:0,x:50,y:14,hp:10,maxHp:10}]);units=[attacker,ally,target];
+ const noWrongSection=slotBlocker(attacker,target,2,units);applyFriendlyFireDamageCandidate(noWrongSection,20,1);
+ checks.push(check("別区画のslotへ誤射損害を流さない",()=>ally.formationSlots[0].hp===6.4&&ally.formationSlots[1].hp===10&&ally.hp[2]===6.4&&ally.hp[3]===10,"slot sectionだけにdamageを適用"));
+ const currentFalsePositive=(()=>{const a=makeUnit("B","blue",50,0,[{id:"off",section:2,row:0,x:50,y:20}]);return !!currentCenterBlocker(attacker,target,2,[attacker,a,target])&&!slotBlocker(attacker,target,2,[attacker,a,target]);})();
+ checks.push(check("現行中心近似のfalse positiveを再現",()=>currentFalsePositive,"unit center hits 24px radius, no live slot intersects"));
+ const currentMiss=(()=>{const a=makeUnit("B","blue",50,20,[{id:"on",section:2,row:0,x:50,y:0}]);return !currentCenterBlocker(attacker,target,2,[attacker,a,target])&&!!slotBlocker(attacker,target,2,[attacker,a,target]);})();
+ checks.push(check("現行中心近似のfalse negativeを再現",()=>currentMiss,"unit center misses 24px radius, actual slot intersects"));
+ const passed=checks.filter(x=>x.pass).length,result={id:"No.303",passed,total:checks.length,checks,productCodeChanged:false,scope:"candidate slot blocker + existing slot HP damage allocator",assumptions:{slotBlockRadiusPx:8,friendlyFireMultiplier:.18,enemyResidualPressureFactor:.35,origin:"attacker unit center",destination:"target section center"}};
+ document.getElementById("summary").textContent=passed+"/"+checks.length+" PASS（独立候補fixture）";
+ document.getElementById("rows").innerHTML=checks.map(x=>"<tr><td>"+x.name+"</td><td>"+(x.pass?"PASS":"FAIL")+"</td><td>"+x.detail+"</td></tr>").join("");
+ document.getElementById("details").textContent=JSON.stringify(result,null,2);return result;
+}
+document.getElementById("run").addEventListener("click",run);run();
+</script></main></body></html>
