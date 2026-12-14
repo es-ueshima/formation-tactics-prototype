@@ -179,3 +179,11 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - 同tickの接触先確定→slotId別損害集約→一括反映を維持し、配列順不変を確認。
 - 区画HPをslot HP合計へ同期。死亡slotは次tickから接触候補外。独立V8試験9/9 PASS。
 - 製品コード・製品値未変更。次は区画崩壊・前線崩壊・敗走・支援伝播の接続を検証する。
+
+
+## No.278追加チェックポイント（2026-12-14）
+
+- 結果：[No.278レポート](278-section-collapse-propagation.md)／[JSON](data/no299-section-collapse-v48.json)／[テストページ](../../no278-section-collapse-propagation.html)
+- 統合HTMLのsectionCenterがalive=falseを除外しないこと、syncSlotLifeが区画HPだけで全slotを生存扱いにすることを確認。個別HP接続時の修正必須点。
+- 区画HP0→穴・乱れ100、4/5区画喪失→敗走、敵の穴背後進入→突破危険、支援0.55倍、隣接圧力32%拡散、軍崩壊タイマーを独立モデルで12/12 PASS。
+- 製品コード未変更。次はslot HP・セーブ互換・統合接続契約を検証する。
