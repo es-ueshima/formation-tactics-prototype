@@ -18,8 +18,6 @@ import json
 import os
 import shutil
 import subprocess
-import sys
-import tempfile
 import threading
 import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -189,7 +187,7 @@ def main() -> int:
                         ok = False
                     results.append(check(test_response is not None and test_response.status == 200 and ok,
                                          label, summary))
-                    awaitable = test_page.close()
+                    test_page.close()
 
                 # Narrow viewport smoke check.
                 page.set_viewport_size({"width": 800, "height": 600})
