@@ -143,3 +143,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [検証279：slot HP・セーブ互換契約](docs/verification/279-slot-hp-save-compatibility.md)
 - [検証ページ：No.279 slot HP・セーブ互換](no279-slot-hp-save-compatibility.html)
+
+- [検証280：Workerのslot HP互換](docs/verification/280-worker-slot-hp-compatibility.md)
+- [検証ページ：No.280 Worker slot HP互換](no280-worker-slot-hp-compatibility.html)
