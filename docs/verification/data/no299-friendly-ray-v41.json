@@ -1,0 +1,37 @@
+{
+  "id": 271,
+  "date": "2026-12-14",
+  "source": {
+    "path": "integrated-simulator.html",
+    "blobSha": "b3e864bac7c0096b6afa9b637a1e67632a750489"
+  },
+  "productCodeChanged": false,
+  "currentImplementation": {
+    "blocker": "findFriendlyFireBlocker",
+    "origin": "attacker unit center",
+    "target": "target section center",
+    "allyBlocker": "allied unit center within 24 of segment",
+    "damageTarget": "nearest section to blocker point",
+    "slotIdReturned": false
+  },
+  "candidate": {
+    "origin": "shooter slot",
+    "target": "predicted impact point",
+    "blocker": "nearest alive allied slot center within segment radius",
+    "radius": 5,
+    "damage": 10,
+    "returns": "slotId",
+    "slotDamageUpdatesSectionHp": true
+  },
+  "test": {
+    "passed": 9,
+    "total": 9,
+    "execution": "V8 plus DOM stub"
+  },
+  "next": [
+    "multiple shooter slots and simultaneous arrows",
+    "deterministic order-independent blocker resolution",
+    "target switching and predicted impact integration",
+    "then integrated simulator change and Chromium E2E"
+  ]
+}
