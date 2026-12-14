@@ -100,6 +100,17 @@ def main() -> int:
                 results.append(check(initial_play_mode and dev_mode and restored_play_mode and canvas.count() == 1,
                                      "play/developer UI mode round trip"))
 
+                # Run the production HTML's embedded slot-targeted friendly-fire
+                # regression. This exercises the real blocker and damage helpers.
+                friendly_fire_slot_result = page.evaluate(
+                    "() => window.__generalBattleTest.runFriendlyFireSlotTests()"
+                )
+                results.append(check(
+                    friendly_fire_slot_result["passed"] == friendly_fire_slot_result["total"] == 10,
+                    "Integrated friendly-fire slot regression",
+                    json.dumps(friendly_fire_slot_result, ensure_ascii=False)
+                ))
+
                 # Drag from A's section-0 front slot. Derive the point from
                 # the current CSS Canvas dimensions because resize() maps units
                 # to the rendered Canvas size.
