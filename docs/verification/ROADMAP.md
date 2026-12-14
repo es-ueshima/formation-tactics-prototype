@@ -4445,3 +4445,21 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.272](272-simultaneous-arrow-resolution.md)。
+
+
+### No.299：標的切替時の速度履歴リセット（No.273、2026-12-14）
+
+- [x] No.267独立射撃ハーネスのvelocity history管理を監査
+- [x] attackerId|targetIdのMapはA→B→Aの再切替で古いA履歴を再利用し得ると特定
+- [x] 射手ごとに現在標的を保持し、標的ID変更時にその射手の履歴を全消去する候補ルールを作成
+- [x] 切替直後の初回観測は速度0、同一標的継続時だけ速度履歴を継続することを確認
+- [x] 独立V8＋DOMモック試験4/4 PASS
+- [x] 結果JSON：[標的切替速度履歴](data/no299-target-switch-v43.json)
+- [x] 製品コード・製品値未変更
+- [ ] No.271/272遮蔽・同時解決と予測着弾点の接続
+- [ ] 標的敗走・死亡時の切替と飛翔中矢の扱い
+- [ ] 混成3対3統合契約と統合HTML接続
+- [ ] 実Chromium E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.273](273-target-switch-velocity-reset.md)。
