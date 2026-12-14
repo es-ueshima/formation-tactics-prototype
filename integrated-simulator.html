@@ -311,7 +311,7 @@ function runEnemyBreachTraversalTests(){
   check('敵が穴の中心線を実際に通過する',crossedGap);
   check('敵が前線の後方へ到達する',behind);
   check('移動は速度上限内で連続し瞬間移動しない',maxStep<=3.6+1e-6&&maxStep>0);
-  check('通過後に突破危険が敗走条件へ達する',enemy.routed&&enemy.routReason==='突破'&&enemy.breakthroughRisk===100);
+  check('通過後に突破危険が守備側の敗走条件へ達する',target.routed&&target.routReason==='突破'&&target.breakthroughRisk===100);
  }finally{units=oldUnits}
  const passed=cases.filter(c=>c.ok).length;say('敵突破通過テスト '+passed+'/'+cases.length+'：'+cases.map(c=>c.name+(c.ok?'○':'×')).join('／'));return{passed,total:cases.length,cases};
 }
