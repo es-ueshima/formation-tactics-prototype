@@ -1,7 +1,7 @@
 # 陣形ゲーム：統合残課題ロードマップ v2（2026-12-14）
 
-- 対象リポジトリ：\`es-ueshima/formation-tactics-prototype\`
-- 対象ブランチ：\`main\`
+- 対象リポジトリ：`es-ueshima/formation-tactics-prototype`
+- 対象ブランチ：`main`
 - 作成日：2026-12-14
 - 位置づけ：本書を今後の**実行用マスターロードマップ**とする。
 - 旧資料：過去の検証記録・設計資料は履歴として残す。本書はそれらを置き換えて削除するものではなく、残課題と実行順を一本化する。
@@ -108,18 +108,18 @@ No.296では3つのWorkerをChromiumの別スレッドで実行した記録が�
 
 ### 2-1. 企画・仕様資料
 
-- \`docs/design/implementation-spec-2026-12-06.md\`
-- \`docs/design/gameplay-fun-audit-2026-12-06.md\`
-- \`docs/design/game-design-research-and-formation-game-review-2026-12-06.md\`
-- \`docs/design/mouse-operation-and-game-pitch.md\`
+- `docs/design/implementation-spec-2026-12-06.md`
+- `docs/design/gameplay-fun-audit-2026-12-06.md`
+- `docs/design/game-design-research-and-formation-game-review-2026-12-06.md`
+- `docs/design/mouse-operation-and-game-pitch.md`
 
 ### 2-2. 統合ロードマップ・継続記録
 
-- \`docs/verification/overall-review-and-roadmap-2026-12-05.md\`
-- \`docs/verification/overall-roadmap-2026-12-06.md\`
-- \`docs/verification/ROADMAP.md\`
-- \`docs/verification/README.md\`
-- \`docs/verification/CONTINUATION-2026-12-14.md\`
+- `docs/verification/overall-review-and-roadmap-2026-12-05.md`
+- `docs/verification/overall-roadmap-2026-12-06.md`
+- `docs/verification/ROADMAP.md`
+- `docs/verification/README.md`
+- `docs/verification/CONTINUATION-2026-12-14.md`
 
 ### 2-3. 直近の実装・検証系列
 
@@ -129,7 +129,7 @@ No.296では3つのWorkerをChromiumの別スレッドで実行した記録が�
 - No.298：プレイUI、初回命令、危機サマリー、操作数計測。
 - No.299：複数部隊の移動・戦闘・勝敗、兵種別マトリクス、勝利経路、移動予約の幾何監査、戦闘中の再命令・再配置。
 - No.263〜282追試：弓兵の個別矢・遮蔽・同時射撃・盾面防御・個別HP・保存互換・統合HP・長時間ストレス。
-- 現行コード：\`integrated-simulator.html\`、\`integrated-simulator-worker.js\`、\`integrated-global-movement-worker.js\`、\`integrated-global-reform-worker.js\`。
+- 現行コード：`integrated-simulator.html`、`integrated-simulator-worker.js`、`integrated-global-movement-worker.js`、`integrated-global-reform-worker.js`。
 - 検証ページ：No.281・No.282の統合slot HPテストページを含む。
 
 ### 2-4. 資料間の食い違い・古い記述
@@ -139,7 +139,7 @@ No.296では3つのWorkerをChromiumの別スレッドで実行した記録が�
 - 2026-12-06の実装仕様書・旧ロードマップには、兵種統合・兵士アンカー・前線変形等が未実装と書かれた箇所がある。その後のNo.287〜292で実装が進んでいるため、最新mainと後続レポートを優先する。
 - No.297の「攻撃順序の非対称性で停止」は当時の記録。後続追試で同時攻撃解決へ修正され、比較工程は完了している。
 - No.299の初期チェックリストには、後続の§139〜§146等で完了した兵種36条件などが未完了のまま残る。後続の訂正・正本ステータスを優先する。
-- \`ROADMAP.md\`には、No.283〜299系列とNo.281・282追試が追記形式で混在している。番号順だけでは最新状態を判断できない。
+- `ROADMAP.md`には、No.283〜299系列とNo.281・282追試が追記形式で混在している。番号順だけでは最新状態を判断できない。
 - No.281の古いチェック欄には10項目とある箇所があるが、後続追補では17項目のブラウザ回帰ページに拡張されている。No.282は4項目のストレステストページを追加した。どちらもブラウザ実行済みではない。
 
 過去スレッドについては、現在参照可能な会話履歴・保存された過去会話の要約と、GitHubに残る仕様決定・検証記録を照合した。過去の全スレッド全文を一括で再取得できたわけではないため、会話原文が参照できない細部は推測で補わず、GitHubに残る採用仕様を基準にした。
@@ -208,7 +208,7 @@ No.299の前後2本陣形・兵種36組合せでは、経路条件1は青10／�
 
 No.263〜277では、個別矢、先読み、発射時の標的固定、飛翔中の動的遮蔽、全陣営スロットの最初の接触点、盾面防御、同時矢の損害集約などを独立ハーネスで検証している。
 
-しかし、現行 \`integrated-simulator.html\` にはprojectile／arrowの飛翔状態・矢オブジェクトがなく、製品コードへ個別矢モデルは接続されていない。現行の弓兵は射程・圧力・簡易な味方誤射を使う処理である。
+しかし、現行 `integrated-simulator.html` にはprojectile／arrowの飛翔状態・矢オブジェクトがなく、製品コードへ個別矢モデルは接続されていない。現行の弓兵は射程・圧力・簡易な味方誤射を使う処理である。
 
 したがって、個別矢の候補試験PASSを、弓兵の製品実装完了とは扱わない。初期版の必須要件は「弓兵の遠距離攻撃・味方誤射・近接時の弱さ」。矢を1本ずつ飛ばす表現・モデルを採用するかは、同一条件でのDPS・命中率・遮蔽・負荷比較後に決める。
 
