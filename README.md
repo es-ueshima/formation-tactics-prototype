@@ -164,3 +164,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.300：個別矢の統合解決契約](docs/verification/300-arrow-resolution-contract.md)
 - [No.300：候補解決器テストページ](no300-arrow-resolution-contract.html)
+
+- [No.301：部隊中心近似とslot単位遮蔽の幾何比較](docs/verification/301-shield-screen-geometry-comparison.md)
+- [No.301：比較テストページ](no301-shield-screen-geometry-comparison.html)
