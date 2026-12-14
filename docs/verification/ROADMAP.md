@@ -4427,3 +4427,21 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.271](271-friendly-ray-slot-identification.md)。
+
+
+### No.299：同時射撃・遮蔽解決順の決定性（No.272、2026-12-14）
+
+- [x] tick開始時の生存スロットをスナップショット化し、全矢の遮蔽先を先に確定する候補ルールを検証
+- [x] slotIdごとに損害を集約し、全射線確定後に一括適用
+- [x] 同tick内の死亡は次tickから遮蔽解除するルールを確認
+- [x] 配列順逆転の決定性、別射線の別スロット割当を確認
+- [x] 独立V8＋DOMモック試験6/6 PASS
+- [x] 結果JSON：[同時射撃解決](data/no299-simultaneous-arrow-v42.json)
+- [x] 製品コード・製品値未変更
+- [ ] 標的切替時の速度履歴リセット
+- [ ] 予測着弾点スナップショットとの接続
+- [ ] 複数射手・複数標的の同時解決
+- [ ] 統合HTML接続と実Chromium E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.272](272-simultaneous-arrow-resolution.md)。
