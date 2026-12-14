@@ -9,10 +9,10 @@ cases.push({name:"同じ標的を追跡中は速度履歴を継続",pass:a1.x===
 positions.B={x:0,y:100};const b0=observe(tr,"bow","B",.2);
 cases.push({name:"AからBへの切替で履歴を初期化",pass:b0.x===0&&b0.y===0&&b0.sampleCount===1,detail:"Bは初回観測として速度0"});
 positions.A={x:100,y:0};const aBack=observe(tr,"bow","A",.3);
-cases.push({name:"BからAへ戻ってもAの古い履歴を再利用しない",pass=aBack.x===0&&aBack.y===0&&aBack.sampleCount===1,detail:"A復帰後の初回観測は速度0"});
+cases.push({name:"BからAへ戻ってもAの古い履歴を再利用しない",pass:aBack.x===0&&aBack.y===0&&aBack.sampleCount===1,detail:"A復帰後の初回観測は速度0"});
 positions.A={x:110,y:0};const aNext=observe(tr,"bow","A",.4);
 cases.push({name:"切替後の新しい観測だけで速度を再計算",pass:aNext.x===100&&aNext.sampleCount===2,detail:"新しいA履歴の10/0.1秒"});
-const stale=createTracker(.5);positions.A={x:0,y:0};observe(stale,"bow","bow","A",0);
+
 const result={checks:cases,passed:cases.filter(x=>x.pass).length,total:cases.length,productCodeChanged:false,rule:"track current target per shooter; on target identity change clear that shooter's previous target samples; first sample after switch has zero velocity",windowSeconds:.5};
 document.getElementById("summary").textContent=result.passed+"/"+result.total+" PASS（独立アダプター）";document.getElementById("rows").innerHTML=cases.map(x=>"<tr><td>"+x.name+"</td><td>"+(x.pass?"PASS":"FAIL")+"</td><td>"+x.detail+"</td></tr>").join("");document.getElementById("details").textContent=JSON.stringify(result,null,2);return result;}
 document.getElementById("run").addEventListener("click",run);run();
