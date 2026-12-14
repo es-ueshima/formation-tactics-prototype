@@ -1,0 +1,43 @@
+{
+  "id": "No.300",
+  "date": "2026-12-15",
+  "source": {
+    "path": "no300-arrow-resolution-contract.html",
+    "blobSha": "f0c0d4fd962d71d3fd020bce0f1dac699ab74d4d"
+  },
+  "execution": {
+    "browser": "Chromium 144.0.7559.96",
+    "driver": "Playwright",
+    "method": "page.set_content",
+    "navigation": "No file:// or localhost navigation; inline candidate resolver executed in a blank page",
+    "pageErrors": 0
+  },
+  "result": {
+    "passed": 14,
+    "total": 14,
+    "failed": 0
+  },
+  "tests": [
+    "射線上の最初の味方slotを敵より先に選ぶ",
+    "線分外の味方slotを遮蔽扱いしない",
+    "射手自身の部隊slotを遮蔽候補から除外",
+    "同距離の接触結果が入力配列順に依存しない",
+    "飛翔中に味方が射線へ入ると新たに遮蔽する",
+    "飛翔中に味方が射線外へ出ると敵へ到達する",
+    "遮蔽slot死亡後は次tickから後方slotへ接触",
+    "同tickの複数矢は開始時snapshotで同じ盾slotへ当たる",
+    "同tickの矢配列を逆転してもHP結果が同じ",
+    "盾正面は同じslot衝突の損害だけを軽減",
+    "盾以外には盾面補正を適用しない",
+    "区画HPはslot HP合計へ同期する",
+    "死亡slotは次tickの接触候補から除外",
+    "ゼロ長線分でも例外や誤遮蔽がない"
+  ],
+  "decision": "No.271/272/275/276/277の候補規則を一つの独立解決器へ統合した。候補ロジックはChromium上で14/14 PASS。",
+  "limitations": [
+    "独立候補アダプターであり、integrated-simulator.htmlの製品コードへ接続していない。",
+    "page.set_contentによるインライン実行。製品HTML、Canvas、製品Worker、No.281/282は実行していない。",
+    "slot半径5px、shield正面50度、損害倍率0.68などは契約試験用の仮値。製品バランス値ではない。",
+    "完全な矢飛翔シミュレーションや3対3勝敗比較ではなく、1tickの線分衝突と損害解決契約の検査。"
+  ]
+}
