@@ -126,6 +126,22 @@ def main() -> int:
                     "Integrated enemy breach traversal regression",
                     json.dumps(enemy_breach_result, ensure_ascii=False)
                 ))
+                enemy_breach_ai_result = page.evaluate(
+                    "() => window.__generalBattleTest.runEnemyBreachTests()"
+                )
+                results.append(check(
+                    enemy_breach_ai_result["passed"] == enemy_breach_ai_result["total"] == 9,
+                    "Integrated enemy breach AI regression",
+                    json.dumps(enemy_breach_ai_result, ensure_ascii=False)
+                ))
+                battle_flow_result = page.evaluate(
+                    "() => window.__generalBattleTest.runIntegratedBattleFlowTests()"
+                )
+                results.append(check(
+                    battle_flow_result["passed"] == battle_flow_result["total"] == 6,
+                    "Integrated contact-to-rout battle flow regression",
+                    json.dumps(battle_flow_result, ensure_ascii=False)
+                ))
 
                 # Drag from A's section-0 front slot. Derive the point from
                 # the current CSS Canvas dimensions because resize() maps units
