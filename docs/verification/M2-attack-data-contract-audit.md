@@ -166,3 +166,15 @@ No.301の幾何条件を使い、現行中心近似、slot遮蔽＋即時圧力�
 54条件・810正規化射撃。Chromium 144 + Playwright page.set_contentで5/5 PASS、pageerror 0件。
 
 **M2の暫定方向：** 個別矢を採用するかと、味方誤射の対象slotを特定するかは分離する。現行の即時圧力リズムと0.35残圧を維持しつつ、遮蔽slotを特定して0.18損害をそのslotへ適用する案Aを、製品統合前の第一候補とする。ただし、実際の統合HTML攻撃式・slot HPを使ったフルtick比較はまだ未実施であり、製品実装の決定ではない。
+
+## 10. 統合HTMLへ候補Aを接続（2026-12-15）
+
+No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単位味方誤射」をintegrated-simulator.htmlへ接続した。実装記録：[M2 slot誤射統合](M2-friendly-fire-slot-integration.md)。
+
+- findFriendlyFireBlockerは部隊中心近似から、生存slotの射線距離判定へ変更。8px以内で最初に射線を横切るslotを選ぶ。
+- blocker.slot.sectionを味方誤射の損害区画に使い、blocker.slot.idを既存applySectionDamageへ渡す。
+- 敵側0.35残圧、味方誤射0.18、即時圧力、攻撃頻度は維持。
+- 統合HTMLの実関数とrunFriendlyFireSlotTestsをV8で抽出実行。buildAttackResolutionと既存slot HP配分を含む12/12 PASS。周辺依存の一部はテストstub。
+- Playwright統合ランナーにも12項目の回帰を追加。
+
+**未確認：** Chromiumで統合HTMLを読み込んだ実行、No.281/282、実際の3対3戦闘。したがってM2は未完了。8pxの製品適合性も未確定。
