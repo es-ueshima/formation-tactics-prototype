@@ -34,7 +34,9 @@ Actionsは使わない。実行対象はcheckoutしたローカルmainのファ�
 
 この作業環境では、/usr/bin/chromium とPython Playwrightの存在は確認できた。しかし、Chromiumの file:// および http://127.0.0.1 へのページ遷移が net::ERR_BLOCKED_BY_ADMINISTRATOR で拒否された。GitHubへの通常のgit cloneもDNS解決不可だった。
 
-したがって、今回実施できたのはソース監査と実行ランナーの追加まで。**統合HTMLのChromium E2E、No.281・282のブラウザ実行、Canvas Pointer・Workerの実動作は未実施であり、PASSとは扱わない。** この失敗はゲーム側の不具合ではなく、実行環境のブラウザ遷移制限として分類する。
+その後、Playwrightのpage.set_contentを使うとChromium内でHTMLを実行できることを確認した。GitHub mainのNo.299-pointer-chromium-harness.html（blob SHA: 04847192bb61bc98da0b8a935d0a2d7c02d929b3）と同一内容を読み込んだPointer fixtureでは、ドラッグ経路作成・既存経路編集・pointercancelの3項目が3/3 PASS、pageerror 0件だった。結果は docs/verification/data/no299-pointer-fixture-chromium-2026-12-14.json に保存した。
+
+ただし、この3/3は**独立したPointer fixtureのみ**の結果であり、統合HTMLのCanvasハンドラや3つの製品Workerを実行したものではない。したがって、**統合HTMLのChromium E2E、No.281・282のブラウザ実行、製品Canvas Pointer・Workerの実動作は未実施であり、PASSとは扱わない。** file://およびlocalhostのページ遷移制限は継続している。
 
 ## 実行ランナーの判定範囲
 
