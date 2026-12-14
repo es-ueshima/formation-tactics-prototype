@@ -192,6 +192,26 @@ def main() -> int:
                                      f"{before} -> {after}"))
                 page.locator("#reset").click()
 
+                # The state-contract Worker is exposed in developer mode.
+                page.locator("#uiModeToggle").click()
+                page.locator("#auditWorker").click()
+                try:
+                    page.wait_for_function(
+                        "() => document.querySelector('#status').textContent.includes('状態契約チェックPASS') || "
+                        "document.querySelector('#status').textContent.includes('状態契約チェックFAIL') || "
+                        "document.querySelector('#status').textContent.includes('Workerエラー')",
+                        timeout=15000
+                    )
+                except PlaywrightTimeoutError:
+                    pass
+                contract_worker_seen = any("integrated-simulator-worker.js" in u for u in worker_urls)
+                results.append(check(contract_worker_seen, "State-contract Worker was created",
+                                     "; ".join(worker_urls)))
+                results.append(check(page.locator("#status").inner_text().startswith("状態契約チェックPASS"),
+                                     "State-contract Worker validates the six-unit snapshot",
+                                     page.locator("#status").inner_text()))
+                page.locator("#uiModeToggle").click()
+
                 # Ask the app to start its global reformation worker. A blocked
                 # plan is still a valid worker lifecycle result; an uncaught error is not.
                 page.locator("#reformPanelWrap").evaluate("(el) => el.open = true")
