@@ -108,7 +108,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 検証済み項目、結果、検証方法、未確認事項は[検証記録一覧](docs/verification/README.md)と各レポートに記録します。Canvas/DOMを模擬したロジック試験と、実ブラウザでの手動確認は区別して記録します。
 
 
-- [検証267：兵士スロット単位の味方遮蔽](docs/verification/267-slot-level-projectile-blocking.md)
+- [検証268：盾面方向・射角・身体遮蔽の分離](docs/verification/268-shield-facing-angle-separation.md)\n- [検証ページ：No.268 盾面方向・射角](no268-shield-facing-angle-separation.html)\n- [検証267：兵士スロット単位の味方遮蔽](docs/verification/267-slot-level-projectile-blocking.md)
 - [検証266：兵士スロット・盾列の遮蔽幾何](docs/verification/266-shield-slot-geometry.md)
 - [検証265：盾スクリーン・味方遮蔽・誤射の比較](docs/verification/265-shield-screen-friendly-fire-comparison.md)
 - [検証264：混成3対3・弓兵個別矢＋近接即時圧力方式の比較](docs/verification/264-3v3-mixed-arms-comparison.md)
