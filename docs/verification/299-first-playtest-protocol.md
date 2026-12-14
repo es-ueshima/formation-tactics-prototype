@@ -11499,3 +11499,12 @@ integrated-simulator.html main（blob SHA `b3e864bac7c0096b6afa9b637a1e67632a750
 結果：[No.271レポート](271-friendly-ray-slot-identification.md)／[JSON](data/no299-friendly-ray-v41.json)／[比較ページ](../../no271-friendly-ray-slot-identification.html)。
 
 次は複数射手・同時射撃・標的切替で順序依存がないかを検証する。
+
+
+## 272. 2026-12-14追試：同時射撃・遮蔽解決順の決定性
+
+同一tick開始時の生存スロットをスナップショット化し、全矢の遮蔽先slotIdを先に確定、slotIdごとに損害を集約し、全射線確定後に一括反映する候補ルールを検証。盾HP10へ矢損害6を2本同時に当てると、そのtickは両方遮蔽され、合計12損害で死亡。次tickから遮蔽が解除される。矢の配列順逆転でも結果不変。別射線が別スロットを遮蔽することも確認。独立V8＋DOMモック6/6 PASS。仮値であり製品コード・製品値未変更、実Chromium統合E2E未実施。
+
+結果：[No.272レポート](272-simultaneous-arrow-resolution.md)／[JSON](data/no299-simultaneous-arrow-v42.json)／[比較ページ](../../no272-simultaneous-arrow-resolution.html)。
+
+次は標的切替時の速度履歴リセットと予測着弾点スナップショットを検証する。
