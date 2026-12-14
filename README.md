@@ -108,6 +108,8 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 検証済み項目、結果、検証方法、未確認事項は[検証記録一覧](docs/verification/README.md)と各レポートに記録します。Canvas/DOMを模擬したロジック試験と、実ブラウザでの手動確認は区別して記録します。
 
 
+- [検証274：予測着弾点・遮蔽先の発射時固定](docs/verification/274-predicted-impact-snapshot.md)
+- [検証ページ：No.274 予測着弾点](no274-predicted-impact-snapshot.html)
 - [検証273：標的切替時の速度履歴リセット](docs/verification/273-target-switch-velocity-reset.md)
 - [検証ページ：No.273 標的切替](no273-target-switch-velocity-reset.html)
 - [検証272：同時射撃・遮蔽解決順の決定性](docs/verification/272-simultaneous-arrow-resolution.md)
