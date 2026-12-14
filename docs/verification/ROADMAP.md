@@ -4601,3 +4601,17 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 長時間tick／兵種別回帰／死亡兵士の視覚表現
 
 詳細：[No.281](281-integrated-slot-hp.md)・[検証ページ](../../no281-integrated-slot-hp-tests.html)。
+
+
+### No.299：個別HPの長時間・保存整合性（No.282、2026-12-14）
+
+- [x] 5000回の損害処理でslot HP範囲・alive・区画HP合計を維持
+- [x] 19回ごとの同期と全滅後100回の同期で死亡slotを復活させない
+- [x] 過剰損害で15 slot・5区画を0へ収束、負値なし
+- [x] 6部隊のschemaVersion 1保存読込でhp/maxHp/alive完全保持
+- [x] V8ストレス検査4/4 PASS
+- [x] ブラウザストレステストページ追加
+- [ ] No.281 17項目＋No.282 4項目のChromium実行
+- [ ] 10分相当固定tick・兵種別回帰
+
+詳細：[No.282](282-slot-hp-stress-tests.md)・[検証ページ](../../no282-slot-hp-stress-tests.html)。
