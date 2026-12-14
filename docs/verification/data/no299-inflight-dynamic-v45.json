@@ -1,0 +1,22 @@
+{
+  "id": 275,
+  "date": "2026-12-14",
+  "productCodeChanged": false,
+  "assumptions": {
+    "arrowSpeed": 100,
+    "flightSeconds": 1,
+    "slotRadius": 5,
+    "timeStepSeconds": 0.05
+  },
+  "rule": "freeze launch target and predicted impact point; continuously test projectile against current live ally slot positions; moving/dead blockers do not stop projectile; allies entering path during flight can intercept",
+  "test": {
+    "passed": 4,
+    "total": 4,
+    "execution": "V8 plus DOM stub"
+  },
+  "next": [
+    "first contact among all live slots",
+    "enemy impact and miss handling",
+    "same-tick multiple arrow collision integration"
+  ]
+}
