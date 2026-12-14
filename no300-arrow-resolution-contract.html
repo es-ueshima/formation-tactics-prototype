@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No.300 Arrow resolution contract integration</title>
+<style>
+body{margin:0;background:#17212b;color:#e8eef3;font:14px/1.6 system-ui,sans-serif}header,main{max-width:980px;margin:auto;padding:18px}h1{font-size:21px}button{background:#245d7d;color:white;border:1px solid #6ca3c4;border-radius:7px;padding:9px 14px;font:inherit}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{padding:7px;border-bottom:1px solid #405363;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101820;border:1px solid #405363;border-radius:8px;padding:14px}.warn{color:#ffd18a}
+</style></head><body>
+<header><h1>No.300：個別矢の統合解決契約</h1>
+<p>射線上の味方slot特定（No.271）、同tick snapshot（No.272）、飛翔中の動的遮蔽（No.275）、全陣営の最初の接触（No.276）、盾面防御とslot HP同期（No.277）を、一つの候補解決器へ統合した独立テスト。</p>
+<p class="warn">製品コード未接続。座標・半径・損害は契約検査用の仮値。ゲームバランスや製品E2EのPASSを意味しない。</p>
+<button id="run">契約テストを再実行</button></header>
+<main><h2>結果</h2><div id="summary">実行中</div><table><thead><tr><th>検査</th><th>結果</th><th>内容</th></tr></thead><tbody id="rows"></tbody></table><pre id="details"></pre></main>
+<script>
+function segmentCircleHit(a,b,c,r){
+ const dx=b.x-a.x,dy=b.y-a.y,fx=a.x-c.x,fy=a.y-c.y;
+ const aa=dx*dx+dy*dy;
+ if(aa<1e-12)return Math.hypot(a.x-c.x,a.y-c.y)<=r?0:null;
+ const bb=2*(fx*dx+fy*dy),cc=fx*fx+fy*fy-r*r,disc=bb*bb-4*aa*cc;
+ if(disc<0)return null;
+ const root=Math.sqrt(disc),t1=(-bb-root)/(2*aa),t2=(-bb+root)/(2*aa);
+ if(t1>=0&&t1<=1)return t1;if(t2>=0&&t2<=1)return t2;return null;
+}
+function firstContact(arrow,units,radius){
+ let best=null;
+ for(const unit of units){
+  if(unit.id===arrow.sourceUnitId)continue;
+  for(const slot of unit.slots){
+   if(!slot.alive||slot.hp<=0)continue;
+   const t=segmentCircleHit(arrow.from,arrow.to,slot,radius);
+   if(t===null)continue;
+   if(!best||t<best.t-1e-10||(Math.abs(t-best.t)<=1e-10&&slot.id<best.slot.id))best={unit,slot,t};
+  }
+ }
+ return best;
+}
+function shieldMultiplier(unit,slot,source){
+ if(unit.troop!=="shield")return 1;
+ const incoming=Math.atan2(source.y-slot.y,source.x-slot.x);
+ let delta=Math.atan2(Math.sin(incoming-slot.facing),Math.cos(incoming-slot.facing));
+ return Math.abs(delta)<=50*Math.PI/180?.68:1;
+}
+function resolveTick(arrows,units,radius=5){
+ const snapshot=units.map(u=>({id:u.id,troop:u.troop,slots:u.slots.map(s=>({...s}))}));
+ const impacts=[];
+ for(const arrow of arrows){
+  const hit=firstContact(arrow,snapshot,radius);
+  if(hit)impacts.push({arrow,unitId:hit.unit.id,slotId:hit.slot.id,damage:arrow.damage*shieldMultiplier(hit.unit,hit.slot,arrow.from)});
+ }
+ const grouped=new Map();
+ for(const impact of impacts){const key=impact.unitId+"|"+impact.slotId;grouped.set(key,(grouped.get(key)||0)+impact.damage);}
+ for(const [key,damage] of grouped){
+  const [unitId,slotId]=key.split("|"),unit=units.find(u=>u.id===unitId),slot=unit.slots.find(s=>s.id===slotId);
+  slot.hp=Math.max(0,slot.hp-damage);slot.alive=slot.hp>0;
+ }
+ for(const unit of units)for(let section=0;section<5;section++)unit.sectionHp[section]=unit.slots.filter(s=>s.section===section&&s.alive).reduce((n,s)=>n+s.hp,0);
+ return impacts;
+}
+function unit(id,troop,slots){return{id,troop,sectionHp:[0,0,0,0,0],slots:slots.map((s,i)=>({id:s.id||id+"-"+i,section:s.section??0,x:s.x,y:s.y,hp:s.hp??10,alive:s.alive??true,facing:s.facing??Math.PI}))};}
+function test(name,fn,detail){try{const result=fn();return{name,pass:!!result,detail:detail||""}}catch(e){return{name,pass:false,detail:String(e)}}}
+function run(){
+ const checks=[];
+ checks.push(test("射線上の最初の味方slotを敵より先に選ぶ",()=>{
+  const a=unit("ally","shield",[{x:30,y:0}]),e=unit("enemy","infantry",[{x:65,y:0}]);
+  return firstContact({sourceUnitId:"bow",from:{x:0,y:0},to:{x:80,y:0}},[a,e],5)?.unit.id==="ally";
+ },"線分上のtが最小のslotを選択"));
+ checks.push(test("線分外の味方slotを遮蔽扱いしない",()=>{
+  const a=unit("ally","shield",[{x:30,y:12}]),e=unit("enemy","infantry",[{x:65,y:0}]);
+  return firstContact({sourceUnitId:"bow",from:{x:0,y:0},to:{x:80,y:0}},[a,e],5)?.unit.id==="enemy";
+ },"中心距離ではなく線分と円の交差で判定"));
+ checks.push(test("射手自身の部隊slotを遮蔽候補から除外",()=>{
+  const b=unit("bow","bow",[{x:10,y:0}]),e=unit("enemy","infantry",[{x:65,y:0}]);
+  return firstContact({sourceUnitId:"bow",from:{x:0,y:0},to:{x:80,y:0}},[b,e],5)?.unit.id==="enemy";
+ },"発射元部隊を候補集合から除外"));
+ checks.push(test("同距離の接触結果が入力配列順に依存しない",()=>{
+  const a=unit("z-ally","shield",[{id:"z",x:30,y:0}]),b=unit("a-ally","shield",[{id:"a",x:30,y:0}]);
+  const q={sourceUnitId:"bow",from:{x:0,y:0},to:{x:80,y:0}};
+  return firstContact(q,[a,b],5)?.slot.id==="a"&&firstContact(q,[b,a],5)?.slot.id==="a";
+ },"同じtはslotIdの辞書順で決定"));
+ checks.push(test("飛翔中に味方が射線へ入ると新たに遮蔽する",()=>{
+  const a=unit("ally","shield",[{x:30,y:20}]),e=unit("enemy","infantry",[{x:65,y:0}]);
+  const q={sourceUnitId:"bow",from:{x:20,y:0},to:{x:40,y:0}};
+  const before=firstContact(q,[a,e],5);a.slots[0].y=0;
+  const after=firstContact(q,[a,e],5);
+  return !before&&after?.unit.id==="ally";
+ },"毎tickの現在slot座標で衝突を再判定"));
+ checks.push(test("飛翔中に味方が射線外へ出ると敵へ到達する",()=>{
+  const a=unit("ally","shield",[{x:30,y:0}]),e=unit("enemy","infantry",[{x:65,y:0}]);
+  a.slots[0].x=30;a.slots[0].y=20;
+  return firstContact({sourceUnitId:"bow",from:{x:20,y:0},to:{x:70,y:0}},[a,e],5)?.unit.id==="enemy";
+ },"発射時の遮蔽先を固定せず、飛翔中の現在位置で判定"));
+ checks.push(test("遮蔽slot死亡後は次tickから後方slotへ接触",()=>{
+  const a=unit("ally","shield",[{id:"front",x:30,y:0,hp:5},{id:"rear",x:50,y:0,hp:10}]),e=unit("enemy","infantry",[{x:75,y:0}]);
+  const q={sourceUnitId:"bow",from:{x:0,y:0},to:{x:80,y:0},damage:6};
+  resolveTick([q],[a,e],5);
+  const second=firstContact(q,[a,e],5);
+  return !a.slots[0].alive&&second?.slot.id==="rear";
+ },"死亡slotは次tick snapshotから除外"));
+ checks.push(test("同tickの複数矢は開始時snapshotで同じ盾slotへ当たる",()=>{
+  const a=unit("ally","shield",[{id:"front",x:30,y:0,hp:10}]),e=unit("enemy","infantry",[{x:70,y:0}]);
+  const q=[0,1].map(i=>({sourceUnitId:"bow"+i,from:{x:0,y:i*.1},to:{x:80,y:i*.1},damage:6}));
+  const impacts=resolveTick(q,[a,e],5);
+  return impacts.length===2&&impacts.every(x=>x.slotId==="front")&&a.slots[0].hp===0;
+ },"全矢の接触先確定後に損害を一括適用"));
+ checks.push(test("同tickの矢配列を逆転してもHP結果が同じ",()=>{
+  const make=()=>unit("ally","shield",[{id:"front",x:30,y:0,hp:10}]);
+  const q=[0,1].map(i=>({sourceUnitId:"bow"+i,from:{x:0,y:i*.1},to:{x:80,y:i*.1},damage:6}));
+  const a=make(),b=make();resolveTick(q,[a],5);resolveTick(q.slice().reverse(),[b],5);
+  return a.slots[0].hp===b.slots[0].hp&&a.slots[0].alive===b.slots[0].alive;
+ },"順序依存を排除"));
+ checks.push(test("盾正面は同じslot衝突の損害だけを軽減",()=>{
+  const front=unit("front","shield",[{id:"s",x:30,y:0,hp:20,facing:0}]);
+  const rear=unit("rear","shield",[{id:"s",x:30,y:0,hp:20,facing:Math.PI}]);
+  const q={sourceUnitId:"bow",from:{x:0,y:0},to:{x:80,y:0},damage:10};
+  resolveTick([q],[front],5);resolveTick([q],[rear],5);
+  return Math.abs(front.slots[0].hp-13.2)<1e-9&&Math.abs(rear.slots[0].hp-10)<1e-9;
+ },"遮蔽の有無と盾面防御倍率を分離"));
+ checks.push(test("盾以外には盾面補正を適用しない",()=>{
+  const u=unit("inf","infantry",[{id:"s",x:30,y:0,hp:20,facing:0}]);
+  resolveTick([{sourceUnitId:"bow",from:{x:0,y:0},to:{x:80,y:0},damage:10}],[u],5);
+  return u.slots[0].hp===10;
+ },"兵種プロファイルによって防御倍率を限定"));
+ checks.push(test("区画HPはslot HP合計へ同期する",()=>{
+  const u=unit("ally","shield",[{id:"a",section:0,x:30,y:0,hp:10},{id:"b",section:0,x:30,y:12,hp:10}]);
+  resolveTick([{sourceUnitId:"bow",from:{x:0,y:0},to:{x:80,y:0},damage:4}],[u],5);
+  return u.sectionHp[0]===16;
+ },"slot単位損害後に区画HPを再計算"));
+ checks.push(test("死亡slotは次tickの接触候補から除外",()=>{
+  const u=unit("ally","shield",[{id:"front",x:30,y:0,hp:1},{id:"rear",x:50,y:0,hp:10}]);
+  resolveTick([{sourceUnitId:"bow",from:{x:0,y:0},to:{x:80,y:0},damage:2}],[u],5);
+  return firstContact({sourceUnitId:"bow",from:{x:0,y:0},to:{x:80,y:0}},[u],5)?.slot.id==="rear";
+ },"alive=falseとhp=0の両方を確認"));
+ checks.push(test("ゼロ長線分でも例外や誤遮蔽がない",()=>{
+  const u=unit("ally","shield",[{x:0,y:0}]);
+  return firstContact({sourceUnitId:"bow",from:{x:0,y:0},to:{x:0,y:0}},[u],5)?.slot.id==="ally-0";
+ },"射手位置と同一点の安全な扱い"));
+ const passed=checks.filter(x=>x.pass).length,result={id:"No.300",passed,total:checks.length,checks,productCodeChanged:false,scope:"standalone candidate adapter only",rules:["current-position first-contact each flight tick","tick-start alive-slot snapshot","aggregate damage by slotId before HP mutation","shield-facing mitigation is separate from body interception","section HP equals surviving slot HP sum"]};
+ document.getElementById("summary").textContent=passed+"/"+checks.length+" PASS（独立候補アダプター）";
+ document.getElementById("rows").innerHTML=checks.map(x=>"<tr><td>"+x.name+"</td><td>"+(x.pass?"PASS":"FAIL")+"</td><td>"+x.detail+"</td></tr>").join("");
+ document.getElementById("details").textContent=JSON.stringify(result,null,2);
+ return result;
+}
+document.getElementById("run").addEventListener("click",run);run();
+</script></body></html>
