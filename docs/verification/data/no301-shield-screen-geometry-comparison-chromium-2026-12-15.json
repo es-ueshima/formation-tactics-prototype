@@ -1,0 +1,165 @@
+{
+  "id": "No.301",
+  "date": "2026-12-15",
+  "source": {
+    "harness": "no301-shield-screen-geometry-comparison.html",
+    "priorGeometry": "no268-shield-facing-angle-separation.html"
+  },
+  "execution": {
+    "browser": "Chromium 144.0.7559.96",
+    "driver": "Playwright",
+    "method": "page.set_content",
+    "pageErrors": 0
+  },
+  "result": {
+    "conditions": 54,
+    "rayRows": 810,
+    "uniqueGeometryConditions": 18,
+    "uniqueRayPaths": 270,
+    "slotBlocked": 103,
+    "legacyUnitCenterBlocked": 54,
+    "differentGeometryConditions": 10,
+    "slotMoreBlockedConditions": 10
+  },
+  "conditions": {
+    "sectionSpacingPx": [
+      12,
+      16,
+      24
+    ],
+    "incomingAnglesDegrees": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75
+    ],
+    "rowsPerSection": 3,
+    "sectionCount": 5,
+    "rayCountPerGeometry": 15,
+    "slotRadiusPx": 8,
+    "legacyUnitCenterRadiusPx": 24,
+    "shieldFaces": [
+      "front",
+      "side",
+      "rear"
+    ],
+    "frontArcDegrees": 50,
+    "frontDamageMultiplier": 0.68
+  },
+  "bySpacing": {
+    "12": [
+      {
+        "angle": 0,
+        "slot": 15,
+        "center": 13
+      },
+      {
+        "angle": 15,
+        "slot": 12,
+        "center": 6
+      },
+      {
+        "angle": 30,
+        "slot": 3,
+        "center": 1
+      },
+      {
+        "angle": 45,
+        "slot": 0,
+        "center": 0
+      },
+      {
+        "angle": 60,
+        "slot": 0,
+        "center": 0
+      },
+      {
+        "angle": 75,
+        "slot": 0,
+        "center": 0
+      }
+    ],
+    "16": [
+      {
+        "angle": 0,
+        "slot": 15,
+        "center": 9
+      },
+      {
+        "angle": 15,
+        "slot": 12,
+        "center": 7
+      },
+      {
+        "angle": 30,
+        "slot": 6,
+        "center": 1
+      },
+      {
+        "angle": 45,
+        "slot": 0,
+        "center": 0
+      },
+      {
+        "angle": 60,
+        "slot": 0,
+        "center": 0
+      },
+      {
+        "angle": 75,
+        "slot": 0,
+        "center": 0
+      }
+    ],
+    "24": [
+      {
+        "angle": 0,
+        "slot": 15,
+        "center": 7
+      },
+      {
+        "angle": 15,
+        "slot": 13,
+        "center": 6
+      },
+      {
+        "angle": 30,
+        "slot": 8,
+        "center": 4
+      },
+      {
+        "angle": 45,
+        "slot": 4,
+        "center": 0
+      },
+      {
+        "angle": 60,
+        "slot": 0,
+        "center": 0
+      },
+      {
+        "angle": 75,
+        "slot": 0,
+        "center": 0
+      }
+    ]
+  },
+  "checks": {
+    "passed": 4,
+    "total": 4,
+    "failed": 0
+  },
+  "interpretation": [
+    "The slot-level geometry catches 103/270 rays (38.1%) while the unit-center radius-24 approximation catches 54/270 (20.0%) in this fixed geometry.",
+    "The two methods differ in 10 of 18 spacing-angle combinations; every differing combination has more slot-level interceptions.",
+    "Shield facing changes the candidate damage multiplier but does not change body-slot interception counts."
+  ],
+  "limitations": [
+    "Static 2D geometry only; no moving units, projectile travel, HP degradation, battle damage, or AI.",
+    "The 24px center circle is a simplified reconstruction of the current findFriendlyFireBlocker proximity rule; it is not a full combat damage comparison.",
+    "The slot radius 8px and shield facing arc/0.68 multiplier are candidate assumptions, not approved product values.",
+    "This does not decide whether individual projectiles should be adopted."
+  ]
+}
