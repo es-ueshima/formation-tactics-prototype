@@ -11553,3 +11553,12 @@ No.267独立射撃ハーネスのobserveVelocityはattackerId|targetIdで履歴M
 結果：[No.277レポート](277-slot-damage-shield-facing.md)／[JSON](data/no299-slot-damage-shield-v47.json)／[テストページ](../../no277-slot-damage-shield-facing.html)。
 
 次はスロット損耗から区画HP0・前線崩壊・敗走へ伝播し、支援関係・隣接区画への圧力拡散と矛盾しないか検証する。
+
+
+## 278. 2026-12-14追試：個別損耗から区画・前線崩壊への伝播
+
+integrated-simulator.html mainを監査し、sectionCenterはalive=falseを除外しないこと、syncSlotLifeは区画HPだけで全slotを生存扱いにすることを確認。個別HP導入時は両方の修正が必要。現行ルールは区画HP0で前線の穴・乱れ100、4/5区画喪失で部隊敗走、穴の背後115px以内の敵で突破危険+24/秒・100で突破敗走、条件消失時-12/秒。後方105px以内の支援は被圧力0.55倍、隣接区画へ圧力32%拡散。軍全体は2/3部隊敗走、または残存35%以下＋2部隊以上が3区画崩壊した状態12秒で敗北。これらの候補伝播を独立V8ロジック12/12 PASS。製品コード未変更、実Chromium統合E2E未実施。
+
+結果：[No.278レポート](278-section-collapse-propagation.md)／[JSON](data/no299-section-collapse-v48.json)／[テストページ](../../no278-section-collapse-propagation.html)。
+
+次は統合formationSlotsへslot HPを加える契約、sectionCenterの死亡slot除外、syncSlotLife、scenarioSnapshot/parseScenarioDataの旧セーブ互換をまとめて検証する。
