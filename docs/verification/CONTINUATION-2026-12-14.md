@@ -249,3 +249,15 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 
 - 追加でPlaywright page.set_content経由のChromium実行を行い、No.299の独立Pointer fixtureだけは3/3 PASS（ドラッグ、経路編集、pointercancel）、pageerror 0件を確認。記録：docs/verification/data/no299-pointer-fixture-chromium-2026-12-14.json。
 - この結果は統合HTMLのCanvas操作・No.281/282・製品WorkerのPASSではない。統合HTMLのE2Eは引き続き未実施。
+
+## 2026-12-15 継続チェックポイント：M2 No.300候補解決器
+
+- 新規独立テストページ：no300-arrow-resolution-contract.html
+- レポート：docs/verification/300-arrow-resolution-contract.md
+- 実行結果：docs/verification/data/no300-arrow-resolution-contract-chromium-2026-12-15.json
+- No.271/272/275/276/277の候補規則を一つの候補解決器へ統合。
+- Chromium 144 + Playwright page.set_contentで14/14 PASS、pageerror 0件。
+- 初回にテスト側の盾向き・損害期待値を修正。ゼロ長線分は衝突なしに変更し、14/14を再確認。
+- これは独立候補アダプターのみ。製品HTML・Canvas・Worker・No.281/282は未実行。製品コード・製品パラメータ未変更。
+- M2ロードマップへ候補解決器テスト完了を追記。残りは攻撃量の公平な校正、盾間隔／入射角／損耗／移動中遮蔽の同一条件比較、製品接続要否判断。
+- 次回はM2の比較モデルを進める。M1統合HTML E2Eは未完了のまま。人間による初見プレイテストはスキップ継続。
