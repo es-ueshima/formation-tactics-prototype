@@ -1,0 +1,15 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No.275 飛翔中の動的遮蔽</title><style>body{margin:0;background:#17212b;color:#e8eef3;font:14px/1.6 system-ui,sans-serif}header,main{max-width:980px;margin:auto;padding:18px}h1{font-size:22px}button{background:#245d7d;color:white;border:1px solid #6ca3c4;border-radius:7px;padding:9px 14px;font:inherit;cursor:pointer}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{padding:7px;border-bottom:1px solid #405363;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101820;border:1px solid #405363;border-radius:8px;padding:14px}.warn{color:#ffd18a}</style></head><body><header><h1>No.275 飛翔中の動的遮蔽</h1><p>矢の飛翔中に味方兵士が移動・損耗した場合、発射時の遮蔽予約ではなく実際の交差時点で判定する候補モデル。</p><button id="run">検証を実行</button></header><main><p class="warn">独立した飛翔・衝突モデル。製品コード未変更。速度・半径・時間刻みは仮値。</p><div id="summary">未実行</div><table><thead><tr><th>検査</th><th>結果</th><th>内容</th></tr></thead><tbody id="rows"></tbody></table><pre id="details"></pre></main><script>
+function simulate(slotAt,aliveAt,dt=.05){const arrow={x:0,y:0,vx:100,vy:0},radius=5;for(let t=dt;t<=1.00001;t+=dt){arrow.x+=arrow.vx*dt;arrow.y+=arrow.vy*dt;const slot=slotAt(t);if(aliveAt(t)&&slot&&Math.hypot(arrow.x-slot.x,arrow.y-slot.y)<=radius)return{result:"blocked",time:+t.toFixed(3),x:arrow.x};if(arrow.x>=100)return{result:"enemy",time:+t.toFixed(3),x:arrow.x};}return{result:"miss",time:1,x:arrow.x};}
+function run(){const cases=[];
+const movesOut=simulate(t=>({x:50,y:t<.3?0:30}),()=>true);
+cases.push({name:"飛翔到達前に味方が射線外へ移動したら遮蔽しない",pass:movesOut.result==="enemy",detail:"t=0.5の交差時に味方はy=30"});
+const movesIn=simulate(t=>({x:50,y:t<.3?30:0}),()=>true);
+cases.push({name:"飛翔中に味方が射線へ入れば遮蔽する",pass:movesIn.result==="blocked",detail:"t=0.5の交差時に味方はy=0"});
+const dies=simulate(()=>({x:50,y:0}),t=>t<.4);
+cases.push({name:"交差前に味方スロットが死亡したら遮蔽しない",pass:dies.result==="enemy",detail:"t=0.4に死亡、矢はt=0.5にx=50"});
+const lives=simulate(()=>({x:50,y:0}),()=>true);
+cases.push({name:"生存味方が射線上に残れば実交差時に遮蔽",pass:lives.result==="blocked"&&lives.time===.5,detail:"x=50で衝突"});
+const result={checks:cases,passed:cases.filter(x=>x.pass).length,total:cases.length,productCodeChanged:false,rule:"projectile travels toward frozen launch aim point; test collision against current live slot positions at each flight step; if slot moves or dies before intersection, arrow continues; if slot enters path before intersection, it blocks",assumptions:{arrowSpeed:100,flightSeconds:1,slotRadius:5,dt:.05}};
+document.getElementById("summary").textContent=result.passed+"/"+result.total+" PASS（独立アダプター）";document.getElementById("rows").innerHTML=cases.map(x=>"<tr><td>"+x.name+"</td><td>"+(x.pass?"PASS":"FAIL")+"</td><td>"+x.detail+"</td></tr>").join("");document.getElementById("details").textContent=JSON.stringify(result,null,2);return result;}
+document.getElementById("run").addEventListener("click",run);run();
+</script></body></html>
