@@ -11526,3 +11526,12 @@ No.267独立射撃ハーネスのobserveVelocityはattackerId|targetIdで履歴M
 結果：[No.274レポート](274-predicted-impact-snapshot.md)／[JSON](data/no299-predicted-impact-v44.json)／[比較ページ](../../no274-predicted-impact-snapshot.html)。
 
 次は飛翔中の遮蔽兵の移動・死亡と、矢が遮蔽先消失後にどう進むかを検証する。
+
+
+## 275. 2026-12-14追試：飛翔中の動的遮蔽・実衝突
+
+発射時は標的ID・予測着弾点を固定する一方、飛翔中は現在の生存味方スロット位置と矢の位置を時間刻みごとに比較する候補モデルを検証。味方が接触前に射線外へ移動または死亡した場合は遮蔽せず、矢は予測着弾点へ継続。味方が飛翔中に射線へ入った場合は新たに遮蔽。矢速100px/s・スロット半径5px・時間刻み0.05秒の仮条件で独立V8＋DOMモック4/4 PASS。全陣営の最初の接触点、敵着弾・ミス、複数矢同時接触は未検証。製品コード・製品値未変更、実Chromium統合E2E未実施。
+
+結果：[No.275レポート](275-inflight-dynamic-blocking.md)／[JSON](data/no299-inflight-dynamic-v45.json)／[比較ページ](../../no275-inflight-dynamic-blocking.html)。
+
+次は全陣営スロットの最初の接触点と敵着弾・ミス処理を検証する。
