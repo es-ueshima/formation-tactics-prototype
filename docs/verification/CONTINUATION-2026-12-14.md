@@ -113,3 +113,12 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - 中央の盾3スロットへ3射線を集中し、8斉射・24射を追跡。正面向きは遮蔽17／敵通過7、背面向きは遮蔽12／敵通過12。
 - スロットHPが0になった次の斉射から対応する射線が通過。正面防御係数0.68は開口を遅らせた。V8＋DOMモックの自己検査5/5 PASS。
 - HP・矢損害は挙動確認用の仮値。部隊HP・士気・支援・敵AIは未接続。製品コード・製品値は未変更。
+
+
+## No.270追加チェックポイント（2026-12-14）
+
+- 対象統合HTML：`integrated-simulator.html` blob SHA `b3e864bac7c0096b6afa9b637a1e67632a750489`
+- 結果：[No.270レポート](270-slot-damage-integration-contract.md)／[JSON](data/no299-slot-damage-contract-v40.json)／[テストページ](../../no270-slot-damage-integration-contract.html)
+- 現行の味方誤射は区画HP・圧力・乱れだけを更新し、個別兵士スロットHPは持たない。sectionCenterはalive=falseを除外しない。
+- スロットHP/maxHP/alive、区画HP同期、死亡スロット除外、セーブ互換の候補契約を定義し、独立V8＋DOMモックで9/9 PASS。
+- 製品コードは未変更。次は遮蔽結果から具体的slotIdを返し、個別損耗と区画HPを同期する候補アダプターを検証する。
