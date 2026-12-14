@@ -106,7 +106,7 @@ def main() -> int:
                     "() => window.__generalBattleTest.runFriendlyFireSlotTests()"
                 )
                 results.append(check(
-                    friendly_fire_slot_result["passed"] == friendly_fire_slot_result["total"] == 10,
+                    friendly_fire_slot_result["passed"] == friendly_fire_slot_result["total"] == 12,
                     "Integrated friendly-fire slot regression",
                     json.dumps(friendly_fire_slot_result, ensure_ascii=False)
                 ))
