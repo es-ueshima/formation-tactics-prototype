@@ -4582,3 +4582,22 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 実Chromium Worker／Canvas／Pointer／戦闘E2E
 
 詳細：[No.280](280-worker-slot-hp-compatibility.md)・[検証ページ](../../no280-worker-slot-hp-compatibility.html)。
+
+
+### No.299：統合シミュレーターへの個別HP接続（No.281、2026-12-14）
+
+- [x] formationSlotsへhp/maxHp/aliveを追加。旧alive-only schemaVersion 1は均等移行
+- [x] 攻撃ペアで接触中の兵士slotを優先して個別損害
+- [x] 接触slot死亡後の余剰損害を次の生存rankへ伝播
+- [x] pressure spread区画は前列slotへ損害、friendly fireも最寄り区画の前列slotへ損害
+- [x] slot HP合計を区画HPへ同期
+- [x] 死亡slotをsoldierSlots／sectionCenter／formation anchor／push／pose transformから除外
+- [x] syncSlotLifeによる死亡slotの復活を防止
+- [x] schemaVersion 1の旧alive-only／新slot HP保存を受理し、部分欠落・合計不一致・ID重複を拒否
+- [x] 独立V8ロジック検査10/10 PASS、Worker互換3/3 PASS
+- [x] 統合ブラウザテストページを追加
+- [ ] ブラウザで統合テスト10項目を実行
+- [ ] 実戦の個別損害→死亡→突破→敗走E2E
+- [ ] 長時間tick／兵種別回帰／死亡兵士の視覚表現
+
+詳細：[No.281](281-integrated-slot-hp.md)・[検証ページ](../../no281-integrated-slot-hp-tests.html)。
