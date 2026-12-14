@@ -12,7 +12,7 @@ body{margin:0;background:#17212b;color:#e8eef3;font:14px/1.6 system-ui,sans-seri
 function segmentCircleHit(a,b,c,r){
  const dx=b.x-a.x,dy=b.y-a.y,fx=a.x-c.x,fy=a.y-c.y;
  const aa=dx*dx+dy*dy;
- if(aa<1e-12)return Math.hypot(a.x-c.x,a.y-c.y)<=r?0:null;
+ if(aa<1e-12)return null;
  const bb=2*(fx*dx+fy*dy),cc=fx*fx+fy*fy-r*r,disc=bb*bb-4*aa*cc;
  if(disc<0)return null;
  const root=Math.sqrt(disc),t1=(-bb-root)/(2*aa),t2=(-bb+root)/(2*aa);
@@ -129,8 +129,8 @@ function run(){
  },"alive=falseとhp=0の両方を確認"));
  checks.push(test("ゼロ長線分でも例外や誤遮蔽がない",()=>{
   const u=unit("ally","shield",[{x:0,y:0}]);
-  return firstContact({sourceUnitId:"bow",from:{x:0,y:0},to:{x:0,y:0}},[u],5)?.slot.id==="ally-0";
- },"射手位置と同一点の安全な扱い"));
+  return firstContact({sourceUnitId:"bow",from:{x:0,y:0},to:{x:0,y:0}},[u],5)===null;
+ },"移動距離0の矢は衝突解決せず、誤遮蔽しない"));
  const passed=checks.filter(x=>x.pass).length,result={id:"No.300",passed,total:checks.length,checks,productCodeChanged:false,scope:"standalone candidate adapter only",rules:["current-position first-contact each flight tick","tick-start alive-slot snapshot","aggregate damage by slotId before HP mutation","shield-facing mitigation is separate from body interception","section HP equals surviving slot HP sum"]};
  document.getElementById("summary").textContent=passed+"/"+checks.length+" PASS（独立候補アダプター）";
  document.getElementById("rows").innerHTML=checks.map(x=>"<tr><td>"+x.name+"</td><td>"+(x.pass?"PASS":"FAIL")+"</td><td>"+x.detail+"</td></tr>").join("");
