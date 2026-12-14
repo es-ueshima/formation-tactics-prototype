@@ -11544,3 +11544,12 @@ No.267独立射撃ハーネスのobserveVelocityはattackerId|targetIdで履歴M
 結果：[No.276レポート](276-first-contact-all-slots.md)／[JSON](data/no299-first-contact-v46.json)／[比較ページ](../../no276-first-contact-all-slots.html)。
 
 次は接触後の盾面防御・損害補正と、同時矢の衝突先確定・slot別損害集約を検証する。
+
+
+## 277. 2026-12-14追試：盾面防御・同時矢損害・区画HP同期
+
+最初の接触スロットへ損害を適用し、盾兵は正面50度以内で0.68倍、側面・背面は1.0倍とする候補を検証。No.272の同tickスナップショットを維持し、全矢の接触先確定→slotId別損害集約→一括HP反映の順に処理。区画HPは所属スロットHP合計へ同期する。正面／側面境界／背面／盾以外／同tick複数矢／入力順逆転／区画HP同期／死亡スロット除外／別slot集約を9/9 PASS。正面盾HP10へ損害6の矢2本なら、各0.68倍で合計8.16、残HP1.84。独立V8ロジック試験。製品コード・製品値未変更、実Chromium統合E2E未実施。
+
+結果：[No.277レポート](277-slot-damage-shield-facing.md)／[JSON](data/no299-slot-damage-shield-v47.json)／[テストページ](../../no277-slot-damage-shield-facing.html)。
+
+次はスロット損耗から区画HP0・前線崩壊・敗走へ伝播し、支援関係・隣接区画への圧力拡散と矛盾しないか検証する。
