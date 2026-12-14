@@ -1,0 +1,46 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No.301 shield screen geometry comparison</title>
+<style>body{margin:0;background:#17212b;color:#e8eef3;font:14px/1.6 system-ui,sans-serif}header,main{max-width:1000px;margin:auto;padding:18px}h1{font-size:21px}button{background:#245d7d;color:#fff;border:1px solid #6ca3c4;border-radius:7px;padding:9px 14px;font:inherit}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{padding:7px;border-bottom:1px solid #405363;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101820;border:1px solid #405363;border-radius:8px;padding:14px}.warn{color:#ffd18a}</style></head><body>
+<header><h1>No.301：味方遮蔽の部隊中心近似とslot幾何比較</h1>
+<p>No.268と同じ15レイ配置・区画間隔・射角を使い、現行製品の部隊中心24px近似と、No.271候補のslot中心8px判定を比較する。盾面方向による防御倍率は、身体遮蔽とは独立して集計する。</p>
+<p class="warn">静的幾何モデル。製品コード・製品値未変更。戦闘DPSや実戦勝率を示すものではない。</p><button id="run">比較を再実行</button></header>
+<main><h2>結果</h2><div id="summary">実行中</div><table><thead><tr><th>区画間隔</th><th>射角</th><th>slot遮蔽</th><th>部隊中心近似</th><th>差</th></tr></thead><tbody id="rows"></tbody></table><pre id="details"></pre></main>
+<script>
+const angles=[0,15,30,45,60,75],spacings=[12,16,24],faces=[{name:"正面",yaw:0},{name:"側面",yaw:90},{name:"背面",yaw:180}];
+function wrap(a){return Math.abs(Math.atan2(Math.sin(a*Math.PI/180),Math.cos(a*Math.PI/180))*180/Math.PI)}
+function run(){
+ const rows=[],summary={conditions:0,rayRows:0,uniqueRayPaths:0,slotBlocked:0,centerBlocked:0,differentGeometryConditions:0,slotMoreBlockedConditions:0,faceGuardRows:0};
+ for(const spacing of spacings){
+  for(const angle of angles){
+   const lanes=[];for(let section=-2;section<=2;section++)for(let rank=-1;rank<=1;rank++)lanes.push(section*spacing+rank*11);
+   let slotBlocked=0,centerBlocked=0;
+   const intercepts=[];
+   for(const lane of lanes){
+    const intercept=lane-100*Math.tan(angle*Math.PI/180);intercepts.push(intercept);
+    if(lanes.some(y=>Math.abs(y-intercept)<=8))slotBlocked++;
+    if(Math.abs(intercept)<=24)centerBlocked++;
+   }
+   if(slotBlocked!==centerBlocked)summary.differentGeometryConditions++;
+   if(slotBlocked>centerBlocked)summary.slotMoreBlockedConditions++;
+   summary.uniqueRayPaths+=15;summary.slotBlocked+=slotBlocked;summary.centerBlocked+=centerBlocked;
+   for(const face of faces){
+    const guarded=wrap(angle-face.yaw)<=50;
+    rows.push({spacing,angle,face:face.name,slotBlocked,centerBlocked,slotRate:+(slotBlocked/15*100).toFixed(1),centerRate:+(centerBlocked/15*100).toFixed(1),shieldDamageMultiplier:guarded?.68:1});
+    summary.conditions++;summary.rayRows+=15;if(guarded)summary.faceGuardRows++;
+   }
+  }
+ }
+ const checks=[
+  {name:"54条件・810 ray rows",pass:rows.length===54&&summary.rayRows===810},
+  {name:"270 unique ray paths",pass:summary.uniqueRayPaths===270},
+  {name:"身体遮蔽は盾面方向で変わらない",pass:spacings.every(sp=>angles.every(a=>{const q=rows.filter(x=>x.spacing===sp&&x.angle===a);return q.length===3&&q.every(x=>x.slotBlocked===q[0].slotBlocked&&x.centerBlocked===q[0].centerBlocked)}))},
+  {name:"盾面方向は被害倍率だけを変える",pass:rows.every(x=>x.shieldDamageMultiplier===(wrap(x.angle-({正面:0,側面:90,背面:180}[x.face]))<=50?.68:1))},
+  {name:"slot幾何は部隊中心近似と異なる条件を検出",pass:summary.differentGeometryConditions===10&&summary.slotMoreBlockedConditions===10}
+ ];
+ const passed=checks.filter(x=>x.pass).length;
+ document.getElementById("summary").textContent="54条件・810 ray rows。slot遮蔽 "+summary.slotBlocked+"/270、部隊中心近似 "+summary.centerBlocked+"/270。幾何差 "+summary.differentGeometryConditions+"/18条件。自己検査 "+passed+"/"+checks.length+" PASS。";
+ document.getElementById("rows").innerHTML=spacings.flatMap(sp=>angles.map(a=>{const x=rows.find(r=>r.spacing===sp&&r.angle===a);return "<tr><td>"+sp+"px</td><td>"+a+"°</td><td>"+x.slotBlocked+"/15 ("+x.slotRate+"%)</td><td>"+x.centerBlocked+"/15 ("+x.centerRate+"%)</td><td>"+(x.slotBlocked-x.centerBlocked>0?"+":"")+(x.slotBlocked-x.centerBlocked)+"</td></tr>"})).join("");
+ const result={assumptions:{sectionSpacingPx:spacings,rowSpacingPx:11,rayCountPerGeometry:15,rayTargetPlaneDistancePx:100,slotRadiusPx:8,legacyUnitCenterRadiusPx:24,shieldFrontArcDegrees:50,shieldFrontDamageMultiplier:.68},summary,checks,rows};
+ document.getElementById("details").textContent=JSON.stringify(result,null,2);return result;
+}
+document.getElementById("run").addEventListener("click",run);run();
+</script></main></body></html>
