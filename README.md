@@ -129,3 +129,8 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証257：標的の停止・反転・旋回時の先読み安定性](docs/verification/257-projectile-leading-maneuver-stability.md)
 - [2026-12-14継続作業チェックポイント](docs/verification/CONTINUATION-2026-12-14.md)
 - [検証256：移動標的・盾列・味方遮蔽を含む個別矢比較](docs/verification/256-moving-target-projectile-and-shield-interception.md)
+
+- [検証276：全陣営スロットの最初の接触点](docs/verification/276-first-contact-all-slots.md)
+- [検証ページ：No.276 最初の接触点](no276-first-contact-all-slots.html)
+- [検証275：飛翔中の動的遮蔽・実衝突](docs/verification/275-inflight-dynamic-blocking.md)
+- [検証ページ：No.275 飛翔中の動的遮蔽](no275-inflight-dynamic-blocking.html)
