@@ -231,6 +231,10 @@ function runFriendlyFireSlotTests(){
   check('旧中心近似のfalse negativeを解消',findFriendlyFireBlocker(attacker,target,2)?.slot?.id==='on');
   ally=make('B','blue',50,0,[{id:'dead',section:2,row:0,x:50,y:0,hp:0,alive:false}]);units=[attacker,ally,target];
   check('全slot死亡時は遮蔽しない',findFriendlyFireBlocker(attacker,target,2)===null);
+  const bow=make('A','blue',100,100,[{id:'A:2:0',section:2,row:0,x:100,y:100}]);bow.troopType='bow';const screen=make('B','blue',150,100,[{id:'B:2:0',section:2,row:0,x:150,y:100}]);screen.troopType='infantry';const enemy=make('X','red',200,100,[{id:'X:2:0',section:2,row:0,x:200,y:100}]);enemy.troopType='infantry';units=[bow,screen,enemy];
+  const batch=buildAttackResolution('blue','red',1/60),fire=batch.friendlyFire.find(x=>x.blocker.unit.id==='B');
+  check('buildAttackResolutionから実slotIdを保持',fire?.blocker.slot?.id==='B:2:0');
+  check('slot遮蔽後も敵側0.35残圧を維持',batch.resolutions.some(x=>x.target.id==='X'&&x.pressure[2]>0));
  }finally{units=oldUnits}
  const passed=cases.filter(x=>x.ok).length;say('味方誤射slotテスト '+passed+'/'+cases.length+'：'+cases.map(x=>x.name+(x.ok?'○':'×')).join('／'));
  return{passed,total:cases.length,cases};
