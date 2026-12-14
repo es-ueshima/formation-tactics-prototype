@@ -4383,6 +4383,7 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [x] スロットHPが0になった次の斉射から対応する射線が敵へ通過することを確認
 - [x] 正面防御係数0.68により開口が遅れることを確認。HP・矢損害は仮値で製品値未採用
 - [x] 結果JSON：[盾スロット損耗](data/no299-shield-slot-degradation-v39.json)
+- [x] GitHub mainのハーネスJavaScriptをV8＋DOMモックで実行し自己検査5/5 PASS
 - [x] 製品コード・製品値は未変更
 - [ ] スロット喪失を区画HP・前線崩壊へ接続
 - [ ] 標的選択・標的切替時の速度履歴リセットを同じ戦闘tickへ接続
