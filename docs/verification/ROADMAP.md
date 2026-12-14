@@ -4567,3 +4567,18 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] Worker snapshot・既存回帰テスト・実Chromium E2E
 
 詳細：[No.279](279-slot-hp-save-compatibility.md)・[検証ページ](../../no279-slot-hp-save-compatibility.html)。
+
+
+### No.299：Workerのslot HP互換（No.280、2026-12-14）
+
+- [x] integrated-simulator-worker.jsはschemaVersion 1を維持
+- [x] 旧slot HPなしsnapshotを引き続き受理
+- [x] 新slot hp/maxHp/aliveの全フィールド整合・section HP合計を検証
+- [x] 部分欠落・負値・alive不整合・section不一致・maxHp不正・ID重複を拒否
+- [x] Node.js V8 VM Worker handler試験10/10 PASS
+- [x] Worker validatorを更新
+- [ ] integrated-simulator.htmlのslot HP初期化・同期・死亡除外
+- [ ] scenarioSnapshot／parseScenarioData／loadScenario接続
+- [ ] 実Chromium Worker／Canvas／Pointer／戦闘E2E
+
+詳細：[No.280](280-worker-slot-hp-compatibility.md)・[検証ページ](../../no280-worker-slot-hp-compatibility.html)。
