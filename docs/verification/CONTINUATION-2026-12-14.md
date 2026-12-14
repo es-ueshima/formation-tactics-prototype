@@ -261,3 +261,14 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - これは独立候補アダプターのみ。製品HTML・Canvas・Worker・No.281/282は未実行。製品コード・製品パラメータ未変更。
 - M2ロードマップへ候補解決器テスト完了を追記。残りは攻撃量の公平な校正、盾間隔／入射角／損耗／移動中遮蔽の同一条件比較、製品接続要否判断。
 - 次回はM2の比較モデルを進める。M1統合HTML E2Eは未完了のまま。人間による初見プレイテストはスキップ継続。
+
+## 2026-12-15 継続チェックポイント：M2 No.301遮蔽幾何比較
+
+- テストページ：no301-shield-screen-geometry-comparison.html
+- レポート：docs/verification/301-shield-screen-geometry-comparison.md
+- 結果JSON：docs/verification/data/no301-shield-screen-geometry-comparison-chromium-2026-12-15.json
+- No.268と同じ15レイ配置で、現行の部隊中心24px近似とslot中心8px判定を比較。
+- 54条件・810 ray rows、ユニークな幾何レイ270本。slot判定103/270（38.1%）、部隊中心近似54/270（20.0%）。18幾何条件中10条件で差があり、すべてslot判定の遮蔽数が多い。
+- Chromium 144 + Playwright page.set_contentで4/4 PASS、pageerror 0件。
+- 静的幾何のみ。戦闘DPS・矢飛翔・HP損耗・製品コードは未変更。
+- M2の次は、遮蔽slot損耗・死亡後の開口、即時圧力0.35倍とslot誤射損害の共通攻撃予算校正を進める。個別矢方式採用とslot単位誤射導入は分けて判断する。
