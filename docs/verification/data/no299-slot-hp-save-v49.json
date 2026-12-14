@@ -1,0 +1,38 @@
+{
+  "id": 279,
+  "date": "2026-12-14",
+  "source": {
+    "path": "integrated-simulator.html",
+    "schemaVersion": 1
+  },
+  "candidateSchemaVersion": 2,
+  "productCodeChanged": false,
+  "legacyMigration": {
+    "acceptSchemaVersion1": true,
+    "missingSlotArrayGeneratesDefaults": true,
+    "distributeSectionHpEvenlyAcrossSlots": true,
+    "collapsedSectionCreatesDeadSlots": true,
+    "cannotRecoverHistoricalPerSoldierDamage": true
+  },
+  "validation": {
+    "slotHpFinite": true,
+    "slotHpRange": "0 <= hp <= maxHp",
+    "maxHpPositive": true,
+    "aliveMatchesHp": true,
+    "sectionRange": "0..4",
+    "slotIdsUniquePerUnit": true,
+    "sectionHpEqualsSlotHpSum": true,
+    "sectionCenterIgnoresDeadSlots": true
+  },
+  "test": {
+    "passed": 13,
+    "total": 13,
+    "execution": "V8 logic execution"
+  },
+  "next": [
+    "integrate slot hp fields into formationSlots",
+    "update section center and slot life synchronization",
+    "update scenarioSnapshot and parseScenarioData migration",
+    "check Worker snapshot compatibility and run regression suite"
+  ]
+}
