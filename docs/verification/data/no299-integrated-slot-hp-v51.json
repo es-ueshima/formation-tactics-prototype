@@ -15,7 +15,8 @@
     "overflowAfterSlotDeathMovesToNextLiveRank": true,
     "pressureSpreadTargetsFrontRank": true,
     "friendlyFireTargetsNearestSectionFrontRank": true,
-    "sectionHpSynchronizedFromSlotHp": true
+    "sectionHpSynchronizedFromSlotHp": true,
+    "damageOverflowOrder": "next live rank sequentially"
   },
   "deadSlotHandling": {
     "excludedFromSoldierSlots": true,
@@ -52,5 +53,6 @@
     "long-tick save and Worker snapshot consistency",
     "troop-specific combat regression",
     "decide visual dead-soldier presentation"
-  ]
+  ],
+  "browserTestPageCases": 11
 }
