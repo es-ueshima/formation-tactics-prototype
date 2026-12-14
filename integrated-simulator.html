@@ -333,6 +333,10 @@ function runBreakthroughCorridorTests(){
   check('前線正面の敵を突破扱いしない',target.breakthroughRisk===0);
   const none=make('A','blue',100,100),foe=make('X','red',60,100);units=[none,foe];updateBreakthroughRisk(1);
   check('穴がない場合は突破危険を上げない',none.breakthroughRisk===0);
+  const recovering=make('A','blue',100,100),near=make('X','red',60,100);recovering.hp[2]=0;units=[recovering,near];updateBreakthroughRisk(1);recovering.hp[2]=100;updateBreakthroughRisk(1);
+  check('再編で穴が閉じると突破危険が減衰',recovering.breakthroughRisk===12);
+  const displaced=make('A','blue',100,100),moving=make('X','red',60,100);displaced.hp[2]=0;units=[displaced,moving];updateBreakthroughRisk(1);moving.y=180;updateBreakthroughRisk(1);
+  check('敵が回廊外へ離れると突破危険が減衰',displaced.breakthroughRisk===12);
  }finally{units=oldUnits}
  const passed=cases.filter(c=>c.ok).length;say('突破回廊テスト '+passed+'/'+cases.length+'：'+cases.map(c=>c.name+(c.ok?'○':'×')).join('／'));return{passed,total:cases.length,cases};
 }
