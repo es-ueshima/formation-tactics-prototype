@@ -137,3 +137,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [検証277：盾面防御・同時矢損害](docs/verification/277-slot-damage-shield-facing.md)
 - [検証ページ：No.277 盾面防御・同時矢損害](no277-slot-damage-shield-facing.html)
+
+- [検証278：個別損耗から区画・前線崩壊への伝播](docs/verification/278-section-collapse-propagation.md)
+- [検証ページ：No.278 区画崩壊・前線伝播](no278-section-collapse-propagation.html)
