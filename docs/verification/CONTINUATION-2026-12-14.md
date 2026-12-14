@@ -316,10 +316,14 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - 敵突破実通過：5/5 PASS
 - 既存敵AI突破：9/9 PASS
 - 統合戦闘フロー：6/6 PASS
-- 合計41/41 PASS。いずれもV8で製品関数を抽出実行し、一部UI／一般補正／support／幾何依存をstub化。Chromium統合HTML E2Eではない。
+- 合計45/45 PASS。いずれもV8で製品関数を抽出実行し、一部UI／一般補正／support／幾何依存をstub化。Chromium統合HTML E2Eではない。
 - 重要修正：突破接近phaseの閾値20pxが移動停止距離24pxより小さく、敵がgapCenter手前で停止していた。閾値を24.5px以内へ修正し、実際の穴通過→後方進入→守備側突破敗走を確認。
 - updateBreakthroughRiskを穴回廊の奥行き・横幅で判定するよう変更。穴の横へ外れた敵の誤突破判定を抑制。
 - 次はM1 Playwrightランナーをブラウザ遷移可能な環境で実行。12/7/5項目の組み込み回帰、No.281/282、Worker、実3対3を確認する。人間による初見テストは引き続きスキップ。
 
 - 追加で突破危険の回復テスト2件を実装：守備側の再編で穴が閉じた場合、敵が回廊外へ離れた場合の両方で危険が減衰することを確認。回廊テストは9/9へ更新。
 - 最新抽出ソース横断回帰：41/41 PASS。結果JSON docs/verification/data/M2-M3-extracted-source-regression-2026-12-15.json。
+
+- さらに実際のupdate(dt)関数を通すrunEnemyBreachUpdateLoopTestsを追加。移動先選択・24px停止距離・速度36px/s・findBreachPlan・updateBreakthroughRiskを通し、穴通過→守備側突破敗走を4/4 PASS。接触・戦闘・UI・Worker依存はstub。
+- M1 Playwrightランナーに実update(dt)突破テスト4項目を追加。M1ブラウザ実行は未実施。
+- 最新のM2/M3抽出ソース横断回帰は45/45 PASS。結果JSONは docs/verification/data/M2-M3-extracted-source-regression-2026-12-15.json。
