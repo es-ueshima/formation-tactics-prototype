@@ -11481,3 +11481,12 @@ No.265の部隊中心判定を、射手スロットから予測着弾点まで�
 結果：[No.269レポート](269-shield-slot-degradation.md)／[JSON](data/no299-shield-slot-degradation-v39.json)／[比較ページ](../../no269-shield-slot-degradation.html)。
 
 次はスロット喪失を区画HP・前線崩壊へ接続し、支援接続や敵AI移動を含む混成3対3で戦術的な影響を確認する。
+
+
+## 270. 2026-12-14追試：兵士スロット損耗の統合データ契約監査
+
+integrated-simulator.html main（blob SHA `b3e864bac7c0096b6afa9b637a1e67632a750489`）を監査。現行applyFriendlyFireDamageは最寄り区画のunit.hp/sectionPressure/sectionDisorderを更新するだけで、具体的な兵士スロットHPを更新しない。formationSlotsにはaliveがある一方hp/maxHpはなく、soldierSlotsはalive=falseを除外するがsectionCenterは除外しない。scenarioSnapshotはスロットオブジェクトを丸ごと保存するが、parseScenarioDataはhp/alive整合性を検証しない。slotHP/maxHP/alive、区画HP同期、死亡スロット除外、旧セーブ補完、不正値拒否の候補契約を定義。独立V8＋DOMモックで9/9 PASS。統合HTMLは未変更、実Chromium E2E未実施。
+
+結果：[No.270レポート](270-slot-damage-integration-contract.md)／[JSON](data/no299-slot-damage-contract-v40.json)／[テストページ](../../no270-slot-damage-integration-contract.html)。
+
+次は遮蔽関数が具体的slotIdを返し、slotHP/alive/sectionHPを同時更新する候補アダプターを検証する。
