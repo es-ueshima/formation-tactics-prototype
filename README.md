@@ -167,3 +167,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.301：部隊中心近似とslot単位遮蔽の幾何比較](docs/verification/301-shield-screen-geometry-comparison.md)
 - [No.301：比較テストページ](no301-shield-screen-geometry-comparison.html)
+
+- [No.302：即時圧力とslot遮蔽の攻撃予算比較](docs/verification/302-attack-budget-comparison.md)
+- [No.302：比較テストページ](no302-attack-budget-comparison.html)
