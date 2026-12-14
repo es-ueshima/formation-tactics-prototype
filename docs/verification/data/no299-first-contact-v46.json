@@ -1,0 +1,28 @@
+{
+  "id": 276,
+  "date": "2026-12-14",
+  "productCodeChanged": false,
+  "assumptions": {
+    "slotRadius": 5,
+    "arrowSpeed": 100,
+    "projectileConsumesOnFirstContact": true
+  },
+  "rule": "find earliest segment-circle contact among all live allied and enemy slots; first contact consumes projectile; no contact by predicted endpoint is a miss",
+  "test": {
+    "passed": 5,
+    "total": 5,
+    "execution": "V8 plus DOM stub"
+  },
+  "findings": {
+    "allyFirstContact": true,
+    "enemyHitWhenNoAllyBlocker": true,
+    "missWhenNoContact": true,
+    "deadSlotsIgnored": true,
+    "arrayOrderInvariant": true
+  },
+  "next": [
+    "apply slot damage with shield facing mitigation",
+    "aggregate same-tick impacts per slot",
+    "connect section hp and frontline collapse"
+  ]
+}
