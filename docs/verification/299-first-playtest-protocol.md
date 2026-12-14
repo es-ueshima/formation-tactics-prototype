@@ -11517,3 +11517,12 @@ No.267独立射撃ハーネスのobserveVelocityはattackerId|targetIdで履歴M
 結果：[No.273レポート](273-target-switch-velocity-reset.md)／[JSON](data/no299-target-switch-v43.json)／[比較ページ](../../no273-target-switch-velocity-reset.html)。
 
 次は標的切替後の予測着弾点をNo.271/272の遮蔽slotId・同時解決へ接続し、標的敗走時の飛翔中矢の扱いも検証する。
+
+
+## 274. 2026-12-14追試：予測着弾点・遮蔽先の発射時固定
+
+発射時点でtargetId・標的位置・速度・予測着弾点・遮蔽slotIdを固定する候補モデルを検証。飛翔中に標的座標が変化しても着弾点を再計算せず、射手の標的選択が変わっても既発射矢を再標的化しない。発射時に遮蔽がなければ敵targetIdを固定。独立V8＋DOMモック5/5 PASS。飛翔中の遮蔽兵移動・死亡後の継続飛翔・動的再衝突は未検証。製品コード・製品値未変更、実Chromium統合E2E未実施。
+
+結果：[No.274レポート](274-predicted-impact-snapshot.md)／[JSON](data/no299-predicted-impact-v44.json)／[比較ページ](../../no274-predicted-impact-snapshot.html)。
+
+次は飛翔中の遮蔽兵の移動・死亡と、矢が遮蔽先消失後にどう進むかを検証する。
