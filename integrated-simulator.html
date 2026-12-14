@@ -217,8 +217,8 @@ function runFriendlyFireSlotTests(){
   ally=make('B','blue',50,20,[{id:'dead',section:2,row:0,x:40,y:0,hp:0,alive:false},{id:'live',section:2,row:1,x:70,y:0}]);units=[attacker,ally,target];
   check('死亡slotを遮蔽候補から除外',findFriendlyFireBlocker(attacker,target,2)?.slot?.id==='live');
   ally=make('B','blue',50,20,[{id:'z',section:2,row:0,x:40,y:0},{id:'a',section:2,row:0,x:40,y:0}]);units=[attacker,ally,target];
-  const reversed={...ally,formationSlots:ally.formationSlots.slice().reverse()};
-  check('同距離slotの選択は配列順不変',findFriendlyFireBlocker(attacker,target,2)?.slot?.id==='a'&&findFriendlyFireBlocker(attacker,target,2,[attacker,reversed,target])?.slot?.id==='a');
+  const firstTie=findFriendlyFireBlocker(attacker,target,2)?.slot?.id;const reversed={...ally,formationSlots:ally.formationSlots.slice().reverse()};units=[attacker,reversed,target];const reversedTie=findFriendlyFireBlocker(attacker,target,2)?.slot?.id;
+  check('同距離slotの選択は配列順不変',firstTie==='a'&&reversedTie==='a');
   ally=make('B','blue',50,20,[{id:'B:2:0',section:2,row:0,x:50,y:0,hp:10,maxHp:10},{id:'B:2:1',section:2,row:1,x:50,y:14,hp:10,maxHp:10}]);units=[attacker,ally,target];
   const blocker=findFriendlyFireBlocker(attacker,target,2);applyFriendlyFireDamage(blocker,100,1);
   check('誤射0.18を指定slotへ適用し余剰を次rankへ',ally.formationSlots[0].hp===0&&ally.formationSlots[1].hp===2&&ally.hp[2]===2);
