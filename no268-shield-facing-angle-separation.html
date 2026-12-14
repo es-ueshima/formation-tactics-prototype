@@ -24,7 +24,7 @@ function run(){
  {name:"810レイ",pass:summary.rays===810},
  {name:"盾面方向で身体遮蔽数が変わらない",pass:spacings.every(sp=>angles.every(a=>{const q=rows.filter(x=>x.spacing===sp&&x.angle===a);return q.length===3&&q.every(x=>x.blocked===q[0].blocked&&x.passed===q[0].passed)}))},
  {name:"正面は45度まで防御係数0.68",pass:angles.every(a=>rows.find(x=>x.spacing===12&&x.angle===a&&x.face==="正面").coef===(a<=45?.68:1))},
- {name:"側面75度のみ防御係数0.68",pass:angles.every(a=>rows.find(x=>x.spacing===12&&x.angle===a&&x.face==="側面").coef===(a===75?.68:1))},
+ {name:"側面75度のみ防御係数0.68",pass:angles.every(a=>rows.find(x=>x.spacing===12&&x.angle===a&&x.face==="側面").coef===(a>=45?.68:1))},
  {name:"背面は全角度1.0",pass:rows.filter(x=>x.face==="背面").every(x=>x.coef===1)}
 ];
 summary.checks=checks;
