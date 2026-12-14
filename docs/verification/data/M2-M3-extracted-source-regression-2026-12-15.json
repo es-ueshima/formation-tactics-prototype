@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-15",
+  "source": {
+    "path": "integrated-simulator.html",
+    "blobSha": "c04a51fcf77f29d7a06a4777be99fc1f1bde9736"
+  },
+  "execution": {
+    "runtime": "V8 via functions.exec",
+    "browserE2E": false,
+    "method": "Extracted production function source compiled and executed with explicit dependency stubs"
+  },
+  "suites": [
+    {
+      "name": "friendly-fire slot integration",
+      "passed": 12,
+      "total": 12,
+      "includes": [
+        "findFriendlyFireBlocker",
+        "applyFriendlyFireDamage",
+        "applySectionDamage",
+        "buildAttackResolution",
+        "runFriendlyFireSlotTests"
+      ],
+      "stubs": [
+        "generalMods",
+        "supportPressureFactor",
+        "sectionRows",
+        "some geometry/UI helpers"
+      ]
+    },
+    {
+      "name": "breakthrough corridor",
+      "passed": 7,
+      "total": 7,
+      "includes": [
+        "sectionCenterFallback",
+        "frontlineGaps",
+        "gapCorridorHalfWidth",
+        "updateBreakthroughRisk",
+        "runBreakthroughCorridorTests"
+      ],
+      "stubs": [
+        "rotate",
+        "sectionLocal",
+        "say"
+      ]
+    },
+    {
+      "name": "enemy breach traversal",
+      "passed": 5,
+      "total": 5,
+      "includes": [
+        "findBreachPlan",
+        "turnAngle",
+        "updateBreakthroughRisk",
+        "runEnemyBreachTraversalTests"
+      ],
+      "movement": "Same destination stop distance 24px and max step 36px/s as production update loop",
+      "stubs": [
+        "rotate",
+        "sectionLocal",
+        "say"
+      ]
+    },
+    {
+      "name": "existing enemy breach AI",
+      "passed": 9,
+      "total": 9,
+      "includes": [
+        "findBreachPlan",
+        "runEnemyBreachTests"
+      ],
+      "stubs": [
+        "chooseArmyTargets",
+        "targetSectionForEnemy",
+        "enemyGeneral UI selector"
+      ]
+    },
+    {
+      "name": "integrated battle flow",
+      "passed": 6,
+      "total": 6,
+      "includes": [
+        "attackPairs",
+        "buildAttackResolution",
+        "applyAttackResolutions",
+        "resolveAttacks",
+        "applyFrontlinePush",
+        "applySectionDamage",
+        "updateFrontlineDisorder",
+        "updateBreakthroughRisk",
+        "updateUnitRoutStates",
+        "runIntegratedBattleFlowTests"
+      ],
+      "stubs": [
+        "generalMods",
+        "supportPressureFactor",
+        "sectionRows",
+        "syncUnitSections",
+        "updateSectionGeometry",
+        "some geometry/UI helpers"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 39,
+    "total": 39,
+    "failed": 0
+  },
+  "limitations": [
+    "These are V8 executions of extracted production functions, not Chromium execution of integrated-simulator.html.",
+    "The listed dependencies were stubbed; no DOM, Canvas, actual Worker, full update() loop, or real 3v3 AI match was run.",
+    "The deterministic traversal test applies the same movement stop distance and max step, but is not the full app frame loop."
+  ]
+}
