@@ -306,3 +306,17 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - runBreakthroughCorridorTests 7/7、runEnemyBreachTraversalTests 5/5、既存runEnemyBreachTests 9/9、runIntegratedBattleFlowTests 6/6をV8抽出実行で確認。UI／一部周辺依存はstub。
 - M1 Chromiumランナーに突破回廊7項目・実通過5項目を追加。実ブラウザの統合HTML実行は未確認。
 - 次回は統合HTML ChromiumでM1全テストを実行し、3対3の実際の敵AI移動・穴通過・突破敗走を確認する。
+
+## 2026-12-15 継続チェックポイント：M2/M3横断回帰39/39
+
+- 最新製品HTML blob SHA：c04a51fcf77f29d7a06a4777be99fc1f1bde9736
+- 横断結果JSON：docs/verification/data/M2-M3-extracted-source-regression-2026-12-15.json
+- M2味方誤射slot：12/12 PASS
+- M3突破回廊：7/7 PASS
+- 敵突破実通過：5/5 PASS
+- 既存敵AI突破：9/9 PASS
+- 統合戦闘フロー：6/6 PASS
+- 合計39/39 PASS。いずれもV8で製品関数を抽出実行し、一部UI／一般補正／support／幾何依存をstub化。Chromium統合HTML E2Eではない。
+- 重要修正：突破接近phaseの閾値20pxが移動停止距離24pxより小さく、敵がgapCenter手前で停止していた。閾値を24.5px以内へ修正し、実際の穴通過→後方進入→守備側突破敗走を確認。
+- updateBreakthroughRiskを穴回廊の奥行き・横幅で判定するよう変更。穴の横へ外れた敵の誤突破判定を抑制。
+- 次はM1 Playwrightランナーをブラウザ遷移可能な環境で実行。12/7/5項目の組み込み回帰、No.281/282、Worker、実3対3を確認する。人間による初見テストは引き続きスキップ。
