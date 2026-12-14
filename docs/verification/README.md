@@ -554,3 +554,5 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 | 278 | 個別損耗から区画・前線崩壊への伝播 | 区画穴・乱れ・4/5敗走・突破・支援・軍崩壊条件を現行ルールと照合。独立候補モデル12/12 PASS。製品コード未変更 | [278-区画崩壊・前線伝播](278-section-collapse-propagation.md) |
 
 | 279 | slot HP・セーブ互換契約 | schemaVersion 1を維持したslot HP追加・旧slot形式移行、slot HP検証、死亡slot除外、保存再読込を13/13 PASS。製品コード未変更 | [279-slot HP・セーブ互換](279-slot-hp-save-compatibility.md) |
+
+| 280 | Workerのslot HP互換 | schemaVersion 1の旧形式を維持し、optional slot HPを検証。旧／新snapshot・不正値拒否をNode.js V8 VMで10/10 PASS | [280-Worker slot HP互換](280-worker-slot-hp-compatibility.md) |
