@@ -4411,3 +4411,19 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.270](270-slot-damage-integration-contract.md)。
+
+
+### No.299：射線上の味方スロット特定（No.271、2026-12-14）
+
+- [x] 統合HTMLの現行味方遮蔽処理を監査。部隊中心→敵区画中心の線分と味方部隊中心半径24で遮蔽判定し、個別slotIdは返さない
+- [x] 射手スロット→予測着弾点の線分に対し、最初に交差する生存味方スロットを返す候補アダプターを作成
+- [x] 遮蔽先slotIdへの個別損耗、区画HP同期、死亡後の後方スロットへの遮蔽移行、開口を検証
+- [x] 独立V8＋DOMモック試験9/9 PASS
+- [x] 結果JSON：[射線上の味方スロット](data/no299-friendly-ray-v41.json)
+- [x] 製品コード未変更
+- [ ] 複数射手・同時射撃・標的切替で順序依存がないか検証
+- [ ] 候補処理を統合HTMLへ接続し、保存互換・回帰試験
+- [ ] 実Chromium Canvas/Pointer/Worker/戦闘E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.271](271-friendly-ray-slot-identification.md)。
