@@ -110,6 +110,14 @@ def main() -> int:
                     "Integrated friendly-fire slot regression",
                     json.dumps(friendly_fire_slot_result, ensure_ascii=False)
                 ))
+                breakthrough_corridor_result = page.evaluate(
+                    "() => window.__generalBattleTest.runBreakthroughCorridorTests()"
+                )
+                results.append(check(
+                    breakthrough_corridor_result["passed"] == breakthrough_corridor_result["total"] == 7,
+                    "Integrated breakthrough corridor regression",
+                    json.dumps(breakthrough_corridor_result, ensure_ascii=False)
+                ))
 
                 # Drag from A's section-0 front slot. Derive the point from
                 # the current CSS Canvas dimensions because resize() maps units
