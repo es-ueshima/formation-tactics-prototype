@@ -4550,3 +4550,20 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.278](278-section-collapse-propagation.md)・[検証ページ](../../no278-section-collapse-propagation.html)。
+
+
+### No.299：slot HP・セーブ互換契約（No.279、2026-12-14）
+
+- [x] schemaVersion 2候補でslot hp/maxHp/aliveとsection HP合計一致を定義
+- [x] schemaVersion 1旧セーブの均等配分移行、slot配列なしの既定生成、区画喪失の死亡移行
+- [x] 負値・maxHp超過・非有限値・alive不整合・section範囲外・重複IDを拒否
+- [x] 死亡slotをsectionCenterから除外し、save/loadで死亡状態を維持
+- [x] 独立V8ロジック試験13/13 PASS
+- [x] 結果JSON：[slot HP・セーブ互換](data/no299-slot-hp-save-v49.json)
+- [x] 製品コード未変更
+- [ ] 統合HTMLのformationSlotsへslot HPを追加
+- [ ] sectionCenter／syncSlotLife／syncUnitSectionsの変更
+- [ ] scenarioSnapshot／parseScenarioData／loadScenarioの移行接続
+- [ ] Worker snapshot・既存回帰テスト・実Chromium E2E
+
+詳細：[No.279](279-slot-hp-save-compatibility.md)・[検証ページ](../../no279-slot-hp-save-compatibility.html)。
