@@ -558,3 +558,5 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 | 280 | Workerのslot HP互換 | schemaVersion 1の旧形式を維持し、optional slot HPを検証。旧／新snapshot・不正値拒否をNode.js V8 VMで10/10 PASS | [280-Worker slot HP互換](280-worker-slot-hp-compatibility.md) |
 
 | 281 | 統合シミュレーターへの個別HP接続 | 接触slot優先損害・死亡除外・区画HP同期・schemaVersion 1保存互換を接続。独立V8ロジック10/10 PASS。ブラウザE2E未実施 | [281-統合slot HP](281-integrated-slot-hp.md) |
+
+| 282 | 個別HPの長時間・保存整合性 | 5000回損害・100回同期・全滅時の非復活・保存読込をV8で4/4 PASS。ブラウザE2E未実施 | [282-slot HPストレス](282-slot-hp-stress-tests.md) |
