@@ -11,7 +11,7 @@ function run(){const cases=[];const u=createUnit();cases.push({name:"区画HP100
 applySlotDamage(u,"A:2:1",40);cases.push({name:"命中した1スロットだけ損耗",pass:u.formationSlots.find(s=>s.id==="A:2:1").hp===0&&u.formationSlots.find(s=>s.id==="A:2:0").hp>0,detail:"他の区画・スロットは維持"});
 cases.push({name:"スロット喪失で区画HPを再計算",pass:Math.abs(u.hp[2]-200/3)<1e-8,detail:"区画HP=残存スロットHP合計"});
 cases.push({name:"死亡スロットを射線・接触候補から除外",pass:aliveSlots(u,2).length===2,detail:"生存スロットのみ2枠"});
-const c=sectionCenter(u,2);cases.push({name:"区画中心は生存スロットだけで算出",pass:Math.abs(c.y-5)<1e-9,detail:"row1喪失後のrow0/row2中心"});
+const c=sectionCenter(u,2);cases.push({name:"区画中心は生存スロットだけで算出",pass:Math.abs(c.y-10)<1e-9,detail:"row1喪失後のrow0/row2中心"});
 applySlotDamage(u,"A:2:0",100);applySlotDamage(u,"A:2:2",100);cases.push({name:"全スロット喪失で区画HP0",pass:u.hp[2]===0&&aliveSlots(u,2).length===0,detail:"区画崩壊とスロット消失が一致"});
 const roundtrip=parseUnit(snapshot(u));cases.push({name:"保存・再読込でHP/aliveを保持",pass:roundtrip.formationSlots.every((s,i)=>s.hp===u.formationSlots[i].hp&&s.alive===u.formationSlots[i].alive),detail:"JSON round-trip"});
 const legacy={...createUnit(),formationSlots:createUnit().formationSlots.map(({hp,maxHp,...s})=>s)};const upgraded=parseUnit(legacy);cases.push({name:"旧セーブはスロットHPを補完",pass:upgraded.formationSlots.every(s=>Number.isFinite(s.hp)&&Number.isFinite(s.maxHp)),detail:"未保存hpは区画HPから初期化"});
