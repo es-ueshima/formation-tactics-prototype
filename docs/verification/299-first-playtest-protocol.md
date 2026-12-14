@@ -11535,3 +11535,12 @@ No.267独立射撃ハーネスのobserveVelocityはattackerId|targetIdで履歴M
 結果：[No.275レポート](275-inflight-dynamic-blocking.md)／[JSON](data/no299-inflight-dynamic-v45.json)／[比較ページ](../../no275-inflight-dynamic-blocking.html)。
 
 次は全陣営スロットの最初の接触点と敵着弾・ミス処理を検証する。
+
+
+## 276. 2026-12-14追試：全陣営スロットの最初の接触点
+
+飛翔中の矢について、味方・敵の全生存スロットと線分の円形接触を調べ、最初の接触時刻が最も早いスロットで矢を消費する候補モデルを検証。味方先行は誤射、敵先行は敵命中、誰にも触れなければミス。死亡スロットを除外し、候補配列順を逆転しても最初の接触が変わらないことを確認。スロット半径5pxの仮条件で独立V8＋DOMモック5/5 PASS。盾面補正・同時矢の損害集約は未接続。製品コード・製品値未変更、実Chromium統合E2E未実施。
+
+結果：[No.276レポート](276-first-contact-all-slots.md)／[JSON](data/no299-first-contact-v46.json)／[比較ページ](../../no276-first-contact-all-slots.html)。
+
+次は接触後の盾面防御・損害補正と、同時矢の衝突先確定・slot別損害集約を検証する。
