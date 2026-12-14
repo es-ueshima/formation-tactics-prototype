@@ -118,6 +118,14 @@ def main() -> int:
                     "Integrated breakthrough corridor regression",
                     json.dumps(breakthrough_corridor_result, ensure_ascii=False)
                 ))
+                enemy_breach_result = page.evaluate(
+                    "() => window.__generalBattleTest.runEnemyBreachTraversalTests()"
+                )
+                results.append(check(
+                    enemy_breach_result["passed"] == enemy_breach_result["total"] == 5,
+                    "Integrated enemy breach traversal regression",
+                    json.dumps(enemy_breach_result, ensure_ascii=False)
+                ))
 
                 # Drag from A's section-0 front slot. Derive the point from
                 # the current CSS Canvas dimensions because resize() maps units
