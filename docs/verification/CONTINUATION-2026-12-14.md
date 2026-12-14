@@ -220,5 +220,5 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 
 ### No.281テスト追加追補
 
-- 統合テストページは11項目に拡張。最後の項目は実際のbuildAttackResolution→applyAttackResolutions経路で、接触前衛死亡・次rank損耗・区画HP同期を検査する。
+- 統合テストページは17項目に拡張。実際のbuildAttackResolution→applyAttackResolutions経路に加え、既存の統合戦闘フロー6項目（区画損耗・押し出し・乱れ・穴・突破・敗走）をslot HP接続後の回帰対象に含めた。
 - 同じ戦闘resolverを使った独立V8 fixtureは1/1 PASS。ブラウザiframeテストはまだ未実行。
