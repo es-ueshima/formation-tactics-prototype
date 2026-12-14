@@ -87,20 +87,20 @@ function run(){
   return firstContact({sourceUnitId:"bow",from:{x:20,y:0},to:{x:70,y:0}},[a,e],5)?.unit.id==="enemy";
  },"発射時の遮蔽先を固定せず、飛翔中の現在位置で判定"));
  checks.push(test("遮蔽slot死亡後は次tickから後方slotへ接触",()=>{
-  const a=unit("ally","shield",[{id:"front",x:30,y:0,hp:5},{id:"rear",x:50,y:0,hp:10}]),e=unit("enemy","infantry",[{x:75,y:0}]);
+  const a=unit("ally","shield",[{id:"front",x:30,y:0,hp:5,facing:0},{id:"rear",x:50,y:0,hp:10,facing:0}]),e=unit("enemy","infantry",[{x:75,y:0}]);
   const q={sourceUnitId:"bow",from:{x:0,y:0},to:{x:80,y:0},damage:6};
   resolveTick([q],[a,e],5);
   const second=firstContact(q,[a,e],5);
   return !a.slots[0].alive&&second?.slot.id==="rear";
  },"死亡slotは次tick snapshotから除外"));
  checks.push(test("同tickの複数矢は開始時snapshotで同じ盾slotへ当たる",()=>{
-  const a=unit("ally","shield",[{id:"front",x:30,y:0,hp:10}]),e=unit("enemy","infantry",[{x:70,y:0}]);
+  const a=unit("ally","shield",[{id:"front",x:30,y:0,hp:10,facing:0}]),e=unit("enemy","infantry",[{x:70,y:0}]);
   const q=[0,1].map(i=>({sourceUnitId:"bow"+i,from:{x:0,y:i*.1},to:{x:80,y:i*.1},damage:6}));
   const impacts=resolveTick(q,[a,e],5);
   return impacts.length===2&&impacts.every(x=>x.slotId==="front")&&a.slots[0].hp===0;
  },"全矢の接触先確定後に損害を一括適用"));
  checks.push(test("同tickの矢配列を逆転してもHP結果が同じ",()=>{
-  const make=()=>unit("ally","shield",[{id:"front",x:30,y:0,hp:10}]);
+  const make=()=>unit("ally","shield",[{id:"front",x:30,y:0,hp:10,facing:0}]);
   const q=[0,1].map(i=>({sourceUnitId:"bow"+i,from:{x:0,y:i*.1},to:{x:80,y:i*.1},damage:6}));
   const a=make(),b=make();resolveTick(q,[a],5);resolveTick(q.slice().reverse(),[b],5);
   return a.slots[0].hp===b.slots[0].hp&&a.slots[0].alive===b.slots[0].alive;
@@ -118,7 +118,7 @@ function run(){
   return u.slots[0].hp===10;
  },"兵種プロファイルによって防御倍率を限定"));
  checks.push(test("区画HPはslot HP合計へ同期する",()=>{
-  const u=unit("ally","shield",[{id:"a",section:0,x:30,y:0,hp:10},{id:"b",section:0,x:30,y:12,hp:10}]);
+  const u=unit("ally","infantry",[{id:"a",section:0,x:30,y:0,hp:10},{id:"b",section:0,x:30,y:12,hp:10}]);
   resolveTick([{sourceUnitId:"bow",from:{x:0,y:0},to:{x:80,y:0},damage:4}],[u],5);
   return u.sectionHp[0]===16;
  },"slot単位損害後に区画HPを再計算"));
