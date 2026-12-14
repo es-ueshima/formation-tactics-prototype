@@ -1,0 +1,44 @@
+{
+  "id": "No.303",
+  "date": "2026-12-15",
+  "source": {
+    "harness": "no303-friendly-fire-slot-adapter.html",
+    "blobSha": "977a03b62d7140d733519d8419509db15b1614d6"
+  },
+  "execution": {
+    "browser": "Chromium 144.0.7559.96",
+    "driver": "Playwright",
+    "method": "page.set_content",
+    "pageErrors": 0
+  },
+  "result": {
+    "passed": 10,
+    "total": 10,
+    "failed": 0
+  },
+  "checks": [
+    "部隊中心が射線外でも実際のslotが射線上なら特定",
+    "部隊中心が射線上でもslotが外なら遮蔽しない",
+    "最初に射線を横切るslotを返す",
+    "死亡slotは遮蔽候補から除外",
+    "同距離のslot選択は配列順不変",
+    "味方誤射0.18を具体slotへ適用し、余剰損害を次rankへ",
+    "slotの所属区画と区画HPを同期",
+    "別区画のslotへ誤射損害を流さない",
+    "現行中心近似のfalse positiveを再現",
+    "現行中心近似のfalse negativeを再現"
+  ],
+  "candidate": {
+    "rayOrigin": "attacker unit center (preserves existing pressure abstraction)",
+    "rayDestination": "target section center",
+    "slotBlockRadiusPx": 8,
+    "friendlyFireMultiplier": 0.18,
+    "enemyResidualPressureFactor": 0.35
+  },
+  "limitations": [
+    "独立fixtureでありintegrated-simulator.htmlの関数を実行していない。",
+    "候補ロジックと既存slot damage allocatorの写しを使用。製品コード未変更。",
+    "戦闘tick・複数射手・AI移動・フルマッチは未検証。",
+    "radius 8px is candidate geometry, not an approved balance parameter."
+  ]
+}
