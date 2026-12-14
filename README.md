@@ -149,3 +149,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [検証281：統合シミュレーターへの個別HP接続](docs/verification/281-integrated-slot-hp.md)
 - [検証ページ：No.281 統合slot HPテスト](no281-integrated-slot-hp-tests.html)
+
+- [検証282：個別HPの長時間・保存整合性](docs/verification/282-slot-hp-stress-tests.md)
+- [検証ページ：No.282 個別HPストレステスト](no282-slot-hp-stress-tests.html)
