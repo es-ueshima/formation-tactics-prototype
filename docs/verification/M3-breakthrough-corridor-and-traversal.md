@@ -40,7 +40,7 @@ findBreachPlanは敵がgapCenterから20px未満になった時にphase='rear'�
 
 ## テスト結果
 
-### A. 突破回廊テスト：7/7 PASS
+### A. 突破回廊テスト：9/9 PASS
 
 実際のsectionCenterFallback、frontlineGaps、updateBreakthroughRisk、gapCorridorHalfWidthを抽出してV8で実行。
 
@@ -51,6 +51,8 @@ findBreachPlanは敵がgapCenterから20px未満になった時にphase='rear'�
 - 連続2区画の穴は回廊幅を拡張
 - 正面の敵を突破扱いしない
 - 穴がない場合は危険上昇しない
+- 再編で穴が閉じると突破危険が減衰
+- 敵が回廊外へ離れると突破危険が減衰
 
 ### B. 敵突破通過テスト：5/5 PASS
 
@@ -99,7 +101,7 @@ findBreachPlanは敵がgapCenterから20px未満になった時にphase='rear'�
 
 ## 追加の横断回帰（2026-12-15）
 
-最新mainの製品関数をまとめて再抽出し、M2味方誤射slot 12/12、M3突破回廊7/7、敵突破通過5/5、既存敵AI突破9/9、統合戦闘フロー6/6を連続実行した。**合計39/39 PASS**。
+最新mainの製品関数をまとめて再抽出し、M2味方誤射slot 12/12、M3突破回廊9/9、敵突破通過5/5、既存敵AI突破9/9、統合戦闘フロー6/6を連続実行した。**合計41/41 PASS**。
 
 結果：[M2/M3抽出ソース回帰JSON](data/M2-M3-extracted-source-regression-2026-12-15.json)
 
