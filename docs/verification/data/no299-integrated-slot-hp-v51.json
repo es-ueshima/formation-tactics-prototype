@@ -54,12 +54,13 @@
     "troop-specific combat regression",
     "decide visual dead-soldier presentation"
   ],
-  "browserTestPageCases": 11,
+  "browserTestPageCases": 17,
   "combat_resolver_v8_fixture": {
     "passed": 1,
     "total": 1,
     "checks": [
       "actual buildAttackResolution to applyAttackResolutions contact slot death and next-rank spillover"
     ]
-  }
+  },
+  "browserTestPageIncludesExistingBattleFlow": true
 }
