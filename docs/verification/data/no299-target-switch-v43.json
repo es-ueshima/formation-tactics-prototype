@@ -1,0 +1,22 @@
+{
+  "id": 273,
+  "date": "2026-12-14",
+  "source": {
+    "path": "no267-slot-level-projectile-blocking.html",
+    "blobSha": "2431bfc00754304841ddf56e3540e6099e84fc6e"
+  },
+  "productCodeChanged": false,
+  "currentModelFinding": "velocity history map keyed by attackerId|targetId leaves prior target history cached; A->B->A can reuse stale A samples",
+  "candidateRule": "track current target per attacker; on target change clear all that attacker's history; first observation starts with zero velocity",
+  "test": {
+    "passed": 4,
+    "total": 4,
+    "windowSeconds": 0.5,
+    "execution": "V8 plus DOM stub"
+  },
+  "next": [
+    "connect target-switch prediction with slot blocker and simultaneous snapshot",
+    "handle target routed/dead while arrows in flight",
+    "mixed 3v3 integration contract"
+  ]
+}
