@@ -246,3 +246,6 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - この実行環境ではChromiumのfile://およびlocalhost遷移がnet::ERR_BLOCKED_BY_ADMINISTRATORで拒否された。ゲーム側のテスト結果は未取得。PASSを付けない。
 - 次回再開時は、ブラウザ遷移可能な環境で python scripts/run-integrated-e2e.py を実行し、artifacts/browser-e2e/latest-report.json を確認する。
 - M1は未完了。10分戦闘・勝敗までの全通し、3 Workerの失敗／キャンセル／古いtaskId検査も残る。
+
+- 追加でPlaywright page.set_content経由のChromium実行を行い、No.299の独立Pointer fixtureだけは3/3 PASS（ドラッグ、経路編集、pointercancel）、pageerror 0件を確認。記録：docs/verification/data/no299-pointer-fixture-chromium-2026-12-14.json。
+- この結果は統合HTMLのCanvas操作・No.281/282・製品WorkerのPASSではない。統合HTMLのE2Eは引き続き未実施。
