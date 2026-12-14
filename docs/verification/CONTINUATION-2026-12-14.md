@@ -187,3 +187,12 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - 統合HTMLのsectionCenterがalive=falseを除外しないこと、syncSlotLifeが区画HPだけで全slotを生存扱いにすることを確認。個別HP接続時の修正必須点。
 - 区画HP0→穴・乱れ100、4/5区画喪失→敗走、敵の穴背後進入→突破危険、支援0.55倍、隣接圧力32%拡散、軍崩壊タイマーを独立モデルで12/12 PASS。
 - 製品コード未変更。次はslot HP・セーブ互換・統合接続契約を検証する。
+
+
+## No.279追加チェックポイント（2026-12-14）
+
+- 結果：[No.279レポート](279-slot-hp-save-compatibility.md)／[JSON](data/no299-slot-hp-save-v49.json)／[テストページ](../../no279-slot-hp-save-compatibility.html)
+- schemaVersion 2候補でslot hp/maxHp/aliveを保存し、section HP合計一致を検証。
+- schemaVersion 1の旧セーブは区画HPを均等配分して移行。slot配列なしの旧形式、死亡slot、非均等HP、入力不正、保存再読込を13/13 PASS。
+- 旧セーブから兵士単位の過去損耗位置は復元不能。移行時のみ均等配分する。
+- 製品コード未変更。次は統合HTMLとWorker snapshotの接続契約を検証する。
