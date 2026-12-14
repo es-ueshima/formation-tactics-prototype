@@ -92,11 +92,12 @@ def main() -> int:
                                      json.dumps(box, ensure_ascii=False)))
 
                 # UI mode changes must not throw or detach the Canvas.
-                page.locator("#uiModeToggle").click()
-                play_mode = page.locator("body").evaluate("(el) => el.classList.contains('play-mode')")
+                initial_play_mode = page.locator("body").evaluate("(el) => el.classList.contains('play-mode')")
                 page.locator("#uiModeToggle").click()
                 dev_mode = page.locator("body").evaluate("(el) => el.classList.contains('dev-mode')")
-                results.append(check(play_mode and dev_mode and canvas.count() == 1,
+                page.locator("#uiModeToggle").click()
+                restored_play_mode = page.locator("body").evaluate("(el) => el.classList.contains('play-mode')")
+                results.append(check(initial_play_mode and dev_mode and restored_play_mode and canvas.count() == 1,
                                      "play/developer UI mode round trip"))
 
                 # Drag from the first A front-rank slot (derived from the current
