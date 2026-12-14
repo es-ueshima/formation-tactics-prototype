@@ -170,3 +170,5 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.302：即時圧力とslot遮蔽の攻撃予算比較](docs/verification/302-attack-budget-comparison.md)
 - [No.302：比較テストページ](no302-attack-budget-comparison.html)
+
+- [M2：即時圧力方式へのslot単位味方誤射接続](docs/verification/M2-friendly-fire-slot-integration.md)
