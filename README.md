@@ -140,3 +140,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [検証278：個別損耗から区画・前線崩壊への伝播](docs/verification/278-section-collapse-propagation.md)
 - [検証ページ：No.278 区画崩壊・前線伝播](no278-section-collapse-propagation.html)
+
+- [検証279：slot HP・セーブ互換契約](docs/verification/279-slot-hp-save-compatibility.md)
+- [検証ページ：No.279 slot HP・セーブ互換](no279-slot-hp-save-compatibility.html)
