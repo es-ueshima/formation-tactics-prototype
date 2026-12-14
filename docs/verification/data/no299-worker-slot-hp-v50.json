@@ -9,7 +9,8 @@
     "validateNewSlotHpFields": true,
     "rejectPartialSlotHpFields": true,
     "validateSectionHpSum": true,
-    "rejectSchemaVersion2": true
+    "rejectSchemaVersion2": true,
+    "legacyAliveOnlySlotsAccepted": true
   },
   "test": {
     "passed": 10,
@@ -25,5 +26,12 @@
     "integrate slot hp into integrated-simulator.html",
     "update snapshot parse/load migration",
     "run real Chromium Worker and integrated combat E2E"
-  ]
+  ],
+  "followupVerification": {
+    "date": "2026-12-14",
+    "legacyAliveOnlyAccepted": true,
+    "modernSlotHpAccepted": true,
+    "partialSlotHpRejected": true,
+    "execution": "V8 validator fixture"
+  }
 }
