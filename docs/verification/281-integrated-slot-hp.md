@@ -56,6 +56,7 @@
 | slot ID重複の拒否 | PASS |
 
 **独立V8ロジック検査：10/10 PASS。**  
+実際の攻撃解決式を含む接触・死亡・次rank損耗fixture：1/1 PASS。  
 Worker validator互換ロジックも旧alive-only／新形式／部分欠落の3ケースをV8で確認。
 
 ## 3. ブラウザ統合テスト
