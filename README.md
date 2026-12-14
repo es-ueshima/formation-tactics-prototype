@@ -146,3 +146,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [検証280：Workerのslot HP互換](docs/verification/280-worker-slot-hp-compatibility.md)
 - [検証ページ：No.280 Worker slot HP互換](no280-worker-slot-hp-compatibility.html)
+
+- [検証281：統合シミュレーターへの個別HP接続](docs/verification/281-integrated-slot-hp.md)
+- [検証ページ：No.281 統合slot HPテスト](no281-integrated-slot-hp-tests.html)
