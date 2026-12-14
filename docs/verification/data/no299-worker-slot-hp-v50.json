@@ -1,0 +1,29 @@
+{
+  "id": 280,
+  "date": "2026-12-14",
+  "source": "integrated-simulator-worker.js",
+  "productCodeChanged": true,
+  "change": {
+    "schemaVersion": 1,
+    "legacySlotHpFieldsOptional": true,
+    "validateNewSlotHpFields": true,
+    "rejectPartialSlotHpFields": true,
+    "validateSectionHpSum": true,
+    "rejectSchemaVersion2": true
+  },
+  "test": {
+    "passed": 10,
+    "total": 10,
+    "execution": "Node.js V8 VM Worker handler"
+  },
+  "limitations": {
+    "integratedSimulatorHtmlUnchanged": true,
+    "combatLogicUnchanged": true,
+    "realChromiumWorkerE2E": false
+  },
+  "next": [
+    "integrate slot hp into integrated-simulator.html",
+    "update snapshot parse/load migration",
+    "run real Chromium Worker and integrated combat E2E"
+  ]
+}
