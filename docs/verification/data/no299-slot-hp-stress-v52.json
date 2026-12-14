@@ -1,0 +1,30 @@
+{
+  "id": 282,
+  "date": "2026-12-14",
+  "source": "integrated-simulator.html",
+  "stress": {
+    "damageApplications": 5000,
+    "syncInterval": 19,
+    "additionalSyncAfterExhaustion": 100,
+    "finalDeadSlots": 15,
+    "finalSectionHp": [0, 0, 0, 0, 0],
+    "negativeHp": false
+  },
+  "checks": {
+    "slotHpBoundsAndAliveConsistency": true,
+    "sectionHpEqualsSlotSum": true,
+    "deadSlotsDoNotRevive": true,
+    "allSlotsExhaustedAtZero": true,
+    "saveLoadPreservesHpMaxHpAlive": true
+  },
+  "v8Tests": {
+    "passed": 4,
+    "total": 4
+  },
+  "browserE2E": "not run in this environment",
+  "next": [
+    "run No.281 17-case browser suite and No.282 4-case browser stress suite",
+    "run 10-minute fixed-tick battle simulation",
+    "verify troop-specific damage and death propagation"
+  ]
+}
