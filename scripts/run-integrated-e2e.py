@@ -114,7 +114,7 @@ def main() -> int:
                     "() => window.__generalBattleTest.runBreakthroughCorridorTests()"
                 )
                 results.append(check(
-                    breakthrough_corridor_result["passed"] == breakthrough_corridor_result["total"] == 7,
+                    breakthrough_corridor_result["passed"] == breakthrough_corridor_result["total"] == 9,
                     "Integrated breakthrough corridor regression",
                     json.dumps(breakthrough_corridor_result, ensure_ascii=False)
                 ))
