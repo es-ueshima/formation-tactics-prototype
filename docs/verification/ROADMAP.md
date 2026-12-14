@@ -4515,3 +4515,20 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.276](276-first-contact-all-slots.md)。
+
+
+### No.299：盾面防御・同時矢損害（No.277、2026-12-14）
+
+- [x] 最初の接触スロットへ盾面正面50度以内0.68倍、側面・背面1.0倍を適用
+- [x] 同tickの全衝突先を先に確定し、slotIdごとに損害集約後に一括適用
+- [x] 入力配列順不変、死亡スロットの次tick除外、区画HPとslot HP同期を確認
+- [x] 独立V8ロジック試験9/9 PASS
+- [x] 結果JSON：[盾面防御・同時矢損害](data/no299-slot-damage-shield-v47.json)
+- [x] 製品コード・製品値未変更
+- [ ] スロット損耗から区画崩壊・前線崩壊・敗走へ伝播
+- [ ] 支援関係・隣接区画への圧力拡散との接続
+- [ ] 混成3対3統合契約・セーブ互換・統合HTML接続
+- [ ] 実Chromium Canvas/Pointer/Worker/戦闘E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.277](277-slot-damage-shield-facing.md)・[検証ページ](../../no277-slot-damage-shield-facing.html)。
