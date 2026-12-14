@@ -10,7 +10,7 @@
   - リポジトリrootをlocalhostで配信し、Workerを同一originで読み込む。
   - ChromiumをPlaywrightから起動する。
   - 統合HTMLの読み込み、Canvas寸法、プレイ／開発UI切替を確認する。
-  - Canvas Pointerによる移動経路作成・既存経路の任意点編集と置換、移動Worker生成、予約結果を確認する。
+  - Canvas Pointerによる移動経路作成・既存経路の任意点編集と置換、移動Worker生成、予約結果を確認する。統合HTMLの味方誤射slot回帰（12項目）も実行する。
   - 固定tick時計の進行・停止、状態契約Worker・全軍再編Workerの生成と応答状態を確認する。
   - No.281（17項目）・No.282（4項目）の既存ブラウザテストページを実行する。
   - 狭いviewport、pageerror、console.error、失敗リクエストを記録する。
