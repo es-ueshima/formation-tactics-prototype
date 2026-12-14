@@ -1,0 +1,56 @@
+{
+  "id": 281,
+  "date": "2026-12-14",
+  "files_changed": [
+    "integrated-simulator.html",
+    "integrated-simulator-worker.js",
+    "no281-integrated-slot-hp-tests.html",
+    "no280-worker-slot-hp-compatibility.html"
+  ],
+  "schemaVersion": 1,
+  "legacyCompatibility": "alive-only slots accepted; old section HP distributed evenly on load",
+  "combat": {
+    "damageTargetsContactedSlotsFirst": true,
+    "splitsAcrossMultipleContactSlots": true,
+    "overflowAfterSlotDeathMovesToNextLiveRank": true,
+    "pressureSpreadTargetsFrontRank": true,
+    "friendlyFireTargetsNearestSectionFrontRank": true,
+    "sectionHpSynchronizedFromSlotHp": true
+  },
+  "deadSlotHandling": {
+    "excludedFromSoldierSlots": true,
+    "excludedFromSectionCenterAndGeometry": true,
+    "excludedFromFormationAnchor": true,
+    "excludedFromPushCollision": true,
+    "excludedFromPoseTransform": true,
+    "syncDoesNotRevive": true
+  },
+  "saveValidation": {
+    "acceptLegacyAliveOnly": true,
+    "acceptFullSlotHealth": true,
+    "rejectPartialFields": true,
+    "rejectInvalidHp": true,
+    "rejectAliveMismatch": true,
+    "rejectSectionHpMismatch": true,
+    "rejectDuplicateSlotIds": true
+  },
+  "logic_tests": {
+    "passed": 10,
+    "total": 10,
+    "execution": "V8 isolated logic fixtures"
+  },
+  "worker_compatibility_tests": {
+    "passed": 3,
+    "total": 3,
+    "execution": "V8 validator fixtures"
+  },
+  "browser_e2e": "not run in this environment",
+  "human_first_playtest": "skipped per user instruction",
+  "next": [
+    "run No.281 browser test page",
+    "verify actual battle damage to death to frontline gap to breakthrough to rout",
+    "long-tick save and Worker snapshot consistency",
+    "troop-specific combat regression",
+    "decide visual dead-soldier presentation"
+  ]
+}
