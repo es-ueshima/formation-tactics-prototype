@@ -235,8 +235,10 @@ No.263〜277では、個別矢、先読み、発射時の標的固定、飛翔�
 
 **目的：** 現在最大の証拠不足である「統合アプリ全体をブラウザで動かす」を解消する。
 
-- [ ] GitHub Pagesに依存せず、mainのHTMLとWorkerを同一commitから取得してローカルHTTPで配信する経路を確立。
-- [ ] Chromiumがページを実際に読み込んだことを、URL／HTTP応答／title／Canvas寸法／console／pageerrorで記録。
+実行手順・今回の環境制約は [M1ブラウザE2E準備記録](M1-browser-e2e-runner.md) に記録。現時点ではランナー追加までであり、実ブラウザの合格実績はない。
+
+- [x] GitHub Pagesに依存せず、checkoutしたmainのHTMLとWorkerを同一commitからローカルHTTPで配信するPlaywrightランナー（scripts/run-integrated-e2e.py）を追加。
+- [ ] Chromiumがページを実際に読み込んだことを、URL／HTTP応答／title／Canvas寸法／console／pageerrorで記録。ランナーは実装済みだが、この環境ではChromium遷移が管理者ポリシーでブロックされ未実行。
 - [ ] 1280×720と狭い画面の両方でCanvas・操作UI・危機サマリーを確認。
 - [ ] 3 Workerの生成、応答、失敗、キャンセル、古いtaskIdの破棄を確認。
 - [ ] No.281の17項目、No.282の4項目をブラウザで実行。
