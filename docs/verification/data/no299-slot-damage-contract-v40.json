@@ -1,0 +1,33 @@
+{
+  "id": 270,
+  "date": "2026-12-14",
+  "source": {
+    "path": "integrated-simulator.html",
+    "blobSha": "b3e864bac7c0096b6afa9b637a1e67632a750489"
+  },
+  "productCodeChanged": false,
+  "findings": {
+    "friendlyFireDamage": "section-level only",
+    "formationSlotHp": "not present",
+    "formationSlotAlive": "present",
+    "soldierSlotsFiltersAlive": true,
+    "sectionCenterFiltersAlive": false,
+    "scenarioSnapshotSpreadsSlots": true,
+    "parseScenarioValidatesSlotHp": false
+  },
+  "contract": {
+    "slotHp": true,
+    "maxHp": true,
+    "alive": true,
+    "sectionHpIsSumOfSlotHp": true,
+    "legacySaveFallback": true,
+    "invalidSlotHpRejected": true,
+    "deadSlotsExcludedFromGeometry": true
+  },
+  "test": {
+    "passed": 9,
+    "total": 9,
+    "execution": "V8 with DOM stub on independent adapter harness"
+  },
+  "decision": "Do not connect to product code until ray blocker returns exact slotId and slot-level damage contract is regression-tested."
+}
