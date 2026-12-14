@@ -11580,3 +11580,12 @@ integrated-simulator-worker.jsを更新。schemaVersion 1は維持し、旧slot 
 結果：[No.280レポート](280-worker-slot-hp-compatibility.md)／[JSON](data/no299-worker-slot-hp-v50.json)／[テストページ](../../no280-worker-slot-hp-compatibility.html)。
 
 次はintegrated-simulator.htmlへslot HPを接続し、初期化・sectionCenter・syncSlotLife・scenarioSnapshot・parseScenarioData・loadScenarioの回帰を行う。
+
+
+## 281. 2026-12-14追試：統合シミュレーターへの個別HP接続
+
+integrated-simulator.htmlへslot hp/maxHp/aliveを追加。旧schemaVersion 1のalive-only slotは区画HPをslot数で均等配分し、以降は個別HPを保持する。攻撃ペアの接触defender slotを優先して損害を配分し、死亡後の余剰損害は次の生存rankへ伝播。pressure spread区画は前列slot、friendly fireは最寄り区画の前列slotへ損害。区画HPはslot HP合計と同期する。死亡slotはsoldierSlots、sectionCenter、formation anchor、push、pose transformから除外し、syncSlotLifeで復活させない。schemaVersion 1の保存互換検査を追加。独立V8ロジック10/10 PASS、Worker互換ロジック3/3 PASS。実Chromium統合E2Eは未実施。
+
+結果：[No.281レポート](281-integrated-slot-hp.md)／[JSON](data/no299-integrated-slot-hp-v51.json)／[テストページ](../../no281-integrated-slot-hp-tests.html)。
+
+次はブラウザ統合テスト、実戦での個別損害→死亡→前線穴→突破→敗走、長時間tickと兵種別回帰を行う。
