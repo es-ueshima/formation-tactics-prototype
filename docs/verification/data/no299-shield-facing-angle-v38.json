@@ -1,0 +1,212 @@
+{
+  "id": 268,
+  "date": "2026-12-14",
+  "type": "static_geometry_model",
+  "productCodeChanged": false,
+  "productValuesChanged": false,
+  "assumptions": {
+    "sections": 5,
+    "rows": 3,
+    "slotsPerLine": 15,
+    "sectionSpacingPx": [
+      12,
+      16,
+      24
+    ],
+    "rowSpacingPx": 11,
+    "soldierRadiusPx": 6,
+    "arrowRadiusPx": 2,
+    "blockRadiusPx": 8,
+    "targetPlaneDistancePx": 100,
+    "anglesDeg": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75
+    ],
+    "shieldFaces": [
+      {
+        "name": "front",
+        "yawDeg": 0
+      },
+      {
+        "name": "side",
+        "yawDeg": 90
+      },
+      {
+        "name": "rear",
+        "yawDeg": 180
+      }
+    ],
+    "guardArcDeg": 50,
+    "frontDamageMultiplier": 0.68,
+    "otherDamageMultiplier": 1
+  },
+  "totals": {
+    "conditions": 54,
+    "rays": 810
+  },
+  "coverage": [
+    {
+      "spacingPx": 12,
+      "angles": [
+        {
+          "deg": 0,
+          "blocked": 15,
+          "passed": 0,
+          "rate": 100
+        },
+        {
+          "deg": 15,
+          "blocked": 12,
+          "passed": 3,
+          "rate": 80
+        },
+        {
+          "deg": 30,
+          "blocked": 3,
+          "passed": 12,
+          "rate": 20
+        },
+        {
+          "deg": 45,
+          "blocked": 0,
+          "passed": 15,
+          "rate": 0
+        },
+        {
+          "deg": 60,
+          "blocked": 0,
+          "passed": 15,
+          "rate": 0
+        },
+        {
+          "deg": 75,
+          "blocked": 0,
+          "passed": 15,
+          "rate": 0
+        }
+      ]
+    },
+    {
+      "spacingPx": 16,
+      "angles": [
+        {
+          "deg": 0,
+          "blocked": 15,
+          "passed": 0,
+          "rate": 100
+        },
+        {
+          "deg": 15,
+          "blocked": 12,
+          "passed": 3,
+          "rate": 80
+        },
+        {
+          "deg": 30,
+          "blocked": 6,
+          "passed": 9,
+          "rate": 40
+        },
+        {
+          "deg": 45,
+          "blocked": 0,
+          "passed": 15,
+          "rate": 0
+        },
+        {
+          "deg": 60,
+          "blocked": 0,
+          "passed": 15,
+          "rate": 0
+        },
+        {
+          "deg": 75,
+          "blocked": 0,
+          "passed": 15,
+          "rate": 0
+        }
+      ]
+    },
+    {
+      "spacingPx": 24,
+      "angles": [
+        {
+          "deg": 0,
+          "blocked": 15,
+          "passed": 0,
+          "rate": 100
+        },
+        {
+          "deg": 15,
+          "blocked": 13,
+          "passed": 2,
+          "rate": 86.7
+        },
+        {
+          "deg": 30,
+          "blocked": 8,
+          "passed": 7,
+          "rate": 53.3
+        },
+        {
+          "deg": 45,
+          "blocked": 4,
+          "passed": 11,
+          "rate": 26.7
+        },
+        {
+          "deg": 60,
+          "blocked": 0,
+          "passed": 15,
+          "rate": 0
+        },
+        {
+          "deg": 75,
+          "blocked": 0,
+          "passed": 15,
+          "rate": 0
+        }
+      ]
+    }
+  ],
+  "shieldFaceDamage": [
+    {
+      "face": "front",
+      "coefficients": [
+        0.68,
+        0.68,
+        0.68,
+        0.68,
+        1,
+        1
+      ]
+    },
+    {
+      "face": "side",
+      "coefficients": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.68
+      ]
+    },
+    {
+      "face": "rear",
+      "coefficients": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "interpretation": "Body-slot obstruction is invariant to shield facing. Shield facing only changes the directional damage multiplier. Static geometry only; no product implementation."
+}
