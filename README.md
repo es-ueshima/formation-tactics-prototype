@@ -108,6 +108,8 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 検証済み項目、結果、検証方法、未確認事項は[検証記録一覧](docs/verification/README.md)と各レポートに記録します。Canvas/DOMを模擬したロジック試験と、実ブラウザでの手動確認は区別して記録します。
 
 
+- [検証272：同時射撃・遮蔽解決順の決定性](docs/verification/272-simultaneous-arrow-resolution.md)
+- [検証ページ：No.272 同時射撃解決](no272-simultaneous-arrow-resolution.html)
 - [検証271：射線上の味方スロット特定](docs/verification/271-friendly-ray-slot-identification.md)
 - [検証ページ：No.271 射線上の味方スロット](no271-friendly-ray-slot-identification.html)
 - [検証270：兵士スロット損耗の統合データ契約監査](docs/verification/270-slot-damage-integration-contract.md)\n- [検証ページ：No.270 スロット損耗契約](no270-slot-damage-integration-contract.html)\n- [検証269：盾スロット損耗と遮蔽穴の時間変化](docs/verification/269-shield-slot-degradation.md)\n- [検証ページ：No.269 盾スロット損耗](no269-shield-slot-degradation.html)\n- [検証268：盾面方向・射角・身体遮蔽の分離](docs/verification/268-shield-facing-angle-separation.md)\n- [検証ページ：No.268 盾面方向・射角](no268-shield-facing-angle-separation.html)\n- [検証267：兵士スロット単位の味方遮蔽](docs/verification/267-slot-level-projectile-blocking.md)
