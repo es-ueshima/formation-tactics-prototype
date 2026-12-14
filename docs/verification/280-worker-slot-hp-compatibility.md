@@ -52,3 +52,8 @@ No.279でschemaVersion 1を維持し、formationSlotsへhp/maxHp/aliveをoptiona
 3. 実ChromiumでWorker snapshotを送受信し、Canvas・Pointer・戦闘tickと併せてE2Eを実施する。
 
 人間初見プレイはユーザー指示によりスキップ継続。
+
+
+## No.281追補：旧alive-only形式の互換確認
+
+No.280の初期fixtureはaliveフィールド自体を持たない旧形式だった。現行のschemaVersion 1保存はslot.aliveを持つため、No.281でWorker validatorとNo.280テストfixtureを修正し、**aliveのみ存在してhp/maxHpがない旧slot形式**も受理することを追加確認した。新形式のhp/maxHp/aliveは引き続き全項目を検証し、部分欠落は拒否する。V8 validator fixtureで旧alive-only／新形式／部分欠落の3ケースを確認。ブラウザWorker実行は未実施。
