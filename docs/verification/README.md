@@ -580,3 +580,7 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 - [No.301：部隊中心近似とslot単位遮蔽の幾何比較](301-shield-screen-geometry-comparison.md)
 - [No.301：Chromium比較結果JSON](data/no301-shield-screen-geometry-comparison-chromium-2026-12-15.json)
 - [No.301：比較テストページ](../../no301-shield-screen-geometry-comparison.html)
+
+- [No.302：即時圧力とslot遮蔽の攻撃予算比較](302-attack-budget-comparison.md)
+- [No.302：Chromium比較結果JSON](data/no302-attack-budget-comparison-chromium-2026-12-15.json)
+- [No.302：比較テストページ](../../no302-attack-budget-comparison.html)
