@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No.268 盾面方向・射角・身体遮蔽の分離</title>
+<style>
+body{margin:0;background:#17212b;color:#e8eef3;font:14px/1.6 system-ui,sans-serif}header,main{max-width:1050px;margin:auto;padding:18px}h1{font-size:22px}button{background:#245d7d;color:#fff;border:1px solid #6ca3c4;border-radius:7px;padding:9px 14px;font:inherit;cursor:pointer}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{padding:7px;border-bottom:1px solid #405363;text-align:right}td:first-child,th:first-child{text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101820;border:1px solid #405363;border-radius:8px;padding:14px}.muted{color:#b8c7d3}.warn{color:#ffd18a}
+</style></head><body><header><h1>No.268 盾面方向・射角・身体遮蔽の分離</h1>
+<p class="muted">兵士スロットの身体は盾の向きに関係なく矢を遮る。盾面の向きは、入射方向が盾正面から50度以内のときだけ被害を0.68倍にする。物理遮蔽と盾防御を別々に測る独立幾何モデル。</p>
+<button id="run">54条件・810レイを再計算</button></header><main>
+<h2>条件</h2><ul><li>盾列・標的とも5区画×3列＝15スロット。</li><li>盾列の区画間隔：12 / 16 / 24px。列内間隔11px。兵士半径6px＋矢半径2px＝遮蔽判定8px。</li><li>入射角：正面軸から0 / 15 / 30 / 45 / 60 / 75度。</li><li>盾面方向：射手向き（正面）、横向き（側面）、反対向き（背面）。</li><li>各条件15本の平行レイ。盾スロット中心から8px以内を身体遮蔽として扱う。</li></ul>
+<p class="warn">静的な2D幾何試験。盾板の独立した当たり判定、アニメーション、部隊移動、HP・敗走・敵AIは含まない。製品コード・製品値には接続しない。</p>
+<h2>結果</h2><div id="summary">未実行</div><table><thead><tr><th>区画間隔</th><th>射角</th><th>盾面</th><th>遮蔽</th><th>通過</th><th>遮蔽率</th><th>盾被害係数</th></tr></thead><tbody id="rows"></tbody></table><pre id="details"></pre></main>
+<script>
+const angles=[0,15,30,45,60,75],spacings=[12,16,24],faces=[{name:"正面",yaw:0},{name:"側面",yaw:90},{name:"背面",yaw:180}];
+function wrap(a){return Math.abs(Math.atan2(Math.sin(a*Math.PI/180),Math.cos(a*Math.PI/180))*180/Math.PI)}
+function run(){
+ const rows=[],summary={conditions:0,rays:0,bySpacing:{},byAngle:{},faceGuardCases:0};
+ for(const spacing of spacings){summary.bySpacing[spacing]={blocked:0,rays:0};for(const angle of angles){const lanes=[];for(let s=-2;s<=2;s++)for(let r=-1;r<=1;r++)lanes.push(s*spacing+r*11);
+ let blocked=0;for(const lane of lanes){const intercept=lane-100*Math.tan(angle*Math.PI/180);if(lanes.some(y=>Math.abs(y-intercept)<=8))blocked++;}
+ const passed=lanes.length-blocked;for(const face of faces){const diff=wrap(angle-face.yaw),guard=diff<=50,coef=guard?.68:1;rows.push({spacing,angle,face:face.name,blocked,passed,rate:+(blocked/lanes.length*100).toFixed(1),coef});summary.conditions++;summary.rays+=lanes.length;summary.bySpacing[spacing].blocked+=blocked;summary.bySpacing[spacing].rays+=lanes.length;if(guard)summary.faceGuardCases++;}}
+ }
+ for(const angle of angles){const rs=rows.filter(x=>x.angle===angle);summary.byAngle[angle]={blocked:rs[0].blocked,passed:rs[0].passed,coverage:rs[0].rate};}
+ document.getElementById("summary").textContent=summary.conditions+"条件 / "+summary.rays+"レイ。盾面方向を変えても同じ配置・射角の身体遮蔽数は不変。";
+ document.getElementById("rows").innerHTML=rows.map(x=>"<tr><td>"+x.spacing+"px</td><td>"+x.angle+"°</td><td>"+x.face+"</td><td>"+x.blocked+"/15</td><td>"+x.passed+"/15</td><td>"+x.rate+"%</td><td>"+x.coef.toFixed(2)+"</td></tr>").join("");
+ document.getElementById("details").textContent=JSON.stringify({assumptions:{soldierRadiusPx:6,arrowRadiusPx:2,blockRadiusPx:8,rowSpacingPx:11,rayTargetPlaneDistancePx:100,guardArcDegrees:50,frontDamageMultiplier:.68},summary,rows},null,2);return {summary,rows};
+}
+document.getElementById("run").addEventListener("click",run);run();
+</script></body></html>
