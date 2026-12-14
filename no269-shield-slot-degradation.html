@@ -6,7 +6,7 @@ function run(){const front=simulate("front"),rear=simulate("rear"),checks=[
 {name:"両条件とも24射",pass:front.blocked+front.passed===24&&rear.blocked+rear.passed===24},
 {name:"盾面方向で身体遮蔽は消えない",pass:front.rows[0].blocked===3&&rear.rows[0].blocked===3},
 {name:"背面向きは上中下の順で2/4/6斉射後に開く",pass:rear.rows[1].hp[0]===0&&rear.rows[3].hp[1]===0&&rear.rows[5].hp[2]===0},
-{name:"正面向きは防御補正で開口が遅れる",pass:front.rows[2].hp[0]>0&&front.rows[5].hp[1]>0&&front.rows[7].hp[2]>0},
+{name:"正面向きは防御補正で開口が遅れる",pass:front.rows[2].hp[0]===0&&front.rows[5].hp[1]===0&&front.rows[7].hp[2]>0},
 {name:"開口後は同じ射線が敵へ通過",pass:rear.rows[2].passed===1&&rear.rows[4].passed===2&&rear.rows[6].passed===3}
 ];const result={assumptions:{frontMultiplier:.68,rearMultiplier:1,arrowDamage:1,initialSlotHp:[2,4,6],volleys:8,arrowsPerVolley:3},checks,front,rear};document.getElementById("summary").textContent="正面：遮蔽"+front.blocked+"／敵通過"+front.passed+"。背面：遮蔽"+rear.blocked+"／敵通過"+rear.passed。自己検査"+checks.filter(x=>x.pass).length+"/"+checks.length+" PASS。";document.getElementById("rows").innerHTML=[...front.rows,...rear.rows].map(x=>"<tr><td>"+(x.face==="front"?"正面":"背面")+"</td><td>"+x.volley+"</td><td>"+x.blocked+"</td><td>"+x.passed+"</td><td>"+x.hp[0]+"</td><td>"+x.hp[1]+"</td><td>"+x.hp[2]+"</td></tr>").join("");document.getElementById("details").textContent=JSON.stringify(result,null,2);return result;}
 document.getElementById("run").addEventListener("click",run);run();
