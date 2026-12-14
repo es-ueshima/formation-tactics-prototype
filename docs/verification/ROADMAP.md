@@ -4532,3 +4532,21 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.277](277-slot-damage-shield-facing.md)・[検証ページ](../../no277-slot-damage-shield-facing.html)。
+
+
+### No.299：個別損耗から区画・前線崩壊への伝播（No.278、2026-12-14）
+
+- [x] integrated-simulator.htmlのsectionCenter／soldierSlots／syncSlotLife／frontlineGaps／敗走・突破・支援・軍崩壊条件を監査
+- [x] slot HP→section HP→前線の穴→乱れ・突破・敗走の候補伝播を作成
+- [x] 3/5区画喪失と4/5敗走、突破危険の上昇・減衰、支援0.55倍、隣接圧力32%拡散を確認
+- [x] 独立V8ロジック試験12/12 PASS
+- [x] 結果JSON：[区画崩壊・前線伝播](data/no299-section-collapse-v48.json)
+- [x] 製品コード未変更
+- [ ] slot HPの統合formationSlots候補契約
+- [ ] sectionCenterの死亡slot除外・syncSlotLifeの個別HP維持
+- [ ] scenarioSnapshot／parseScenarioDataの旧セーブ互換
+- [ ] 個別矢・近接・圧力・支援・敗走の同tick統合
+- [ ] 実Chromium統合E2E
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.278](278-section-collapse-propagation.md)・[検証ページ](../../no278-section-collapse-propagation.html)。
