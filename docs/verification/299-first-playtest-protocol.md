@@ -11508,3 +11508,12 @@ integrated-simulator.html main（blob SHA `b3e864bac7c0096b6afa9b637a1e67632a750
 結果：[No.272レポート](272-simultaneous-arrow-resolution.md)／[JSON](data/no299-simultaneous-arrow-v42.json)／[比較ページ](../../no272-simultaneous-arrow-resolution.html)。
 
 次は標的切替時の速度履歴リセットと予測着弾点スナップショットを検証する。
+
+
+## 273. 2026-12-14追試：標的切替時の速度履歴リセット
+
+No.267独立射撃ハーネスのobserveVelocityはattackerId|targetIdで履歴Mapを保持するため、A→B→Aと標的を切り替えた場合、過去のAの位置サンプルが残り、Aへ戻った時に再利用され得る。射手ごとに現在標的IDを保持し、標的が変わったらその射手の過去履歴を全消去する候補を検証。初回観測は速度0、同一標的継続時だけ速度を算出。履歴窓0.5秒の仮条件で独立V8＋DOMモック4/4 PASS。製品コード・製品値未変更、実Chromium統合E2E未実施。
+
+結果：[No.273レポート](273-target-switch-velocity-reset.md)／[JSON](data/no299-target-switch-v43.json)／[比較ページ](../../no273-target-switch-velocity-reset.html)。
+
+次は標的切替後の予測着弾点をNo.271/272の遮蔽slotId・同時解決へ接続し、標的敗走時の飛翔中矢の扱いも検証する。
