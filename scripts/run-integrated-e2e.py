@@ -140,6 +140,47 @@ def main() -> int:
                                          "Global movement Worker returns a usable route reservation",
                                          page.locator("#status").inner_text()))
 
+                    # Edit the middle of the accepted route, then commit the replacement.
+                    before_route = page.evaluate(
+                        "() => window.__generalBattleTest.getRoutes().find(r => r.id === 'A').route"
+                    )
+                    if before_route and before_route["points"]:
+                        pivot = before_route["pivot"]
+                        first_point = before_route["points"][0]
+                        edit_x = box["x"] + (pivot["x"] + first_point["x"]) / 2
+                        edit_y = box["y"] + (pivot["y"] + first_point["y"]) / 2
+                        page.mouse.move(edit_x, edit_y)
+                        page.mouse.down()
+                        page.mouse.move(edit_x + 8, edit_y + 35, steps=6)
+                        page.mouse.up()
+                        try:
+                            page.wait_for_function(
+                                "() => !document.querySelector('#commitRoute').disabled",
+                                timeout=5000
+                            )
+                            edit_draft = True
+                        except PlaywrightTimeoutError:
+                            edit_draft = False
+                        results.append(check(edit_draft, "Existing route can be grabbed and edited",
+                                             page.locator("#status").inner_text()))
+                        if edit_draft:
+                            page.locator("#commitRoute").click()
+                            try:
+                                page.wait_for_function(
+                                    "() => document.querySelector('#status').textContent.startsWith('移動予約：')",
+                                    timeout=15000
+                                )
+                                edit_committed = True
+                            except PlaywrightTimeoutError:
+                                edit_committed = False
+                            after_route = page.evaluate(
+                                "() => window.__generalBattleTest.getRoutes().find(r => r.id === 'A').route"
+                            )
+                            changed = bool(after_route and after_route["points"] != before_route["points"])
+                            results.append(check(edit_committed and changed,
+                                                 "Edited route is replaced after Worker reservation",
+                                                 page.locator("#status").inner_text()))
+
                 # Run a short live clock interval, then pause and reset.
                 before = page.locator("#matchClock").inner_text()
                 page.locator("#play").click()
