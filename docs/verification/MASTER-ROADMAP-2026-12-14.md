@@ -255,11 +255,13 @@ No.263〜277では、個別矢、先読み、発射時の標的固定、飛翔�
 
 **目的：** slot HPを接続した後の全攻撃経路を同じデータ契約で扱う。
 
-現行mainの攻撃経路・味方誤射・slot HPデータ契約の静的監査は [M2監査記録](M2-attack-data-contract-audit.md) に保存。通常攻撃の敵側損害はslot優先だが、味方誤射は部隊中心／区画中心の近似でslotIdを返さないことを確認。弓の個別矢候補は独立検証のみで製品未接続。
+現行mainの攻撃経路・味方誤射・slot HPデータ契約の監査は [M2監査記録](M2-attack-data-contract-audit.md) に保存。味方誤射の部隊中心近似をslot単位へ置き換え、具体slotIdを損害配分へ接続する最小候補Aをintegrated-simulator.htmlへ実装した。V8で製品関数＋buildAttackResolutionの回帰12/12 PASS。統合HTMLのChromium実行は未確認。
 - [x] 現行mainの攻撃解決・味方誤射・slot HPのデータ契約を静的監査。
 - [x] No.271/272/275/276/277の候補規則をNo.300独立解決器へ統合し、Chromium 14/14 PASS（page.set_content、pageerror 0）。
 - [x] No.268の固定レイ条件で現行部隊中心24px近似とslot中心8px判定を同一比較（No.301：54条件、810 ray rows、Chromium 4/4 PASS）。
 - [x] 同一正規化攻撃予算で現行中心近似／slot即時圧力／slot個別矢を比較（No.302：54条件・810射、Chromium 5/5 PASS）。
+- [x] 即時圧力方式を維持したslot単位味方誤射候補Aを統合HTMLへ実装。製品関数＋buildAttackResolutionのV8回帰12/12 PASS（M2実装記録）。
+- [ ] 統合HTMLのChromium実行で味方誤射slot回帰12/12、No.281/282、実戦tickを再確認。
 
 - [ ] 近接の同時攻撃、押し戻し、slot HP、区画HP同期を実戦tickで検証。
 - [ ] 槍の間合い攻撃が近接アンカーと混同されないことを確認。
