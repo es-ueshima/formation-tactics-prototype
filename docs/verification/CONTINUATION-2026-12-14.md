@@ -205,3 +205,14 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - 部分欠落・負値・alive不整合・section HP合計不一致・maxHp不正・ID重複を拒否。Node.js V8 VM Worker handler試験10/10 PASS。
 - Workerの検証処理のみ変更。統合HTMLの戦闘処理・slot HP接続・実Chromium E2Eは未実施。
 - 次は統合HTMLへのslot HP接続と保存読込回帰。
+
+
+## No.281追加チェックポイント（2026-12-14）
+
+- 結果：[No.281レポート](281-integrated-slot-hp.md)／[JSON](data/no299-integrated-slot-hp-v51.json)／[ブラウザテスト](../../no281-integrated-slot-hp-tests.html)
+- integrated-simulator.htmlへslot hp/maxHp/aliveを追加し、接触slot優先の損害配分を実際の攻撃解決へ接続。
+- slot死亡後の余剰損害は次rankへ伝播。死亡slotは接触・中心・陣形anchor・押し合い・姿勢変換から除外。
+- section HPはslot HP合計と同期し、syncSlotLifeで死亡slotを復活させない。
+- schemaVersion 1を維持。旧alive-onlyセーブは区画HPをslotへ均等配分。新形式の不正値・部分欠落・合計不一致・ID重複を拒否。
+- 独立V8ロジック検査10/10 PASS。Worker validator互換ロジック3/3 PASS。
+- Chromium統合E2Eは未実施。次はNo.281ブラウザテストページと実戦の損害→死亡→突破→敗走を確認する。
