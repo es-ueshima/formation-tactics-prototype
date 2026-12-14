@@ -196,3 +196,12 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - schemaVersion 1の旧セーブは区画HPを均等配分して移行。slot配列なしの旧形式、死亡slot、非均等HP、入力不正、保存再読込を13/13 PASS。
 - 旧セーブから兵士単位の過去損耗位置は復元不能。移行時のみ均等配分する。
 - 製品コード未変更。次は統合HTMLとWorker snapshotの接続契約を検証する。
+
+
+## No.280追加チェックポイント（2026-12-14）
+
+- 結果：[No.280レポート](280-worker-slot-hp-compatibility.md)／[JSON](data/no299-worker-slot-hp-v50.json)／[テストページ](../../no280-worker-slot-hp-compatibility.html)
+- integrated-simulator-worker.jsを更新。schemaVersion 1を維持し、旧slot HPなしsnapshotと新optional hp/maxHp/alive形式を両方受理。
+- 部分欠落・負値・alive不整合・section HP合計不一致・maxHp不正・ID重複を拒否。Node.js V8 VM Worker handler試験10/10 PASS。
+- Workerの検証処理のみ変更。統合HTMLの戦闘処理・slot HP接続・実Chromium E2Eは未実施。
+- 次は統合HTMLへのslot HP接続と保存読込回帰。
