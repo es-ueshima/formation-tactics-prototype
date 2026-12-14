@@ -157,3 +157,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 ## 現行の実行ロードマップ
 
 残課題・優先順位・完成判定の正本は [統合残課題ロードマップ v2（2026-12-14）](docs/verification/MASTER-ROADMAP-2026-12-14.md) を参照してください。過去のNo.別レポートは検証履歴として保持します。
+
+- [統合残課題ロードマップ v2（現行の正本）](docs/verification/MASTER-ROADMAP-2026-12-14.md)
+- [M1：Chromium E2E実行ランナー・準備記録](docs/verification/M1-browser-e2e-runner.md)
+- [M1：ローカルPlaywright実行スクリプト](scripts/run-integrated-e2e.py)
