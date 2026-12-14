@@ -147,8 +147,8 @@ def main() -> int:
                     if before_route and before_route["points"]:
                         pivot = before_route["pivot"]
                         first_point = before_route["points"][0]
-                        edit_x = box["x"] + (pivot["x"] + first_point["x"]) / 2
-                        edit_y = box["y"] + (pivot["y"] + first_point["y"]) / 2
+                        edit_x = box["x"] + pivot["x"] + (first_point["x"] - pivot["x"]) * 0.75
+                        edit_y = box["y"] + pivot["y"] + (first_point["y"] - pivot["y"]) * 0.75
                         page.mouse.move(edit_x, edit_y)
                         page.mouse.down()
                         page.mouse.move(edit_x + 8, edit_y + 35, steps=6)
