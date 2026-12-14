@@ -556,3 +556,5 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 | 279 | slot HP・セーブ互換契約 | schemaVersion 1を維持したslot HP追加・旧slot形式移行、slot HP検証、死亡slot除外、保存再読込を13/13 PASS。製品コード未変更 | [279-slot HP・セーブ互換](279-slot-hp-save-compatibility.md) |
 
 | 280 | Workerのslot HP互換 | schemaVersion 1の旧形式を維持し、optional slot HPを検証。旧／新snapshot・不正値拒否をNode.js V8 VMで10/10 PASS | [280-Worker slot HP互換](280-worker-slot-hp-compatibility.md) |
+
+| 281 | 統合シミュレーターへの個別HP接続 | 接触slot優先損害・死亡除外・区画HP同期・schemaVersion 1保存互換を接続。独立V8ロジック10/10 PASS。ブラウザE2E未実施 | [281-統合slot HP](281-integrated-slot-hp.md) |
