@@ -272,3 +272,14 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - Chromium 144 + Playwright page.set_contentで4/4 PASS、pageerror 0件。
 - 静的幾何のみ。戦闘DPS・矢飛翔・HP損耗・製品コードは未変更。
 - M2の次は、遮蔽slot損耗・死亡後の開口、即時圧力0.35倍とslot誤射損害の共通攻撃予算校正を進める。個別矢方式採用とslot単位誤射導入は分けて判断する。
+
+## 2026-12-15 継続チェックポイント：M2 No.302攻撃予算比較
+
+- テストページ：no302-attack-budget-comparison.html
+- レポート：docs/verification/302-attack-budget-comparison.md
+- 結果JSON：docs/verification/data/no302-attack-budget-comparison-chromium-2026-12-15.json
+- No.301の同一270幾何レイ条件を使用。54条件・810正規化射撃、1射1.0の仮攻撃予算。
+- 方式別の平均（1条件15射あたり）：現行中心近似＝敵13.050／味方0.540、slot遮蔽＋即時圧力＝敵11.281／味方1.030、slot遮蔽＋個別矢物理停止＝敵9.278／味方0.916。
+- Chromium 144 + Playwright page.set_contentで5/5 PASS、pageerror 0件。
+- これは静的1斉射の正規化計算。DPS・フル戦闘・製品バランスではない。製品コード未変更。
+- M2の暫定第一候補は、現行即時圧力と0.35残圧を維持し、味方遮蔽の対象slotだけ具体化する案A。個別矢方式の採否とは分離。統合HTMLの実攻撃式とslot HPを使ったフルtick比較が次の必須工程。
