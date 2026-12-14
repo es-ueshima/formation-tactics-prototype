@@ -1,0 +1,56 @@
+# M1：統合ブラウザE2E実行環境の準備記録（2026-12-14）
+
+## 目的
+
+統合シミュレーター本体を、同一commitのHTMLとWorkerを使ってChromiumで検査するための再現可能な実行手順を追加する。
+
+## 今回追加したもの
+
+- scripts/run-integrated-e2e.py
+  - リポジトリrootをlocalhostで配信し、Workerを同一originで読み込む。
+  - ChromiumをPlaywrightから起動する。
+  - 統合HTMLの読み込み、Canvas寸法、プレイ／開発UI切替を確認する。
+  - Canvas Pointerによる移動経路作成、移動Worker生成、予約結果を確認する。
+  - 固定tick時計の進行・停止、全軍再編Worker生成・完了状態を確認する。
+  - No.281（17項目）・No.282（4項目）の既存ブラウザテストページを実行する。
+  - 狭いviewport、pageerror、console.error、失敗リクエストを記録する。
+  - artifacts/browser-e2e/latest-report.json と最終画面画像を出力する。
+
+## 実行方法
+
+リポジトリをcloneした環境で、rootディレクトリから実行する。
+
+pip install playwright の後、ChromiumがPlaywright管理下にない場合は playwright install chromium を実行する。
+
+    python scripts/run-integrated-e2e.py
+
+システムChromiumを使う場合：
+
+    CHROMIUM_PATH=/usr/bin/chromium python scripts/run-integrated-e2e.py
+
+Actionsは使わない。実行対象はcheckoutしたローカルmainのファイルであり、HTMLとWorkerの相対URLをlocalhostで配信する。
+
+## 今回の実行結果と制約
+
+この作業環境では、/usr/bin/chromium とPython Playwrightの存在は確認できた。しかし、Chromiumの file:// および http://127.0.0.1 へのページ遷移が net::ERR_BLOCKED_BY_ADMINISTRATOR で拒否された。GitHubへの通常のgit cloneもDNS解決不可だった。
+
+したがって、今回実施できたのはソース監査と実行ランナーの追加まで。**統合HTMLのChromium E2E、No.281・282のブラウザ実行、Canvas Pointer・Workerの実動作は未実施であり、PASSとは扱わない。** この失敗はゲーム側の不具合ではなく、実行環境のブラウザ遷移制限として分類する。
+
+## 実行ランナーの判定範囲
+
+- このランナーは統合HTMLと実Workerを使う自動ブラウザ試験であり、人間による初見プレイテストではない。
+- 移動経路のテストは現在の初期配置Aの前列slotを起点とする。初期配置やCanvas寸法を変更した場合は座標の再確認が必要。
+- 再編Workerは、成功または安全経路なしの終端状態を確認する。安全経路なし自体をアプリ全体のE2E成功とは扱わず、ログで理由を確認する。
+- 10分の試合終了、勝敗・敗走までの完全通し試験は次のM1拡張項目として残す。
+
+## 状態
+
+- [x] 同一originのローカルHTTP配信を行うPlaywrightランナーを追加
+- [x] テスト対象・Worker・結果ログの記録項目を定義
+- [ ] この環境で統合HTMLをChromium実行
+- [ ] No.281 17項目の実ブラウザ実行
+- [ ] No.282 4項目の実ブラウザ実行
+- [ ] Pointer・移動Worker・再編Workerの統合実行
+- [ ] 10分戦闘・勝敗までのE2E
+
+次の作業は、ブラウザ遷移が許可された環境でこのランナーを実行し、最初の実測ログを取得すること。
