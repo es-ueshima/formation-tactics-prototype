@@ -126,6 +126,14 @@ def main() -> int:
                     "Integrated enemy breach traversal regression",
                     json.dumps(enemy_breach_result, ensure_ascii=False)
                 ))
+                breach_update_loop_result = page.evaluate(
+                    "() => window.__generalBattleTest.runEnemyBreachUpdateLoopTests()"
+                )
+                results.append(check(
+                    breach_update_loop_result["passed"] == breach_update_loop_result["total"] == 4,
+                    "Actual update(dt) enemy breach movement regression",
+                    json.dumps(breach_update_loop_result, ensure_ascii=False)
+                ))
                 enemy_breach_ai_result = page.evaluate(
                     "() => window.__generalBattleTest.runEnemyBreachTests()"
                 )
