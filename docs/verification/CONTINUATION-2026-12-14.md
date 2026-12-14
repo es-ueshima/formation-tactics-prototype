@@ -283,3 +283,15 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - Chromium 144 + Playwright page.set_contentで5/5 PASS、pageerror 0件。
 - これは静的1斉射の正規化計算。DPS・フル戦闘・製品バランスではない。製品コード未変更。
 - M2の暫定第一候補は、現行即時圧力と0.35残圧を維持し、味方遮蔽の対象slotだけ具体化する案A。個別矢方式の採否とは分離。統合HTMLの実攻撃式とslot HPを使ったフルtick比較が次の必須工程。
+
+## 2026-12-15 継続チェックポイント：M2候補Aを統合HTMLへ接続
+
+- 製品変更：integrated-simulator.html
+- 実装記録：docs/verification/M2-friendly-fire-slot-integration.md
+- 変更後blob SHA：35494288790878301982b22b9a3c51dc861b4935
+- findFriendlyFireBlockerを部隊中心24px近似から生存slot中心8px判定へ変更。最初に射線を横切るslotを返し、同距離はslotId順で決定。
+- applyFriendlyFireDamageはblocker.slot.sectionを使い、blocker.slot.idをapplySectionDamageへ渡す。敵側0.35残圧・味方0.18損害・即時圧力モデルは維持。個別矢・飛翔状態は導入していない。
+- runFriendlyFireSlotTestsを統合HTMLに追加。中心誤判定、死亡slot除外、順序不変、具体slot損害、次rank overflow、buildAttackResolution経由のslotId保持、0.35残圧維持など12項目。
+- 実際の統合HTMLから関数群とbuildAttackResolutionを抽出し、V8で周辺依存stubを与えて実行：12/12 PASS。これは実ブラウザE2Eではない。
+- scripts/run-integrated-e2e.pyに12項目の回帰実行を追加。
+- 次回はブラウザ遷移可能な環境で統合HTMLを実行し、12/12、No.281/282、実戦tickを確認。M2はまだ未完了。
