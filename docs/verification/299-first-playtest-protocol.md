@@ -11490,3 +11490,12 @@ integrated-simulator.html main（blob SHA `b3e864bac7c0096b6afa9b637a1e67632a750
 結果：[No.270レポート](270-slot-damage-integration-contract.md)／[JSON](data/no299-slot-damage-contract-v40.json)／[テストページ](../../no270-slot-damage-integration-contract.html)。
 
 次は遮蔽関数が具体的slotIdを返し、slotHP/alive/sectionHPを同時更新する候補アダプターを検証する。
+
+
+## 271. 2026-12-14追試：射線上の味方スロット特定
+
+統合HTMLの現行findFriendlyFireBlockerは、射手部隊中心から敵区画中心への線分に対し、味方部隊中心が半径24以内かを判定し、applyFriendlyFireDamageは遮蔽点に近い区画HPを減らす。個別slotIdは特定しない。候補アダプターでは射手スロットから予測着弾点までの線分に対し、最初に交差する生存味方スロットを返す。遮蔽先slotIdのみの損耗、区画HP同期、死亡後の後方スロットへの移行、開口を独立V8＋DOMモックで9/9 PASS。半径5・損害10は仮値。製品コード未変更、実Chromium統合E2E未実施。
+
+結果：[No.271レポート](271-friendly-ray-slot-identification.md)／[JSON](data/no299-friendly-ray-v41.json)／[比較ページ](../../no271-friendly-ray-slot-identification.html)。
+
+次は複数射手・同時射撃・標的切替で順序依存がないかを検証する。
