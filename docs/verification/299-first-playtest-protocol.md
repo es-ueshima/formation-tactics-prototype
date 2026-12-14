@@ -11571,3 +11571,12 @@ integrated-simulator.htmlのschemaVersion 1はunit.hpとformationSlotsの座標�
 結果：[No.279レポート](279-slot-hp-save-compatibility.md)／[JSON](data/no299-slot-hp-save-v49.json)／[テストページ](../../no279-slot-hp-save-compatibility.html)。
 
 次は統合HTMLのformationSlots、sectionCenter、syncSlotLife、syncUnitSections、scenarioSnapshot、parseScenarioData、loadScenario、Worker snapshotを同時に変更する最小接続候補と回帰範囲を設計する。
+
+
+## 280. 2026-12-14追試：Workerのslot HP互換
+
+integrated-simulator-worker.jsを更新。schemaVersion 1は維持し、旧slot HPなしsnapshotを受理しつつ、hp/maxHp/aliveが全slotに揃う新形式では有限値・範囲・alive整合・section HP合計を検証する。部分フィールド欠落、負値、alive不整合、section合計不一致、maxHp不正、部隊をまたぐslot ID重複を拒否。旧形式・新形式・不正値の10項目をNode.js V8 VM Worker handlerで10/10 PASS。Workerはデータ検証のみで、戦闘処理・統合HTMLは未変更。実Chromium Worker E2Eは未実施。
+
+結果：[No.280レポート](280-worker-slot-hp-compatibility.md)／[JSON](data/no299-worker-slot-hp-v50.json)／[テストページ](../../no280-worker-slot-hp-compatibility.html)。
+
+次はintegrated-simulator.htmlへslot HPを接続し、初期化・sectionCenter・syncSlotLife・scenarioSnapshot・parseScenarioData・loadScenarioの回帰を行う。
