@@ -4393,3 +4393,21 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
 
 詳細：[No.269](269-shield-slot-degradation.md)。
+
+
+### No.299：兵士スロット損耗の統合データ契約監査（No.270、2026-12-14）
+
+- [x] integrated-simulator.html mainの味方誤射・スロット生存・区画中心・シナリオ保存／読込をソース監査
+- [x] 現行味方誤射は区画HPのみ更新し、個別slotId/slotHPを更新しないことを確認
+- [x] sectionCenterはalive=falseを除外しないため、個別損耗導入時に修正が必要と特定
+- [x] スロットHP・alive・区画HP同期・旧セーブ補完・不正値拒否の候補契約を定義
+- [x] 独立アダプター契約試験9/9 PASS（V8＋DOMモック）
+- [x] 結果JSON：[スロット損耗データ契約](data/no299-slot-damage-contract-v40.json)
+- [x] 製品コード未変更
+- [ ] 射線遮蔽が具体的slotIdを返す候補アダプター
+- [ ] slotHP/alive/sectionHPを同時更新する候補統合テスト
+- [ ] sectionCenter・セーブ互換・同時攻撃回帰
+- [ ] その後に統合HTMLへ接続。実Chromium E2Eは別途
+- [ ] 人間初見プレイ（ユーザー指示によりスキップ、未実施）
+
+詳細：[No.270](270-slot-damage-integration-contract.md)。
