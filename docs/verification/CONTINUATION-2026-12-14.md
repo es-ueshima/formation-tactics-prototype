@@ -222,3 +222,12 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 
 - 統合テストページは17項目に拡張。実際のbuildAttackResolution→applyAttackResolutions経路に加え、既存の統合戦闘フロー6項目（区画損耗・押し出し・乱れ・穴・突破・敗走）をslot HP接続後の回帰対象に含めた。
 - 同じ戦闘resolverを使った独立V8 fixtureは1/1 PASS。ブラウザiframeテストはまだ未実行。
+
+
+## No.282追加チェックポイント（2026-12-14）
+
+- 結果：[No.282レポート](282-slot-hp-stress-tests.md)／[JSON](data/no299-slot-hp-stress-v52.json)／[ブラウザテスト](../../no282-slot-hp-stress-tests.html)
+- 決定的な損害を5000回適用し、HP範囲・alive整合・区画HP合計一致を維持。19回ごとに同期。
+- 全slot死亡後も100回同期して復活なし。最終的に15 slot・5区画HPがすべて0、負値なし。
+- 6部隊のschemaVersion 1 JSON保存読込でslot hp/maxHp/alive完全一致。V8ストレス検査4/4 PASS。
+- ChromiumブラウザE2Eは未実施。次はNo.281/282のブラウザテストと10分相当の固定tick戦闘を確認する。
