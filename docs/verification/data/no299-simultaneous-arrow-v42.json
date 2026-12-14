@@ -1,0 +1,29 @@
+{
+  "id": 272,
+  "date": "2026-12-14",
+  "productCodeChanged": false,
+  "assumptions": {
+    "slotHp": 10,
+    "arrowDamage": 6,
+    "blockRadius": 5
+  },
+  "resolution": "snapshot live allied slots at tick start; resolve all arrow blockers; aggregate damage by slotId; apply after path resolution; dead slots stop blocking next tick",
+  "test": {
+    "passed": 6,
+    "total": 6,
+    "execution": "V8 plus DOM stub"
+  },
+  "findings": {
+    "sameTickArrowsShareSnapshot": true,
+    "damageAggregatedBeforeApply": true,
+    "deadSlotOpensLaneNextTick": true,
+    "inputOrderInvariant": true,
+    "differentLanesResolveToDifferentSlots": true
+  },
+  "next": [
+    "target-switch velocity history reset",
+    "predicted impact point snapshot",
+    "multi-shooter multi-target resolution",
+    "integrated simulator connection"
+  ]
+}
