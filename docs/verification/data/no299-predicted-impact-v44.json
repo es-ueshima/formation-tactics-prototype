@@ -1,0 +1,37 @@
+{
+  "id": 274,
+  "date": "2026-12-14",
+  "productCodeChanged": false,
+  "assumptions": {
+    "targetPosition": {
+      "x": 100,
+      "y": 0
+    },
+    "targetVelocity": {
+      "x": 10,
+      "y": 0
+    },
+    "flightTimeSeconds": 2,
+    "blockRadius": 5
+  },
+  "launchSnapshot": {
+    "targetId": "enemy-A",
+    "predictedImpact": {
+      "x": 120,
+      "y": 0
+    },
+    "blockerSlotId": "shield-1",
+    "lockedImpactId": "shield-1"
+  },
+  "rule": "freeze targetId, predicted impact point, and blocker slotId at launch; target switching only affects subsequent volleys",
+  "test": {
+    "passed": 5,
+    "total": 5,
+    "execution": "V8 plus DOM stub"
+  },
+  "openQuestions": [
+    "blocker moves or dies during flight",
+    "whether arrow continues to original predicted target point",
+    "whether to re-evaluate dynamic collisions during flight"
+  ]
+}
