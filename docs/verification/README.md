@@ -570,3 +570,5 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [実行ランナー・環境制約・実施状況](M1-browser-e2e-runner.md)
 - [Playwright実行スクリプト](../../scripts/run-integrated-e2e.py)
+
+- [M2：攻撃・味方誤射・slot HPデータ契約監査](M2-attack-data-contract-audit.md)
