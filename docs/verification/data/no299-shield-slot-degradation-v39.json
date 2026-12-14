@@ -1,0 +1,196 @@
+{
+  "id": 269,
+  "date": "2026-12-14",
+  "productCodeChanged": false,
+  "productValuesChanged": false,
+  "assumptions": {
+    "arrowsPerVolley": 3,
+    "volleys": 8,
+    "totalArrows": 24,
+    "initialShieldSlotHp": [
+      2,
+      4,
+      6
+    ],
+    "arrowDamage": 1,
+    "frontDamageMultiplier": 0.68,
+    "rearDamageMultiplier": 1,
+    "shieldSlotsTracked": 3,
+    "otherShieldSlots": 12
+  },
+  "front": {
+    "blocked": 17,
+    "passed": 7,
+    "passRatePercent": 29.17,
+    "rows": [
+      {
+        "volley": 1,
+        "blocked": 3,
+        "passed": 0,
+        "hp": [
+          1.32,
+          3.32,
+          5.32
+        ]
+      },
+      {
+        "volley": 2,
+        "blocked": 3,
+        "passed": 0,
+        "hp": [
+          0.64,
+          2.64,
+          4.64
+        ]
+      },
+      {
+        "volley": 3,
+        "blocked": 3,
+        "passed": 0,
+        "hp": [
+          0,
+          1.96,
+          3.96
+        ]
+      },
+      {
+        "volley": 4,
+        "blocked": 2,
+        "passed": 1,
+        "hp": [
+          0,
+          1.28,
+          3.28
+        ]
+      },
+      {
+        "volley": 5,
+        "blocked": 2,
+        "passed": 1,
+        "hp": [
+          0,
+          0.6,
+          2.6
+        ]
+      },
+      {
+        "volley": 6,
+        "blocked": 2,
+        "passed": 1,
+        "hp": [
+          0,
+          0,
+          1.92
+        ]
+      },
+      {
+        "volley": 7,
+        "blocked": 1,
+        "passed": 2,
+        "hp": [
+          0,
+          0,
+          1.24
+        ]
+      },
+      {
+        "volley": 8,
+        "blocked": 1,
+        "passed": 2,
+        "hp": [
+          0,
+          0,
+          0.56
+        ]
+      }
+    ]
+  },
+  "rear": {
+    "blocked": 12,
+    "passed": 12,
+    "passRatePercent": 50,
+    "rows": [
+      {
+        "volley": 1,
+        "blocked": 3,
+        "passed": 0,
+        "hp": [
+          1,
+          3,
+          5
+        ]
+      },
+      {
+        "volley": 2,
+        "blocked": 3,
+        "passed": 0,
+        "hp": [
+          0,
+          2,
+          4
+        ]
+      },
+      {
+        "volley": 3,
+        "blocked": 2,
+        "passed": 1,
+        "hp": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "volley": 4,
+        "blocked": 2,
+        "passed": 1,
+        "hp": [
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "volley": 5,
+        "blocked": 1,
+        "passed": 2,
+        "hp": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "volley": 6,
+        "blocked": 1,
+        "passed": 2,
+        "hp": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "volley": 7,
+        "blocked": 0,
+        "passed": 3,
+        "hp": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "volley": 8,
+        "blocked": 0,
+        "passed": 3,
+        "hp": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "interpretation": "Individual shield slot destruction opens the corresponding ray lane from the next volley. Facing only changes damage received; it does not remove body obstruction."
+}
