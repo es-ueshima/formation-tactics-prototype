@@ -1,0 +1,41 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No.302 attack budget comparison</title>
+<style>body{margin:0;background:#17212b;color:#e8eef3;font:14px/1.6 system-ui,sans-serif}header,main{max-width:1000px;margin:auto;padding:18px}h1{font-size:21px}button{background:#245d7d;color:#fff;border:1px solid #6ca3c4;border-radius:7px;padding:9px 14px;font:inherit}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{padding:7px;border-bottom:1px solid #405363;text-align:right}td:first-child,th:first-child{text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101820;border:1px solid #405363;border-radius:8px;padding:14px}.warn{color:#ffd18a}</style></head><body>
+<header><h1>No.302：即時圧力とslot遮蔽の攻撃予算比較</h1>
+<p>No.301の同一270レイ幾何を使い、現行の部隊中心近似、slot単位遮蔽を使う即時圧力方式、slot単位で物理停止する個別矢方式を、同じ15射・1射1.0の仮攻撃予算で比較する。</p>
+<p class="warn">1斉射の静的換算モデル。製品DPS・勝敗・バランスを示さない。係数0.35／0.18／0.68は現行コードまたは既存候補からの比較用係数。</p><button id="run">比較を再実行</button></header>
+<main><h2>集計結果</h2><div id="summary">実行中</div><table><thead><tr><th>方式</th><th>敵側損害 / 斉射</th><th>味方損害 / 斉射</th><th>合計損害 / 斉射</th></tr></thead><tbody id="rows"></tbody></table><h2>幾何条件別</h2><table><thead><tr><th>間隔</th><th>角度</th><th>slot遮蔽</th><th>中心近似</th><th>現行敵損害</th><th>slot即時敵損害</th><th>個別矢敵損害</th></tr></thead><tbody id="conditions"></tbody></table><pre id="details"></pre></main>
+<script>
+const angles=[0,15,30,45,60,75],spacings=[12,16,24],faces=[{name:"正面",yaw:0},{name:"側面",yaw:90},{name:"背面",yaw:180}],shotCount=15,baseDamage=1,blockedPressure=.35,friendlyFire=.18;
+function wrap(a){return Math.abs(Math.atan2(Math.sin(a*Math.PI/180),Math.cos(a*Math.PI/180))*180/Math.PI)}
+function run(){
+ const rows=[];
+ for(const spacing of spacings)for(const angle of angles){
+  const lanes=[];for(let section=-2;section<=2;section++)for(let rank=-1;rank<=1;rank++)lanes.push(section*spacing+rank*11);
+  let slotBlocked=0,centerBlocked=0;
+  for(const lane of lanes){const intercept=lane-100*Math.tan(angle*Math.PI/180);if(lanes.some(y=>Math.abs(y-intercept)<=8))slotBlocked++;if(Math.abs(intercept)<=24)centerBlocked++;}
+  for(const face of faces){
+   const guard=wrap(angle-face.yaw)<=50,guardMultiplier=guard?.68:1;
+   const current={enemy:(shotCount-centerBlocked)*baseDamage+centerBlocked*baseDamage*blockedPressure,ally:centerBlocked*baseDamage*friendlyFire};
+   const slotImmediate={enemy:(shotCount-slotBlocked)*baseDamage+slotBlocked*baseDamage*blockedPressure,ally:slotBlocked*baseDamage*friendlyFire};
+   const slotProjectile={enemy:(shotCount-slotBlocked)*baseDamage,ally:slotBlocked*baseDamage*friendlyFire*guardMultiplier};
+   rows.push({spacing,angle,face:face.name,slotBlocked,centerBlocked,guardMultiplier,current,slotImmediate,slotProjectile});
+  }
+ }
+ const modes=["current","slotImmediate","slotProjectile"],sum={};
+ for(const mode of modes){sum[mode]={enemy:0,ally:0};for(const row of rows){sum[mode].enemy+=row[mode].enemy;sum[mode].ally+=row[mode].ally;}sum[mode].enemyPerVolley=sum[mode].enemy/rows.length;sum[mode].allyPerVolley=sum[mode].ally/rows.length;sum[mode].totalPerVolley=(sum[mode].enemy+sum[mode].ally)/rows.length;}
+ const checks=[
+  {name:"54条件・810発の同一攻撃予算",pass:rows.length===54&&rows.length*shotCount===810},
+  {name:"同じ15射を各方式へ適用",pass:rows.every(r=>r.current.enemy+r.current.ally<=15&&r.slotImmediate.enemy+r.slotImmediate.ally<=15&&r.slotProjectile.enemy+r.slotProjectile.ally<=15)},
+  {name:"遮蔽時の即時圧力は0.35を残す",pass:rows.every(r=>Math.abs(r.slotImmediate.enemy-((15-r.slotBlocked)+r.slotBlocked*.35))<1e-9)},
+  {name:"個別矢は遮蔽slotで敵側損害を止める",pass:rows.every(r=>r.slotProjectile.enemy===15-r.slotBlocked)},
+  {name:"盾面補正は個別矢の味方損害だけに作用",pass:rows.filter(r=>r.slotBlocked>0).every(r=>r.slotProjectile.ally<=r.slotImmediate.ally+1e-9)}
+ ];
+ const passed=checks.filter(x=>x.pass).length;
+ document.getElementById("summary").textContent="54条件・810発。現行方式、slot即時圧力、slot個別矢の3案を同じ基礎攻撃量で比較。自己検査 "+passed+"/"+checks.length+" PASS。";
+ document.getElementById("rows").innerHTML=modes.map(m=>"<tr><td>"+({current:"現行：中心近似＋0.35残圧",slotImmediate:"候補A：slot遮蔽＋0.35残圧",slotProjectile:"候補B：個別矢・物理停止"}[m])+"</td><td>"+sum[m].enemyPerVolley.toFixed(3)+"</td><td>"+sum[m].allyPerVolley.toFixed(3)+"</td><td>"+sum[m].totalPerVolley.toFixed(3)+"</td></tr>").join("");
+ document.getElementById("conditions").innerHTML=spacings.flatMap(sp=>angles.map(a=>{const r=rows.find(x=>x.spacing===sp&&x.angle===a&&x.face==="正面");return "<tr><td>"+sp+"px</td><td>"+a+"°</td><td>"+r.slotBlocked+"/15</td><td>"+r.centerBlocked+"/15</td><td>"+r.current.enemy.toFixed(2)+"</td><td>"+r.slotImmediate.enemy.toFixed(2)+"</td><td>"+r.slotProjectile.enemy.toFixed(2)+"</td></tr>"})).join("");
+ const result={assumptions:{spacingPx:spacings,anglesDegrees:angles,shieldFaces:faces.map(f=>f.name),shotsPerVolley:shotCount,baseDamagePerShot:baseDamage,legacyCenterRadiusPx:24,slotRadiusPx:8,blockedPressureFactor:blockedPressure,friendlyFireFactor:friendlyFire,shieldFrontDamageMultiplier:.68},conditions:rows.length,shots:rows.length*shotCount,summary:sum,checks,rows};
+ document.getElementById("details").textContent=JSON.stringify(result,null,2);return result;
+}
+document.getElementById("run").addEventListener("click",run);run();
+</script></main></body></html>
