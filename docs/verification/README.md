@@ -1,3 +1,4 @@
+| 273 | 標的切替時の速度履歴リセット | A→B→Aで旧A履歴を再利用する問題を特定。射手単位の履歴破棄候補4/4 PASS。製品コード未変更 | [273-標的切替速度履歴](273-target-switch-velocity-reset.md) |
 | 272 | 同時射撃・遮蔽解決順の決定性 | tick開始スナップショットで全遮蔽先を確定し損害を集約。配列順不変など6/6 PASS。製品コード未変更 | [272-同時射撃解決](272-simultaneous-arrow-resolution.md) |
 | 271 | 射線上の味方スロット特定 | 現行遮蔽は部隊中心・区画HP単位。slotId返却・個別損耗・開口移行の候補アダプター9/9 PASS。製品コード未変更 | [271-射線上の味方スロット](271-friendly-ray-slot-identification.md) |
 | 270 | 兵士スロット損耗を統合戦闘へ接続するデータ契約監査 | 現行味方誤射は区画HPのみ。slotHP/alive・区画HP同期・旧セーブ互換の候補契約9/9 PASS。製品コード未変更 | [270-スロット損耗データ契約](270-slot-damage-integration-contract.md) |
