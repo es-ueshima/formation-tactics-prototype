@@ -152,3 +152,8 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [検証282：個別HPの長時間・保存整合性](docs/verification/282-slot-hp-stress-tests.md)
 - [検証ページ：No.282 個別HPストレステスト](no282-slot-hp-stress-tests.html)
+
+
+## 現行の実行ロードマップ
+
+残課題・優先順位・完成判定の正本は [統合残課題ロードマップ v2（2026-12-14）](docs/verification/MASTER-ROADMAP-2026-12-14.md) を参照してください。過去のNo.別レポートは検証履歴として保持します。
