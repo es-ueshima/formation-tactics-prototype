@@ -216,3 +216,9 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - schemaVersion 1を維持。旧alive-onlyセーブは区画HPをslotへ均等配分。新形式の不正値・部分欠落・合計不一致・ID重複を拒否。
 - 独立V8ロジック検査10/10 PASS。Worker validator互換ロジック3/3 PASS。
 - Chromium統合E2Eは未実施。次はNo.281ブラウザテストページと実戦の損害→死亡→突破→敗走を確認する。
+
+
+### No.281テスト追加追補
+
+- 統合テストページは11項目に拡張。最後の項目は実際のbuildAttackResolution→applyAttackResolutions経路で、接触前衛死亡・次rank損耗・区画HP同期を検査する。
+- 同じ戦闘resolverを使った独立V8 fixtureは1/1 PASS。ブラウザiframeテストはまだ未実行。
