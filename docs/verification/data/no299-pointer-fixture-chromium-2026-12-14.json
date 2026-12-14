@@ -1,0 +1,33 @@
+{
+  "scope": "No.299 pointer-handler fixture only; not integrated-simulator.html",
+  "source": "no299-pointer-chromium-harness.html",
+  "source_blob_sha": "04847192bb61bc98da0b8a935d0a2d7c02d929b3",
+  "browser": "Chromium 144.0.7559.96",
+  "execution": "Playwright page.set_content in headless Chromium",
+  "navigation_policy": "file:// and localhost page.goto were blocked by ERR_BLOCKED_BY_ADMINISTRATOR; set_content execution was permitted",
+  "passed": 3,
+  "failed": 0,
+  "page_errors": [],
+  "tests": [
+    {
+      "name": "pointer drag creates route draft",
+      "status": "PASS",
+      "assertions": ["drag cleared after pointerup", "routeDraft created", "playInputActions=1", "stateRevision=1"]
+    },
+    {
+      "name": "route edit commits revised route",
+      "status": "PASS",
+      "assertions": ["routeEdit cleared after pointerup", "routeDraft replaced", "edited endpoint x increased", "playInputActions=2"]
+    },
+    {
+      "name": "pointercancel clears in-progress edit",
+      "status": "PASS",
+      "assertions": ["drag null", "routeEdit null"]
+    }
+  ],
+  "limitations": [
+    "This fixture tests a copied, hash-verified standalone pointer harness, not the production Canvas handlers inside integrated-simulator.html.",
+    "It does not exercise any of the three production Workers.",
+    "It does not count toward No.281 or No.282 browser test results."
+  ]
+}
