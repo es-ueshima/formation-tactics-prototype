@@ -295,3 +295,14 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - 実際の統合HTMLから関数群とbuildAttackResolutionを抽出し、V8で周辺依存stubを与えて実行：12/12 PASS。これは実ブラウザE2Eではない。
 - scripts/run-integrated-e2e.pyに12項目の回帰実行を追加。
 - 次回はブラウザ遷移可能な環境で統合HTMLを実行し、12/12、No.281/282、実戦tickを確認。M2はまだ未完了。
+
+## 2026-12-15 継続チェックポイント：M3突破回廊・実通過修正
+
+- 製品変更：integrated-simulator.html（現在のblob SHAはmainで再確認すること）
+- 実装・検証記録：docs/verification/M3-breakthrough-corridor-and-traversal.md
+- updateBreakthroughRiskを、穴中心からの距離115pxだけで判定する方式から、後方奥行き24〜115px＋穴回廊横幅で判定する方式へ変更。
+- 連続した喪失区画が増えると回廊半幅を24px＋16pxずつ拡張。
+- 重要な不具合：findBreachPlanのphase切替はgapCenterから20px未満、update(dt)の敵移動は目的地から24pxで停止。敵はapproachからrearへ切り替われず停止していた。閾値を24.5px以内に変更して整合。
+- runBreakthroughCorridorTests 7/7、runEnemyBreachTraversalTests 5/5、既存runEnemyBreachTests 9/9、runIntegratedBattleFlowTests 6/6をV8抽出実行で確認。UI／一部周辺依存はstub。
+- M1 Chromiumランナーに突破回廊7項目・実通過5項目を追加。実ブラウザの統合HTML実行は未確認。
+- 次回は統合HTML ChromiumでM1全テストを実行し、3対3の実際の敵AI移動・穴通過・突破敗走を確認する。
