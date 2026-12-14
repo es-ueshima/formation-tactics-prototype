@@ -1,0 +1,96 @@
+{
+  "id": "No.302",
+  "date": "2026-12-15",
+  "source": {
+    "harness": "no302-attack-budget-comparison.html",
+    "geometryBaseline": "No.301 / No.268"
+  },
+  "execution": {
+    "browser": "Chromium 144.0.7559.96",
+    "driver": "Playwright",
+    "method": "page.set_content",
+    "pageErrors": 0
+  },
+  "scenario": {
+    "conditions": 54,
+    "shotsPerCondition": 15,
+    "totalNormalizedShots": 810,
+    "baseDamagePerShot": 1,
+    "spacingPx": [
+      12,
+      16,
+      24
+    ],
+    "incomingAnglesDegrees": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75
+    ],
+    "shieldFaces": [
+      "front",
+      "side",
+      "rear"
+    ]
+  },
+  "coefficients": {
+    "legacyBlockedEnemyPressure": 0.35,
+    "friendlyFireDamage": 0.18,
+    "slotBlockRadiusPx": 8,
+    "legacyUnitCenterRadiusPx": 24,
+    "shieldFrontDamageMultiplier": 0.68
+  },
+  "checks": {
+    "passed": 5,
+    "total": 5,
+    "failed": 0
+  },
+  "averagePerCondition": {
+    "currentCenterApprox": {
+      "enemyDamage": 13.05,
+      "allyDamage": 0.54,
+      "totalDamage": 13.59
+    },
+    "slotImmediatePressure": {
+      "enemyDamage": 11.2805555556,
+      "allyDamage": 1.03,
+      "totalDamage": 12.3105555556
+    },
+    "slotProjectilePhysicalStop": {
+      "enemyDamage": 9.2777777778,
+      "allyDamage": 0.9158666667,
+      "totalDamage": 10.1936444444
+    }
+  },
+  "fullTotalsAcross54Conditions": {
+    "currentCenterApprox": {
+      "enemyDamage": 704.7,
+      "allyDamage": 29.16,
+      "totalDamage": 733.86
+    },
+    "slotImmediatePressure": {
+      "enemyDamage": 609.15,
+      "allyDamage": 55.62,
+      "totalDamage": 664.77
+    },
+    "slotProjectilePhysicalStop": {
+      "enemyDamage": 501,
+      "allyDamage": 49.4568,
+      "totalDamage": 550.4568
+    }
+  },
+  "interpretation": [
+    "Under the same normalized 15-shot budget, changing only the blocker lookup from unit-center to slot-level reduces enemy damage and increases friendly-fire slot damage in this fixed geometry.",
+    "Keeping the existing 0.35 residual pressure after a slot blocker (slotImmediatePressure) preserves more enemy pressure than physically stopping the projectile (slotProjectilePhysicalStop).",
+    "The current center approximation, slot-level immediate pressure, and physical projectile model are separate axes: blocker granularity and attack resolution mode should not be changed together without a controlled comparison."
+  ],
+  "limitations": [
+    "Static one-volley arithmetic model, not a full combat simulation or product DPS test.",
+    "Each ray is assigned normalized damage 1; it is not calibrated to a live integrated tick or actual slot HP.",
+    "The 24px unit-center rule is a simplified reconstruction of current source logic; friendly fire is counted per ray rather than current product's section-based accumulation.",
+    "No movement, projectile flight time, slot degradation over multiple volleys, rout, AI, or UI.",
+    "No product code or balance parameters changed."
+  ]
+}
