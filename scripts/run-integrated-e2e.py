@@ -100,11 +100,12 @@ def main() -> int:
                 results.append(check(initial_play_mode and dev_mode and restored_play_mode and canvas.count() == 1,
                                      "play/developer UI mode round trip"))
 
-                # Drag from the first A front-rank slot (derived from the current
-                # initial layout: A=(22% width,34% height), section 0 front row).
+                # Drag from A's section-0 front slot. Derive the point from
+                # the current CSS Canvas dimensions because resize() maps units
+                # to the rendered Canvas size.
                 box = canvas.bounding_box()
-                start = (box["x"] + 204, box["y"] + 172)
-                end = (box["x"] + 280, box["y"] + 230)
+                start = (box["x"] + 0.22 * box["width"] + 6, box["y"] + 0.34 * box["height"] - 32)
+                end = (start[0] + 76, start[1] + 58)
                 page.mouse.move(*start)
                 page.mouse.down()
                 page.mouse.move(*end, steps=10)
