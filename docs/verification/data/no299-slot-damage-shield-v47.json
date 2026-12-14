@@ -1,0 +1,40 @@
+{
+  "id": 277,
+  "date": "2026-12-14",
+  "productCodeChanged": false,
+  "assumptions": {
+    "shieldFrontAngleDegrees": 50,
+    "shieldFrontDamageFactor": 0.68,
+    "shieldSideBackDamageFactor": 1.0,
+    "slotCollisionRadius": 5,
+    "arrowDamage": 6
+  },
+  "test": {
+    "passed": 9,
+    "total": 9,
+    "execution": "V8 logic execution"
+  },
+  "findings": {
+    "frontShieldMitigation": true,
+    "sideAndBackUnmitigated": true,
+    "nonShieldUnaffected": true,
+    "sameTickSnapshot": true,
+    "damageAggregatedBySlot": true,
+    "arrayOrderInvariant": true,
+    "sectionHpSyncedToSlotHp": true,
+    "deadSlotsIgnoredNextTick": true
+  },
+  "example": {
+    "shieldSlotInitialHp": 10,
+    "twoArrowRawDamage": 6,
+    "frontDamageFactor": 0.68,
+    "totalAppliedDamage": 8.16,
+    "remainingHp": 1.84
+  },
+  "next": [
+    "connect slot damage to section collapse and rout",
+    "verify support and adjacent-section pressure propagation",
+    "mixed 3v3 integration contract and save compatibility",
+    "integrated HTML connection and real Chromium E2E"
+  ]
+}
