@@ -17,8 +17,9 @@
 
 - 攻撃ペアで接触しているdefender slotを優先して損害を配分する。
 - 複数slotが同時に接触している場合は、対象slot間で損害を分配する。
-- 接触slotが死亡した後に損害が残る場合は、同区画の次の生存slotへ伝播する。
+- 接触slotが死亡した後に損害が残る場合は、同区画の次の生存rankへ順番に伝播する。
 - pressure spreadで直接接触していない区画へ損害が及ぶ場合は、その区画の前列slotを対象にする。
+- 実際のbuildAttackResolution→applyAttackResolutions経路で、接触前衛の死亡・次rank損耗・区画HP同期を検査するケースを追加。
 - friendly fireは対象味方の最寄り区画の前列slotへ損害を与える。
 - slot HP合計を区画HPへ同期する。
 
@@ -61,7 +62,7 @@ Worker validator互換ロジックも旧alive-only／新形式／部分欠落の
 
 テストページ：[No.281 統合slot HPテスト](../../no281-integrated-slot-hp-tests.html)
 
-実際のintegrated-simulator.htmlをiframeで読み込み、実装関数runSlotHealthTestsを呼び出す10項目の回帰テストを用意した。現環境ではChromiumブラウザを起動してこのページを実行できていないため、**ブラウザ統合E2Eは未確認**。テストページはGitHub Pages上で実行可能な形で保存した。
+実際のintegrated-simulator.htmlをiframeで読み込み、実装関数runSlotHealthTestsを呼び出す11項目の回帰テストを用意した。現環境ではChromiumブラウザを起動してこのページを実行できていないため、**ブラウザ統合E2Eは未確認**。テストページはGitHub Pages上で実行可能な形で保存した。
 
 ## 4. 未完了・次工程
 
