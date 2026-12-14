@@ -11566,7 +11566,7 @@ integrated-simulator.html mainを監査し、sectionCenterはalive=falseを除�
 
 ## 279. 2026-12-14追試：slot HP・セーブ互換契約
 
-integrated-simulator.htmlのschemaVersion 1はunit.hpとformationSlotsの座標・ID・section・rowを保存するが、個別HP/maxHPは持たない。候補schemaVersion 2ではslot hp/maxHp/aliveを保存し、section HPをslot HP合計へ同期する。v1は読み込み可能とし、個別損耗履歴がないため区画HPをslotへ均等配分。formationSlotsがない旧セーブは既定slot生成後にHP移行する。負値・maxHp超過・非有限値・alive不整合・section範囲外・重複IDを拒否。死亡slotをsectionCenterから除外し、保存再読込でも復活しないことを13/13 PASS。3 slot/sectionの独立V8候補fixtureであり、製品コード未変更・実Chromium統合E2E未実施。
+integrated-simulator.htmlのschemaVersion 1はunit.hpとformationSlotsの座標・ID・section・rowを保存するが、個別HP/maxHPは持たない。schemaVersion 1を維持してslot hp/maxHp/aliveをoptional追加する。旧slot形式は個別損耗履歴がないため区画HPをslotへ均等配分。formationSlotsがない旧セーブは既定slot生成後にHP移行する。負値・maxHp超過・非有限値・alive不整合・section範囲外・重複IDを拒否。死亡slotをsectionCenterから除外し、保存再読込でも復活しないことを13/13 PASS。3 slot/sectionの独立V8候補fixtureであり、製品コード未変更・実Chromium統合E2E未実施。
 
 結果：[No.279レポート](279-slot-hp-save-compatibility.md)／[JSON](data/no299-slot-hp-save-v49.json)／[テストページ](../../no279-slot-hp-save-compatibility.html)。
 
