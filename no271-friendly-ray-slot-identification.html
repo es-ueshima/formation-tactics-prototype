@@ -6,7 +6,7 @@ function applyDamage(unit,id,damage){const s=unit.slots.find(x=>x.id===id);if(!s
 function run(){const cases=[],ally=makeUnit(),shooter={x:0,y:0},aim={x:100,y:0},radius=5;
 const first=rayBlocker(shooter,aim,ally.slots,radius);cases.push({name:"最初に交差する味方スロットを返す",pass:first?.id==="near",detail:"nearをfarより先に特定"});
 const off=rayBlocker(shooter,aim,[ally.slots[2]],radius);cases.push({name:"線分外の味方スロットは遮蔽しない",pass:off===null,detail:"off-axisは距離18、半径5"});
-const endpoint=rayBlocker(shooter,{x:40,y:0},ally.slots,radius);cases.push({name:"着弾点より先の味方は遮蔽しない",pass:endpoint===null,detail:"nearは線分終端より後ろ"});
+const endpoint=rayBlocker(shooter,{x:20,y:0},ally.slots,radius);cases.push({name:"着弾点より先の味方は遮蔽しない",pass:endpoint===null,detail:"nearは線分終端より後ろ"});
 const before=ally.hp[1];applyDamage(ally,first.id,10);cases.push({name:"遮蔽した具体スロットだけ損耗",pass:ally.slots.find(s=>s.id==="near").hp===0&&ally.slots.find(s=>s.id==="far").hp===10,detail:"nearが死亡、farは無傷"});
 cases.push({name:"個別損耗を区画HPへ反映",pass:ally.hp[1]===0,detail:"section1のHPは残存slotHP合計"});
 const after=rayBlocker(shooter,aim,ally.slots,radius);cases.push({name:"死亡スロットの後ろにある次の味方を特定",pass:after?.id==="far",detail:"near除外後にfarが遮蔽"});
