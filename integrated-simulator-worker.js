@@ -11,8 +11,8 @@ self.onmessage=function(event){
    sectionCount+=u.sections.length;
    if(!Array.isArray(u.formationLines)||!u.formationLines.length)throw new Error('invalid-lines:'+u.id);
    for(const line of u.formationLines){if(!Array.isArray(line.pts)||line.pts.length<2)throw new Error('invalid-line-points:'+u.id);lineCount++;for(const p of line.pts){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))throw new Error('invalid-line-coordinate:'+u.id);pointCount++}}
-   const sums=[0,0,0,0,0],slotHpFlags=u.formationSlots.map(s=>s.hp!==undefined||s.maxHp!==undefined||s.alive!==undefined),hasAny=slotHpFlags.some(Boolean),hasAll=slotHpFlags.every(Boolean);
-   if(hasAny&&!hasAll)throw new Error('partial-slot-hp:'+u.id);
+   const sums=[0,0,0,0,0],slotHpFlags=u.formationSlots.map(s=>s.hp!==undefined||s.maxHp!==undefined),hasAny=slotHpFlags.some(Boolean),hasAll=slotHpFlags.every(Boolean);
+   if(hasAny&&u.formationSlots.some(s=>s.hp===undefined||s.maxHp===undefined||s.alive===undefined))throw new Error('partial-slot-hp:'+u.id);
    for(const s of u.formationSlots){
     if(!s.id||ids.has(s.id)||!Number.isFinite(s.x)||!Number.isFinite(s.y)||!Number.isInteger(s.section)||s.section<0||s.section>4||!Number.isInteger(s.row))throw new Error('invalid-slot:'+s.id);
     ids.add(s.id);slotCount++;
