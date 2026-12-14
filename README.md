@@ -134,3 +134,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証ページ：No.276 最初の接触点](no276-first-contact-all-slots.html)
 - [検証275：飛翔中の動的遮蔽・実衝突](docs/verification/275-inflight-dynamic-blocking.md)
 - [検証ページ：No.275 飛翔中の動的遮蔽](no275-inflight-dynamic-blocking.html)
+
+- [検証277：盾面防御・同時矢損害](docs/verification/277-slot-damage-shield-facing.md)
+- [検証ページ：No.277 盾面防御・同時矢損害](no277-slot-damage-shield-facing.html)
