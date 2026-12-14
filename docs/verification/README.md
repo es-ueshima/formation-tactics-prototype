@@ -576,3 +576,7 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 - [No.300：個別矢の統合解決契約](300-arrow-resolution-contract.md)
 - [No.300：Chromium 14/14結果JSON](data/no300-arrow-resolution-contract-chromium-2026-12-15.json)
 - [No.300：独立候補解決器テストページ](../../no300-arrow-resolution-contract.html)
+
+- [No.301：部隊中心近似とslot単位遮蔽の幾何比較](301-shield-screen-geometry-comparison.md)
+- [No.301：Chromium比較結果JSON](data/no301-shield-screen-geometry-comparison-chromium-2026-12-15.json)
+- [No.301：比較テストページ](../../no301-shield-screen-geometry-comparison.html)
