@@ -1,0 +1,10 @@
+{
+  "runtime":"Node.js v22.16.0",
+  "checks":2,
+  "passed":2,
+  "product_fix_commit":"5479031676932ddae7ce1f5b13364d69049859cf",
+  "before_fix":{"same_tick_stale_incident_spilled_damage_to_offline_row":true},
+  "after_fix":{"stale_incident_ignored":true,"offline_row_damage":0,"section_hp_synced":true,"next_tick_friendly_fire_events":0,"bow_pressure_restored":true},
+  "product_code_changed":true,
+  "scope":"branch-level repeated incident harness; no full update/Worker E2E"
+}
