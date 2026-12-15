@@ -655,3 +655,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.322：routeEdit完了とpending Worker失敗の競合](322-route-edit-pending-error.md)：pointerup後にpending Workerが失敗した際のdraft操作ボタン不整合を修正。Node 4/4 PASS。
 - [No.322 Node回帰テスト](../../tests/no322-route-edit-pending-error.test.js)
+
+- [No.323：routeEditとpending予約の入力順序](323-route-edit-pending-order.md)：pending中の二重commit抑止・cancel再予約・pointercancelを確認。Node 4/4 PASS。
+- [No.323 Node回帰テスト](../../tests/no323-route-edit-pending-order.test.js)
