@@ -923,3 +923,13 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - Ctrl折れ線はダブルクリック／Enter確定、Esc／pointercancel取消。既存routeDraft／formationPreviewのcommit/cancelへ接続する。
 - 四角・楔・円スタンプ、ホイール拡縮、横幅／縦幅の独立ハンドル、角の比率維持ハンドルを定義。
 - **状態：仕様追加のみ。実装・ブラウザ操作検証は未完了。** 次は入力状態機械の実装から開始する。既存の移動速度ホイール、routeEdit、formation resizeとの競合を重点確認する。
+
+
+## No.337実装チェックポイント（2026-12-15）
+
+- 製品コード：`integrated-simulator.html`。Shift直線、Ctrl折れ線、四角／楔／円スタンプ、プレビューwheel拡縮、角4＋辺4ハンドルを追加。
+- Ctrl折れ線：移動は味方兵士を最初にCtrlクリックしてanchorを確定、以降Ctrlクリックで節点追加。陣形はキャンバス上のCtrlクリックで節点追加。ダブルクリック／Enterで確定、Esc／pointercancel／モード変更／resetで破棄。
+- Shiftは描画中に有効化するとstraight状態を保持し、pointerup時にShiftを離していても直線を維持。
+- テスト：[No.337レポート](337-mouse-drawing-stamps.md)、[Nodeテスト](../../tests/no337-mouse-drawing-stamps.test.js)、[結果JSON](data/no337-mouse-drawing-stamps-node-2026-12-15.json)。局所6/6 PASS。
+- 主な製品commit：`09cfab88acdb97c10f88995b562bf51cc2d58948`、`1cd1c479aa0e89a5331f6681cfb442c284cb68ae`、`436c5c5aa31de005708159f02de5f3e1056e8198`。楔スタンプloop修正：`c88aea5b63349d002f667303cec423b512ac861d`。
+- **未完了：** 実ブラウザのpointer操作・実際の兵士配置・route予約競合E2E。次工程で優先検証する。
