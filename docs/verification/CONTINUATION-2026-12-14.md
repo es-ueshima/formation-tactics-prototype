@@ -957,3 +957,12 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - 9/9はfunctions.execのV8環境で実製品関数を抽出実行した結果。Node.jsでテストファイルを実行した結果ではない。
 - Node用テストファイルは作成・構文検査済みだが、Node実行は未実施。実ブラウザE2Eも未完了。
 - 以降はproduction-helper extraction harness 9/9 PASSとして扱う。
+
+
+## No.338追加チェックポイント（2026-12-15）
+
+- 製品修正commit：`700dce563e4c5ce8af6981863036c71a378b01d3`。
+- 陣形ライン追加・点編集・ライン移動・サイズ変更の操作開始時にoriginalLines／hadPreviewを保存。pointercancelでは既存プレビューを復元し、既存プレビューがない場合は今回の下書きだけを破棄。
+- Ctrl折れ線開始より前にreformState.active guardを移動し、戦闘中再編と入力経路が競合しないよう修正。
+- レポート：[No.338](338-formation-pointercancel-rollback.md)、回帰テスト：[no338-formation-pointercancel-rollback.test.mjs](../../tests/no338-formation-pointercancel-rollback.test.mjs)、結果：[JSON](data/no338-formation-pointercancel-rollback-2026-12-15.json)。production-source静的検査7/7 PASS。
+- これは実ブラウザpointer eventのE2Eではない。次はChromium実canvasで既存プレビューあり／なしの取消、Shift/Ctrl描画、スタンプ配置・resize、routeDraft／globalMovePending競合を確認する。
