@@ -751,3 +751,8 @@ applyAttackResolutions()全体の実際の順序を使い、通常攻撃でblock
 Shift直線、Ctrl複数節点折れ線（ダブルクリック／Enter確定、Esc／pointercancel取消）、四角・楔・円スタンプ、ホイール拡縮、辺／角8ハンドルをintegrated-simulator.htmlへ初期実装。スタンプ生成・拡縮・ハンドル数・入力配線のproduction-helper extraction harness 6/6 PASS。製品コードcommit `436c5c5aa31de005708159f02de5f3e1056e8198`（楔ループ修正 `c88aea5b63349d002f667303cec423b512ac861d`、折れ線確定挙動 `1cd1c479aa0e89a5331f6681cfb442c284cb68ae`、初期実装 `09cfab88acdb97c10f88995b562bf51cc2d58948`）。
 
 **残作業：** 実canvas pointer eventによるChromium E2E、配置slot分布、辺ハンドル／ホイール／既存routeEdit・globalMovePending競合の確認。6/6は局所関数・入力配線テストであり、実ブラウザ操作の完了を意味しない。
+
+
+## 46. 2026-12-15追記：No.337実装補正
+
+Ctrl折れ線は非Ctrlクリックで途中確定しないよう変更し、ダブルクリック／Enterだけを確定操作に統一。Shift直線は描画中に一度有効化するとpointerupまで維持。スタンプボタン押下でサイズ変更モードへ移行し、ホイール拡縮・8ハンドルを即時使用可能にした。楔スタンプの反復変数をletへ修正。追加の関数構文10/10、動作・静的結線チェック9/9 PASS。最新製品commit `fa8c6b7e1418c2ad8754835dfd2d1afbf4c1e52c`。実ブラウザE2Eは未完了。
