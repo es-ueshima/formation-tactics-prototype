@@ -606,3 +606,10 @@ routeEdit中に速度変更でdraftなしWorker予約を開始し、その応答
 routeEdit中の速度変更でdraftなし予約がpendingとなった場合のpointerup・commit・cancel・pointercancelを確認。pending中の二重commitはguardで抑止、先行予約完了後のcommitは可能、cancelはdraftを破棄して既存routeのみ再予約、pointercancelはdraft未生成。Node harness 4/4 PASS。製品コード変更なし。
 
 **次工程：** 実HTMLの統合テストを再試行し、実canvas pointer event＋実Worker通信を確認。実行環境で難しい場合はM2の戦闘・陣形未検証項目へ戻る。
+
+
+## 30. 2026-12-15追記：M3/M6 No.324
+
+部隊敗走4/5区画、3/5区画の非即時敗走、2/3部隊敗走、残存兵力35%以下＋2部隊崩壊12秒、条件解消時のタイマー解除、時間切れスコア±5の境界を確認。Node harness 8/8 PASS。製品コード変更なし。固定条件の境界検証であり、実戦バランス・面白さの証明ではない。
+
+**次工程：** 接触→押し戻し→圧力→乱れ→slot死亡→区画喪失→突破危険→敗走の連続因果と、危機表示の一致を検証する。
