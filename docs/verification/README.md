@@ -706,3 +706,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.333：複数部隊・複数区画のfriendly-fire blocker選択](333-multi-blocker-sections.md)：最前blocker選択・撃破後の次部隊切替・区画別slot選択。Node 20/20 PASS。
 - [No.333 Node回帰テスト](../../tests/no333-multi-blocker-sections.test.js)
+
+- [No.334：複数弓兵のfriendly-fire event順序反転](334-friendly-fire-event-order.md)：同一blockerへの複数eventでbatch順序を反転しても最終HP等が一致。Node 21/21 PASS。
+- [No.334 Node回帰テスト](../../tests/no334-friendly-fire-event-order.test.js)
