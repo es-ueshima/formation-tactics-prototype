@@ -1,0 +1,14 @@
+{
+  "id": "No.339",
+  "date": "2026-12-15",
+  "environment": "functions.exec V8",
+  "method": "new Function syntax compilation of extracted production script",
+  "passed": 2,
+  "total": 2,
+  "checks": [
+    "runSlotHealthTests() isolated compilation",
+    "integrated-simulator.html inline script compilation"
+  ],
+  "scriptBytes": 186379,
+  "browserE2E": false
+}
