@@ -273,3 +273,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.334：同一tickのfriendly fire重複incidentによる射線外損害](docs/verification/334-friendly-fire-stale-incident.md)
 - [No.334 Node回帰テスト](tests/no334-friendly-fire-stale-incident.test.js)
+
+- [No.335：friendly fire slot capと通常攻撃overflowの分離](docs/verification/335-friendly-fire-cap-isolation.md)
+- [No.335 Node回帰テスト](tests/no335-friendly-fire-cap-isolation.test.js)
