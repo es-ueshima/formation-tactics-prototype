@@ -668,3 +668,18 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.323 Node回帰テストcommit：`83a46c72b8452caa3fafaa2d1e66b7d05504e471`、レポート：`28edbcebcbee57ad5e5447f899b69323a3fbd237`、結果JSON：`8512bc0d53ec12de224ad6573f7e6912134d249a`。以降README・監査・ロードマップ・継続資料を更新。
 - 次は実HTML統合E2Eの再試行。Chromium起動が継続できなければM2の戦闘・陣形未検証項目へ戻る。
 - 人間による初見プレイテストは引き続きスキップ。
+
+
+## No.324追加チェックポイント（2026-12-15）
+
+- 結果：[No.324レポート](324-victory-thresholds.md)／[Node回帰テスト](../../tests/no324-victory-thresholds.test.js)／[結果JSON](data/no324-victory-thresholds-node-2026-12-15.json)。
+- 3/5区画喪失では即敗走せず、4/5で部隊敗走。2/3部隊敗走または残存35%以下＋2部隊崩壊12秒で軍全体敗北。Node 8/8 PASS。
+- 条件解消でタイマー解除、時間切れスコア差±5以内は引き分け、5超で優勢側勝利。
+- 製品コード変更なし。固定条件の境界テスト。
+
+## 再開時の基準点（No.324成果物追加後）
+
+- 製品修正commit：`d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`（No.322 latest routeDraft button state fix）。
+- No.324 Node回帰テストcommit：`90a9ac143c1b9f8a3ca174eb4627cd9a761ad5d3`、レポート：`bec26d62ffc2015928732346285aadc6a61f6475`、結果JSON：`a0bcfdfd389d51df465e8f942ed084c442753e98`。以降README・監査・ロードマップ・継続資料を更新。
+- 次は接触→押し戻し→損耗→穴→突破危険→敗走の連続因果と、危機表示の一致を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
