@@ -1,8 +1,9 @@
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const html = fs.readFileSync(new URL('../integrated-simulator.html', import.meta.url), 'utf8');
-const script = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(s => s.trim())[0];
+const path = require('node:path');
+const html = fs.readFileSync(path.join(__dirname, '../integrated-simulator.html'), 'utf8');
+const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(s => s.trim())[0];
 assert.ok(script, 'integrated simulator inline script exists');
 function extractFunction(name) {
   const start = script.indexOf(`function ${name}(`);
@@ -13,7 +14,7 @@ function extractFunction(name) {
     const c = script[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (c === '\\\\') escaped = true;
+      else if (c === '\\') escaped = true;
       else if (c === quote) quote = null;
       continue;
     }
@@ -24,7 +25,7 @@ function extractFunction(name) {
   assert.fail(`could not extract ${name}`);
 }
 const names = ['formationLineLength', 'formationPointAt', 'formationTangentAt', 'formationAngleDiff', 'createFormationStamp', 'computeFormationLayout'];
-const production = names.map(extractFunction).join('\\n');
+const production = names.map(extractFunction).join('\n');
 const holder = { value: null };
 const run = new Function('units', 'selected', 'rotate', 'previewFormationLines', 'dist', 'w', 'h', 'holder', 'sectionRows', 'FORMATION_MIN_GAP', 'FORMATION_WARN_GAP', `
   ${production}
@@ -53,4 +54,4 @@ for (const item of results) {
 const fullCircle = results.find(x => x.type === 'circle' && x.angle === 0 && x.alive === 5).layout;
 assert.deepEqual(fullCircle.counts, [2, 2, 1], 'circle rings share five sections evenly');
 assert.ok(fullCircle.minGap >= 8, 'circle layout respects minimum slot gap');
-process.stdout.write('92/92 PASS\\n');
+process.stdout.write('92/92 PASS\n');
