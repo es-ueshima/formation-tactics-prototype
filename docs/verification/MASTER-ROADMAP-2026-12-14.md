@@ -592,3 +592,10 @@ pending中に速度変更再予約するとrunning意図が失われる不具合
 worker.onerrorとWorker constructor failureの分岐をbranch-level Node harnessで検証。draftありでは既存schedule維持、draftなし／forceInvalidateではblocked＋全route停止、stale errorは無視。7/7 PASS。製品コード変更なし。Chromium/実Worker統合E2Eではない。
 
 **M2次作業：** pending中のdraft再入力・commit/cancel競合を検証し、route予約中のrouteEdit開始抑止を実コードで確認。その後M1統合E2Eへ進む。
+
+
+## 28. 2026-12-15追記：M2 No.322
+
+routeEdit中に速度変更でdraftなしWorker予約を開始し、その応答待ち中にpointerupするとrouteDraftが作られる。その後Worker error／constructor failureがpending.draft=nullを参照して確定・取消ボタンをdisabledにし、新draftを操作不能にする不具合を発見。失敗時のボタン状態を最新routeDraftから導出するよう修正。Node harness 4/4 PASS。製品修正commit `d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`。
+
+**M2次作業：** routeEdit中の速度変更・pointercancel・pointerup順序、pending中の連続commit/cancelを検証。実canvas＋実WorkerのM1統合E2Eは未完了。
