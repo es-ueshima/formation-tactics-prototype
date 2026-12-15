@@ -159,13 +159,14 @@ try {
   await page.evaluate(() => {
     const workers=[];
     window.__fakeMoveWorkers=workers;
-    window.Worker=class {
+    window.__FakeMoveWorkerClass=class {
       constructor(url){this.url=url;this.terminated=false;workers.push(this)}
       postMessage(message){this.message=message}
       terminate(){this.terminated=true}
       reply(data){this.onmessage?.({data})}
       fail(){this.onerror?.()}
     };
+    window.Worker=window.__FakeMoveWorkerClass;
   });
   const baselineA = await unitA();
   const linesA = await page.evaluate(() => window.__generalBattleTest.getFormationLines('A'));
@@ -306,6 +307,20 @@ try {
   assert.equal(forcedError.schedule.active,false,'forceInvalidate Worker error must stop old schedule');
   assert.equal(forcedError.schedule.reason,'worker-error');
   record('forceInvalidate Worker error stops previous schedule', async()=>{});
+
+  // Worker construction failure follows the same forced-invalidation safety
+  // contract and must not leave a phantom pending reservation.
+  const unavailable = await page.evaluate(() => {
+    window.Worker=class {constructor(){throw new Error('simulated worker unavailable')}};
+    window.__generalBattleTest.requestGlobalMoveSchedule(null,false,true);
+    const result={pending:window.__generalBattleTest.getGlobalMovePending(),schedule:window.__generalBattleTest.getGlobalMoveSchedule()};
+    window.Worker=window.__FakeMoveWorkerClass;
+    return result;
+  });
+  assert.equal(unavailable.pending,null);
+  assert.equal(unavailable.schedule.active,false);
+  assert.equal(unavailable.schedule.reason,'worker-unavailable');
+  record('forceInvalidate Worker construction failure stops previous schedule', async()=>{});
   await click('cancelFormation');
 
   // If an in-flight draft reservation is superseded by a reschedule with
