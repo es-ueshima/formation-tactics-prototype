@@ -295,3 +295,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.337：マウス修飾描画・陣形スタンプ](docs/verification/337-mouse-drawing-stamps.md)
 - [No.337 Node回帰テスト](tests/no337-mouse-drawing-stamps.test.js)
+
+- [No.338：陣形操作のpointercancel復元・再編中入力ガード](docs/verification/338-formation-pointercancel-rollback.md)
+- [No.338 回帰テスト](tests/no338-formation-pointercancel-rollback.test.mjs)
