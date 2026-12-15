@@ -574,3 +574,10 @@ A/B移動中にCへanchor=(0,30)・2 waypointのrouteを追加。worker planとm
 既存routeを30tick進め、線上(260,130)を掴んで(260,170)へ移動。routeEditがsegment index0に点を挿入し、preview中は元route points・anchor・pivotを維持。prepareRouteDraftForCommit後もdetour点を保持し、requestGlobalMoveSchedule成功callbackでcommit。編集後worker/main軌道誤差1e-12px未満。Chromium 10/10 PASS。Worker通信だけFakeWorker、製品コード変更なし。
 
 **M2次作業：** endpoint直接編集・pointercancel・再予約中の再入力／cancel競合を検証する。続いて実canvas pointer操作と実Worker通信を含む統合E2Eへ進む。
+
+
+## 25. 2026-12-15追記：M2 No.319
+
+既存route endpoint(400,130)を(420,120)へ編集。1回目はpointercancelでrouteEditだけを破棄し、元route・routeDraftを変更しない。2回目はendpoint編集をcommitし、worker/main軌道誤差4.01e-13px、anchor/pivot追従一致。Chromium 11/11 PASS。Worker通信だけFakeWorker、製品コード変更なし。
+
+**M2次作業：** Worker応答待ちの再入力・速度変更再予約・cancelRouteDraft競合と、stale Worker responseの無効化を検証する。
