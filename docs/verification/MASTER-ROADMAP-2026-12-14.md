@@ -697,3 +697,10 @@ No.334修正の影響範囲を確認。通常applySectionDamage()はpreferred前
 支援B離脱→C代替→C敗走の各状態でbuildAttackResolution()を再実行。支援圧力比は0.55→1.0→0.55→1.0。Node 4/4 PASS。supportPressureFactor()は攻撃解決時に支援状態を再評価。製品コード変更なし。実update(dt)・AI移動・表示同期は未検証。
 
 **M5次作業：** supportCutAIの目標変更と支援圧力の切替が実update(dt)同tickで整合するか検証。
+
+
+## 43. 2026-12-15追記：Chromium branch-level harness再実行
+
+Playwright 1.57.0 + Chromium 144.0.7559.96でbranch-level harness 16 suite／342 assertionをpage.set_content実行。全suite PASS、pageerror 0件。No.321 Worker error／constructor failure専用ページは7/7 PASS。これは固定条件・関数分岐のChromium実行であり、integrated-simulator.html全体の実canvas／実Worker統合E2Eではない。M1統合E2Eは引き続き未完了。
+
+**次工程：** 実HTMLをChromiumへ渡せる方法を整え、実canvas pointer event＋実Worker通信の統合E2Eを再試行する。
