@@ -1,0 +1,13 @@
+{
+  "runtime":"Node.js v22.16.0",
+  "checks":4,
+  "passed":4,
+  "product_fix_commit":"d06cfe58c6a465e7bf55488504e4541f2b2d2bb3",
+  "cases":{
+    "route_edit_pointerup_then_worker_error_keeps_draft_controls":true,
+    "route_edit_pointerup_then_worker_constructor_failure_keeps_draft_controls":true,
+    "no_current_route_draft_keeps_controls_disabled":true,
+    "route_draft_remains_commit_eligible_after_pending_clears":true
+  },
+  "scope":"branch-level harness; no DOM/canvas/real Worker E2E"
+}
