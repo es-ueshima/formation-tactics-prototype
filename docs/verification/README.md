@@ -749,3 +749,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.349：戦闘中再編と陣形編集ロックの一貫性](349-formation-reform-edit-lock.md)：直接編集だけでなく、スタンプ／プリセット経由のプレビュー生成と配置確定も再編中は拒否。production関数抽出ハーネス・ソース監査3/3 PASS。
 - [No.349 回帰テスト](../../tests/no349-formation-reform-edit-lock.test.cjs)
+
+- [No.350：部隊切替時の描画ドラフト残留](350-unit-switch-clears-drawing-drafts.md)：移動Ctrl折れ線を描画中に部隊を切り替えると旧部隊のdraftが残る問題を修正。routePolylineDraft／routeEdit／dragを破棄し、陣形側のdraft／previewも同時に取消。production callback extraction harness・source audit 3/3 PASS。
+- [No.350 回帰テスト](../../tests/no350-unit-switch-clears-drawing-drafts.test.cjs)
