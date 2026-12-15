@@ -17,11 +17,11 @@ function make({draft={id:'draft'},forceInvalidate=false,wasRunning=true,stale=fa
  return {run:onerror,get:()=>({running,pending:globalMovePending,schedule:globalMoveSchedule,starts:units.map(u=>u.route.globalStartAt),commitDisabled:controls.commitRoute.disabled,cancelDisabled:controls.cancelRouteDraft.disabled,terminated,draws})};
 }
 function catchCase({draft={id:'draft'},forceInvalidate=false,wasRunning=true}){
- let running=false,globalMovePending={taskId:8,draft,wasRunning,forceInvalidate},globalMoveSchedule={active:true,status:'scheduled',routeIds:['A','B']};
+ let running=false,routeDraft=draft,globalMovePending={taskId:8,draft,wasRunning,forceInvalidate},globalMoveSchedule={active:true,status:'scheduled',routeIds:['A','B']};
  const units=['A','B'].map(id=>({id,side:'blue',route:{globalStartAt:12}})),controls={commitRoute:{disabled:true},cancelRouteDraft:{disabled:true},status:{textContent:''}};
  function $(id){return controls[id]} function say(){} function updatePlayButtonLabel(){}
  // Mirrored from catch(e) in requestGlobalMoveSchedule().
- const body=(e)=>{globalMovePending=null;if(!draft||forceInvalidate){for(const u of units.filter(v=>v.side==='blue'&&v.route))u.route.globalStartAt=Infinity;globalMoveSchedule={active:false,status:'blocked',reason:'worker-unavailable',routeIds:[]}}$('commitRoute').disabled=!draft;$('cancelRouteDraft').disabled=!draft;$('status').textContent='移動経路：Worker利用不可';say('移動経路Workerを起動できません。');if(wasRunning){running=true;updatePlayButtonLabel()}return false};
+ const body=(e)=>{globalMovePending=null;if(!draft||forceInvalidate){for(const u of units.filter(v=>v.side==='blue'&&v.route))u.route.globalStartAt=Infinity;globalMoveSchedule={active:false,status:'blocked',reason:'worker-unavailable',routeIds:[]}}const hasDraft=!!routeDraft;$('commitRoute').disabled=!hasDraft;$('cancelRouteDraft').disabled=!hasDraft;$('status').textContent='移動経路：Worker利用不可';say('移動経路Workerを起動できません。');if(wasRunning){running=true;updatePlayButtonLabel()}return false};
  body(Error('Worker constructor blocked'));
  return {running,pending:globalMovePending,schedule:globalMoveSchedule,starts:units.map(u=>u.route.globalStartAt),commitDisabled:controls.commitRoute.disabled,cancelDisabled:controls.cancelRouteDraft.disabled};
 }
