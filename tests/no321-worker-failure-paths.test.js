@@ -34,5 +34,5 @@ const cases=[
  ['Worker constructor failure without draft blocks schedule',()=>{const r=catchCase({draft:null,forceInvalidate:false,wasRunning:true});assert.equal(r.schedule.reason,'worker-unavailable');assert.deepEqual(r.starts,[Infinity,Infinity]);assert.equal(r.running,true);assert.equal(r.commitDisabled,true)}],
  ['Worker constructor failure with forceInvalidate stops routes',()=>{const r=catchCase({draft:{id:'draft'},forceInvalidate:true,wasRunning:true});assert.equal(r.schedule.active,false);assert.deepEqual(r.starts,[Infinity,Infinity]);assert.equal(r.running,true)}]
 ];
-for(const [name,fn] of cases){fn();process.stdout.write('PASS '+name+'\\n')}
-process.stdout.write(cases.length+'/'+cases.length+' PASS\\n');
+for(const [name,fn] of cases){fn();process.stdout.write('PASS '+name+'\n')}
+process.stdout.write(cases.length+'/'+cases.length+' PASS\n');
