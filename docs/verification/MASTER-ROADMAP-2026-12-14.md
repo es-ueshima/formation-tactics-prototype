@@ -913,3 +913,10 @@ No.355のPlaywrightシナリオを製品HTMLと照合し、テストAPI・プリ
 現行製品コードのpending中陣形確定ガード、Worker onerror、task ID照合を監査。新たな製品ロジック変更は不要と判断し、ブラウザハーネス向け読み取り専用APIとPlaywrightシナリオを追加。シナリオは、移動予約中の陣形確定拒否／プレビュー保持、予約成功後のdraft確定、上書きでterminateされた旧Workerの遅延応答が新pendingを変更しないことを検査する。inline scriptとPlaywrightハーネスの構文コンパイルPASS、ソース結線監査PASS。実Chromium・実Worker E2Eは未実施。詳細：[No.358](./358-movement-worker-formation-commit-stale-response.md)。
 
 **次工程：** No.359で予約キャンセル／上書き／再予約／速度変更時のpendingと既存経路保持契約を静的状態遷移監査する。実ブラウザ実行は別途継続。
+
+
+## 2026-12-15追記：No.359 経路なし再予約による古いpending残留の修正
+
+requestGlobalMoveSchedule()が既存Workerを停止・task ID更新した後、入力経路なしで早期returnするとglobalMovePendingが残る問題を修正。古いpendingを先に解除し、経路なし時はrouteDraftを保持して確定／取消ボタンを復元、以前の再生状態も復元する。製品関数抽出ハーネス1/1 PASS、inline script／Playwrightハーネス構文コンパイルPASS。ブラウザテストへ空経路再予約ケースを追加。実Chromium／実Worker E2Eは未実施。詳細：[No.359](./359-empty-movement-reschedule-pending-cleanup.md)。
+
+**次工程：** No.360で予約キャンセル・再予約・速度変更・兵種／将軍変更時のdraft・既存経路保持契約を状態遷移表で監査する。
