@@ -744,3 +744,10 @@ applyAttackResolutions()全体の実際の順序を使い、通常攻撃でblock
 新仕様 [マウス描画補助・陣形スタンプ](../design/mouse-drawing-and-formation-stamps.md) を追加。移動経路と陣形ラインに共通して、通常ドラッグ＝自由線、Shift＋ドラッグ＝直線、Ctrl＋クリック＝複数節点の折れ線を導入する。折れ線はダブルクリック／Enter確定、Esc／pointercancel取消。陣形には四角・楔・円のスタンプを追加し、ホイール拡縮・辺ハンドルの縦横独立変形・角ハンドルの比率維持変形を行う。スタンプは既存のformation layout計算に渡す編集可能な下書きとする。
 
 **実装順：** 共通入力状態機械→移動のShift/Ctrl操作→陣形のShift/Ctrl操作→スタンプ生成→サイズ調整→ブラウザ操作E2E。現在は仕様確定段階で、製品コード変更・操作E2Eは未実施。既存routeDraft／formationPreviewの確定・取消フローを再利用し、pending競合と既存ホイール速度操作への影響を回帰確認する。
+
+
+## 45. 2026-12-15追記：M1操作改善 No.337
+
+Shift直線、Ctrl複数節点折れ線（ダブルクリック／Enter確定、Esc／pointercancel取消）、四角・楔・円スタンプ、ホイール拡縮、辺／角8ハンドルをintegrated-simulator.htmlへ初期実装。スタンプ生成・拡縮・ハンドル数・入力配線のproduction-helper extraction harness 6/6 PASS。製品コードcommit `436c5c5aa31de005708159f02de5f3e1056e8198`（楔ループ修正 `c88aea5b63349d002f667303cec423b512ac861d`、折れ線確定挙動 `1cd1c479aa0e89a5331f6681cfb442c284cb68ae`、初期実装 `09cfab88acdb97c10f88995b562bf51cc2d58948`）。
+
+**残作業：** 実canvas pointer eventによるChromium E2E、配置slot分布、辺ハンドル／ホイール／既存routeEdit・globalMovePending競合の確認。6/6は局所関数・入力配線テストであり、実ブラウザ操作の完了を意味しない。
