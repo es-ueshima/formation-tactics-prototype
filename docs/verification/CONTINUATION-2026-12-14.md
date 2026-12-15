@@ -683,3 +683,18 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.324 Node回帰テストcommit：`90a9ac143c1b9f8a3ca174eb4627cd9a761ad5d3`、レポート：`bec26d62ffc2015928732346285aadc6a61f6475`、結果JSON：`a0bcfdfd389d51df465e8f942ed084c442753e98`。以降README・監査・ロードマップ・継続資料を更新。
 - 次は接触→押し戻し→損耗→穴→突破危険→敗走の連続因果と、危機表示の一致を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.325追加チェックポイント（2026-12-15）
+
+- 結果：[No.325レポート](325-support-cut-target.md)／[Node回帰テスト](../../tests/no325-support-cut-target.test.js)／[結果JSON](data/no325-support-cut-target-node-2026-12-15.json)。
+- Aの後方支援Bがいると敵XはBを狙い、Bが離脱／敗走するとAへ戻る。Node 4/4 PASS。
+- supportUnitFor/supportUnitForAnySectionとsupportCutAI分岐のbranch-level test。実AI移動は未検証。
+- 製品コード変更なし。
+
+## 再開時の基準点（No.325成果物追加後）
+
+- 製品修正commit：`d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`（No.322 latest routeDraft button state fix）。
+- No.325 Node回帰テストcommit：`9e23e19dcd52aae58e4b583d3d988aa5d5343f2e`、レポート：`5375e0ffe70959c06ace3590b29ff6be136e8f5f`、結果JSON：`0ecf04845d514c5656c7f7599085f8865509554a`。以降README・監査・ロードマップ・継続資料を更新。
+- 次は敵Xの目標変更後の連続移動軌道、支援効果切替、危機表示を同一tickで照合する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
