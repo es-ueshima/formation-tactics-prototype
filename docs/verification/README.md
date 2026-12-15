@@ -761,3 +761,8 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.353：陣形編集モード／スタンプの共通ロック](353-formation-mode-stamp-lock.md)：移動経路編集中・予約中は陣形編集モード切替を拒否し、移動操作を保持。戦闘中再編も編集モード・スタンプ生成の双方で拒否。production function extraction harness／source audit 4/4 PASS。
 - [No.353 回帰テスト](../../tests/no353-formation-mode-stamp-lock.test.cjs)
+
+
+## 2026-12-15追記：M1操作改善 No.354
+
+陣形プレビュー生成関数にrouteDraft／routePolylineDraft／routeEdit／drag／globalMovePendingの共通ガードを追加。プレビューへ作成元unitIdを保存し、確定時にも移動操作との競合と選択部隊IDを再確認する。別部隊へ誤適用される状態を拒否。再編中・未確定折れ線・invalid配置の既存ガードは維持。詳細は [No.354検証記録](./354-formation-preview-state-and-owner-guard.md)。局所ソース監査・V8抽出確認・script構文コンパイルのみ。実Canvas／Worker統合E2Eは未実施。
