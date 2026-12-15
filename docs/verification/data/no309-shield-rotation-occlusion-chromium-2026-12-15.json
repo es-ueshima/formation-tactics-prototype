@@ -1,0 +1,19 @@
+{
+  "browser":"Chromium 144.0.7559.96",
+  "method":"Playwright page.set_content",
+  "page_errors":[],
+  "checks":6,
+  "passed":6,
+  "angles":[
+    {"deg":-90,"body_rep":"5/5","body_rays":"216/225","shield_front_rep":"0/5","shield_front_rays":"9/225"},
+    {"deg":-60,"body_rep":"5/5","body_rays":"225/225","shield_front_rep":"0/5","shield_front_rays":"0/225"},
+    {"deg":-30,"body_rep":"5/5","body_rays":"225/225","shield_front_rep":"0/5","shield_front_rays":"0/225"},
+    {"deg":0,"body_rep":"5/5","body_rays":"225/225","shield_front_rep":"0/5","shield_front_rays":"0/225"},
+    {"deg":30,"body_rep":"5/5","body_rays":"225/225","shield_front_rep":"0/5","shield_front_rays":"0/225"},
+    {"deg":60,"body_rep":"5/5","body_rays":"225/225","shield_front_rep":"0/5","shield_front_rays":"0/225"},
+    {"deg":90,"body_rep":"5/5","body_rays":"216/225","shield_front_rep":"0/5","shield_front_rays":"9/225"},
+    {"deg":120,"body_rep":"5/5","body_rays":"225/225","shield_front_rep":"2/5","shield_front_rays":"96/225"},
+    {"deg":150,"body_rep":"5/5","body_rays":"225/225","shield_front_rep":"5/5","shield_front_rays":"217/225"},
+    {"deg":180,"body_rep":"5/5","body_rays":"225/225","shield_front_rep":"5/5","shield_front_rays":"225/225"}
+  ]
+}
