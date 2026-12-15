@@ -296,3 +296,14 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - pivot anchor誤差は2.84e-14px以下。両routeとも完了。
 
 **重要な未実装候補：** moveBlueは高速旋回警告を出すが、transformFormationSlotsが毎tick剛体回転し、updateFormationBuffはtemplateとのlagを0と判定する。そのため高速旋回でも一時変形・formBuff解除が起きない。以前の設計方針「高速旋回時は陣形効果を一時解除」と不一致の可能性。製品コード・製品値は未変更。
+
+
+## 20. No.312：globalMoveWorkerとmain moveBlueの軌道一致（2026-12-15）
+
+結果：[No.312レポート](312-worker-main-route-parity.md)／[比較ページ](../../no312-worker-main-route-parity.html)／[Chromium結果JSON](data/no312-worker-main-route-parity-chromium-2026-12-15.json)。
+
+- workerのsimulateRoute()とmainのmoveBlue()/transformFormationSlots()を同じroute・速度で実行。4 routeすべて4/4 PASS。
+- anchor=(0,0)/(0,30)/(0,-32)/(18,0)、単一・複数waypointを含む。
+- worker/mainのsample数・durationが一致。全sampleのunit中心・全slot位置の最大誤差は2.34e-13px以下。
+
+**判定：** 単独routeのworker予測とmain実移動は一致。globalMoveWorkerの3部隊同時plan()、delay、globalStartAt、複数route衝突回避は未検証。製品コード・製品値は未変更。
