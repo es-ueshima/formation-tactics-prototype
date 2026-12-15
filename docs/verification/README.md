@@ -688,3 +688,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.333：複数弓兵によるfriendly fire blocker損耗速度](333-multi-archer-blocker-time.md)：1〜3射手でblocker死亡時間192.9／96.5／64.3秒。Node 2/2 PASS。
 - [No.333 Node回帰テスト](../../tests/no333-multi-archer-blocker-time.test.js)
+
+- [No.334：同一tickのfriendly fire重複incidentによる射線外損害](334-friendly-fire-stale-incident.md)：死亡済みblockerへのstale incidentを無視し、射線外後列へのoverflow損害を防止。Node 2/2 PASS。
+- [No.334 Node回帰テスト](../../tests/no334-friendly-fire-stale-incident.test.js)
