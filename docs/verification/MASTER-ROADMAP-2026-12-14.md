@@ -899,3 +899,10 @@ formationPointerDown()は再編中を拒否していたが、スタンプ／プ�
 No.355のPlaywrightシナリオを製品HTMLと照合し、テストAPI・プリセット保存キー・保存後の選択動作が一致することを確認。Ctrl折れ線は確定後のformationPointCount、Shift直線はShiftキーをpointerdown〜pointerupまで保持した上で確定後のformationLineCountを検証するよう更新。プリセットselectの自動選択もassertへ追加。ハーネス・ソース整合性監査完了。Chromium実行ファイルとPython Playwrightは環境にあるが、GitHubへのネットワーク接続がなく対象HTMLをローカル配置できないため実ブラウザE2Eは未実行。記録：[No.356](./356-browser-harness-strengthening.md)。
 
 **次工程：** No.357でローカル実行可能な環境からChromium E2Eを実行し、失敗を修正。その後、移動経路操作・陣形編集との相互排他・Worker予約競合へ範囲を広げる。人間による初見プレイテストは対象外。
+
+
+## 66. 2026-12-15追記：No.357 移動描画と陣形編集ロックのブラウザシナリオ
+
+移動Ctrl折れ線の実Canvas開始・節点追加・Enter確定、移動routeDraft中の陣形スタンプ拒否、部隊切替時の未確定移動折れ線破棄、移動Shiftドラッグのプレビュー生成・取消をPlaywrightシナリオへ追加。ブラウザテストAPIに移動折れ線ドラフトの読み取り関数を追加。製品HTML inline script／テストスクリプト構文PASS、ソース結線監査5/5。Chromium実行バイナリとPython Playwrightは存在するが、GitHub上のリポジトリ一式を実行コンテナへ配置できずブラウザE2Eは未実施。詳細：[No.357](./357-movement-drawing-and-formation-lock-browser-tests.md)。
+
+**次工程：** No.358でWorker予約中の陣形確定拒否・予約完了後の復帰・古い応答の破棄を検査する。実行環境へのリポジトリ配置を先に解決し、実Worker通信まで通す。人間による初見プレイテストは対象外。
