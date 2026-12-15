@@ -797,3 +797,17 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.332 Node回帰テストcommit：`1e524eb5f4be8408e81457a1e2c133e892f5da3a`（後続の出力改行修正commit：`70c162d609c55bdb504cba0c546610ab5530f17e`）、レポート：`9395e91d035e77121a8c3742dcbccda1a7193558`、結果JSON：`4d55ed5ca61907698abc23de52a33f13864e0e90`。以降README・監査・ロードマップ・継続資料を更新。
 - 次は複数弓兵のblocker損耗時間と、blocker移動／死亡／別兵士への再選定を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.333追加チェックポイント（2026-12-15）
+
+- 結果：[No.333レポート](333-multi-archer-blocker-time.md)／[Node回帰テスト](../../tests/no333-multi-archer-blocker-time.test.js)／[結果JSON](data/no333-multi-archer-blocker-time-node-2026-12-15.json)。
+- 1〜3射手のblocker row0死亡時間：11,575／5,788／3,859tick（192.9／96.5／64.3秒）。Node 2/2 PASS。
+- 同一tickの複数incidentは順次apply。死亡後の後続incidentがoverflow配分へ進む可能性を次に確認。製品コード変更なし。
+
+## 再開時の基準点（No.333成果物追加後）
+
+- 製品修正commit：`d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`（No.322 latest routeDraft button state fix）。
+- No.333 Node回帰テストcommit：`1131b7ec6c1925a42cb9e3deb53a91b3d10f165c`（後続の出力改行修正commit：`8aabab20eeee62b3d20dcdfb5ad44a66d355a0e6`）、レポート：`3258749af8280748067127b3c94ff63030770e4f`、結果JSON：`879e3ee544beb39938845910132fa35edab5e6bb`。以降README・監査・ロードマップ・継続資料を更新。
+- 次は同一tickのstale blocker／overflowが射線外後列へ損害を与えるかを検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
