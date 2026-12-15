@@ -52,7 +52,7 @@ const snapshots=[],simulationStart=performance.now();
 function record(t,events){const alive=soldierSlots(shield),dead=shield.formationSlots.filter(s=>s.hp<=0);snapshots.push({seconds:t,alive:alive.length,dead:dead.length,totalHp:shield.hp.reduce((a,v)=>a+v,0),blockers:Array.from({length:5},(_,i)=>findFriendlyFireBlocker(archer,target,i)?.slot.id||null),representative:representativeCount(),blockedRays:multiRayBlockCount(),friendlyFireEvents:events,attacks:attackPairs(archer,target).length,sectionHp:shield.hp.slice()})}
 record(0,0);
 for(let tick=1;tick<=600*60;tick++){const batch=buildAttackResolution('blue','red',DT);for(const fire of batch.friendlyFire)applyFriendlyFireDamage(fire.blocker,fire.pressure,DT);if(tick%(60*60)===0)record(tick/60,batch.friendlyFire.length)}
-const simulationMs=performance.now()-simulationStart;
+const simulationMs=performance.now()-simulationStart;const shieldFinal={hp:shield.hp.slice(),slots:shield.formationSlots.map(s=>({id:s.id,hp:s.hp,alive:s.alive})),blockers:Array.from({length:5},(_,i)=>findFriendlyFireBlocker(archer,target,i)?.slot.id||null)};const plain=makeFormation('B','blue',215,130,0,'infantry');units=[archer,plain,target];const plainStart=performance.now();for(let tick=1;tick<=600*60;tick++){const batch=buildAttackResolution('blue','red',DT);for(const fire of batch.friendlyFire)applyFriendlyFireDamage(fire.blocker,fire.pressure,DT)}const plainSimulationMs=performance.now()-plainStart,plainFinal={hp:plain.hp.slice(),slots:plain.formationSlots.map(s=>({id:s.id,hp:s.hp,alive:s.alive})),blockers:Array.from({length:5},(_,i)=>findFriendlyFireBlocker(archer,target,i)?.slot.id||null)};units=[archer,shield,target];
 const checks=[];function ck(n,v){checks.push({name:n,ok:!!v})}
 ck('弓兵の攻撃ペアが実際に成立',attackPairs(archer,target).length>0);
 ck('盾列が射線を遮蔽し初期blockerを特定',representativeCount()>0&&multiRayBlockCount()>0);
@@ -63,9 +63,10 @@ ck('時系列ログが0〜600秒の11点',snapshots.length===11&&snapshots[0].se
 ck('盾列の損耗に伴い遮蔽率が低下する',snapshots[0].blockedRays>snapshots[10].blockedRays&&snapshots[0].representative>snapshots[10].representative);
 ck('遮蔽対象slotの死亡後に次slotへ切り替わる',snapshots.some((x,i)=>i>0&&x.blockers.some((id,j)=>id&&snapshots[i-1].blockers[j]&&id!==snapshots[i-1].blockers[j])));
 ck('Bの初期gapExpand=36は先頭区画2列・他区画3列',shield.formationSlots.filter(s=>s.section===0).length===2&&shield.formationSlots.filter(s=>s.section!==0).length===12);
-ck('遮蔽判定は兵種種別に依存せず一般兵slotも遮る',(()=>{const old=units,plain={...shield,troopType:'infantry'};units=[archer,plain,target];const a=Array.from({length:5},(_,i)=>findFriendlyFireBlocker(archer,target,i)?.slot.id||null);units=old;const b=Array.from({length:5},(_,i)=>findFriendlyFireBlocker(archer,target,i)?.slot.id||null);return JSON.stringify(a)===JSON.stringify(b)})());
+ck('盾兵と通常歩兵で600秒後のslot損耗が一致',JSON.stringify(shieldFinal.hp)===JSON.stringify(plainFinal.hp)&&JSON.stringify(shieldFinal.slots)===JSON.stringify(plainFinal.slots));
+ck('盾兵と通常歩兵で遮蔽slotの選択も一致',JSON.stringify(shieldFinal.blockers)===JSON.stringify(plainFinal.blockers));
 const rows=snapshots.map(x=>'<tr><td>'+x.seconds+'</td><td>'+x.alive+'</td><td>'+x.dead+'</td><td>'+x.totalHp.toFixed(1)+'</td><td>'+x.representative+'/5</td><td>'+x.blockedRays+'/225</td><td>'+x.friendlyFireEvents+'</td></tr>').join('');
 document.getElementById('out').innerHTML='<table><tr><th>秒</th><th>生存slot</th><th>死亡slot</th><th>盾HP合計</th><th>代表線遮蔽</th><th>複数射線遮蔽</th><th>誤射イベント/tick</th></tr>'+rows+'</table>';
 document.getElementById('tests').textContent=checks.map(x=>(x.ok?'PASS ':'FAIL ')+x.name).join('\n')+'\n\n'+checks.filter(x=>x.ok).length+'/'+checks.length+' PASS';
-window.__result={checks,snapshots,pass:checks.every(x=>x.ok),initialPairs:attackPairs(archer,target).length,simulationMs};
+window.__result={checks,snapshots,pass:checks.every(x=>x.ok),initialPairs:attackPairs(archer,target).length,simulationMs,plainSimulationMs,plainFinal,shieldFinal};
 </script></html>
