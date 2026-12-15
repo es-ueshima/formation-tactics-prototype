@@ -245,6 +245,30 @@ try {
   assert.equal(await page.locator('#cancelRouteDraft').isDisabled(),false,'cancel button should be restored');
   await click('cancelRouteDraft');
   record('empty reschedule clears stale pending state and restores draft controls', async()=>{});
+
+  // Cancelling a pending draft must invalidate its Worker and restore the
+  // prior running state when the reservation had paused an active match.
+  await click('reset');
+  await page.evaluate(() => window.__generalBattleTest.setRunning(true));
+  const cancelCanvas = await page.locator('canvas').boundingBox();
+  const cancelSlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
+  const cancelStart = {x:cancelCanvas.x+cancelSlot.x,y:cancelCanvas.y+cancelSlot.y};
+  await page.keyboard.down('Shift');
+  try {
+    await page.mouse.move(cancelStart.x,cancelStart.y);
+    await page.mouse.down();
+    await page.mouse.move(cancelStart.x+125,cancelStart.y+48,{steps:8});
+    await page.mouse.up();
+  } finally { await page.keyboard.up('Shift'); }
+  await click('commitRoute');
+  assert.equal((await state()).movementPending,true);
+  assert.equal((await state()).running,false,'reservation should pause a running match');
+  await click('cancelRouteDraft');
+  assert.equal((await state()).movementPending,false);
+  assert.equal((await state()).hasRouteDraft,false);
+  assert.equal((await state()).running,true,'cancelling pending draft should restore prior running state');
+  record('cancel pending route draft restores prior running state', async()=>{});
+  await page.evaluate(() => window.__generalBattleTest.setRunning(false));
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
