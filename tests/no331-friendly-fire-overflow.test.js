@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'integrated-simulator.html'), 'utf8');
-const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]);
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
 assert.ok(scripts.length, 'integrated simulator script exists');
 const source = scripts[scripts.length - 1];
 
@@ -17,11 +17,11 @@ function extractFunction(name) {
     const c = source[i], next = source[i + 1];
     if (state === 'single' || state === 'double' || state === 'template') {
       if (escaped) { escaped = false; continue; }
-      if (c === '\\\\') { escaped = true; continue; }
+      if (c === '\\') { escaped = true; continue; }
       if ((state === 'single' && c === "'") || (state === 'double' && c === '"') || (state === 'template' && c === '`')) state = 'code';
       continue;
     }
-    if (state === 'line') { if (c === '\\n') state = 'code'; continue; }
+    if (state === 'line') { if (c === '\n') state = 'code'; continue; }
     if (state === 'block') { if (c === '*' && next === '/') { state = 'code'; i++; } continue; }
     if (c === "'") { state = 'single'; continue; }
     if (c === '"') { state = 'double'; continue; }
@@ -40,7 +40,7 @@ const functionNames = [
   'spreadFrontlinePressure', 'findFriendlyFireBlocker',
   'buildAttackResolution', 'applyFriendlyFireDamage', 'runFriendlyFireSlotTests'
 ];
-const productionFunctions = functionNames.map(extractFunction).join('\\n');
+const productionFunctions = functionNames.map(extractFunction).join('\n');
 const fixtureGlobals = `
 let units = [];
 const COMBAT_PRESSURE_SCALE = .12, gapExpand = 0;
@@ -60,9 +60,9 @@ function sectionRows(){return 3}
 function sectionCenterFallback(u){return{x:u.x,y:u.y}}
 function say(){}
 `;
-const result = new Function(fixtureGlobals + productionFunctions + '\\nreturn runFriendlyFireSlotTests();')();
+const result = new Function(fixtureGlobals + productionFunctions + '\nreturn runFriendlyFireSlotTests();')();
 assert.equal(result.total, 15);
 assert.equal(result.passed, 15, result.cases.filter(c => !c.ok).map(c => c.name).join(', '));
 for (const test of result.cases) assert.equal(test.ok, true, test.name);
-process.stdout.write('No.331 production-source friendly-fire tests: ' + result.passed + '/' + result.total + ' PASS\\n');
-for (const test of result.cases) process.stdout.write('PASS ' + test.name + '\\n');
+process.stdout.write('No.331 production-source friendly-fire tests: ' + result.passed + '/' + result.total + ' PASS\n');
+for (const test of result.cases) process.stdout.write('PASS ' + test.name + '\n');
