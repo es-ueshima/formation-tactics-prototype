@@ -682,3 +682,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.331：friendly fire損害のslot反映・区画HP同期](331-friendly-fire-slot-damage.md)：blocker slot損傷、区画HP同期、blocker移動／敗走時の解除。Node 4/4 PASS。
 - [No.331 Node回帰テスト](../../tests/no331-friendly-fire-slot-damage.test.js)
+
+- [No.332：friendly fireで射線blockerが死亡するまでの時間](332-friendly-fire-blocker-time.md)：固定位置1射手でrow0死亡まで192.9秒、射線開通後の圧力0.35→1.0。Node 1/1 PASS。
+- [No.332 Node回帰テスト](../../tests/no332-friendly-fire-blocker-time.test.js)
