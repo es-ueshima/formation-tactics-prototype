@@ -612,6 +612,33 @@ try {
   assert.equal(afterInFlightChange.schedule,null,'outdated response must not publish a false schedule');
   record('pending replan deduplicates stable ticks, supersedes on new state, and rejects stale-in-flight state', async()=>{});
 
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){this.url=url;workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      fail(){this.onerror?.()}
+    };
+    api.reset();
+    const route=(x,y,ex,ey)=>({pivot:{x,y},anchor:{x:0,y:0},points:[{x:ex,y:ey}],index:0,finalAngle:Math.atan2(ey-y,ex-x),settling:false});
+    for(const [id,dx,dy] of [['A',100,0],['B',0,100]]) {
+      const u=api.getState().units.find(v=>v.id===id);
+      api.setUnit(id,{route:route(u.x,u.y,u.x+dx,u.y+dy)});
+    }
+    api.requestGlobalMoveSchedule(null,false);
+    api.setUnit('A',{routed:true});
+    api.updateGlobalMovementSchedule();
+    api.setUnit('B',{routed:true});
+    window.__fakeMoveWorkers.at(-1).fail();
+  });
+  const afterStaleError=await page.evaluate(()=>({pending:window.__generalBattleTest.getGlobalMovePending(),count:window.__fakeMoveWorkers.length,schedule:window.__generalBattleTest.getGlobalMoveSchedule()}));
+  assert.equal(afterStaleError.pending,null,'latest state has no remaining routes');
+  assert.equal(afterStaleError.schedule,null,'stale Worker error must not publish blocked status over the newer no-route state');
+  record('Worker error arriving after another state change follows the latest state instead of invalidating it',async()=>{});
+
+
 
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
