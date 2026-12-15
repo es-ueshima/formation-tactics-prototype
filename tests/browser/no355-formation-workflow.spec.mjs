@@ -371,6 +371,76 @@ try {
   assert.equal((await state()).running,true,'cancelling pending draft should restore prior running state');
   record('cancel pending route draft restores prior running state', async()=>{});
   await page.evaluate(() => window.__generalBattleTest.setRunning(false));
+
+  // No.363: every re-reservation must rebuild Worker input from the latest
+  // controls/unit state; new results replace old schedule timing.
+  await click('reset');
+  await page.evaluate(() => {
+    const workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){this.url=url;this.terminated=false;workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+      fail(){this.onerror?.()}
+    };
+    const api=window.__generalBattleTest;
+    const a=api.getState().units.find(u=>u.id==='A');
+    api.setUnit('A',{route:{pivot:{x:a.x,y:a.y},anchor:{x:0,y:-32},points:[{x:a.x+140,y:a.y+55}],index:0,finalAngle:0,settling:false}});
+    api.requestGlobalMoveSchedule(null,false);
+  });
+  const firstPayload = await page.evaluate(() => window.__fakeMoveWorkers.at(-1).message);
+  assert.equal(firstPayload.units[0].moveSpeed,72);
+  assert.equal(firstPayload.units[0].turnSpeed,1.25);
+  assert.equal(firstPayload.units[0].moveMod,1);
+  assert.equal(firstPayload.units[0].turnMod,1);
+  await page.evaluate(() => {
+    const w=window.__fakeMoveWorkers.at(-1),id=w.message.taskId;
+    w.reply({taskId:id,ok:true,order:[0,1,2],delays:[2,3,4],durations:[8,9,10],end:14,minGap:31});
+    window.__generalBattleTest.requestGlobalMoveSchedule(null,false);
+  });
+  const oldSchedule = await page.evaluate(() => window.__generalBattleTest.getGlobalMoveSchedule());
+  assert.deepEqual(oldSchedule.delays,[2,3,4]);
+  assert.deepEqual(oldSchedule.durations,[8,9,10]);
+  await page.evaluate(() => {const el=document.querySelector('#moveSpeed');el.value='95';el.dispatchEvent(new Event('change',{bubbles:true}));});
+  const afterMoveSpeed = await page.evaluate(() => window.__fakeMoveWorkers.at(-1).message);
+  assert.equal(afterMoveSpeed.units[0].moveSpeed,95);
+  assert.equal(afterMoveSpeed.units[0].turnSpeed,1.25);
+  await page.evaluate(() => {const el=document.querySelector('#turnSpeed');el.value='0.75';el.dispatchEvent(new Event('change',{bubbles:true}));});
+  const afterTurnSpeed = await page.evaluate(() => window.__fakeMoveWorkers.at(-1).message);
+  assert.equal(afterTurnSpeed.units[0].moveSpeed,95);
+  assert.equal(afterTurnSpeed.units[0].turnSpeed,0.75);
+  await page.evaluate(() => {const el=document.querySelector('#troopType');el.value='lightCavalry';el.dispatchEvent(new Event('change',{bubbles:true}));});
+  const afterTroop = await page.evaluate(() => window.__fakeMoveWorkers.at(-1).message);
+  assert.ok(Math.abs(afterTroop.units[0].moveMod-1.35)<1e-9);
+  assert.ok(Math.abs(afterTroop.units[0].turnMod-1.12)<1e-9);
+  await page.evaluate(() => {const el=document.querySelector('#playerGeneral');el.value='defensive';el.dispatchEvent(new Event('change',{bubbles:true}));});
+  const finalWorkerState = await page.evaluate(() => {
+    const workers=window.__fakeMoveWorkers,latest=workers.at(-1);
+    return {message:latest.message,terminated:workers.slice(0,-1).map(w=>w.terminated),taskIds:workers.map(w=>w.message.taskId)};
+  });
+  assert.equal(finalWorkerState.message.units[0].moveSpeed,95);
+  assert.equal(finalWorkerState.message.units[0].turnSpeed,0.75);
+  assert.ok(Math.abs(finalWorkerState.message.units[0].moveMod-1.215)<1e-9);
+  assert.ok(Math.abs(finalWorkerState.message.units[0].turnMod-1.008)<1e-9);
+  assert.ok(finalWorkerState.terminated.every(Boolean));
+  assert.equal(new Set(finalWorkerState.taskIds).size,finalWorkerState.taskIds.length);
+  assert.equal('delays' in finalWorkerState.message,false);
+  assert.equal('durations' in finalWorkerState.message,false);
+  await page.evaluate(() => {
+    const w=window.__fakeMoveWorkers.at(-1),id=w.message.taskId;
+    w.reply({taskId:id,ok:true,order:[2,0,1],delays:[4,5,6],durations:[11,12,13],end:19,minGap:37});
+  });
+  const replacementSchedule = await page.evaluate(() => ({pending:window.__generalBattleTest.getGlobalMovePending(),schedule:window.__generalBattleTest.getGlobalMoveSchedule()}));
+  assert.equal(replacementSchedule.pending,null);
+  assert.deepEqual(replacementSchedule.schedule.delays,[4,5,6]);
+  assert.deepEqual(replacementSchedule.schedule.durations,[11,12,13]);
+  assert.equal(replacementSchedule.schedule.end,19);
+  assert.deepEqual(replacementSchedule.schedule.order,[2,0,1]);
+  assert.equal(replacementSchedule.schedule.minGap,37);
+  record('consecutive speed, turn, troop and general changes rebuild Worker input and replace old timing', async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
