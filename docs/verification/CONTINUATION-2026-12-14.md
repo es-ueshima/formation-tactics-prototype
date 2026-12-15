@@ -637,3 +637,19 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.321 Node回帰テストcommit：`54f7aa2e6e1a4a0dbcd99cd9b19b8c1adc1829bb`、レポート：`e8d9354dc83a6d84446916f8c6cc31f49e12633a`、結果JSON：`be00b8f78153f8b46cbee5217a7efb8095096663`。以降README・監査・ロードマップ・継続資料を更新。
 - 次はpending中のdraft再入力・commit/cancel競合、予約中のrouteEdit開始抑止を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.322追加チェックポイント（2026-12-15）
+
+- 結果：[No.322レポート](322-route-edit-pending-error.md)／[Node回帰テスト](../../tests/no322-route-edit-pending-error.test.js)／[結果JSON](data/no322-route-edit-pending-error-node-2026-12-15.json)。
+- routeEdit中に速度変更でdraftなし予約がpendingとなり、その後pointerupでrouteDraftが作られる競合を発見。
+- Worker error／constructor failureが古いpending.draft=nullを見て新routeDraftのcommit/cancelボタンを無効化する不具合を修正。
+- 失敗時のボタン状態を最新routeDraftから導出。Node harness 4/4 PASS。
+- 製品修正commit：`d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`。
+
+## 再開時の基準点（No.322成果物追加後）
+
+- 製品修正commit：`d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`（No.322 latest routeDraft button state fix）。直前のNo.320修正：`0133d8ac865a1fb01cb896c0274444b6a8fc3277`。
+- No.322 Node回帰テストcommit：`8537989c47ba9a18c3803fd9f034581908bf97cf`、レポート：`6cfd771e1027ef3d8fb5d49c6938d8bc2fedd27c`、結果JSON：`a0cac3d7be1e333d858529e72693cba9f0b45068`。以降README・監査・ロードマップ・継続資料を更新。
+- 次はrouteEdit中の速度変更・pointercancel・pointerup順序と、pending中の連続commit/cancelを検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
