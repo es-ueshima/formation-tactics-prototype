@@ -198,3 +198,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.308：身体遮蔽ルール候補の比較](docs/verification/308-body-occlusion-candidates.md)
 - [No.308比較ページ](no308-body-occlusion-candidates.html)
+
+- [No.309：盾部隊の回転と遮蔽slotの変化](docs/verification/309-shield-rotation-occlusion.md)
+- [No.309比較ページ](no309-shield-rotation-occlusion.html)
