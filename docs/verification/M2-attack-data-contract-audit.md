@@ -615,3 +615,15 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 No.332の17項目に、applyAttackResolutions()が通常攻撃を適用した後にfriendlyFireを適用する実際の順序を通す1項目を追加。通常攻撃で同一tick中にblocker slotが死亡しても、friendlyFire damageが次rankへ引き継がれることを確認。production source extraction harness 18/18 PASS。No.332レポート／Nodeテスト／結果JSONを18件へ更新。
 
 **判定：** 通常攻撃→friendlyFireの現在の解決順序で、今回のblocker死亡ケースは損害消失なし。
+
+
+## 41. No.333：複数部隊・複数区画のfriendly-fire blocker選択（2026-12-15）
+
+結果：[No.333レポート](333-multi-blocker-sections.md)／[Node回帰テスト](../../tests/no333-multi-blocker-sections.test.js)／[結果JSON](data/no333-multi-blocker-sections-node-2026-12-15.json)。
+
+- 射線上のnear/far複数部隊で最前部隊を選び、near撃破後の次回判定でfarへ切替。PASS。
+- 同一対象の上側／下側区画から別々のblocker slotを選択。PASS。
+- 既存18項目と合わせproduction source extraction harness 20/20 PASS。
+- 製品コード変更なし。
+
+**判定：** 複数部隊・複数区画のblocker選択は期待通り。実AI移動・Worker E2Eは未検証。
