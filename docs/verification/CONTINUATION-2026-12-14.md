@@ -489,3 +489,18 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - main commit：`71a5b2ad6e6f5e691767f151da58e9804b105e01`。
 - 次はglobalMoveWorkerのsimulateRoute()とmain moveBlue()の終端姿勢・時間整合、続いて高速旋回lag候補とformBuff解除しきい値を比較する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.312追加チェックポイント（2026-12-15）
+
+- 結果：[No.312レポート](312-worker-main-route-parity.md)／[比較ページ](../../no312-worker-main-route-parity.html)／[Chromium結果JSON](data/no312-worker-main-route-parity-chromium-2026-12-15.json)。
+- worker simulateRoute()とmain moveBlue()/transformFormationSlots()を4 routeで比較。4/4 PASS。
+- anchor中心・前後頂点・複数waypointを含み、worker/mainのsample数・duration・全slot位置が一致。最大誤差2.34e-13px。
+- 単独routeの予測・実移動整合は確認。3部隊同時plan()・delay・globalStartAt・衝突回避後の実移動は未検証。
+- 製品コード・製品値は未変更。
+
+## 再開時の基準点（No.312成果物追加後）
+
+- main commit：`893d3fd9aec9ff86366c0c39ddff41fb9b55d897`（No.312 JSON追加時点。以降のREADME・監査・ロードマップ・継続資料更新コミットが後続する）。
+- 次はglobalMoveWorkerの3部隊同時plan()とmain globalStartAt適用を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
