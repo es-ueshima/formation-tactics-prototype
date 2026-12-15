@@ -34,6 +34,7 @@ try {
   page.on('pageerror', e => pageErrors.push(e.message));
   await page.goto(`http://127.0.0.1:${server.address().port}/integrated-simulator.html`);
   await page.waitForFunction(() => !!window.__generalBattleTest);
+  await page.evaluate(() => { window.__NativeMoveWorker = window.Worker; });
   await page.evaluate(() => window.__generalBattleTest.setUIMode('dev'));
   const state = () => page.evaluate(() => window.__generalBattleTest.getState());
   const unitA = async () => (await state()).units.find(u=>u.id==='A');
@@ -440,6 +441,47 @@ try {
   assert.deepEqual(replacementSchedule.schedule.order,[2,0,1]);
   assert.equal(replacementSchedule.schedule.minGap,37);
   record('consecutive speed, turn, troop and general changes rebuild Worker input and replace old timing', async()=>{});
+
+  // No.364: compare real Worker trajectory duration with live moveBlue execution.
+  await page.evaluate(() => {
+    window.Worker=window.__NativeMoveWorker;
+    const api=window.__generalBattleTest;
+    api.reset();
+    const a=api.getState().units.find(u=>u.id==='A');
+    api.setUnit('A',{route:{
+      pivot:{x:a.x,y:a.y},anchor:{x:0,y:-32},
+      points:[{x:a.x+150,y:a.y+60}],index:0,finalAngle:Math.atan2(60,150)-Math.atan2(-32,0),settling:false
+    }});
+    api.requestGlobalMoveSchedule(null,false);
+  });
+  await page.waitForFunction(() => !window.__generalBattleTest.getGlobalMovePending(),{timeout:10000});
+  const planned = await page.evaluate(() => {
+    const s=window.__generalBattleTest.getGlobalMoveSchedule();
+    return {schedule:s,elapsed:window.__generalBattleTest.getState().elapsed,route:window.__generalBattleTest.getRoutes().find(u=>u.id==='A').route};
+  });
+  assert.equal(planned.schedule.status,'scheduled');
+  assert.ok(planned.schedule.active);
+  assert.ok(planned.schedule.durations[0]>0);
+  const moveDelay=planned.schedule.delays[0];
+  const plannedDuration=planned.schedule.durations[0];
+  await page.evaluate(() => window.__generalBattleTest.setRunning(true));
+  let live=null;
+  for(let i=0;i<2400;i++){
+    await page.evaluate(() => window.__generalBattleTest.step(1/60));
+    live=await page.evaluate(() => {
+      const api=window.__generalBattleTest;
+      const state=api.getState();
+      return {elapsed:state.elapsed,route:api.getRoutes().find(u=>u.id==='A').route,schedule:api.getGlobalMoveSchedule()};
+    });
+    if(!live.route)break;
+  }
+  assert.equal(live.route,null,'production moveBlue should finish the route');
+  const actualDuration=live.elapsed-planned.schedule.startElapsed-moveDelay;
+  assert.ok(Math.abs(actualDuration-plannedDuration)<=1/60+1e-6,
+    'live route duration should match Worker prediction within one fixed tick: '+actualDuration+' vs '+plannedDuration);
+  assert.equal(live.schedule.active,false,'schedule should become inactive after all routes complete');
+  await page.evaluate(() => window.__generalBattleTest.setRunning(false));
+  record('real Worker schedule duration matches live moveBlue completion', async()=>{});
 
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
