@@ -2,19 +2,19 @@
   "date": "2026-12-15",
   "task": "No.337 mouse drawing modifiers and formation stamps",
   "runner": "production helper extraction harness",
-  "passed": 6,
-  "total": 6,
+  "passed": 7,
+  "total": 7,
   "results": [
     "square stamp: 3 parallel lines",
     "wedge stamp: 3 V lines",
     "circle stamp: 3 closed polylines",
     "wheel scale expands width and height",
-    "8 resize handles: 4 corners + 4 edges",
-    "Shift/Ctrl/double-click/Enter/Escape event wiring"
+    "resize: 4 corners + 4 edge handles",
+    "Shift/Ctrl/double-click/Enter/Esc wiring",
+    "stamp buttons enter resize mode so wheel and handles are active"
   ],
   "limitations": [
     "No real pointer event / browser E2E executed",
-    "Stamp placement layout and confirmation flow not yet browser-verified",
-    "Existing full-document parser check also fails on the prior parent revision; this task only validates extracted helpers and static input wiring"
+    "Stamp placement layout and confirmation flow not yet browser-verified"
   ]
 }
