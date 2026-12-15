@@ -320,3 +320,16 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 製品変更：integrated-simulator.htmlのmoveBlue()開始判定1箇所。commit `d194d9c26e4cb2a82b1cf6016ea49c587c34b162`。
 
 **判定：** delay適用の1tick先行を解消。今回の交差routeでworker衝突予測とmain実移動が一致。別route形状・routed再予約・既存route追加は引き続き未検証。
+
+
+## 22. No.314：部隊routed時のglobalMoveSchedule再予約（2026-12-15）
+
+結果：[No.314レポート](314-routed-global-move-replan.md)／[比較ページ](../../no314-routed-global-move-replan.html)／[Chromium結果JSON](data/no314-routed-global-move-replan-chromium-2026-12-15.json)。
+
+- 現行updateGlobalMovementSchedule/buildGlobalMoveInput/moveBlue/transformFormationSlotsとworker planを使用。Chromium 7/7 PASS。
+- 3部隊の初回plan後、1秒時点でCをroutedへ変更。updateGlobalMovementSchedule()が再予約要求を1回発行し、そのtickの移動をスキップ。
+- 再planはA/Bの現在位置・残りrouteを使用。CはrouteIdsから除外されるが、静止障害物としてworker計算に残る。
+- 再予約後のA/B/C最大軌道誤差は4.13e-13px以下。pair別最小間隔もworker/mainで一致。
+- requestGlobalMoveScheduleのWorker通信だけ同期stub。製品コード変更なし。
+
+**判定：** routed状態変化後の再予約と残部隊の軌道整合は、今回の3部隊routeで成立。
