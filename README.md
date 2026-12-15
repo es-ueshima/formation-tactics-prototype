@@ -246,3 +246,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.325：支援切断を狙う敵AIの目標変更・復帰](docs/verification/325-support-cut-target.md)
 - [No.325 Node回帰テスト](tests/no325-support-cut-target.test.js)
+
+- [No.326：支援切断AIの目標変更後の移動方向](docs/verification/326-support-cut-movement.md)
+- [No.326 Node回帰テスト](tests/no326-support-cut-movement.test.js)
