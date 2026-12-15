@@ -553,3 +553,10 @@ worker simulateRoute()とmain moveBlue()/transformFormationSlots()を4 routeで�
 A/Bのroute進行中にCのdraft routeを追加。buildGlobalMoveInput(draft)がA/Bの残りrouteとCの新routeをまとめてworkerへ渡し、requestGlobalMoveSchedule成功callbackがCへrouteをcommit。A/Bの既存routeも維持され、A/B/C全軌道誤差1.03e-12px以下。pair別最小間隔も一致。Chromium 7/7 PASS。Worker通信だけFakeWorker、製品コード変更なし。
 
 **M2次作業：** 新draft routeが既存routeと衝突して予約できない場合に、既存routeが維持されるか確認する。続いて複数waypoint・anchor変更を含む新規route追加を検証。
+
+
+## 22. 2026-12-15追記：M2 No.316
+
+Cの新draft routeをAの終点へ重ね、worker no-safe-orderを発生させた。requestGlobalMoveSchedule()は既存scheduleをcandidate-blockedとして維持し、A/BのglobalStartAt・routeを変更せず、Cのdraftだけ未確定で残す。commit/cancel操作・runningも復帰。A/B軌道はworker予測と一致。Chromium 9/9 PASS。製品コード変更なし。
+
+**M2次作業：** 複数waypoint・anchor変更を含む新規route追加と再予約を検証。続いてWorkerエラー・再予約中の再入力・キャンセル競合を確認。
