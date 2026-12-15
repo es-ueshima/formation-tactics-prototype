@@ -17,7 +17,7 @@
 
 ## 検証
 
-Node production-helper extraction／static integration harness：9/9 PASS。
+production-helper extraction／static integration harness（functions.exec V8）：9/9 PASS。
 - 四角：平行ライン3本
 - 楔：3点V字ライン3本
 - 円：33点の閉じたポリライン3本
