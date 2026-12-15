@@ -713,3 +713,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.337：マウス修飾描画・陣形スタンプ](337-mouse-drawing-stamps.md)：Shift直線、Ctrl折れ線、四角／楔／円スタンプ、ホイール拡縮、8ハンドル。production-helper extraction harness 9/9 PASS。実ブラウザE2Eは未完了。
 - [No.337 Node回帰テスト](../../tests/no337-mouse-drawing-stamps.test.js)
+
+- [No.338：陣形操作のpointercancel復元・再編中入力ガード](338-formation-pointercancel-rollback.md)：既存プレビューをpointercancelで失わないよう復元。Ctrl折れ線の再編中開始もガード。production-source静的検査7/7 PASS。実ブラウザE2Eは未完了。
+- [No.338 回帰テスト](../../tests/no338-formation-pointercancel-rollback.test.mjs)
