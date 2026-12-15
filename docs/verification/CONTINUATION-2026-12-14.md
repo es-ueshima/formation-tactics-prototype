@@ -327,3 +327,14 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - さらに実際のupdate(dt)関数を通すrunEnemyBreachUpdateLoopTestsを追加。移動先選択・24px停止距離・速度36px/s・findBreachPlan・updateBreakthroughRiskを通し、穴通過→守備側突破敗走を4/4 PASS。接触・戦闘・UI・Worker依存はstub。
 - M1 Playwrightランナーに実update(dt)突破テスト4項目を追加。M1ブラウザ実行は未実施。
 - 最新のM2/M3抽出ソース横断回帰は45/45 PASS。結果JSONは docs/verification/data/M2-M3-extracted-source-regression-2026-12-15.json。
+
+
+## 2026-12-15 継続チェックポイント：実update(dt)突破回帰を追加
+
+- 最新integrated-simulator.html blob SHA：7b7a0460d607c28d8028cb94547568d541ef4a88
+- runEnemyBreachUpdateLoopTestsを製品HTMLへ追加し、実際のupdate(dt)の敵移動分岐を通す4項目をV8で実行：4/4 PASS。
+- approach→rear、穴中心線通過、守備側突破敗走、速度上限を確認。戦闘・UI・Worker・全軍命令依存はstub。
+- M1 Playwrightランナーに実update(dt)テストを組み込み済み。統合HTML Chromium E2Eは未実施。
+- M2/M3抽出ソース横断回帰は45/45 PASS。JSON：data/M2-M3-extracted-source-regression-2026-12-15.json。
+- M1ランナー資料の回廊テスト数を9項目へ訂正。
+- 次はブラウザ遷移制限のない実行環境でランナーを実行する。それができない場合は、M2の弓／盾の攻撃経路・slot HP・区画HP同期の静的監査とV8テストを続行し、Chromium未実施を明示する。
