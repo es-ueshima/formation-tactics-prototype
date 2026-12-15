@@ -703,3 +703,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.332：同一tick内のblocker死亡と複数弓兵の誤射損害](332-same-tick-friendly-fire.md)：blocker死亡後も残存rankへ損害を継続。Node 17/17 PASS。
 - [No.332 Node回帰テスト](../../tests/no332-same-tick-friendly-fire.test.js)
+
+- [No.333：複数部隊・複数区画のfriendly-fire blocker選択](333-multi-blocker-sections.md)：最前blocker選択・撃破後の次部隊切替・区画別slot選択。Node 20/20 PASS。
+- [No.333 Node回帰テスト](../../tests/no333-multi-blocker-sections.test.js)
