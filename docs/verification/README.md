@@ -640,3 +640,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.316：衝突draftと既存route維持](316-blocked-draft-preserves-existing-routes.md)：no-safe-order時にdraftだけ拒否し既存routeを維持。Chromium 9/9 PASS。
 - [No.316比較ページ](../../no316-blocked-draft-preserves-existing-routes.html)
+
+- [No.317：複数waypoint・off-center anchorのroute追加](317-multi-waypoint-offcenter-anchor.md)：既存route中の新規routeで複数waypoint・pivot追従を比較。Chromium 9/9 PASS。
+- [No.317比較ページ](../../no317-multi-waypoint-offcenter-anchor.html)
