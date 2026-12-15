@@ -346,3 +346,16 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - Worker通信だけFakeWorker。製品コード変更なし。
 
 **判定：** 既存route進行中の新規route追加は、今回の3部隊条件で既存routeを維持して再予約・完了できた。衝突して予約失敗するdraftの扱いは未検証。
+
+
+## 24. No.316：衝突draftと既存route維持（2026-12-15）
+
+結果：[No.316レポート](316-blocked-draft-preserves-existing-routes.md)／[比較ページ](../../no316-blocked-draft-preserves-existing-routes.html)／[Chromium結果JSON](data/no316-blocked-draft-preserves-existing-routes-chromium-2026-12-15.json)。
+
+- 現行buildGlobalMoveInput/requestGlobalMoveScheduleの失敗callback、moveBlue、worker planを使用。Chromium 9/9 PASS。
+- A/B移動中にCのdraftをAの終点へ重ね、workerはno-safe-orderを返す。conflict C-A、slot距離4.25px（clearance6px未満）。
+- 既存scheduleはcandidate-blockedとなり、routeIds A/B・globalStartAt A=0/B=.5秒を維持。
+- C.routeはcommitされずdraftが残り、commit/cancel操作とrunning状態は復帰。
+- A/Bは元のworker軌道どおり完了。最大誤差3.70e-13px。製品コード変更なし。
+
+**判定：** 衝突draftだけを拒否し、既存routeを維持する失敗処理は今回の条件で成立。
