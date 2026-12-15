@@ -267,3 +267,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.332：friendly fireで射線blockerが死亡するまでの時間](docs/verification/332-friendly-fire-blocker-time.md)
 - [No.332 Node回帰テスト](tests/no332-friendly-fire-blocker-time.test.js)
+
+- [No.333：複数弓兵によるfriendly fire blocker損耗速度](docs/verification/333-multi-archer-blocker-time.md)
+- [No.333 Node回帰テスト](tests/no333-multi-archer-blocker-time.test.js)
