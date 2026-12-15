@@ -676,3 +676,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.329：6兵種×将軍×敵難易度での支援圧力倍率](329-support-pressure-matrix.md)：288条件で支援あり／なしの圧力比0.55を確認。Node 288/288 PASS。
 - [No.329 Node回帰テスト](../../tests/no329-support-pressure-matrix.test.js)
+
+- [No.330：弓兵friendly fireと支援圧力の複合条件](330-friendly-fire-support-composition.md)：fireFactor 0.35とsupportFactor 0.55の合成0.1925、incident pressure独立を確認。Node 4/4 PASS。
+- [No.330 Node回帰テスト](../../tests/no330-friendly-fire-support-composition.test.js)
