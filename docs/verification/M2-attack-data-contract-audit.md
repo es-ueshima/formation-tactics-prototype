@@ -527,3 +527,14 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 製品コード変更なし。実update(dt)同一tick連続は未検証。
 
 **判定：** 誤射損害のslot反映と区画HP同期は成立。次は実update(dt)で射撃→blocker損傷→死亡→射線開通の連続tickを確認。
+
+
+## 39. No.332：friendly fireで射線blockerが死亡するまでの時間（2026-12-15）
+
+結果：[No.332レポート](332-friendly-fire-blocker-time.md)／[Node回帰テスト](../../tests/no332-friendly-fire-blocker-time.test.js)／[結果JSON](data/no332-friendly-fire-blocker-time-node-2026-12-15.json)。
+
+- 固定位置で1/60秒tickを繰り返し、弓兵X→盾歩兵Aの射線を塞ぐ味方Y row0へ誤射損害を適用。Node 1/1 PASS。
+- Y row0死亡まで11,575tick＝192.9秒。row1/2は8px射線判定外でblockerなしとなり、Aへの圧力係数0.35→1.0。
+- 製品コード変更なし。AI移動・複数射手・実update(dt)は未検証。
+
+**判定：** friendly fireは長期chip damageとして射線を開く。単射手では約3分13秒を要するため、即時解除手段ではない。
