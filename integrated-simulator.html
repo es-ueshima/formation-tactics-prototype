@@ -253,6 +253,10 @@ function runFriendlyFireSlotTests(){
   ally=make('B','blue',50,20,[{id:'shared-blocker',section:2,row:0,x:50,y:0,hp:1,maxHp:1},{id:'shared-next',section:2,row:1,x:50,y:14,hp:10,maxHp:10}]);units=[attacker,ally,target];
   const sharedRef=findFriendlyFireBlocker(attacker,target,2);applyFriendlyFireDamage(sharedRef,10,1);applyFriendlyFireDamage(sharedRef,10,1);
   check('同じblockerへの複数射撃を後列まで累積',Math.abs(ally.formationSlots[1].hp-7.4)<1e-9&&Math.abs(ally.hp[2]-7.4)<1e-9);
+  ally=make('B','blue',50,20,[{id:'melee-killed-blocker',section:2,row:0,x:50,y:0,hp:1,maxHp:1},{id:'melee-next-rank',section:2,row:1,x:50,y:14,hp:10,maxHp:10}]);units=[attacker,ally,target];
+  const sameTickRef=findFriendlyFireBlocker(attacker,target,2);
+  applyAttackResolutions([{dt:1,resolutions:[{target:ally,attacks:[{pairs:[{section:2,defender:{id:'melee-killed-blocker'}}]}],spread:[0,0,2,0,0]}],friendlyFire:[{blocker:sameTickRef,pressure:10}]}]);
+  check('通常攻撃で同tick死亡したblockerにも後続誤射を次rankへ適用',ally.formationSlots[0].hp===0&&Math.abs(ally.formationSlots[1].hp-7.2)<1e-9&&Math.abs(ally.hp[2]-7.2)<1e-9);
  }finally{units=oldUnits}
  const passed=cases.filter(x=>x.ok).length;say('味方誤射slotテスト '+passed+'/'+cases.length+'：'+cases.map(x=>x.name+(x.ok?'○':'×')).join('／'));
  return{passed,total:cases.length,cases};
