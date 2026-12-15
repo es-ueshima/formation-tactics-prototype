@@ -638,6 +638,54 @@ try {
   assert.equal(afterStaleError.schedule,null,'stale Worker error must not publish blocked status over the newer no-route state');
   record('Worker error arriving after another state change follows the latest state instead of invalidating it',async()=>{});
 
+  // No.367: a route disappearing because its unit routed is not a successful arrival.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+    api.reset();
+    const u=api.getState().units.find(v=>v.id==='A');
+    const route={pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+100,y:u.y}],index:0,finalAngle:0,settling:false};
+    api.setUnit('A',{route});
+    api.requestGlobalMoveSchedule(null,false);
+    const w=workers.at(-1);
+    w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[2,0,0],end:2,minGap:20});
+    api.setUnit('A',{route:null,routed:true});
+    api.updateGlobalMovementSchedule();
+  });
+  const routedRouteLoss=await page.evaluate(()=>({schedule:window.__generalBattleTest.getGlobalMoveSchedule(),status:document.querySelector('#status').textContent}));
+  assert.equal(routedRouteLoss.schedule,null,'routed route loss must clear/replan, not retain a completed schedule');
+  assert.notEqual(routedRouteLoss.status,'移動完了','routed unit must never be announced as arrived');
+
+  // A route disappearing without rout remains a genuine movement completion.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+    api.reset();
+    const u=api.getState().units.find(v=>v.id==='A');
+    api.setUnit('A',{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+100,y:u.y}],index:0,finalAngle:0,settling:false}});
+    api.requestGlobalMoveSchedule(null,false);
+    const w=workers.at(-1);
+    w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[2,0,0],end:2,minGap:20});
+    api.setUnit('A',{route:null,routed:false});
+    api.updateGlobalMovementSchedule();
+  });
+  const naturalCompletion=await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule());
+  assert.equal(naturalCompletion.status,'complete','only non-routed route completion is successful arrival');
+  record('routed route loss is not completion; natural route completion remains complete',async()=>{});
+
+
 
 
   assert.deepEqual(pageErrors, [], 'browser console page errors');
