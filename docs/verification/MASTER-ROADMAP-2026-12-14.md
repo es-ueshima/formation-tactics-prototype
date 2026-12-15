@@ -906,3 +906,10 @@ No.355のPlaywrightシナリオを製品HTMLと照合し、テストAPI・プリ
 移動Ctrl折れ線の実Canvas開始・節点追加・Enter確定、移動routeDraft中の陣形スタンプ拒否、部隊切替時の未確定移動折れ線破棄、移動Shiftドラッグのプレビュー生成・取消をPlaywrightシナリオへ追加。ブラウザテストAPIに移動折れ線ドラフトの読み取り関数を追加。製品HTML inline script／テストスクリプト構文PASS、ソース結線監査5/5。Chromium実行バイナリとPython Playwrightは存在するが、GitHub上のリポジトリ一式を実行コンテナへ配置できずブラウザE2Eは未実施。詳細：[No.357](./357-movement-drawing-and-formation-lock-browser-tests.md)。
 
 **次工程：** No.358でWorker予約中の陣形確定拒否・予約完了後の復帰・古い応答の破棄を検査する。実行環境へのリポジトリ配置を先に解決し、実Worker通信まで通す。人間による初見プレイテストは対象外。
+
+
+## 2026-12-15追記：No.358 移動予約Workerと陣形確定・古い応答の競合
+
+現行製品コードのpending中陣形確定ガード、Worker onerror、task ID照合を監査。新たな製品ロジック変更は不要と判断し、ブラウザハーネス向け読み取り専用APIとPlaywrightシナリオを追加。シナリオは、移動予約中の陣形確定拒否／プレビュー保持、予約成功後のdraft確定、上書きでterminateされた旧Workerの遅延応答が新pendingを変更しないことを検査する。inline scriptとPlaywrightハーネスの構文コンパイルPASS、ソース結線監査PASS。実Chromium・実Worker E2Eは未実施。詳細：[No.358](./358-movement-worker-formation-commit-stale-response.md)。
+
+**次工程：** No.359で予約キャンセル／上書き／再予約／速度変更時のpendingと既存経路保持契約を静的状態遷移監査する。実ブラウザ実行は別途継続。
