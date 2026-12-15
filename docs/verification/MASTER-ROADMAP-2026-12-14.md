@@ -581,3 +581,14 @@ A/B移動中にCへanchor=(0,30)・2 waypointのrouteを追加。worker planとm
 既存route endpoint(400,130)を(420,120)へ編集。1回目はpointercancelでrouteEditだけを破棄し、元route・routeDraftを変更しない。2回目はendpoint編集をcommitし、worker/main軌道誤差4.01e-13px、anchor/pivot追従一致。Chromium 11/11 PASS。Worker通信だけFakeWorker、製品コード変更なし。
 
 **M2次作業：** Worker応答待ちの再入力・速度変更再予約・cancelRouteDraft競合と、stale Worker responseの無効化を検証する。
+
+
+## 26. 2026-12-15追記：M2 No.320
+
+pending中に速度変更再予約するとrunning意図が失われる不具合を発見。requestGlobalMoveSchedule()冒頭で既存pending.wasRunningを退避し、新requestへ継承するよう修正。stale response、cancelRouteDraftによる既存route再予約、元からpausedの維持を確認。FakeWorker harness 9/9 PASS。製品修正commit `0133d8ac865a1fb01cb896c0274444b6a8fc3277`。
+
+## 27. 2026-12-15追記：M2 No.321
+
+worker.onerrorとWorker constructor failureの分岐をbranch-level Node harnessで検証。draftありでは既存schedule維持、draftなし／forceInvalidateではblocked＋全route停止、stale errorは無視。7/7 PASS。製品コード変更なし。Chromium/実Worker統合E2Eではない。
+
+**M2次作業：** pending中のdraft再入力・commit/cancel競合を検証し、route予約中のrouteEdit開始抑止を実コードで確認。その後M1統合E2Eへ進む。
