@@ -1,3 +1,4 @@
+| 367 | 移動完了と敗走による経路消失の区別 | 経路null化の前にroutedFlags差分を検査し、敗走を正常到着と誤認しない。敗走時の再予約／自然完了の両ケースをPlaywrightへ追加。構文・ソース監査PASS。実Chromium E2E未実施 | [367-移動完了と敗走の区別](367-movement-completion-vs-rout.md) |
 | 366 | 移動予約中の状態変化・再予約重複・古い応答 | Worker予約時の部隊状態スナップショットを追加。pending中の連続再予約を抑止し、応答／エラー到着時に状態差分があれば最新状態で再予約。未確定draftの有効性も再判定。Playwrightケース追加、構文・ソース監査PASS。実Chromium E2E未実施 | [366-移動予約中の状態変化](366-movement-pending-state-change-deduplication.md) |
 | 365 | 複数部隊の出発遅延・最終到着時刻・敗走再予約 | 交差する2経路の異なる出発遅延と schedule.end＝最大(delay+duration)、敗走部隊を除外した再予約、全経路無効時にcomplete誤表示しないことを追加検証。実Chromium E2E未実施 | [365-複数部隊移動予約](365-multi-unit-movement-reservation-integrity.md) |
 | 276 | 全陣営スロットの最初の接触点 | 味方・敵の生存スロットから最初の接触を選び、誤射／敵命中／ミスを分岐。死亡除外・順序不変の5/5 PASS。製品コード未変更 | [276-最初の接触点](276-first-contact-all-slots.md) |
