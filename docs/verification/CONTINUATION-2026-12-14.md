@@ -356,3 +356,22 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.303のテストページ・レポート・結果JSON追加後のmain commit：`c88e53081e4bb44320ae76ccc83915f5bee35496`。
 - 主な製品ソースblob：integrated-simulator.html `7b7a0460d607c28d8028cb94547568d541ef4a88`、integrated-simulator-worker.js `f6474f0891fa08b086aae2d6c009960b14b78df9`、integrated-global-movement-worker.js `aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2`、integrated-global-reform-worker.js `e82a6593672a62f095fb0b645498f20985134a4f`。
 - GitHub Actionsは使わない。人間による初見プレイテストは引き続きスキップ。実Chromium統合HTML E2Eは未完了。
+
+
+## No.304追加チェックポイント（2026-12-15）
+
+- 結果：[No.304レポート](304-real-formation-slot-ray-comparison.md)／[比較ページ](../../no304-real-formation-slot-ray-comparison.html)／[Chromium結果JSON](data/no304-real-formation-slot-ray-comparison-chromium-2026-12-15.json)。
+- 現行mainのsectionLocal・5区画×3列・列depth・陣営向き・sectionCenter・代表線判定式を再現した独立モデル。ユニット中心は比較用に再配置し、製品関数をそのままimportしたわけではない。
+- Chromium 144.0.7559.96で8/8 PASS、pageerror 0件。
+- 全面盾列225/225遮蔽。中央1区画欠損166/225（73.8%）、中央3区画欠損38/225（16.9%）。
+- 横11px/22pxずれは代表線5/5のまま、複数射線96.0%/88.0%。代表線は部分遮蔽率を表現できない。
+- 中央前列slotを1人失っても他列が遮蔽するため、遮蔽率は変化しなかった。
+- No.303の横11pxずれfalse negativeは合成配置固有。現行形状では再現しないため一般化しない。
+- 225射線×15遮蔽slotの1回評価は2,000回平均約0.176ms（slot生成込み）。製品の実tick・複数部隊性能ではない。
+- 製品コード・製品値未変更。次は実formationSlotsを製品関数から取得して実攻撃tick・slot損耗へ接続する。
+
+## 再開時の基準点（No.304成果物・ページ修正後）
+
+- main commit：`e2914c782ff922e04695f62bd9c08ba7298ead31`。
+- No.303・No.304は独立幾何モデルのChromium検証。統合HTML E2Eではない。
+- M1統合ブラウザE2Eは未完了。人間による初見プレイテストは引き続きスキップ。
