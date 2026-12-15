@@ -291,3 +291,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.334：複数弓兵のfriendly-fire event順序反転](docs/verification/334-friendly-fire-event-order.md)
 - [No.334 Node回帰テスト](tests/no334-friendly-fire-event-order.test.js)
+
+
+- [No.337：マウス修飾描画・陣形スタンプ](docs/verification/337-mouse-drawing-stamps.md)
+- [No.337 Node回帰テスト](tests/no337-mouse-drawing-stamps.test.js)
