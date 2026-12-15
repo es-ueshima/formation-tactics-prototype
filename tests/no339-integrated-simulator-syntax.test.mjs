@@ -1,0 +1,12 @@
+'use strict';
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const html = fs.readFileSync(new URL('../../integrated-simulator.html', import.meta.url), 'utf8');
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(s => s.trim());
+assert.equal(scripts.length, 1, 'one inline simulator script');
+assert.doesNotThrow(() => new Function(scripts[0]), 'integrated simulator script compiles');
+const fnStart = scripts[0].indexOf('function runSlotHealthTests');
+const fnEnd = scripts[0].indexOf('\nfunction runSlotHealthStressTests', fnStart);
+assert.ok(fnStart >= 0 && fnEnd > fnStart, 'runSlotHealthTests function found');
+assert.doesNotThrow(() => new Function(scripts[0].slice(fnStart, fnEnd)), 'slot health test function compiles');
+process.stdout.write('2/2 PASS\n');
