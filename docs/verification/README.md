@@ -776,3 +776,8 @@ Playwright Chromium用のローカル統合テスト入口を追加。Node標準
 ## 2026-12-15追記：No.356 ブラウザ統合ハーネスの操作検証強化
 
 No.355のテストを製品HTMLと照合し、公開テストAPI・プリセット保存キー・保存後の選択挙動を確認。プリセットselect選択値、Ctrl折れ線確定後のformationPointCount増加、Shiftをpointer操作全体で保持した直線確定後のformationLineCount増加をassertするよう強化。実Chromium E2Eはローカルへリポジトリを配置できず未実行。詳細は [No.356記録](./356-browser-harness-strengthening.md)。
+
+
+## 2026-12-15追記：No.357 移動描画・陣形編集ロックのブラウザテスト追加
+
+[No.357記録](357-movement-drawing-and-formation-lock-browser-tests.md)：実Canvasの移動Ctrl折れ線／Shift直線、部隊切替時の未確定下書き破棄、移動routeDraft中の陣形スタンプ拒否をテストへ追加。HTML・テストスクリプト構文PASS、ソース結線監査5/5。ChromiumとPython Playwrightは環境にあるが、リポジトリ一式をローカルへ取得できず実行未実施。
