@@ -486,6 +486,73 @@ try {
   await page.evaluate(() => window.__generalBattleTest.setRunning(false));
   record('real Worker schedule duration matches live moveBlue completion', async()=>{});
 
+
+  // No.365: staggered multi-unit reservations must publish the true last-arrival time.
+  await page.evaluate(() => {
+    const api=window.__generalBattleTest;
+    api.reset();
+    const route=(x,y,ex,ey)=>({pivot:{x,y},anchor:{x:0,y:0},points:[{x:ex,y:ey}],index:0,finalAngle:Math.atan2(ey-y,ex-x),settling:false});
+    api.setUnit('A',{x:100,y:100,angle:0,route:route(100,100,500,100)});
+    api.setUnit('B',{x:300,y:-100,angle:0,route:route(300,-100,300,300)});
+    api.setUnit('C',{route:null});
+    api.requestGlobalMoveSchedule(null,false);
+  });
+  await page.waitForFunction(() => !window.__generalBattleTest.getGlobalMovePending(),{timeout:10000});
+  const multiPlan=await page.evaluate(()=>{
+    const s=window.__generalBattleTest.getGlobalMoveSchedule();
+    return {s};
+  });
+  assert.equal(multiPlan.s.status,'scheduled');
+  assert.deepEqual(multiPlan.s.routeIds.slice().sort(),['A','B']);
+  assert.ok(Math.abs(multiPlan.s.end-Math.max(...multiPlan.s.routeIds.map(id=>{
+    const i=['A','B','C'].indexOf(id);return multiPlan.s.delays[i]+multiPlan.s.durations[i];
+  })))<1e-8,'schedule.end must equal the latest delayed route completion');
+  assert.ok(multiPlan.s.delays[0]!==multiPlan.s.delays[1],
+    'crossing routes should require different departure delays in this deterministic fixture');
+  record('two crossing routes use distinct departure delays and schedule.end equals the last arrival', async()=>{});
+
+  // A routed unit must be removed from the next reservation; it must not
+  // cause the remaining unit to be reported complete prematurely.
+  await page.evaluate(() => {
+    const api=window.__generalBattleTest;
+    const workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){this.url=url;this.terminated=false;workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+    api.reset();
+    const route=(x,y,ex,ey)=>({pivot:{x,y},anchor:{x:0,y:0},points:[{x:ex,y:ey}],index:0,finalAngle:Math.atan2(ey-y,ex-x),settling:false});
+    const a=api.getState().units.find(u=>u.id==='A'),b=api.getState().units.find(u=>u.id==='B');
+    api.setUnit('A',{route:route(a.x,a.y,a.x+160,a.y)});
+    api.setUnit('B',{route:route(b.x,b.y,b.x+80,b.y+90)});
+    api.requestGlobalMoveSchedule(null,false);
+    const first=workers.at(-1);first.reply({taskId:first.message.taskId,ok:true,order:[0,1,2],delays:[0,1,0],durations:[5,3,0],end:5,minGap:20});
+    api.setUnit('A',{routed:true});
+    api.updateGlobalMovementSchedule();
+  });
+  const replanPayload=await page.evaluate(()=>window.__fakeMoveWorkers.at(-1).message);
+  assert.equal(replanPayload.units[0].route,null,'routed A must be excluded from replan');
+  assert.ok(replanPayload.units[1].route,'still-active B must remain in replan');
+  await page.evaluate(()=>{
+    const w=window.__fakeMoveWorkers.at(-1);
+    w.reply({taskId:w.message.taskId,ok:true,order:[1,0,2],delays:[0,0,0],durations:[0,3,0],end:3,minGap:22});
+  });
+  const afterRout=await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule());
+  assert.deepEqual(afterRout.routeIds,['B']);
+  assert.equal(afterRout.status,'scheduled');
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest;
+    api.setUnit('B',{routed:true});
+    api.updateGlobalMovementSchedule();
+  });
+  const allRouted=await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule());
+  assert.equal(allRouted,null,'when every remaining route is invalidated by rout, reservation is cleared rather than marked complete');
+  assert.notEqual(allRouted?.status,'complete');
+  record('mid-route rout replans only surviving units and does not create false completion', async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
