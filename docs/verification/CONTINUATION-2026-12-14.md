@@ -727,3 +727,17 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.327 Node回帰テストcommit：`5233a6539af25a0eacb975a0db56e46a1bc36a50`（後続の出力改行修正commit：`06dbd91cac44b2fe7cccfa7354b818c8172d2068`）、レポート：`3ff4b0a393e31dc1fa992f301dcc237bde944ee7`、結果JSON：`536203ebef9754ee029c0ef5ea12870c54b1c336`。以降README・監査・ロードマップ・継続資料を更新。
 - 次は支援部隊の移動・接敵・敗走に伴う補正切替のタイミングと、複数攻撃者のcrowdFactorとの合成を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.328追加チェックポイント（2026-12-15）
+
+- 結果：[No.328レポート](328-crowd-factor-support-composition.md)／[Node回帰テスト](../../tests/no328-crowd-factor-support-composition.test.js)／[結果JSON](data/no328-crowd-factor-support-composition-node-2026-12-15.json)。
+- 攻撃者1〜4人の圧力は1人時比で1.0／1.379／1.579／1.702。crowdFactorで逓減。支援0.55倍は集中時にも乗算適用。Node 4/4 PASS。
+- buildAttackResolutionのbranch-level fixture。全兵種・側面・将軍網羅は未完了。製品コード変更なし。
+
+## 再開時の基準点（No.328成果物追加後）
+
+- 製品修正commit：`d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`（No.322 latest routeDraft button state fix）。
+- No.328 Node回帰テストcommit：`10de9a321029f87700b65c7a8553def23c849591`（後続の出力改行修正commit：`90631a96130ec3f6b5ddd33fd542401f0c76341f`）、レポート：`d956397b90e870b4df5afdc5d17531e928733399`、結果JSON：`7aabacdc7227412aad64722345e0e84868d72934`。以降README・監査・ロードマップ・継続資料を更新。
+- 次は支援切替の実tick同期と兵種／将軍マトリクスを検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
