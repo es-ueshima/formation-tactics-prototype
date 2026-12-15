@@ -516,3 +516,12 @@ all-body／shield-only／shield-front-onlyの身体遮蔽候補を4配置で比�
 現行updateSectionGeometry()・transformFormationSlots()を抽出し、回転・平行移動を検証。0/45/90/135/180度のslot位置は静的参照形状と一致、slot間距離・ID・HP/aliveを維持。translation+rotationも一致。Chromium 7/7 PASS。
 
 **M2次作業：** globalMoveWorkerからtransformFormationSlotsへの接続、route pivot・角速度制御、formationLag/formBuff解除を含む実移動tickへ進む。M1統合Chromium E2Eは別ゲートとして維持。
+
+
+## 17. 2026-12-15追記：M2 No.311
+
+現行moveBlue・transformFormationSlots・updateFormationBuffを組み合わせて高速／低速routeを実行。高速（200/3）は37tick・turn22tick・警告10回、低速（50/0.5）は139tick。両方ともformationLag約0・formBuff常時true。pivot anchor誤差2.84e-14px以下。Chromium 8/8 PASS。
+
+**重要な仕様ギャップ：** 高速旋回の警告は表示されるが、毎tickの剛体変換でslot lagが生じず、formBuff解除も発生しない。高速旋回中の一時変形・陣形効果解除は未実装候補として残す。
+
+**M2次作業：** globalMoveWorkerのsimulateRoute()とmain moveBlue()の終端姿勢・時間整合を確認し、高速旋回lag候補・formBuff解除しきい値を比較する。M1統合Chromium E2Eは別ゲートとして維持。
