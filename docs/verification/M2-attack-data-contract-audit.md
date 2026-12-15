@@ -208,3 +208,17 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 225射線×15遮蔽slotの1回評価は2,000回平均約0.176ms（slot生成込み。低性能端末や複数部隊の保証ではない）。
 
 **No.303の訂正：** 合成配置で出た「横11pxずれで代表線0/5」は、現行formationSlots形状では再現しなかった。合成配置固有の結果であり、一般化しない。一方、代表線では部分遮蔽率の差を表せない点は残る。製品コード・製品値は未変更。
+
+
+## 13. No.305：実攻撃解決式での味方誤射・盾slot損耗（2026-12-15）
+
+結果：[No.305レポート](305-live-slot-attrition.md)／[比較ページ](../../no305-live-slot-attrition.html)／[Chromium結果JSON](data/no305-live-slot-attrition-chromium-2026-12-15.json)。
+
+- 現行mainからattackPairs、findFriendlyFireBlocker、buildAttackResolution、applyFriendlyFireDamage、applySectionDamage、slot HP同期を抽出したChromiumハーネスで600秒・36,000tickを実行。
+- A弓兵15slot、B盾兵14slot（gapExpand=36、先頭区画2列）、X敵15slot。A→Xの攻撃ペア143組。
+- Chromium 144.0.7559.96 + Playwright page.set_contentで11/11 PASS、pageerror 0件。
+- 600秒でBは14slot中8slot死亡、HP合計500→223.5。中央隣接区画2つが0HP、中央区画は23.536HP。代表線遮蔽は5/5→1/5、複数slot射線は215/225→89/225。
+- 420秒時点で遮蔽イベントが5区画分から1区画分へ低下。遮蔽slot死亡後は同区画の次列slotへ切り替わる。
+- 同一位置・同一HPでtroopTypeだけshield→infantryへ変更し、600秒を再実行。最終HP、slot HP/alive、blocker IDが完全一致。
+
+**重要な仕様確認：** 現行findFriendlyFireBlockerはtroopTypeや盾面角度を参照しない。通常歩兵も盾兵も同じ身体遮蔽として味方射線を遮る。shieldのfrontGuard=.68は敵から受ける正面損害係数であり、味方誤射の身体遮蔽や被害軽減へは適用されていない。製品コード・製品値は未変更。
