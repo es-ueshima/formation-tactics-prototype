@@ -411,3 +411,19 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - main commit：`3b4f70f6e8b70941a245820714dcb4906bed8c0e`。
 - 次は盾のfrontGuardと身体遮蔽を分離した正面／側面／背面比較、3部隊以上の弓兵、移動・旋回中の遮蔽変化。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.307追加チェックポイント（2026-12-15）
+
+- 結果：[No.307レポート](307-shield-frontguard-body-occlusion.md)／[比較ページ](../../no307-shield-frontguard-body-occlusion.html)／[Chromium結果JSON](data/no307-shield-frontguard-body-occlusion-chromium-2026-12-15.json)。
+- 正面・側面・背面からの攻撃をshield/infantryで比較。7/7 PASS。
+- 盾/歩兵の受圧力合計比：正面0.7838、背面0.8933、側面0.9315。各区画はfrontGuard式と一致。
+- 盾の向きを反転、またはtroopTypeをinfantryへ変更しても身体遮蔽blocker IDは不変。
+- frontGuard=.68は正面被害軽減、身体遮蔽は全兵士共通のslot位置判定であり、別ルールとして動作している。
+- 製品コード・製品値は未変更。将軍・支援・圧力拡散はstub、敵側HP適用・移動・AIは未実施。
+
+## 再開時の基準点（No.307成果物追加後）
+
+- main commit：`38f47d145c348ac4fb1be6196ca49802048a9127`。
+- 次は全兵士／盾兵のみ／盾面方向考慮の身体遮蔽候補比較、移動・旋回中の遮蔽変化、3部隊以上の弓兵を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
