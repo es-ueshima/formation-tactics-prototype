@@ -608,3 +608,10 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 製品修正commit：`c734015a7fd4271036e7a2c92844b7fc27f678b2`。fixture commit：`351e456ce031c180e4982b72b3e0d71644924b75`。
 
 **判定：** 同一tick内のblocker死亡・複数射撃で誤射損害が消失する問題を修正。実AI／Worker E2Eは未検証。
+
+
+## 40. No.332追加検証：applyAttackResolutions()の実順序（2026-12-15）
+
+No.332の17項目に、applyAttackResolutions()が通常攻撃を適用した後にfriendlyFireを適用する実際の順序を通す1項目を追加。通常攻撃で同一tick中にblocker slotが死亡しても、friendlyFire damageが次rankへ引き継がれることを確認。production source extraction harness 18/18 PASS。No.332レポート／Nodeテスト／結果JSONを18件へ更新。
+
+**判定：** 通常攻撃→friendlyFireの現在の解決順序で、今回のblocker死亡ケースは損害消失なし。
