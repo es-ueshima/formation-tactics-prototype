@@ -850,3 +850,10 @@ globalMovePending中はCanvas pointerdownを拒否していたが、既存format
 formationPointerDown()は再編中を拒否していたが、スタンプ／プリセット経由のpreviewFormationLines()と、プレビュー後に再編が始まった場合のconfirmFormationPreview()に同じガードがなかった。両関数でreformState.activeを確認し、再編中のプレビュー生成・配置確定を拒否。production関数抽出ハーネス／source audit 3/3 PASS、inline script全体のV8構文コンパイルPASS。製品commit `95b1595b8977b5dd14b2aa1d0e93ed12d95d820e`。
 
 **次工程：** No.350でrouteDraft・formationPreview・polylineDraftの残留を、モード切替／部隊切替／リセット／Worker pendingごとに状態遷移表で検証する。実ブラウザE2Eは未完了。
+
+
+## 61. 2026-12-15追記：No.350 部隊切替時の描画ドラフト残留
+
+移動Ctrl折れ線の途中で選択部隊を変更するとroutePolylineDraftが残り、以降の節点が旧部隊の経路へ追加される可能性を修正。選択ハンドラでroutePolylineDraft／routeEdit／dragを破棄し、cancelFormationPreview()で陣形側のformationDrag／formationPolylineDraft／formationPreviewも破棄。production callback extraction harness・source audit 3/3 PASS、inline script全体のV8構文コンパイルPASS。製品commit `5e5dfc309d542f86f147c48adbcd4b2f1008eb38`。
+
+**次工程：** No.351でCtrl折れ線の開始部隊IDと現在選択部隊IDの整合を開始・節点追加・確定の各段階で検証する。実ブラウザE2Eは未完了。
