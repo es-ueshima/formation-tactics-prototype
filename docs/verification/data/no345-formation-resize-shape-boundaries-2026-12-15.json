@@ -1,0 +1,22 @@
+{
+  "id": "No.345",
+  "date": "2026-12-15",
+  "productCommit": "cdc5b11744eb5d3c2eda9bb9578d84687157796e",
+  "sourceSha": "33841cc83a0f62a15a37baf0d33f3cff48bfb46c",
+  "method": "production function extraction harness in functions.exec V8; not Node.js or browser E2E",
+  "cases": 8,
+  "passed": 8,
+  "failed": 0,
+  "scenarios": [
+    "small",
+    "narrow-horizontal",
+    "narrow-vertical",
+    "near-top-left",
+    "near-bottom-right",
+    "almost-full",
+    "side-top",
+    "side-right"
+  ],
+  "inlineScriptCompile": "PASS",
+  "productFix": "Corner handles now apply one uniform scale capped by both X and Y canvas limits; side handles remain axis-independent."
+}
