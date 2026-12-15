@@ -1,0 +1,22 @@
+{
+  "id": 340,
+  "date": "2026-12-15",
+  "title": "Formation stamp geometry production-helper checks",
+  "status": "PASS",
+  "checks": 5,
+  "total": 5,
+  "checks_detail": [
+    "square stamp creates three parallel lines",
+    "wedge stamp creates three V-shaped polylines",
+    "circle stamp creates three closed 33-point loops",
+    "scale preserves center and scales extents",
+    "nearest segment identifies correct segment"
+  ],
+  "scope": "Extracted production helper harness; not browser E2E",
+  "remaining": [
+    "Chromium canvas stamp-to-soldier-slot placement",
+    "8-handle resize interaction and bounds",
+    "Shift/Ctrl pointer interaction",
+    "preset save/load shape and orientation"
+  ]
+}\n
