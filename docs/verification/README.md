@@ -664,3 +664,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.325：支援切断を狙う敵AIの目標変更・復帰](325-support-cut-target.md)：支援接続時の目標変更と切断・敗走後の復帰。Node 4/4 PASS。
 - [No.325 Node回帰テスト](../../tests/no325-support-cut-target.test.js)
+
+- [No.326：支援切断AIの目標変更後の移動方向](326-support-cut-movement.md)：支援部隊への移動方向と切断後の前線目標復帰。Node 4/4 PASS。
+- [No.326 Node回帰テスト](../../tests/no326-support-cut-movement.test.js)
