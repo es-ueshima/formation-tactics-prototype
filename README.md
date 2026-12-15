@@ -222,3 +222,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.316：衝突draftと既存route維持](docs/verification/316-blocked-draft-preserves-existing-routes.md)
 - [No.316比較ページ](no316-blocked-draft-preserves-existing-routes.html)
+
+- [No.317：複数waypoint・off-center anchorのroute追加](docs/verification/317-multi-waypoint-offcenter-anchor.md)
+- [No.317比較ページ](no317-multi-waypoint-offcenter-anchor.html)
