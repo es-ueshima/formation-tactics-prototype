@@ -889,3 +889,10 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - 製品修正commit：`c734015a7fd4271036e7a2c92844b7fc27f678b2`、fixture commit：`351e456ce031c180e4982b72b3e0d71644924b75`、No.332 test：`0f45db85a2cc1155e985ec7ce4615e42e635d1c3`、report：`0ff95771b8d829ffbb6792f9b3c0944fe5ae6bc4`、JSON：`a1e41acd7f09f393eae98e8bfa2ec34e7917b884`。No.331 harnessも17項目へ追従：`1a1e856695b358b3a5ffae47975892e229cd6b83`。
 - 次はapplyAttackResolutions全体の同時damage順序と複数blocker／複数区画／複数弓兵イベントの組合せ。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.332追加検証チェックポイント（2026-12-15）
+
+- applyAttackResolutions()の実順序（通常攻撃を先に適用、その後friendlyFire）で、同一tickに倒れたblockerの後列へ誤射損害が届くことを確認。全18/18 PASS。
+- 追加ケースcommit：`786112470934adda2775812a00f6845a9efb4ad1`。No.331/332 production-source test harness更新：`97409adbd90aa7e562ab3b8ec8c7c6f9a04fef78`／`132db7a1416ee49039db3a56e14a449926974cfe`。No.332 report/JSON/roadmap/audit updated in subsequent commits.
+- 次は複数blocker・複数区画・複数弓兵イベントの交差条件と、通常攻撃／friendlyFireの同時損害順序を広げる。
