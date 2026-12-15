@@ -709,3 +709,7 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.334：複数弓兵のfriendly-fire event順序反転](334-friendly-fire-event-order.md)：同一blockerへの複数eventでbatch順序を反転しても最終HP等が一致。Node 21/21 PASS。
 - [No.334 Node回帰テスト](../../tests/no334-friendly-fire-event-order.test.js)
+
+
+- [No.337：マウス修飾描画・陣形スタンプ](337-mouse-drawing-stamps.md)：Shift直線、Ctrl折れ線、四角／楔／円スタンプ、ホイール拡縮、8ハンドル。局所Node harness 6/6 PASS。実ブラウザE2Eは未完了。
+- [No.337 Node回帰テスト](../../tests/no337-mouse-drawing-stamps.test.js)
