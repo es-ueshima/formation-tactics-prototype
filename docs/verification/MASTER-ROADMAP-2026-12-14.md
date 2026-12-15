@@ -634,3 +634,10 @@ supportUnitFor/supportUnitForAnySectionとsupportCutAI分岐を確認。Aの後�
 buildAttackResolution()とsupportUnitFor()の式をNode harnessへ転記し、支援圧力倍率を比較。支援あり／なしの圧力比は0.55（45%減）。支援部隊の敗走・105px圏外で補正が解除され、対象区画HP0では攻撃圧力なし。Node 4/4 PASS。製品コード変更なし。実戦tick・全兵種交差・強弱評価は未完了。
 
 **M5次作業：** 支援部隊の移動・接敵・敗走に伴う補正切替のタイミングと、複数攻撃者のcrowdFactorとの合成を検証。
+
+
+## 34. 2026-12-15追記：M5 No.328
+
+buildAttackResolution()で同一対象への攻撃者1〜4人を比較。1人時比で2人1.379倍、3人1.579倍、4人1.702倍となり、crowdFactorで線形増加を抑制。支援0.55倍は2人集中時にも乗算で適用。Node 4/4 PASS。製品コード変更なし。全兵種・側面・将軍網羅は未完了。
+
+**M5次作業：** 支援切替の実tick同期と兵種／将軍マトリクスを検証。
