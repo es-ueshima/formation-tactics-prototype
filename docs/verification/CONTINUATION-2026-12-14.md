@@ -473,3 +473,19 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - main commit：`4c756411c655968213e5c03d9d8538306ea902bf`。
 - 次はglobalMoveWorkerからtransformFormationSlotsへの接続、route pivotと旋回速度制御、formationLag/formBuff解除の実挙動を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.311追加チェックポイント（2026-12-15）
+
+- 結果：[No.311レポート](311-moveblue-high-speed-formbuff.md)／[比較ページ](../../no311-moveblue-high-speed-formbuff.html)／[Chromium結果JSON](data/no311-moveblue-high-speed-formbuff-chromium-2026-12-15.json)。
+- 現行moveBlue・transformFormationSlots・updateSectionGeometry・updateFormationBuffを抽出して組み合わせ実行。8/8 PASS。
+- 高速（moveSpeed200/turnSpeed3）：37tick、turn22tick、警告10回、最大lag約0、formBuff常時true。
+- 低速（50/0.5）：139tick、turn0tick、最大lag約0、formBuff常時true。
+- pivot anchor誤差2.84e-14px以下。両route完了。
+- **仕様との不一致候補：** 高速旋回警告は出るが、剛体変換のため一時変形もformBuff解除も発生しない。高速旋回時の一時変形／効果解除は現在未実装。製品コード・製品値は未変更。
+
+## 再開時の基準点（No.311成果物追加後）
+
+- main commit：`71a5b2ad6e6f5e691767f151da58e9804b105e01`。
+- 次はglobalMoveWorkerのsimulateRoute()とmain moveBlue()の終端姿勢・時間整合、続いて高速旋回lag候補とformBuff解除しきい値を比較する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
