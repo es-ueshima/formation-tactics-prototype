@@ -966,3 +966,12 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - Ctrl折れ線開始より前にreformState.active guardを移動し、戦闘中再編と入力経路が競合しないよう修正。
 - レポート：[No.338](338-formation-pointercancel-rollback.md)、回帰テスト：[no338-formation-pointercancel-rollback.test.mjs](../../tests/no338-formation-pointercancel-rollback.test.mjs)、結果：[JSON](data/no338-formation-pointercancel-rollback-2026-12-15.json)。production-source静的検査7/7 PASS。
 - これは実ブラウザpointer eventのE2Eではない。次はChromium実canvasで既存プレビューあり／なしの取消、Shift/Ctrl描画、スタンプ配置・resize、routeDraft／globalMovePending競合を確認する。
+
+
+## No.339追加チェックポイント（2026-12-15）
+
+- 製品修正commit：`61463357ac28114772c10cac061774771f1fb93c`。
+- integrated-simulator.htmlの`runSlotHealthTests()`末尾に不足していた閉じ括弧を追加。従来の`Unexpected token ')'`を解消。
+- production source V8構文検査：対象関数単体PASS、inline script全体（186,379 bytes）PASS、2/2。
+- レポート：[No.339](339-integrated-simulator-syntax-fix.md)、回帰テスト：[no339-integrated-simulator-syntax.test.mjs](../../tests/no339-integrated-simulator-syntax.test.mjs)、結果：[JSON](data/no339-integrated-simulator-syntax-2026-12-15.json)。
+- **未完了：** 実ブラウザの初期化・canvas pointer event・Workerを含むE2E。次はNo.337/338操作を実ブラウザで確認する。
