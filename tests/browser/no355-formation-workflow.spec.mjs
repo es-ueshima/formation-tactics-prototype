@@ -492,8 +492,11 @@ try {
     const api=window.__generalBattleTest;
     api.reset();
     const route=(x,y,ex,ey)=>({pivot:{x,y},anchor:{x:0,y:0},points:[{x:ex,y:ey}],index:0,finalAngle:Math.atan2(ey-y,ex-x),settling:false});
-    api.setUnit('A',{x:100,y:100,angle:0,route:route(100,100,500,100)});
-    api.setUnit('B',{x:300,y:-100,angle:0,route:route(300,-100,300,300)});
+    const a=api.getState().units.find(u=>u.id==='A'),b=api.getState().units.find(u=>u.id==='B');
+    const slotsA=api.getSoldierSlotsByUnitId('A'),slotsB=api.getSoldierSlotsByUnitId('B');
+    const ax=100,ay=100,bx=300,by=-100;
+    api.setUnit('A',{x:ax,y:ay,angle:0,formationSlots:slotsA.map(s=>({...s,x:s.x+ax-a.x,y:s.y+ay-a.y})),route:route(ax,ay,500,ay)});
+    api.setUnit('B',{x:bx,y:by,angle:0,formationSlots:slotsB.map(s=>({...s,x:s.x+bx-b.x,y:s.y+by-b.y})),route:route(bx,by,bx,300)});
     api.setUnit('C',{route:null});
     api.requestGlobalMoveSchedule(null,false);
   });
