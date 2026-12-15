@@ -216,3 +216,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.314：部隊routed時のglobalMoveSchedule再予約](docs/verification/314-routed-global-move-replan.md)
 - [No.314比較ページ](no314-routed-global-move-replan.html)
+
+- [No.315：既存移動中の新規route追加](docs/verification/315-add-route-during-movement.md)
+- [No.315比較ページ](no315-add-route-during-movement.html)
