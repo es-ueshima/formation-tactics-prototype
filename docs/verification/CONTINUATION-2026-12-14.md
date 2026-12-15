@@ -457,3 +457,19 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - main commit：`554ceada543f6bfd2ea5a4f1690ad8bfc3557fdb`。
 - 次は現行transformFormationSlots・移動workerを使った実回転、旋回速度・formationLag・formBuff解除と遮蔽の関係を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.310追加チェックポイント（2026-12-15）
+
+- 結果：[No.310レポート](310-transform-formation-slots-rotation.md)／[比較ページ](../../no310-transform-formation-slots-rotation.html)／[Chromium結果JSON](data/no310-transform-formation-slots-rotation-chromium-2026-12-15.json)。
+- 現行mainからupdateSectionGeometry()とtransformFormationSlots()をそのまま抽出し、0/45/90/135/180度を実行。7/7 PASS。
+- slot位置は静的参照形状と1e-8以内で一致。slot間距離・ID・HP/aliveを維持。
+- translation+rotation（215,130,0°→240,150,90°）も一致。
+- 身体遮蔽は代表線5/5、slot別216〜225/225。盾面方向候補は0°0/225→180°225/225。
+- ただしglobalMoveWorker・route追従・角速度制限・formationLag/formBuff解除・実戦tickは未検証。製品コード・製品値未変更。
+
+## 再開時の基準点（No.310成果物追加後）
+
+- main commit：`4c756411c655968213e5c03d9d8538306ea902bf`。
+- 次はglobalMoveWorkerからtransformFormationSlotsへの接続、route pivotと旋回速度制御、formationLag/formBuff解除の実挙動を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
