@@ -1,0 +1,21 @@
+{
+  "task": "No.354",
+  "date": "2026-12-15",
+  "scope": "formation preview conflict and owner binding",
+  "checks": [
+    "preview rejects routeDraft",
+    "preview rejects routePolylineDraft",
+    "preview rejects routeEdit",
+    "preview rejects drag",
+    "preview rejects globalMovePending",
+    "commit rejects all movement conflicts",
+    "preview binds unitId",
+    "commit rejects selected-unit mismatch",
+    "reform guards retained",
+    "invalid layout guard retained",
+    "creation paths funnel through preview"
+  ],
+  "status": "PASS_LOCAL_AUDIT_ONLY",
+  "browserE2E": "NOT_RUN",
+  "nodeTest": "ADDED_NOT_EXECUTED"
+}
