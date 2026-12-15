@@ -784,3 +784,5 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 
 
 - [No.358：移動予約Workerと陣形確定・古い応答の競合検証](358-movement-worker-formation-commit-stale-response.md)：pending中の陣形確定拒否、予約成功後のdraft確定、古いWorker応答の無視をPlaywrightハーネスへ追加。製品HTML／ハーネス構文PASS、source audit PASS。実Chromium／実Worker E2Eは未実施。
+
+- [No.359：経路なし再予約による古いpending残留の修正](359-empty-movement-reschedule-pending-cleanup.md)：旧Worker停止後に入力経路がない場合のpending解除漏れを修正。draft保持・ボタン復元・再生状態復元をproduction関数抽出ハーネス1/1 PASS。ブラウザシナリオ追加、実Chromium E2Eは未実施。
