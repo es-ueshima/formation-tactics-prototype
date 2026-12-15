@@ -235,3 +235,15 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 2配置ともunits配列順を逆転しても、全ユニットのHP・全slot状態・イベント集計が一致。
 
 **判定：** 弓兵同士も味方slotとして射線を遮り、配置次第で相互誤射が発生する。弓兵を離すと相互誤射を避けられる一方、Cの攻撃pair数は128→20へ減少。射手の配置そのものに戦術的なトレードオフが生まれる可能性がある。製品コード・製品値は未変更。
+
+
+## 15. No.307：盾frontGuardと身体遮蔽の分離（2026-12-15）
+
+結果：[No.307レポート](307-shield-frontguard-body-occlusion.md)／[比較ページ](../../no307-shield-frontguard-body-occlusion.html)／[Chromium結果JSON](data/no307-shield-frontguard-body-occlusion-chromium-2026-12-15.json)。
+
+- 現行buildAttackResolution、attackPairs、findFriendlyFireBlockerを使い、正面・側面・背面の攻撃をshield/infantryで比較。Chromium 7/7 PASS。
+- shield/infantryの受圧力合計比は正面0.7838、背面0.8933、側面0.9315。
+- 各区画の実測比は`1 - frontRatio * (1 - 0.68)`と一致。frontGuard=.68は正面と判定された接触方向だけに作用。
+- shieldのsectionAnglesを反転しても身体遮蔽blocker IDは不変。troopTypeをinfantryに変更しても不変。
+
+**判定：** frontGuardは敵から受ける正面圧力を減らす。一方、身体遮蔽はslot位置だけで決まり、盾の向き・兵種に依存しない。現行の身体遮蔽は全兵士共通で、盾固有の遮蔽ではない。製品コード・製品値は未変更。
