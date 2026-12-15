@@ -1,0 +1,15 @@
+{
+  "browser":"Chromium 144.0.7559.96",
+  "method":"Playwright page.set_content",
+  "page_errors":[],
+  "checks":7,
+  "passed":7,
+  "pressure": {
+    "front":{"shield_total":1.47937792,"infantry_total":1.88736,"ratio":0.7838345202},
+    "back":{"shield_total":1.0434133333,"infantry_total":1.168,"ratio":0.8933333333},
+    "side":{"shield_total":1.9121706667,"infantry_total":2.0528,"ratio":0.9314938945}
+  },
+  "body_blocker_ids_before":["S:3:2","S:3:2","S:2:2","S:1:2","S:1:2"],
+  "body_blocker_ids_after_facing_change":["S:3:2","S:3:2","S:2:2","S:1:2","S:1:2"],
+  "body_blocker_ids_after_troop_type_change":["S:3:2","S:3:2","S:2:2","S:1:2","S:1:2"]
+}
