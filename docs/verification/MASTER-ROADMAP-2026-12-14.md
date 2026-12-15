@@ -560,3 +560,10 @@ A/Bのroute進行中にCのdraft routeを追加。buildGlobalMoveInput(draft)が
 Cの新draft routeをAの終点へ重ね、worker no-safe-orderを発生させた。requestGlobalMoveSchedule()は既存scheduleをcandidate-blockedとして維持し、A/BのglobalStartAt・routeを変更せず、Cのdraftだけ未確定で残す。commit/cancel操作・runningも復帰。A/B軌道はworker予測と一致。Chromium 9/9 PASS。製品コード変更なし。
 
 **M2次作業：** 複数waypoint・anchor変更を含む新規route追加と再予約を検証。続いてWorkerエラー・再予約中の再入力・キャンセル競合を確認。
+
+
+## 23. 2026-12-15追記：M2 No.317
+
+A/B移動中にCへanchor=(0,30)・2 waypointのrouteを追加。worker planとmain moveBlue/transformFormationSlotsを比較し、全slot軌道誤差1.40e-12px以下。移動中anchorとroute.pivotの誤差5.68e-14px、終端anchorは最終waypointから1.19px（既存の4px到着判定内）。A/B既存route維持、C draft commit。Chromium 9/9 PASS。Worker通信だけFakeWorker、製品コード変更なし。
+
+**M2次作業：** 既存route上の任意点を掴み直してanchorを変更した場合の再予約整合、Workerエラー・再予約中の再入力・キャンセル競合を検証する。
