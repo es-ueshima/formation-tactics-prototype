@@ -272,3 +272,15 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 盾面方向候補は0°で0/225、120°で96/225、150°で217/225、180°で225/225。
 
 **判定：** 回転によって身体遮蔽の担当slotは変わるが、身体遮蔽そのものは大きく失われない。この配置では盾面方向の方が回転角へ強く依存する。固定位置の静的回転であり、実移動worker・旋回速度・隊列変形は未検証。製品コード・製品値は未変更。
+
+
+## 18. No.310：実transformFormationSlotsによる回転検証（2026-12-15）
+
+結果：[No.310レポート](310-transform-formation-slots-rotation.md)／[比較ページ](../../no310-transform-formation-slots-rotation.html)／[Chromium結果JSON](data/no310-transform-formation-slots-rotation-chromium-2026-12-15.json)。
+
+- integrated-simulator.htmlからupdateSectionGeometry()・transformFormationSlots()をそのまま抽出し、0/45/90/135/180度の回転を実行。Chromium 7/7 PASS。
+- slot位置は静的参照形状と1e-8以内で一致、slot間距離も浮動小数点誤差程度。slot ID/HP/alive維持。
+- translation+rotation（215,130,0°→240,150,90°）も静的参照形状と一致。
+- 身体遮蔽は代表線5/5、slot別216〜225/225。盾面方向候補は0°0/225→180°225/225。
+
+**判定：** transformFormationSlots単体の剛体変換は安定。globalMoveWorker・route追従・旋回速度制限・formationLag・formBuff解除・実戦tickは未検証。製品コード・製品値は未変更。
