@@ -1,14 +1,16 @@
 {
-  "runtime":"Node.js v22.16.0",
-  "checks":4,
-  "passed":4,
-  "product_code_changed":false,
-  "cases":{
-    "blocker_front_slot_takes_damage":true,
-    "slot_hp_matches_section_hp_and_section_view":true,
-    "blocker_movement_removes_friendly_fire_and_restores_target_pressure":true,
-    "routed_blocker_is_excluded":true,
-    "invalid_nan_damage_is_ignored":true
+  "runtime": "Node.js v22.16.0",
+  "checks": 4,
+  "passed": 4,
+  "product_code_changed": false,
+  "cases": {
+    "blocker_front_slot_takes_damage": true,
+    "slot_hp_matches_section_hp_and_section_view": true,
+    "blocker_movement_removes_friendly_fire_and_restores_target_pressure": true,
+    "routed_blocker_is_excluded": true,
+    "invalid_nan_damage_is_ignored": true
   },
-  "scope":"applyFriendlyFireDamage/applySectionDamage branch-level harness; no full update/Worker E2E"
+  "scope": "applyFriendlyFireDamage/applySectionDamage branch-level harness; no full update/Worker E2E",
+  "retested_after_no334_fix": true,
+  "retest_result": "Node.js 4/4 PASS。blocker slot損傷、区画HP同期、移動／敗走後の射線解除を再確認。"
 }
