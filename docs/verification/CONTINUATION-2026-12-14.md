@@ -871,3 +871,12 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - 製品側の変更対象3関数（requestGlobalMoveSchedule、applyFriendlyFireDamage、cancelRouteDraft）も構文チェックPASS。
 - Chromium branch-level harnessは16 suite／342 assertion PASS、pageerror 0件。No.321専用ページは7/7 PASS。
 - 実integrated-simulator.htmlはGitHub Pages／file URLへのChromiumアクセスが管理者ポリシーでblocked。page.set_contentによるbranch-level検証は可能だが、実HTML全体・実canvas・実WorkerのM1統合E2Eはまだ未実施。
+
+
+## No.331追加チェックポイント（2026-12-15）
+
+- 結果：[No.331レポート](331-friendly-fire-overflow.md)／[Node回帰テスト](../../tests/no331-friendly-fire-overflow.test.js)／[結果JSON](data/no331-friendly-fire-overflow-node-2026-12-15.json)。
+- applyFriendlyFireDamage()のslot HP事前capを除去し、余剰誤射damageが次rankへ届くよう修正。production sourceからrunFriendlyFireSlotTests()を抽出してNode実行し15/15 PASS。
+- 製品修正commit：`9a594b08d90a95eb1895bc55124d61214d0151b2`。test exposure/additional assertions：`7fdc6a47de6eae1ec4b0091edf984f1345714eb8`。テストスクリプト：`eb7f561b4abc653e0eeac295277ca22da696024d`、レポート：`e9730a8d15974f68a14d8d21d74f27f1746dae87`、結果JSON：`80cfbbf1e5e1f1b3bcaed2110eb406face544aae`。
+- 次は同一tickのblocker死亡・複数射撃時にfriendly-fire損害が失われないかを検証。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
