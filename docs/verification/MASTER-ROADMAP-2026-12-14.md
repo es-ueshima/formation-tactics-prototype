@@ -655,3 +655,10 @@ buildAttackResolution()で同一対象への攻撃者1〜4人を比較。1人時
 弓兵の射線blockerと対象側支援を同時に検証。射線クリア時1.0、blockerあり0.35、blocker＋支援あり0.1925（0.35×0.55）。friendly-fire incident pressureは対象側支援の有無で変わらない。Node 4/4 PASS。製品コード変更なし。applyFriendlyFireDamage()のslot HP反映は未検証。
 
 **M5次作業：** friendly-fire damageがblocker slotへ実際に反映され、区画HPと同期するか、blocker移動・死亡時の再判定を検証。
+
+
+## 37. 2026-12-15追記：M5 No.331
+
+applyFriendlyFireDamage/applySectionDamage/ensureSlotHealthを確認。射線を遮った味方Yの前衛slotが損傷し、区画HP・sections表示用HPがslot合計と一致。圧力・乱れも増加。blocker移動／敗走後はfriendlyFire判定解除。NaN damage拒否。Node 4/4 PASS。製品コード変更なし。実update(dt)同一tick連続は未検証。
+
+**M5次作業：** 実update(dt)で弓兵射撃→blocker損傷→死亡→射線開通の連続tickを検証。
