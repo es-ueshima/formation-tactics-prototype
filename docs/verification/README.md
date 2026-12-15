@@ -628,3 +628,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.312：globalMoveWorkerとmain moveBlueの軌道一致](312-worker-main-route-parity.md)：単独routeのworker/main軌道を4条件で比較。Chromium 4/4 PASS。
 - [No.312比較ページ](../../no312-worker-main-route-parity.html)
+
+- [No.313：3部隊同時route予約とmain開始時刻](313-three-route-delay-integration.md)：開始delayの1tickずれを修正し、worker/main軌道とpair間隔が一致。Chromium 5/5 PASS。
+- [No.313比較ページ](../../no313-three-route-delay-integration.html)
