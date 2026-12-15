@@ -385,3 +385,16 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - Worker通信だけFakeWorker。製品コード変更なし。
 
 **判定：** 既存route線上の中間点挿入・移動・preview保持・commit・移動整合は成立。endpoint編集・pointercancelは未検証。
+
+
+## 27. No.319：route endpoint編集とpointercancel（2026-12-15）
+
+結果：[No.319レポート](319-endpoint-edit-pointercancel.md)／[比較ページ](../../no319-endpoint-edit-pointercancel.html)／[Chromium結果JSON](data/no319-endpoint-edit-pointercancel-chromium-2026-12-15.json)。
+
+- 現行routeEdit相当処理、prepareRouteDraftForCommit、requestGlobalMoveSchedule、moveBlue、worker planを使用。Chromium 11/11 PASS。
+- endpoint(400,130)を既存pointとしてhitし、(420,120)へ移動。inserted=false、index1。
+- 1回目のpointercancelではrouteEditだけを破棄し、元route points・routeDraftを維持。
+- 2回目のendpoint編集をcommitし、worker/main最大軌道誤差4.01e-13px。anchor/pivotも一致。
+- Worker通信だけFakeWorker。製品コード変更なし。
+
+**判定：** endpoint直接編集とpointercancelの元route保持は成立。再予約中の再入力・cancel競合は未検証。
