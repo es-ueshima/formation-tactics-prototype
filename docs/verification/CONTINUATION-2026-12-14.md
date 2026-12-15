@@ -840,3 +840,17 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.335 Node回帰テストcommit：`49cc01b2d98d4d08aad46a4177c59297ae5bfd35`（後続の出力改行修正commit：`b8e402321bb61b5b56d549323ae66bbc0f62df68`）、レポート：`338d5fc7b6ac4e2fe037f8cd71a6af96e40113bd`、結果JSON：`b8bfe20c8f061851ce65512b537d6f24ab2a582d`。以降README・監査・ロードマップ・継続資料を更新。
 - 次はfriendly fire No.331〜335回帰の集約と、M1統合E2Eの実行環境再試行。
 - 人間による初見プレイテストは引き続きスキップ。
+
+
+## No.336追加チェックポイント（2026-12-15）
+
+- 結果：[No.336レポート](336-support-reallocation-pressure.md)／[Node回帰テスト](../../tests/no336-support-reallocation-pressure.test.js)／[結果JSON](data/no336-support-reallocation-pressure-node-2026-12-15.json)。
+- 支援B離脱→C代替→C敗走で圧力比0.55→1.0→0.55→1.0。Node 4/4 PASS。
+- buildAttackResolution()は各解決時にsupportPressureFactor()を再評価。製品コード変更なし。実update(dt)・AI移動・表示同期は未検証。
+
+## 再開時の基準点（No.336成果物追加後）
+
+- 製品修正commit：`5479031676932ddae7ce1f5b13364d69049859cf`（No.334 stale friendly-fire incident fix）。
+- No.336 Node回帰テストcommit：`e52e38479631cf14290ccc2e22f990fea9d7face`（後続の出力改行修正commit：`1035ecb4b3902769a6f483a7c7e0502c8e91fd03`）、レポート：`3444e0481f53e06e67cbcb498ca41addfb5031d1`、結果JSON：`546a713f8b6cb22e8cc40e4908c4044b4e263dca`。以降README・監査・ロードマップ・継続資料を更新。
+- 次はsupportCutAIの目標変更と支援圧力切替の実update(dt)同tick同期を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
