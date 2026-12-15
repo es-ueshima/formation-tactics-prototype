@@ -854,3 +854,11 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.336 Node回帰テストcommit：`e52e38479631cf14290ccc2e22f990fea9d7face`（後続の出力改行修正commit：`1035ecb4b3902769a6f483a7c7e0502c8e91fd03`）、レポート：`3444e0481f53e06e67cbcb498ca41addfb5031d1`、結果JSON：`546a713f8b6cb22e8cc40e4908c4044b4e263dca`。以降README・監査・ロードマップ・継続資料を更新。
 - 次はsupportCutAIの目標変更と支援圧力切替の実update(dt)同tick同期を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## Chromium再実行チェックポイント（2026-12-15）
+
+- Playwright 1.57.0 + Chromium 144.0.7559.96 + page.set_contentで、branch-level harness 16 suite／342 assertionを実行。全suite PASS、pageerror 0件。
+- 対象：No.321〜333、No.334修正後、No.335、No.336のローカル再現ハーネス。No.321のWorker error／constructor failure専用ページは別途7/7 PASS。
+- これは関数分岐・固定条件のChromium実行であり、integrated-simulator.html全体の実canvas pointer event／実Worker通信を含むM1統合E2Eではない。
+- Chromiumは起動可能。file://は管理者ポリシーでblockedだが、page.set_contentは成功。次回はGitHubの現行HTML内容を取得できる手段を整え、実HTMLの統合検証を再試行する。
