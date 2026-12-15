@@ -1,0 +1,11 @@
+{
+  "browser":"Chromium 144.0.7559.96",
+  "method":"Playwright controlled FakeWorker responses",
+  "checks":9,
+  "passed":9,
+  "case_speed_retry":{"initial_wasRunning":true,"retry_wasRunning":true,"old_worker_terminated":true,"stale_response_ignored":true,"new_response_resumes_running":true},
+  "case_cancel_draft":{"draft_cleared":true,"existing_route_replanned":true,"stale_response_ignored":true,"new_response_resumes_running":true},
+  "case_originally_paused":{"initial_wasRunning":false,"retry_wasRunning":false,"remains_paused":true},
+  "product_change":"integrated-simulator.html requestGlobalMoveSchedule prologue",
+  "product_commit":"0133d8ac865a1fb01cb896c0274444b6a8fc3277"
+}
