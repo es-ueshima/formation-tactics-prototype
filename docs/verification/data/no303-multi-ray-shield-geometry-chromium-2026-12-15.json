@@ -1,0 +1,15 @@
+{
+  "browser": "Chromium",
+  "method": "Playwright page.set_content",
+  "page_errors": [],
+  "checks": 6,
+  "passed": 6,
+  "results": [
+    {"name":"遮蔽なし","representative":"0/5","rays":"0/225","rate":"0.0%"},
+    {"name":"盾列・全面","representative":"5/5","rays":"145/225","rate":"64.4%"},
+    {"name":"盾列・中央1区画欠損","representative":"4/5","rays":"86/225","rate":"38.2%"},
+    {"name":"盾列・中央3区画欠損","representative":"2/5","rays":"18/225","rate":"8.0%"},
+    {"name":"盾列・横に11pxずれ","representative":"0/5","rays":"132/225","rate":"58.7%"},
+    {"name":"盾列・横に22pxずれ","representative":"4/5","rays":"136/225","rate":"60.4%"}
+  ]
+}
