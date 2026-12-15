@@ -783,3 +783,17 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.331 Node回帰テストcommit：`25611e9be01feaf6ea61d87e247b3b754d1eff99`（後続の出力改行修正commit：`905ac34b5c5de7b548de3c0f3b5d5dc6f2791232`）、レポート：`c08095d7b7bbc059758749a1d2ca58e5162492f0`、結果JSON：`04af7b34a0dc3edc25292333e835ecf3fedb3a9a`。以降README・監査・ロードマップ・継続資料を更新。
 - 次は実update(dt)で射撃→blocker損傷→死亡→射線開通の連続tickを検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.332追加チェックポイント（2026-12-15）
+
+- 結果：[No.332レポート](332-friendly-fire-blocker-time.md)／[Node回帰テスト](../../tests/no332-friendly-fire-blocker-time.test.js)／[結果JSON](data/no332-friendly-fire-blocker-time-node-2026-12-15.json)。
+- 固定位置1射手・1blockerでrow0死亡まで11,575tick＝192.9秒。row1/2は射線外でblocker解除、圧力係数0.35→1.0。Node 1/1 PASS。
+- friendly-fireの長期chip damageとしての挙動。AI移動・複数射手・実update(dt)は未検証。製品コード変更なし。
+
+## 再開時の基準点（No.332成果物追加後）
+
+- 製品修正commit：`d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`（No.322 latest routeDraft button state fix）。
+- No.332 Node回帰テストcommit：`1e524eb5f4be8408e81457a1e2c133e892f5da3a`（後続の出力改行修正commit：`70c162d609c55bdb504cba0c546610ab5530f17e`）、レポート：`9395e91d035e77121a8c3742dcbccda1a7193558`、結果JSON：`4d55ed5ca61907698abc23de52a33f13864e0e90`。以降README・監査・ロードマップ・継続資料を更新。
+- 次は複数弓兵のblocker損耗時間と、blocker移動／死亡／別兵士への再選定を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
