@@ -829,3 +829,10 @@ No.343の代表ケースを拡張し、四隅4方向・四辺4方向の全8ハ�
 Enter／Escapeの折れ線ショートカットがdocument全体で処理され、プリセット名入力欄・選択欄・ボタン等にフォーカス中でも陣形／移動折れ線を確定・取消する問題を修正。input／textarea／select／button／contenteditable内ではショートカット処理をreturnする。production source audit 9/9、抽出keydown handlerの入力欄・ボタン抑止／canvas側Enter確定の局所確認3/3 PASS。inline script全体のV8構文コンパイルPASS。製品commit `b5c8f625129ceb96925daf38d780c055419868da`。
 
 **次工程：** No.347で陣形描画→スタンプ／折れ線編集→サイズ調整→配置確定→プリセット保存／呼び出しを連続実行し、routeDraft／globalMovePendingとの相互排他も検証する。実ブラウザCanvas E2Eは未完了。
+
+
+## 58. 2026-12-15追記：No.347 陣形ドラフト・プレビュー・プリセットの競合
+
+Ctrl折れ線ドラフト中に「プレビュー取消」を押してもドラフトが残り、Enterで後から復活する問題を修正。取消時にformationDrag／formationPolylineDraft／formationPreviewをまとめて破棄。ドラフト中の配置確定は拒否し、正常なプリセット呼び出しは検証後にドラフトを置換、不正データでは既存ドラフトを維持。production関数抽出ハーネス3/3 PASS、inline script全体のV8構文コンパイルPASS。製品commit `ae5b7ec6cf1acebc020bccedb012639457220922`。
+
+**次工程：** No.348で選択部隊変更・再編中・globalMovePending状態と陣形編集ドラフトの相互排他を検証。実ブラウザCanvas E2Eは未完了。
