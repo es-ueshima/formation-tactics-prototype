@@ -284,3 +284,15 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 身体遮蔽は代表線5/5、slot別216〜225/225。盾面方向候補は0°0/225→180°225/225。
 
 **判定：** transformFormationSlots単体の剛体変換は安定。globalMoveWorker・route追従・旋回速度制限・formationLag・formBuff解除・実戦tickは未検証。製品コード・製品値は未変更。
+
+
+## 19. No.311：moveBlue高速旋回とformBuff（2026-12-15）
+
+結果：[No.311レポート](311-moveblue-high-speed-formbuff.md)／[比較ページ](../../no311-moveblue-high-speed-formbuff.html)／[Chromium結果JSON](data/no311-moveblue-high-speed-formbuff-chromium-2026-12-15.json)。
+
+- 現行moveBlue、transformFormationSlots、updateSectionGeometry、updateFormationBuff、turnAngleを抽出して組み合わせ実行。Chromium 8/8 PASS。
+- 高速（moveSpeed=200、turnSpeed=3）：37tick、isTurning22tick、警告10回、最大formationLag約0、formBuffは全期間true。
+- 低速（50、0.5）：139tick、isTurning0tick、警告0回、最大lag約0、formBuffは全期間true。
+- pivot anchor誤差は2.84e-14px以下。両routeとも完了。
+
+**重要な未実装候補：** moveBlueは高速旋回警告を出すが、transformFormationSlotsが毎tick剛体回転し、updateFormationBuffはtemplateとのlagを0と判定する。そのため高速旋回でも一時変形・formBuff解除が起きない。以前の設計方針「高速旋回時は陣形効果を一時解除」と不一致の可能性。製品コード・製品値は未変更。
