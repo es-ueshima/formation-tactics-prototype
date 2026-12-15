@@ -661,3 +661,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.324：部隊敗走・軍全体敗北・時間切れ評価の境界](324-victory-thresholds.md)：部隊敗走と軍全体敗北の区別、崩壊タイマー、時間切れ評価境界。Node 8/8 PASS。
 - [No.324 Node回帰テスト](../../tests/no324-victory-thresholds.test.js)
+
+- [No.325：支援切断を狙う敵AIの目標変更・復帰](325-support-cut-target.md)：支援接続時の目標変更と切断・敗走後の復帰。Node 4/4 PASS。
+- [No.325 Node回帰テスト](../../tests/no325-support-cut-target.test.js)
