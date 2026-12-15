@@ -700,3 +700,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.331：弓兵friendly fireのslot損害・区画HP同期とoverflow修正](331-friendly-fire-overflow.md)：slot HP capによる余剰損害消失を修正。production source test 15/15 PASS。
 - [No.331 Node回帰テスト](../../tests/no331-friendly-fire-overflow.test.js)
+
+- [No.332：同一tick内のblocker死亡と複数弓兵の誤射損害](332-same-tick-friendly-fire.md)：blocker死亡後も残存rankへ損害を継続。Node 17/17 PASS。
+- [No.332 Node回帰テスト](../../tests/no332-same-tick-friendly-fire.test.js)
