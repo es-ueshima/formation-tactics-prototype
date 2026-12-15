@@ -2,9 +2,10 @@
   "browser": "Chromium 144.0.7559.96",
   "method": "Playwright page.set_content",
   "page_errors": [],
-  "checks": 10,
-  "passed": 10,
-  "simulation": {"seconds":600,"ticks":36000,"dt":0.016666666666666666,"runtime_ms":1533.1,"initial_attack_pairs":143,"stubbed":["generalMods","supportPressureFactor","spreadFrontlinePressure"]},
+  "checks": 11,
+  "passed": 11,
+  "simulation": {"seconds":600,"ticks":36000,"dt":0.016666666666666666,"runtime_ms":1973.2,"initial_attack_pairs":143,"stubbed":["generalMods","supportPressureFactor","spreadFrontlinePressure"]},
+  "infantry_control": {"seconds":600,"ticks":36000,"runtime_ms":1421.3,"troop_type_changed_only":true,"final_hp":[100,0,23.536,0,100],"slot_hp_alive_identical_to_shield":true,"blocker_ids_identical_to_shield":true},
   "snapshots": [
     {"seconds":0,"alive_slots":14,"dead_slots":0,"hp_total":500,"representative_blocked":"5/5","slot_rays_blocked":"215/225","friendly_fire_events":0},
     {"seconds":60,"alive_slots":14,"dead_slots":0,"hp_total":461.8,"representative_blocked":"5/5","slot_rays_blocked":"215/225","friendly_fire_events":5},
