@@ -1,0 +1,14 @@
+{
+  "runtime":"Node.js v22.16.0",
+  "checks":288,
+  "passed":288,
+  "troop_types":["infantry","shield","spear","bow","lightCavalry","cavalry"],
+  "player_generals":["aggressive","defensive","maneuver","command"],
+  "enemy_generals":["aggressive","defensive","maneuver","command"],
+  "enemy_difficulties":["easy","normal","hard"],
+  "support_pressure_ratio":0.55,
+  "max_ratio_deviation":1.11e-16,
+  "minimum_unsupported_pressure":0.133665,
+  "friendly_fire_blocker":"stubbed null",
+  "product_code_changed":false
+}
