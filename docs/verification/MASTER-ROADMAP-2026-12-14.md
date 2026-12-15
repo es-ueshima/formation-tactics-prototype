@@ -948,3 +948,9 @@ fake Workerにfail()を追加し、候補draftのno-safe-order時に既存schedu
 速度・旋回速度・兵種・将軍の変更後、buildGlobalMoveInput()が最新値を各unitのmoveSpeed／turnSpeed／moveMod／turnModへ反映し、Workerが補正値を移動／旋回計算へ使うことを監査。pending中の連続変更では旧Workerをterminateしtask IDを更新。前回scheduleのdelays／durations／endはWorker入力へ渡さず、新Worker成功応答でglobalMoveSchedule全体を置換する。連続4変更と新旧schedule値の差をPlaywrightハーネスへ追加。HTML／ハーネス構文コンパイルPASS、source audit 5/5。実Chromium／実Worker E2Eは未実施。詳細：[No.363](./363-movement-reservation-worker-input-integrity.md)。
 
 **次工程：** No.364で、予約成功後の実移動進行がWorkerの計画値（遅延・所要時間・最終位置）と一致するか、実時間更新側のschedule消費を監査する。
+
+## 2026-12-15追記：No.364 Worker予測と実移動進行の時間整合性
+
+WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・settlingを同じ順序で処理することを監査。globalStartAtのdelay判定もWorkerのdelay適用と対応。全route消滅時にactive=falseだけでstatus='scheduled'が残る不備を修正し、status='complete'／completedAt／「移動完了」表示を設定。実Workerで予約し、実moveBlue完了時間とWorker予測durationを1tick以内で比較するブラウザシナリオを追加。製品HTML／ハーネス構文PASS。実Chromium E2Eは未実施。詳細：[No.364](./364-worker-live-movement-timing-parity.md)。
+
+**次工程：** No.365で複数部隊が異なるdelayで出発するケースを実移動とWorker予測で照合し、schedule.endが最後の部隊の完了時刻を正しく表すか、途中の敗走・route再予約時に完了状態が誤判定されないかを検証する。
