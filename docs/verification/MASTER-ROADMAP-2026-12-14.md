@@ -864,3 +864,10 @@ formationPointerDown()は再編中を拒否していたが、スタンプ／プ�
 陣形折れ線にunitIdを保持し、確定時に現在選択中の味方・未敗走部隊と一致するか検証。移動折れ線も節点追加前と確定時にunitオブジェクトの同一性・選択部隊ID・所属・敗走状態を確認し、不一致ドラフトは破棄。production function extraction harness 2/2、source audit 4/4 PASS、inline script全体のV8構文コンパイルPASS。製品commit `2b78ceb6ff92df647cfb96023154961f7b7b0525`。
 
 **次工程：** No.352で陣形／移動のモード切替、再生開始、スタンプ、プリセット呼び出し時のdraftとpreviewの扱いを検証し、操作途中の状態が残留しないことを確認する。実ブラウザE2Eは未完了。
+
+
+## 63. 2026-12-15追記：No.352 移動経路編集中の陣形プリセット呼び出し競合
+
+移動経路のrouteDraft／routePolylineDraft／routeEdit／drag／globalMovePending中に陣形プリセットを呼び出せたため、loadFormationPreset()の先頭でこれらの状態を検査し、競合時は既存移動操作を保持したまま呼び出しを拒否。production function extraction harnessでrouteDraft・routePolylineDraft両ケースPASS、source audit 3/3 PASS、inline script全体のV8構文コンパイルPASS。製品commit `52048fabd97800f88930939068277ef4bb7b2518`。
+
+**次工程：** No.353でスタンプ・プリセット・手描きラインの陣形編集ロック（再編中／移動予約中／未確定移動経路）を共通観点で監査する。実ブラウザE2Eは未完了。
