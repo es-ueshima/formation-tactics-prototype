@@ -307,3 +307,16 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - worker/mainのsample数・durationが一致。全sampleのunit中心・全slot位置の最大誤差は2.34e-13px以下。
 
 **判定：** 単独routeのworker予測とmain実移動は一致。globalMoveWorkerの3部隊同時plan()、delay、globalStartAt、複数route衝突回避は未検証。製品コード・製品値は未変更。
+
+
+## 21. No.313：3部隊同時route予約とmain開始時刻（2026-12-15）
+
+結果：[No.313レポート](313-three-route-delay-integration.md)／[比較ページ](../../no313-three-route-delay-integration.html)／[Chromium結果JSON](data/no313-three-route-delay-integration-chromium-2026-12-15.json)。
+
+- worker plan()の3部隊予約delayをmain buildGlobalMoveInput()/moveBlue()/transformFormationSlots()へ反映。Chromium 5/5 PASS。
+- 修正前、delay=.5秒のB/Cは0.5秒時点で1tick先行。軌道誤差B4.32px、C2.93px。A-B最小間隔もworker26.03pxに対しmain23.95px。
+- moveBlue()の開始条件を`elapsed<=m.globalStartAt+1e-9`へ修正。update()がelapsedを先に加算するため、scheduled start時刻のtickではまだ初期位置を維持する。
+- 修正後、3部隊すべてのworker/main軌道誤差は5.12e-13px以下。pair別最小間隔も一致（A-B26.03、A-C128.45、B-C34.51px）。
+- 製品変更：integrated-simulator.htmlのmoveBlue()開始判定1箇所。commit `d194d9c26e4cb2a82b1cf6016ea49c587c34b162`。
+
+**判定：** delay適用の1tick先行を解消。今回の交差routeでworker衝突予測とmain実移動が一致。別route形状・routed再予約・既存route追加は引き続き未検証。
