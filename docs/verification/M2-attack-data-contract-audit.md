@@ -424,3 +424,14 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 製品修正commit `d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`。DOM/canvas/実Worker統合E2Eではない。
 
 **判定：** pending開始後に生成されたrouteDraftの操作不能問題を修正。次はrouteEdit中の速度変更・pointercancel・pointerup順序と連続commit/cancelを検証する。
+
+
+## 30. No.323：routeEditとpending予約の入力順序（2026-12-15）
+
+結果：[No.323レポート](323-route-edit-pending-order.md)／[Node回帰テスト](../../tests/no323-route-edit-pending-order.test.js)／[結果JSON](data/no323-route-edit-pending-order-node-2026-12-15.json)。
+
+- routeEdit中の速度変更による既存route予約と、pointerup／pointercancel／commit／cancelの順序を確認。Node harness 4/4 PASS。
+- pending中の二重commitはguardで防止。先行予約完了後のcommit、pending中cancelによる既存route再予約、pointercancelによるdraft未生成を確認。
+- 製品コード変更なし。DOM/canvas/実Worker統合E2Eではない。
+
+**判定：** routeEdit/pendingの入力順序に追加の状態不整合なし。実HTML統合E2Eを再試行し、続いてM2の戦闘・陣形未検証項目へ戻る。
