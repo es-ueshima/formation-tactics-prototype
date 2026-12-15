@@ -836,3 +836,10 @@ Enter／Escapeの折れ線ショートカットがdocument全体で処理され�
 Ctrl折れ線ドラフト中に「プレビュー取消」を押してもドラフトが残り、Enterで後から復活する問題を修正。取消時にformationDrag／formationPolylineDraft／formationPreviewをまとめて破棄。ドラフト中の配置確定は拒否し、正常なプリセット呼び出しは検証後にドラフトを置換、不正データでは既存ドラフトを維持。production関数抽出ハーネス3/3 PASS、inline script全体のV8構文コンパイルPASS。製品commit `ae5b7ec6cf1acebc020bccedb012639457220922`。
 
 **次工程：** No.348で選択部隊変更・再編中・globalMovePending状態と陣形編集ドラフトの相互排他を検証。実ブラウザCanvas E2Eは未完了。
+
+
+## 59. 2026-12-15追記：No.348 移動指示予約中の陣形確定ガード
+
+globalMovePending中はCanvas pointerdownを拒否していたが、既存formationPreviewの配置確定ボタンは押せたため、Worker予約中にslot座標が変更される可能性を修正。confirmFormationPreview()にもglobalMovePending guardを追加。production関数抽出ハーネス／ソース監査3/3 PASS、inline script全体のV8構文コンパイルPASS。製品commit `4c4a948e567ebbfc5b8c842e54be09c8ad24287c`。
+
+**次工程：** No.349で陣形編集と移動中／再編中の操作可否をまとめて監査し、UI操作可否と内部ガードの不整合、状態遷移後の古いプレビュー残存を確認する。Worker実通信・実ブラウザE2Eは未完了。
