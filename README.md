@@ -279,3 +279,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.336：支援部隊の離脱・代替・敗走による圧力切替](docs/verification/336-support-reallocation-pressure.md)
 - [No.336 Node回帰テスト](tests/no336-support-reallocation-pressure.test.js)
+
+- [No.331：弓兵friendly fireのslot損害・区画HP同期とoverflow修正](docs/verification/331-friendly-fire-overflow.md)
+- [No.331 production-source Node回帰テスト](tests/no331-friendly-fire-overflow.test.js)
