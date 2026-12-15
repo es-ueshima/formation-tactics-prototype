@@ -189,3 +189,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.305：実攻撃解決式による味方誤射・盾slot損耗](docs/verification/305-live-slot-attrition.md)
 - [No.305比較ページ](no305-live-slot-attrition.html)
+
+- [No.306：複数弓兵の相互遮蔽・同tick誤射集約](docs/verification/306-multi-archer-crossfire.md)
+- [No.306比較ページ](no306-multi-archer-crossfire.html)
