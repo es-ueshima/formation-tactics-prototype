@@ -627,3 +627,10 @@ supportUnitFor/supportUnitForAnySectionとsupportCutAI分岐を確認。Aの後�
 支援選択・敵目標切替・移動stepを検証。支援Bが存在すると敵XはBへ向かい、Bの支援接続が切れる／敗走するとAへ戻る方向へ移動する。Node branch-level harness 4/4 PASS。製品コード変更なし。実update(dt)全体、接触割り込み、AI判断周期は未検証。
 
 **M5次作業：** supportCutAIを含む実update(dt)のAI判断周期、接触割り込み、支援効果と危機表示の同期を検証。
+
+
+## 33. 2026-12-15追記：M5 No.327
+
+buildAttackResolution()とsupportUnitFor()の式をNode harnessへ転記し、支援圧力倍率を比較。支援あり／なしの圧力比は0.55（45%減）。支援部隊の敗走・105px圏外で補正が解除され、対象区画HP0では攻撃圧力なし。Node 4/4 PASS。製品コード変更なし。実戦tick・全兵種交差・強弱評価は未完了。
+
+**M5次作業：** 支援部隊の移動・接敵・敗走に伴う補正切替のタイミングと、複数攻撃者のcrowdFactorとの合成を検証。
