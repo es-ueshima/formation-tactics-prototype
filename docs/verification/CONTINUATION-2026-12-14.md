@@ -536,3 +536,19 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.314比較ページcommit：`1b0831fbb7dfbc4567fa9b8b07a27d55ceb18d19`、レポート：`ff47784faea2c225b922b17e6ea31b0aa63cd622`、結果JSON：`5e9086464d8447f7c4816f238f4486956d16f8f1`。以降README・監査・ロードマップ・継続資料を更新。
 - 次は既存route進行中の新規route追加と再予約を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.315追加チェックポイント（2026-12-15）
+
+- 結果：[No.315レポート](315-add-route-during-movement.md)／[比較ページ](../../no315-add-route-during-movement.html)／[Chromium結果JSON](data/no315-add-route-during-movement-chromium-2026-12-15.json)。
+- A/B移動中1秒時点でCへdraft routeを追加。現行buildGlobalMoveInput/requestGlobalMoveSchedule callbackを使用。7/7 PASS。
+- 初回routeIds A/B→再予約後A/B/C。Cのdraftがcommitされ、A/B既存routeも維持。
+- worker/main全slot軌道誤差1.03e-12px以下。pair別最小間隔も一致。
+- Worker通信だけFakeWorker。製品コード変更なし。衝突draft失敗時の既存route維持は未検証。
+
+## 再開時の基準点（No.315成果物追加後）
+
+- 製品修正commit：`d194d9c26e4cb2a82b1cf6016ea49c587c34b162`（No.313 start-boundary fix）。
+- No.315比較ページcommit：`3e16f8c995d06b9e56bf5d5a70923873d32a4d8e`、レポート：`09b637b5f250aa9605abf56a7a9889b47cc189d5`、結果JSON：`342e8ca12453b8916c4d71977e9192f2a7e18a02`。以降README・監査・ロードマップ・継続資料を更新。
+- 次は新draft routeが既存routeと衝突して予約失敗する場合の既存route維持を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
