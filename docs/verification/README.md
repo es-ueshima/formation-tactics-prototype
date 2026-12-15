@@ -619,3 +619,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.309：盾部隊の回転と遮蔽slotの変化](309-shield-rotation-occlusion.md)：10角度で身体遮蔽と盾面方向を比較。Chromium 6/6 PASS。
 - [No.309比較ページ](../../no309-shield-rotation-occlusion.html)
+
+- [No.310：実transformFormationSlotsによる回転検証](310-transform-formation-slots-rotation.md)：製品の剛体変換関数を抽出し、回転・平行移動を検証。Chromium 7/7 PASS。
+- [No.310比較ページ](../../no310-transform-formation-slots-rotation.html)
