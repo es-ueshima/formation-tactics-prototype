@@ -1,0 +1,13 @@
+{
+  "browser": "Chromium 144.0.7559.96",
+  "method": "Playwright page.set_content",
+  "page_errors": [],
+  "checks": 8,
+  "passed": 8,
+  "runtime_ms_all_four_runs": 9549.3,
+  "simulation": {"seconds":600,"ticks":36000,"dt":0.016666666666666666,"stubbed":["generalMods","supportPressureFactor","spreadFrontlinePressure"]},
+  "scenarios": [
+    {"name":"close","C_position":[150,160],"initial_attack_pairs":{"A":143,"C":128},"friendly_fire_events":216483,"blocked_unit_events":{"A":15694,"B":185095,"C":15694},"dead_slots":{"A":1,"C":1,"B":11},"unit_order_reversal_identical":true},
+    {"name":"offset","C_position":[130,190],"initial_attack_pairs":{"A":143,"C":20},"friendly_fire_events":188326,"blocked_unit_events":{"B":188326},"dead_slots":{"A":0,"C":0,"B":12},"unit_order_reversal_identical":true}
+  ]
+}
