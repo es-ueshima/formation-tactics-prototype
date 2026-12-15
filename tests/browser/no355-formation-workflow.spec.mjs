@@ -131,12 +131,12 @@ try {
   const routeStart2 = {x:routeCanvas.x+routeSlotA2.x,y:routeCanvas.y+routeSlotA2.y};
   await page.mouse.click(routeStart2.x,routeStart2.y,{modifiers:['Control']});
   assert.ok(await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()));
-  await click('unit-B');
+  await page.locator('[data-unit="B"]').click();
   assert.equal(await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()),null,'unit switch should discard movement polyline draft');
   record('unit switch clears unfinished movement polyline', async()=>{});
 
   // Shift-drag from a real soldier creates a movement route draft.
-  await click('unit-A');
+  await page.locator('[data-unit="A"]').click();
   const routeSlotA3 = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
   const shiftRouteStart = {x:routeCanvas.x+routeSlotA3.x,y:routeCanvas.y+routeSlotA3.y};
   await page.keyboard.down('Shift');
