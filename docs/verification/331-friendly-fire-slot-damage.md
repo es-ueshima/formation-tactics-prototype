@@ -34,3 +34,8 @@ No.330で確認したfriendly-fire blockerについて、applyFriendlyFireDamage
 3. 人間による初見プレイテストは行わない。
 
 **結論：** friendly fire損害はblocker slotへ反映され、区画HPと同期。blocker移動・敗走後に射線判定も解除される。4/4 PASS。
+
+
+## No.334修正後の回帰再確認（2026-12-15）
+
+Node.js 4/4 PASS。blocker slot損傷、区画HP同期、移動／敗走後の射線解除を再確認。 No.334のblocker slot残HPcap・stale incident無視を組み込んだテストハーネスで再実行。製品コードの追加変更なし。
