@@ -892,3 +892,10 @@ formationPointerDown()は再編中を拒否していたが、スタンプ／プ�
 **状態：実行スクリプト・手順追加／Chromium実行待ち。** Playwrightで統合HTMLをHTTP配信し、スタンプ・プリセット・実CanvasのCtrl折れ線／Shift直線を検査するローカルE2E入口を追加。GitHub Actionsは不要。ブラウザ実行済みとは扱わない。記録：[355-browser-integration-harness.md](./355-browser-integration-harness.md)。
 
 **次工程：** No.356でローカルChromium実行結果を取得し、実際の操作・Worker通信・予約競合を確認。人間による初見プレイテストは引き続き別枠。
+
+
+## 65. 2026-12-15追記：No.356 ブラウザ統合ハーネスの検証強化
+
+No.355のPlaywrightシナリオを製品HTMLと照合し、テストAPI・プリセット保存キー・保存後の選択動作が一致することを確認。Ctrl折れ線は確定後のformationPointCount、Shift直線はShiftキーをpointerdown〜pointerupまで保持した上で確定後のformationLineCountを検証するよう更新。プリセットselectの自動選択もassertへ追加。ハーネス・ソース整合性監査完了。Chromium実行ファイルとPython Playwrightは環境にあるが、GitHubへのネットワーク接続がなく対象HTMLをローカル配置できないため実ブラウザE2Eは未実行。記録：[No.356](./356-browser-harness-strengthening.md)。
+
+**次工程：** No.357でローカル実行可能な環境からChromium E2Eを実行し、失敗を修正。その後、移動経路操作・陣形編集との相互排他・Worker予約競合へ範囲を広げる。人間による初見プレイテストは対象外。
