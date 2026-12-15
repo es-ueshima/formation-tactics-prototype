@@ -1,0 +1,17 @@
+{
+  "runtime":"Node.js v22.16.0",
+  "checks":7,
+  "passed":7,
+  "product_code_changed":false,
+  "test_scope":"branch-level harness mirroring worker.onerror and requestGlobalMoveSchedule catch branches",
+  "cases":{
+    "worker_error_draft_preserves_existing_schedule":true,
+    "worker_error_no_draft_blocks_and_stops_routes":true,
+    "worker_error_force_invalidate_stops_routes":true,
+    "stale_worker_error_ignored":true,
+    "worker_constructor_failure_draft_preserves_existing_schedule":true,
+    "worker_constructor_failure_no_draft_blocks_and_stops_routes":true,
+    "worker_constructor_failure_force_invalidate_stops_routes":true
+  },
+  "chromium_attempt":"not completed in this environment; no Chromium E2E claim"
+}
