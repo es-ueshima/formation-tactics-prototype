@@ -442,3 +442,18 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - main commit：`eaaba957d8741f42306872b9647a8ea02a3b7c3e`。
 - 次は陣形の回転中に遮蔽slotがどう変わるか、3部隊以上の弓兵・遮蔽連鎖、移動中の射線変化を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.309追加チェックポイント（2026-12-15）
+
+- 結果：[No.309レポート](309-shield-rotation-occlusion.md)／[比較ページ](../../no309-shield-rotation-occlusion.html)／[Chromium結果JSON](data/no309-shield-rotation-occlusion-chromium-2026-12-15.json)。
+- 盾部隊を-90°〜180°の10角度で静的回転。Chromium 6/6 PASS。
+- 身体遮蔽は代表線5/5を維持、slot別216〜225/225。遮蔽担当slot IDは角度により変化。
+- 盾面方向候補は0°で0/225、120°で96/225、150°で217/225、180°で225/225。
+- 回転だけで大きな身体遮蔽の開口は起きなかった。実移動worker・旋回速度・隊列変形は未検証。製品コード・製品値未変更。
+
+## 再開時の基準点（No.309成果物追加後）
+
+- main commit：`554ceada543f6bfd2ea5a4f1690ad8bfc3557fdb`。
+- 次は現行transformFormationSlots・移動workerを使った実回転、旋回速度・formationLag・formBuff解除と遮蔽の関係を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
