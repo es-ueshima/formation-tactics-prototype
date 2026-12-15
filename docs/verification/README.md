@@ -592,3 +592,12 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 - [M2/M3：抽出ソース横断回帰 39/39](data/M2-M3-extracted-source-regression-2026-12-15.json)
 
 - [実update(dt)突破移動テスト](M3-breakthrough-corridor-and-traversal.md#実際のupdatedt経路の追加検証2026-12-15)
+
+
+## 2026-12-15 継続作業・M2最新記録
+
+- [統合残課題ロードマップ v2（M0〜M8）](MASTER-ROADMAP-2026-12-14.md)：今後の実行計画の正本。
+- [M2攻撃・味方誤射・slot HPデータ契約監査](M2-attack-data-contract-audit.md)：攻撃経路の統合状態と未検証事項。
+- [No.303：代表射線と射手slot別の複数射線比較](303-multi-ray-shield-geometry.md)：合成配置の225射線比較。Chromium 6/6 PASS。
+- [No.303比較ページ](../../no303-multi-ray-shield-geometry.html)
+- [継続作業チェックポイント](CONTINUATION-2026-12-14.md)
