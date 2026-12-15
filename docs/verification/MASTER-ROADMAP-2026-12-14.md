@@ -599,3 +599,10 @@ worker.onerrorとWorker constructor failureの分岐をbranch-level Node harness
 routeEdit中に速度変更でdraftなしWorker予約を開始し、その応答待ち中にpointerupするとrouteDraftが作られる。その後Worker error／constructor failureがpending.draft=nullを参照して確定・取消ボタンをdisabledにし、新draftを操作不能にする不具合を発見。失敗時のボタン状態を最新routeDraftから導出するよう修正。Node harness 4/4 PASS。製品修正commit `d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`。
 
 **M2次作業：** routeEdit中の速度変更・pointercancel・pointerup順序、pending中の連続commit/cancelを検証。実canvas＋実WorkerのM1統合E2Eは未完了。
+
+
+## 29. 2026-12-15追記：M2 No.323
+
+routeEdit中の速度変更でdraftなし予約がpendingとなった場合のpointerup・commit・cancel・pointercancelを確認。pending中の二重commitはguardで抑止、先行予約完了後のcommitは可能、cancelはdraftを破棄して既存routeのみ再予約、pointercancelはdraft未生成。Node harness 4/4 PASS。製品コード変更なし。
+
+**次工程：** 実HTMLの統合テストを再試行し、実canvas pointer event＋実Worker通信を確認。実行環境で難しい場合はM2の戦闘・陣形未検証項目へ戻る。
