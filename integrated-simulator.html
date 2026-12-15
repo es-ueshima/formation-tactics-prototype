@@ -257,6 +257,14 @@ function runFriendlyFireSlotTests(){
   const sameTickRef=findFriendlyFireBlocker(attacker,target,2);
   applyAttackResolutions([{dt:1,resolutions:[{target:ally,attacks:[{pairs:[{section:2,defender:{id:'melee-killed-blocker'}}]}],spread:[0,0,2,0,0]}],friendlyFire:[{blocker:sameTickRef,pressure:10}]}]);
   check('通常攻撃で同tick死亡したblockerにも後続誤射を次rankへ適用',ally.formationSlots[0].hp===0&&Math.abs(ally.formationSlots[1].hp-7.2)<1e-9&&Math.abs(ally.hp[2]-7.2)<1e-9);
+  const near=make('near','blue',40,0,[{id:'near-screen',section:2,row:0,x:40,y:0}]),far=make('far','blue',70,0,[{id:'far-screen',section:2,row:0,x:70,y:0}]);units=[attacker,far,near,target];
+  const firstBlocker=findFriendlyFireBlocker(attacker,target,2);near.formationSlots[0].hp=0;near.formationSlots[0].alive=false;syncSectionHpFromSlots(near);
+  const secondBlocker=findFriendlyFireBlocker(attacker,target,2);
+  check('複数部隊の射線では最前の部隊を遮蔽として選び、撃破後は次へ切替',firstBlocker?.unit.id==='near'&&secondBlocker?.unit.id==='far');
+  const multiTarget=make('multi','red',100,0,[{id:'top-target',section:1,row:0,x:100,y:-20},{id:'bottom-target',section:3,row:0,x:100,y:20}]);
+  const multiScreen=make('screen','blue',50,0,[{id:'top-screen',section:1,row:0,x:50,y:-10},{id:'bottom-screen',section:3,row:0,x:50,y:10}]);units=[attacker,multiScreen,multiTarget];
+  const topBlocker=findFriendlyFireBlocker(attacker,multiTarget,1),bottomBlocker=findFriendlyFireBlocker(attacker,multiTarget,3);
+  check('複数区画の射線で別々のblocker slotを特定',topBlocker?.slot?.id==='top-screen'&&bottomBlocker?.slot?.id==='bottom-screen');
  }finally{units=oldUnits}
  const passed=cases.filter(x=>x.ok).length;say('味方誤射slotテスト '+passed+'/'+cases.length+'：'+cases.map(x=>x.name+(x.ok?'○':'×')).join('／'));
  return{passed,total:cases.length,cases};
