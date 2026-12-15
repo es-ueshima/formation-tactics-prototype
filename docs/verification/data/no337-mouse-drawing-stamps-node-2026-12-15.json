@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "task": "No.337 mouse drawing modifiers and formation stamps",
-  "runner": "production helper extraction harness and static integration checks",
+  "runner": "functions.exec V8 production-helper extraction and static integration checks",
   "passed": 9,
   "total": 9,
   "results": [
@@ -15,6 +15,7 @@
     "Ctrl route drawing respects existing routeDraft guard",
     "new formation lines extend the active preview"
   ],
+  "test_file": "tests/no337-mouse-drawing-stamps.test.js (Node.js runner; syntax checked, not executed in Node in this turn)",
   "limitations": [
     "No real pointer event / browser E2E executed",
     "Stamp placement layout and confirmation flow not yet browser-verified"
