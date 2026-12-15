@@ -649,3 +649,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.319：route endpoint編集とpointercancel](319-endpoint-edit-pointercancel.md)：endpoint直接編集・pointercancel後の元route保持。Chromium 11/11 PASS。
 - [No.319比較ページ](../../no319-endpoint-edit-pointercancel.html)
+
+- [No.321：Workerエラー・起動失敗時のroute安全性](321-worker-failure-paths.md)：既存route維持・安全停止・stale error無視をbranch-level harnessで確認。Node 7/7 PASS。
+- [No.321 Node回帰テスト](../../tests/no321-worker-failure-paths.test.js)
