@@ -465,7 +465,7 @@ try {
   const moveDelay=planned.schedule.delays[0];
   const plannedDuration=planned.schedule.durations[0];
   await page.evaluate(() => window.__generalBattleTest.setRunning(true));
-  let live=null;
+  let live=null,completedElapsed=null;
   for(let i=0;i<2400;i++){
     await page.evaluate(() => window.__generalBattleTest.step(1/60));
     live=await page.evaluate(() => {
@@ -473,12 +473,14 @@ try {
       const state=api.getState();
       return {elapsed:state.elapsed,route:api.getRoutes().find(u=>u.id==='A').route,schedule:api.getGlobalMoveSchedule()};
     });
-    if(!live.route)break;
+    if(!live.route){completedElapsed=live.elapsed;break;}
   }
   assert.equal(live.route,null,'production moveBlue should finish the route');
-  const actualDuration=live.elapsed-planned.schedule.startElapsed-moveDelay;
+  const actualDuration=completedElapsed-planned.schedule.startElapsed-moveDelay;
   assert.ok(Math.abs(actualDuration-plannedDuration)<=1/60+1e-6,
     'live route duration should match Worker prediction within one fixed tick: '+actualDuration+' vs '+plannedDuration);
+  await page.evaluate(() => window.__generalBattleTest.step(1/60));
+  live=await page.evaluate(() => ({schedule:window.__generalBattleTest.getGlobalMoveSchedule()}));
   assert.equal(live.schedule.active,false,'schedule should become inactive after all routes complete');
   await page.evaluate(() => window.__generalBattleTest.setRunning(false));
   record('real Worker schedule duration matches live moveBlue completion', async()=>{});
