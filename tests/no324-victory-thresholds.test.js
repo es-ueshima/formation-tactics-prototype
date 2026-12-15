@@ -25,4 +25,4 @@ check('12秒継続で軍全体敗北',()=>{updateArmyCollapse(11);assert.equal(b
 check('崩壊条件が解消するとタイマーをリセット',()=>{units=[make('A'),make('B'),make('C')];blueCollapseTimer=5;updateArmyCollapse(1);assert.equal(blueCollapseTimer,0);assert.equal(armyRouted('blue'),false)});
 check('時間切れスコア差±5以内は引き分け',()=>{units=[make('A','blue'),make('B','red')];assert.equal(battleScore('blue'),battleScore('red'));assert.equal(timeoutWinner(),'draw')});
 check('時間切れスコア差が5超なら優勢側が勝利',()=>{units=[make('A','blue'),make('X','red',[0,1,2,3])];assert.ok(battleScore('blue')-battleScore('red')>5);assert.equal(timeoutWinner(),'blue')});
-process.stdout.write(cases.map(x=>'PASS '+x+'\\n').join(''));process.stdout.write(cases.length+'/'+cases.length+' PASS\\n');
+process.stdout.write(cases.map(x=>'PASS '+x+'\n').join(''));process.stdout.write(cases.length+'/'+cases.length+' PASS\n');
