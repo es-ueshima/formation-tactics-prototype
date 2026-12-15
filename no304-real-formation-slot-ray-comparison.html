@@ -1,0 +1,39 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>M2 実formationSlots射線比較</title>
+<style>body{font:14px system-ui;background:#17212b;color:#eef4f8;margin:24px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #506273;padding:7px;text-align:right}td:first-child,th:first-child{text-align:left}pre{white-space:pre-wrap;background:#202e3a;padding:12px}canvas{background:#101820;width:100%;max-width:900px;border:1px solid #506273}</style>
+<h1>M2：現行formationSlots形状を再現した射線比較</h1><p>integrated-simulator.htmlの5区画・3列のslot生成式を再現した独立検証。ユニット中心は比較用に配置し直している。製品コード・製品値は変更しない。</p>
+<canvas id="view" width="900" height="260"></canvas><div id="out"></div><pre id="tests"></pre>
+<script>
+const R=8,sectionLocal=[{x:-4,y:-32},{x:10,y:-16},{x:18,y:0},{x:10,y:16},{x:-4,y:32}];
+function rotate(p,a){return{x:p.x*Math.cos(a)-p.y*Math.sin(a),y:p.x*Math.sin(a)+p.y*Math.cos(a)}}
+function makeFormation(id,x,y,angle,troopType,deadSections=[],deadSlots=[]){const hp=[100,100,100,100,100];for(const i of deadSections)hp[i]=0;const slots=[];for(let i=0;i<5;i++){if(hp[i]<=0)continue;const local=rotate(sectionLocal[i],angle),center={x:x+local.x,y:y+local.y};for(let row=0;row<3;row++){const depth=10-row*11;const s={id:id+':'+i+':'+row,section:i,row,x:center.x+Math.cos(angle)*depth,y:center.y+Math.sin(angle)*depth,hp:100/3,maxHp:100/3,alive:true};if(deadSlots.includes(s.id)){s.hp=0;s.alive=false}slots.push(s)}}return{id,x,y,angle,troopType,hp,formationSlots:slots,routed:false,side:id==='X'?'red':'blue'}}
+function soldierSlots(u){return u.formationSlots.filter(s=>u.hp[s.section]>0&&s.alive!==false&&(s.hp===undefined||s.hp>0))}
+function sectionCenter(u,i){const g=u.formationSlots.filter(s=>s.section===i&&u.hp[i]>0&&s.alive!==false&&(s.hp===undefined||s.hp>0));if(g.length)return{x:g.reduce((n,s)=>n+s.x,0)/g.length,y:g.reduce((n,s)=>n+s.y,0)/g.length};const p=rotate(sectionLocal[i],u.angle);return{x:u.x+p.x,y:u.y+p.y}}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function findFriendlyFireBlocker(attacker,target,sectionIndex,units){const from={x:attacker.x,y:attacker.y},to=sectionCenter(target,sectionIndex),vx=to.x-from.x,vy=to.y-from.y,len2=vx*vx+vy*vy;if(len2<1)return null;let best=null;for(const ally of units.filter(u=>u.side===attacker.side&&u!==attacker&&!u.routed)){for(const slot of soldierSlots(ally)){const t=((slot.x-from.x)*vx+(slot.y-from.y)*vy)/len2;if(t<=.05||t>=.95)continue;const point={x:from.x+vx*t,y:from.y+vy*t},distance=dist(slot,point);if(distance<=8&&(!best||t<best.t-1e-10||(Math.abs(t-best.t)<=1e-10&&String(slot.id)<String(best.slot.id))))best={unit:ally,slot,point,t}}}return best}
+function firstBlock(a,b,blocks){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy;if(l<1)return null;let best=null;for(const z of blocks){const t=((z.x-a.x)*dx+(z.y-a.y)*dy)/l;if(t<=.05||t>=.95)continue;const d=dist(z,{x:a.x+dx*t,y:a.y+dy*t});if(d<=R&&(!best||t<best.t-1e-10||(Math.abs(t-best.t)<=1e-10&&String(z.id)<String(best.slot.id))))best={slot:z,t,d}}return best}
+const cases=[
+{name:'遮蔽なし',screen:false,dy:0,dead:[],deadSlots:[]},
+{name:'盾列・全面',dy:0,dead:[],deadSlots:[]},
+{name:'盾列・中央区画欠損',dy:0,dead:[2],deadSlots:[]},
+{name:'盾列・中央3区画欠損',dy:0,dead:[1,2,3],deadSlots:[]},
+{name:'盾列・横に11pxずれ',dy:11,dead:[],deadSlots:[]},
+{name:'盾列・横に22pxずれ',dy:22,dead:[],deadSlots:[]},
+{name:'盾列・中央前列slot死亡',dy:0,dead:[],deadSlots:['B:2:0']}
+];
+function run(c){const archer=makeFormation('A',150,130,0,'bow'),screen=makeFormation('B',450,130+c.dy,0,'shield',c.dead,c.deadSlots),target=makeFormation('X',760,130,Math.PI,'infantry'),units=[archer,screen,target],blockers=c.screen===false?[]:soldierSlots(screen),shooters=soldierSlots(archer),targets=soldierSlots(target),rep=[],rays=[];for(let s=0;s<5;s++){const hit=c.screen===false?null:findFriendlyFireBlocker(archer,target,s,units);rep.push({section:s,blocked:!!hit,blocker:hit?.slot.id||''});for(const a of shooters)for(const t of targets.filter(q=>q.section===s)){const h=firstBlock(a,t,blockers);rays.push({section:s,hit:!!h,blocker:h?.slot.id||''})}}const bySection=[];for(let s=0;s<5;s++){const q=rays.filter(z=>z.section===s);bySection.push({section:s,blocked:q.filter(z=>z.hit).length,total:q.length,rate:q.filter(z=>z.hit).length/q.length})}return{rep,rayCount:rays.length,blocked:rays.filter(z=>z.hit).length,rate:rays.filter(z=>z.hit).length/rays.length,bySection,slotCounts:{archer:shooters.length,screen:blockers.length,target:targets.length}}}
+const results=cases.map(c=>({name:c.name,...run(c)}));
+const checks=[];function ck(n,v){checks.push({name:n,ok:!!v})}
+ck('遮蔽なしは代表線・複数射線とも0',results[0].blocked===0&&results[0].rep.every(x=>!x.blocked));
+ck('全面盾列は複数射線で遮蔽',results[1].blocked>0);
+ck('中央区画欠損で遮蔽数が全面より減る',results[2].blocked<results[1].blocked);
+ck('中央3区画欠損で遮蔽がさらに減る',results[3].blocked<results[2].blocked);
+ck('単一前列slot死亡では他列が残り遮蔽総数は変わらない',results[6].blocked===results[1].blocked);
+ck('配列順逆転で遮蔽数と代表線結果が不変',(()=>{const a=run(cases[1]),b=run({...cases[1],reverse:true});return a.blocked===b.blocked&&JSON.stringify(a.rep)===JSON.stringify(b.rep)})());
+ck('各区画45射線・合計225射線',results[1].rayCount===225&&results[1].bySection.every(x=>x.total===45));
+ck('横ずれで複数射線の遮蔽率が変化',results[4].rate!==results[1].rate&&results[5].rate!==results[1].rate);
+const perfIterations=2000,perfStart=performance.now();let perfChecksum=0;for(let i=0;i<perfIterations;i++)perfChecksum+=run(cases[1]).blocked;const perfMs=performance.now()-perfStart,perfMeanMs=perfMs/perfIterations;
+document.getElementById('out').innerHTML='<table><tr><th>配置</th><th>代表線遮蔽</th><th>複数射線遮蔽</th><th>遮蔽率</th></tr>'+results.map(x=>'<tr><td>'+x.name+'</td><td>'+x.rep.filter(y=>y.blocked).length+'/5</td><td>'+x.blocked+'/'+x.rayCount+'</td><td>'+(100*x.rate).toFixed(1)+'%</td></tr>').join('')+'</table>';
+document.getElementById('tests').textContent=checks.map(x=>(x.ok?'PASS ':'FAIL ')+x.name).join('\n')+'\n\n'+checks.filter(x=>x.ok).length+'/'+checks.length+' PASS'+'\n\n計算量参考：225射線・15遮蔽slotの1回平均 '+perfMeanMs.toFixed(3)+'ms（'+perfIterations+'回）';
+const ctx=document.getElementById('view').getContext('2d');function dot(x,y,col,r){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}for(const p of soldierSlots(makeFormation('A',150,130,0,'bow')))dot(p.x,p.y,'#62b5ff',4);for(const p of soldierSlots(makeFormation('B',450,130,0,'shield')))dot(p.x,p.y,'#f4c15d',4);for(const p of soldierSlots(makeFormation('X',760,130,Math.PI,'infantry')))dot(p.x,p.y,'#ef7777',4);ctx.fillStyle='#fff';ctx.fillText('弓兵 A',130,28);ctx.fillText('盾兵 B',420,28);ctx.fillText('敵 X',740,28);
+window.__result={results,checks,pass:checks.every(x=>x.ok),performance:{iterations:perfIterations,totalMs:perfMs,meanMs:perfMeanMs,checksum:perfChecksum}};
+</script></html>
