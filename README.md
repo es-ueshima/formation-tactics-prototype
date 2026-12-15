@@ -285,3 +285,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.332：同一tick内のblocker死亡と複数弓兵の誤射損害](docs/verification/332-same-tick-friendly-fire.md)
 - [No.332 Node回帰テスト](tests/no332-same-tick-friendly-fire.test.js)
+
+- [No.333：複数部隊・複数区画のfriendly-fire blocker選択](docs/verification/333-multi-blocker-sections.md)
+- [No.333 Node回帰テスト](tests/no333-multi-blocker-sections.test.js)
