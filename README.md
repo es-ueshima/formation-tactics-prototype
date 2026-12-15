@@ -228,3 +228,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.318：既存route線の任意点編集](docs/verification/318-edit-existing-route-line.md)
 - [No.318比較ページ](no318-edit-existing-route-line.html)
+
+- [No.319：route endpoint編集とpointercancel](docs/verification/319-endpoint-edit-pointercancel.md)
+- [No.319比較ページ](no319-endpoint-edit-pointercancel.html)
