@@ -974,3 +974,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-15追記：No.368 完了後の新規移動予約とschedule残留
 
 [No.368記録](368-fresh-movement-schedule-after-completion.md)：A/Bの移動予約を自然完了させた後、A単独・続けてB単独の新規予約を行う回帰ケースをPlaywrightハーネスへ追加。新予約でstatus／routeIds／delays／durations／endが新しいWorker応答から作り直され、前回のcompletedAt／interruptedAtが残らないこと、空経路要求でscheduleがnullへ解除されることを検査する。現行requestGlobalMoveSchedule()は成功時にschedule全体を新規オブジェクトで置換し、経路なし時はscheduleを解除するため製品コード変更は不要と判断。HTML inline script／Worker構文PASS、source audit PASS。実Chromium E2E未実施。
+
+
+## 2026-12-15追記：No.369 移動予約の一時停止・正常完了・敗走中断の区別
+
+[No.369記録](369-movement-pause-completion-rout-interruption.md)：手動一時停止ではactiveな移動予約を維持し、戦闘中再編開始では従来どおり予約を解除することを確認。敗走で予約対象の全経路が失われた場合、従来はscheduleをnullへ消して中断状態を残さなかったため、`status='interrupted'`／`interruptedAt`／理由を記録し「移動予約中断」と表示するよう修正。正常完了のcomplete／completedAtとは分離。Playwrightケース追加。HTML／Worker／ハーネス構文PASS、source audit 6/6 PASS。実Chromium E2E未実施。
