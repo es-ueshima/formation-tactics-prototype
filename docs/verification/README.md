@@ -691,3 +691,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.334：同一tickのfriendly fire重複incidentによる射線外損害](334-friendly-fire-stale-incident.md)：死亡済みblockerへのstale incidentを無視し、射線外後列へのoverflow損害を防止。Node 2/2 PASS。
 - [No.334 Node回帰テスト](../../tests/no334-friendly-fire-stale-incident.test.js)
+
+- [No.335：friendly fire slot capと通常攻撃overflowの分離](335-friendly-fire-cap-isolation.md)：通常攻撃overflow維持、friendly fireのみblocker slot残HPでcap。Node 3/3 PASS。
+- [No.335 Node回帰テスト](../../tests/no335-friendly-fire-cap-isolation.test.js)
