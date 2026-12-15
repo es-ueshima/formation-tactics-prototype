@@ -735,6 +735,7 @@ try {
       terminate(){this.terminated=true}
       reply(data){this.onmessage?.({data})}
     };
+    api.setUnit('A',{route:null});
     const u=api.getState().units.find(v=>v.id==='B');
     api.setUnit('B',{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x-120,y:u.y+30}],index:0,finalAngle:Math.atan2(30,-120),settling:false}});
     api.requestGlobalMoveSchedule(null,false);
