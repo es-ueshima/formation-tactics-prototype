@@ -372,3 +372,16 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - Worker通信だけFakeWorker。製品コード変更なし。
 
 **判定：** 複数waypointとoff-center anchorを含むroute追加でも、worker/mainの軌道は一致。
+
+
+## 26. No.318：既存route線の任意点編集（2026-12-15）
+
+結果：[No.318レポート](318-edit-existing-route-line.md)／[比較ページ](../../no318-edit-existing-route-line.html)／[Chromium結果JSON](data/no318-edit-existing-route-line-chromium-2026-12-15.json)。
+
+- 現行pointerdown/move/up相当のrouteEdit処理、simplifyRoutePoints、prepareRouteDraftForCommit、buildGlobalMoveInput/requestGlobalMoveSchedule/moveBlue/transformFormationSlotsとworker planを使用。Chromium 10/10 PASS。
+- 既存routeを30tick進め、線上(260,130)を掴んで(260,170)へ移動。segment index0に新点を挿入。
+- preview中は元route points・anchor・pivotを維持。commit成功後に新routeへ置換。
+- 編集後のworker/main最大軌道誤差は1e-12px未満。anchor/pivot追従も一致。
+- Worker通信だけFakeWorker。製品コード変更なし。
+
+**判定：** 既存route線上の中間点挿入・移動・preview保持・commit・移動整合は成立。endpoint編集・pointercancelは未検証。
