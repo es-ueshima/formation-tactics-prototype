@@ -556,6 +556,63 @@ try {
   assert.notEqual(allRouted?.status,'complete');
   record('mid-route rout replans only surviving units and does not create false completion', async()=>{});
 
+  // No.366: pending replan is stable across ticks, superseded only by a new state change.
+  await page.evaluate(() => {
+    const api=window.__generalBattleTest,workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){this.url=url;this.terminated=false;workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+    api.reset();
+    const route=(x,y,ex,ey)=>({pivot:{x,y},anchor:{x:0,y:0},points:[{x:ex,y:ey}],index:0,finalAngle:Math.atan2(ey-y,ex-x),settling:false});
+    for(const [id,dx,dy] of [['A',120,0],['B',0,120],['C',-120,0]]) {
+      const u=api.getState().units.find(v=>v.id===id);
+      api.setUnit(id,{route:route(u.x,u.y,u.x+dx,u.y+dy)});
+    }
+    api.requestGlobalMoveSchedule(null,false);
+  });
+  const worker1=await page.evaluate(()=>window.__fakeMoveWorkers[0]);
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest;
+    api.setUnit('A',{routed:true});
+    api.updateGlobalMovementSchedule();
+  });
+  const firstPending=await page.evaluate(()=>window.__generalBattleTest.getGlobalMovePending());
+  assert.ok(firstPending,'first state transition should create a pending replacement');
+  const workerCountAfterFirst=await page.evaluate(()=>window.__fakeMoveWorkers.length);
+  await page.evaluate(()=>window.__generalBattleTest.updateGlobalMovementSchedule());
+  const stablePending=await page.evaluate(()=>({pending:window.__generalBattleTest.getGlobalMovePending(),count:window.__fakeMoveWorkers.length}));
+  assert.equal(stablePending.count,workerCountAfterFirst,'unchanged state must not repeatedly restart the Worker');
+  assert.equal(stablePending.pending.taskId,firstPending.taskId,'unchanged state keeps the same pending task');
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest;
+    api.setUnit('B',{routed:true});
+    api.updateGlobalMovementSchedule();
+  });
+  const secondPending=await page.evaluate(()=>({pending:window.__generalBattleTest.getGlobalMovePending(),count:window.__fakeMoveWorkers.length}));
+  assert.ok(secondPending.count>workerCountAfterFirst,'a second state transition must supersede the pending reservation');
+  assert.notEqual(secondPending.pending.taskId,firstPending.taskId);
+  await page.evaluate(()=>{
+    const old=window.__fakeMoveWorkers[0];
+    old.reply({taskId:old.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
+  });
+  const afterStale=await page.evaluate(()=>window.__generalBattleTest.getGlobalMovePending());
+  assert.equal(afterStale.taskId,secondPending.pending.taskId,'stale response cannot replace the newest pending task');
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest;
+    api.setUnit('C',{routed:true});
+    const current=window.__fakeMoveWorkers.at(-1);
+    current.reply({taskId:current.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
+  });
+  const afterInFlightChange=await page.evaluate(()=>({pending:window.__generalBattleTest.getGlobalMovePending(),schedule:window.__generalBattleTest.getGlobalMoveSchedule()}));
+  assert.equal(afterInFlightChange.pending,null,'response built from an outdated state must be rejected and no-route reservation cleared');
+  assert.equal(afterInFlightChange.schedule,null,'outdated response must not publish a false schedule');
+  record('pending replan deduplicates stable ticks, supersedes on new state, and rejects stale-in-flight state', async()=>{});
+
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
