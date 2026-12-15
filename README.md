@@ -237,3 +237,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.322：routeEdit完了とpending Worker失敗の競合](docs/verification/322-route-edit-pending-error.md)
 - [No.322 Node回帰テスト](tests/no322-route-edit-pending-error.test.js)
+
+- [No.323：routeEditとpending予約の入力順序](docs/verification/323-route-edit-pending-order.md)
+- [No.323 Node回帰テスト](tests/no323-route-edit-pending-order.test.js)
