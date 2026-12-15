@@ -509,3 +509,10 @@ all-body／shield-only／shield-front-onlyの身体遮蔽候補を4配置で比�
 盾部隊を-90°〜180°の10角度で静的回転。身体遮蔽は代表線5/5、slot別216〜225/225を維持し、遮蔽担当slot IDだけが変化。盾面方向候補は0°で0/225、120°で96/225、150°で217/225、180°で225/225。Chromium 6/6 PASS。
 
 **M2次作業：** 静的回転から実transformFormationSlots・移動workerへ進み、旋回速度・formationLag・formBuff解除と遮蔽変化の関係を検証する。
+
+
+## 16. 2026-12-15追記：M2 No.310
+
+現行updateSectionGeometry()・transformFormationSlots()を抽出し、回転・平行移動を検証。0/45/90/135/180度のslot位置は静的参照形状と一致、slot間距離・ID・HP/aliveを維持。translation+rotationも一致。Chromium 7/7 PASS。
+
+**M2次作業：** globalMoveWorkerからtransformFormationSlotsへの接続、route pivot・角速度制御、formationLag/formBuff解除を含む実移動tickへ進む。M1統合Chromium E2Eは別ゲートとして維持。
