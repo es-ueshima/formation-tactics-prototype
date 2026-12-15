@@ -265,6 +265,9 @@ function runFriendlyFireSlotTests(){
   const multiScreen=make('screen','blue',50,0,[{id:'top-screen',section:1,row:0,x:50,y:-10},{id:'bottom-screen',section:3,row:0,x:50,y:10}]);units=[attacker,multiScreen,multiTarget];
   const topBlocker=findFriendlyFireBlocker(attacker,multiTarget,1),bottomBlocker=findFriendlyFireBlocker(attacker,multiTarget,3);
   check('複数区画の射線で別々のblocker slotを特定',topBlocker?.slot?.id==='top-screen'&&bottomBlocker?.slot?.id==='bottom-screen');
+  const runFireOrder=reverse=>{const screenUnit=make('order-screen','blue',50,20,[{id:'order-front',section:2,row:0,x:50,y:0,hp:1,maxHp:1},{id:'order-rear',section:2,row:1,x:50,y:14,hp:10,maxHp:10}]);const ref={unit:screenUnit,slot:screenUnit.formationSlots[0],point:{x:50,y:0},t:.5};const low={dt:1,resolutions:[],friendlyFire:[{blocker:ref,pressure:6}]},high={dt:1,resolutions:[],friendlyFire:[{blocker:ref,pressure:10}]};units=[attacker,screenUnit,target];applyAttackResolutions(reverse?[low,high]:[high,low]);return{hp:screenUnit.hp.slice(),slots:screenUnit.formationSlots.map(slot=>[slot.hp,slot.alive]),pressure:screenUnit.sectionPressure.slice(),disorder:screenUnit.sectionDisorder.slice()}};
+  const fireForward=runFireOrder(false),fireReverse=runFireOrder(true);
+  check('複数弓兵の誤射event順を反転しても区画HP・slot・圧力・混乱が一致',JSON.stringify(fireForward)===JSON.stringify(fireReverse)&&Math.abs(fireForward.hp[2]-8.12)<1e-9);
  }finally{units=oldUnits}
  const passed=cases.filter(x=>x.ok).length;say('味方誤射slotテスト '+passed+'/'+cases.length+'：'+cases.map(x=>x.name+(x.ok?'○':'×')).join('／'));
  return{passed,total:cases.length,cases};
