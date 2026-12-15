@@ -482,6 +482,7 @@ try {
   await page.evaluate(() => window.__generalBattleTest.step(1/60));
   live=await page.evaluate(() => ({schedule:window.__generalBattleTest.getGlobalMoveSchedule()}));
   assert.equal(live.schedule.active,false,'schedule should become inactive after all routes complete');
+  assert.equal(live.schedule.status,'complete','schedule status should reflect route completion');
   await page.evaluate(() => window.__generalBattleTest.setRunning(false));
   record('real Worker schedule duration matches live moveBlue completion', async()=>{});
 
