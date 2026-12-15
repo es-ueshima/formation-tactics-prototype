@@ -646,3 +646,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.318：既存route線の任意点編集](318-edit-existing-route-line.md)：routeEditで中間点を挿入・移動し、元route保持からcommit後まで比較。Chromium 10/10 PASS。
 - [No.318比較ページ](../../no318-edit-existing-route-line.html)
+
+- [No.319：route endpoint編集とpointercancel](319-endpoint-edit-pointercancel.md)：endpoint直接編集・pointercancel後の元route保持。Chromium 11/11 PASS。
+- [No.319比較ページ](../../no319-endpoint-edit-pointercancel.html)
