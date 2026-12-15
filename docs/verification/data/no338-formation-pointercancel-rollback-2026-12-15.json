@@ -14,5 +14,18 @@
     "pointercancel restores prior preview",
     "pointercancel clears only new preview when none existed"
   ],
-  "browserE2E": false
+  "browserE2E": false,
+  "behaviorHarness": {
+    "environment": "functions.exec V8",
+    "method": "execute extracted production functions with mocked state",
+    "passed": 4,
+    "total": 4,
+    "checks": [
+      "restore pre-existing preview after pointercancel",
+      "cancel only new preview when none existed",
+      "reject Ctrl polyline during active reform",
+      "restore original geometry after point-edit pointercancel"
+    ],
+    "browserE2E": false
+  }
 }
