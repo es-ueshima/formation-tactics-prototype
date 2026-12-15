@@ -252,3 +252,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.327：支援圧力0.55倍の実攻撃式への影響](docs/verification/327-support-pressure-factor.md)
 - [No.327 Node回帰テスト](tests/no327-support-pressure-factor.test.js)
+
+- [No.328：複数攻撃者のcrowdFactorと支援倍率の合成](docs/verification/328-crowd-factor-support-composition.md)
+- [No.328 Node回帰テスト](tests/no328-crowd-factor-support-composition.test.js)
