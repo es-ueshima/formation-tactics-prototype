@@ -694,3 +694,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.335：friendly fire slot capと通常攻撃overflowの分離](335-friendly-fire-cap-isolation.md)：通常攻撃overflow維持、friendly fireのみblocker slot残HPでcap。Node 3/3 PASS。
 - [No.335 Node回帰テスト](../../tests/no335-friendly-fire-cap-isolation.test.js)
+
+- [No.336：支援部隊の離脱・代替・敗走による圧力切替](336-support-reallocation-pressure.md)：支援圧力0.55→1.0→0.55→1.0の再評価。Node 4/4 PASS。
+- [No.336 Node回帰テスト](../../tests/no336-support-reallocation-pressure.test.js)
