@@ -164,6 +164,7 @@ try {
       postMessage(message){this.message=message}
       terminate(){this.terminated=true}
       reply(data){this.onmessage?.({data})}
+      fail(){this.onerror?.()}
     };
   });
   const baselineA = await unitA();
@@ -219,6 +220,68 @@ try {
   });
   assert.equal((await state()).movementPending,false);
   record('stale movement Worker response cannot overwrite newer reservation', async()=>{});
+
+  // A failed new draft reservation must not erase an already valid schedule.
+  const failureCanvas = await page.locator('canvas').boundingBox();
+  const failureSlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
+  const failureStart = {x:failureCanvas.x+failureSlot.x,y:failureCanvas.y+failureSlot.y};
+  await page.keyboard.down('Shift');
+  try {
+    await page.mouse.move(failureStart.x,failureStart.y);
+    await page.mouse.down();
+    await page.mouse.move(failureStart.x+115,failureStart.y+70,{steps:8});
+    await page.mouse.up();
+  } finally { await page.keyboard.up('Shift'); }
+  assert.equal((await state()).hasRouteDraft,true);
+  const validScheduleBeforeFailure = await page.evaluate(() => window.__generalBattleTest.getGlobalMoveSchedule());
+  await click('commitRoute');
+  const failedDraftWorker = await page.evaluate(() => {
+    const w=window.__fakeMoveWorkers.at(-1);
+    w.reply({taskId:w.message.taskId,ok:false,reason:'no-safe-order',conflict:{unitA:'A',unitB:'B',distance:3,time:4}});
+    return {pending:window.__generalBattleTest.getGlobalMovePending(),schedule:window.__generalBattleTest.getGlobalMoveSchedule()};
+  });
+  assert.equal(failedDraftWorker.pending,null,'failed draft reservation should leave pending state');
+  assert.equal(failedDraftWorker.schedule.active,true,'failed candidate must preserve valid prior schedule');
+  assert.equal(failedDraftWorker.schedule.status,'candidate-blocked');
+  assert.deepEqual(failedDraftWorker.schedule.routeIds,validScheduleBeforeFailure.routeIds);
+  assert.equal((await state()).hasRouteDraft,true,'failed candidate draft should remain editable');
+  record('failed draft reservation preserves prior valid schedule', async()=>{});
+
+  // Worker errors on a candidate draft likewise preserve the prior schedule.
+  await click('commitRoute');
+  const erroredDraftWorker = await page.evaluate(() => {
+    const w=window.__fakeMoveWorkers.at(-1);
+    w.fail();
+    return {pending:window.__generalBattleTest.getGlobalMovePending(),schedule:window.__generalBattleTest.getGlobalMoveSchedule()};
+  });
+  assert.equal(erroredDraftWorker.pending,null);
+  assert.equal(erroredDraftWorker.schedule.active,true,'candidate Worker error should not destroy prior schedule');
+  assert.equal((await state()).hasRouteDraft,true,'candidate draft should remain available after Worker error');
+  record('candidate Worker error preserves prior schedule and editable draft', async()=>{});
+  await click('cancelRouteDraft');
+  const afterCandidateCancel = await page.evaluate(() => {
+    const w=window.__fakeMoveWorkers.at(-1);
+    if(w&&!w.terminated)w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
+    return window.__generalBattleTest.getGlobalMovePending();
+  });
+  assert.equal(afterCandidateCancel,null,'cancelling failed candidate should re-reserve the prior route without leaving pending');
+
+  // A stale onerror from a superseded worker must not clear the newer task.
+  await page.evaluate(() => {
+    window.__generalBattleTest.requestGlobalMoveSchedule(null,false);
+    window.__generalBattleTest.requestGlobalMoveSchedule(null,false);
+  });
+  const errorPair = await page.evaluate(() => window.__fakeMoveWorkers.slice(-2).map(w=>({message:w.message,terminated:w.terminated})));
+  assert.equal(errorPair[0].terminated,true);
+  assert.equal(errorPair[1].terminated,false);
+  await page.evaluate(() => window.__fakeMoveWorkers.at(-2).fail());
+  assert.ok(await page.evaluate(() => window.__generalBattleTest.getGlobalMovePending()),'stale onerror must not clear latest pending');
+  await page.evaluate(() => {
+    const w=window.__fakeMoveWorkers.at(-1);
+    w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
+  });
+  assert.equal((await state()).movementPending,false);
+  record('stale Worker onerror cannot clear newer reservation', async()=>{});
   await click('cancelFormation');
 
   // If an in-flight draft reservation is superseded by a reschedule with
