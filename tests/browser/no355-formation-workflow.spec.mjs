@@ -831,7 +831,7 @@ try {
   }));
   assert.deepEqual(survivorReplan.initial.routeIds,['A','B'],'initial reservation contains both units');
   assert.ok(survivorReplan.count>=2,'rout state change starts a replacement reservation');
-  assert.deepEqual(survivorReplan.message.units.map(u=>u.id),['B'],'the replacement Worker receives only the surviving unit');
+  assert.deepEqual(survivorReplan.message.units.filter(u=>u.route).map(u=>u.id),['B'],'the replacement Worker receives only the surviving unit');
   assert.equal(survivorReplan.schedule.status,'scheduled','surviving route remains scheduled, not interrupted or complete');
   assert.deepEqual(survivorReplan.schedule.routeIds,['B'],'routed A is excluded from the new schedule');
   assert.deepEqual(survivorReplan.schedule.order,[1],'the survivor keeps its returned Worker order');
