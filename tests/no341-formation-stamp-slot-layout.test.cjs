@@ -47,4 +47,4 @@ for (const type of ['square', 'wedge', 'circle']) {
 }
 assert.deepEqual(results.circle.counts, [2, 2, 1], 'circle rings share five sections evenly');
 assert.ok(results.circle.minGap >= 8, 'circle layout respects minimum slot gap');
-process.stdout.write('8/8 PASS\\n');
+process.stdout.write('11/11 PASS\\n');
