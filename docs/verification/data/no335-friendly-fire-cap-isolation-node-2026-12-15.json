@@ -1,0 +1,12 @@
+{
+  "runtime":"Node.js v22.16.0",
+  "checks":3,
+  "passed":3,
+  "product_code_changed":false,
+  "cases":{
+    "ordinary_section_damage_overflow_preserved":true,
+    "friendly_fire_damage_capped_to_blocker_slot":true,
+    "stale_friendly_fire_incident_ignored_without_secondary_state_change":true
+  },
+  "scope":"applySectionDamage/applyFriendlyFireDamage branch-level harness; no full update E2E"
+}
