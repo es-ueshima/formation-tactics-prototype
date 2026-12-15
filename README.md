@@ -174,3 +174,12 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [M2：即時圧力方式へのslot単位味方誤射接続](docs/verification/M2-friendly-fire-slot-integration.md)
 
 - [M3：突破回廊・敵の実通過検証](docs/verification/M3-breakthrough-corridor-and-traversal.md)
+
+
+## 現行ロードマップ・直近の検証
+
+- [統合残課題ロードマップ v2（M0〜M8）](docs/verification/MASTER-ROADMAP-2026-12-14.md)：現在の実行計画の正本。
+- [M2攻撃・味方誤射・slot HPデータ契約監査](docs/verification/M2-attack-data-contract-audit.md)：現行攻撃経路と未解決点。
+- [No.303：代表射線と射手slot別の複数射線比較](docs/verification/303-multi-ray-shield-geometry.md)
+- [No.303比較ページ](no303-multi-ray-shield-geometry.html)
+- [継続作業チェックポイント](docs/verification/CONTINUATION-2026-12-14.md)
