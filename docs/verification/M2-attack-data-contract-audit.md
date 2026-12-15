@@ -538,3 +538,15 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 製品コード変更なし。AI移動・複数射手・実update(dt)は未検証。
 
 **判定：** friendly fireは長期chip damageとして射線を開く。単射手では約3分13秒を要するため、即時解除手段ではない。
+
+
+## 40. No.333：複数弓兵によるfriendly fire blocker損耗速度（2026-12-15）
+
+結果：[No.333レポート](333-multi-archer-blocker-time.md)／[Node回帰テスト](../../tests/no333-multi-archer-blocker-time.test.js)／[結果JSON](data/no333-multi-archer-blocker-time-node-2026-12-15.json)。
+
+- 1〜3射手で同一blockerへ誤射損害を適用。Node 2/2 PASS。
+- blocker row0死亡は1射手11,575tick（192.9秒）、2射手5,788tick（96.5秒）、3射手3,859tick（64.3秒）。ほぼ射手数に反比例。
+- 同一tickの複数incidentは順次apply。死亡後の後続incidentが通常overflow配分へ進む可能性を次に検証。
+- 製品コード変更なし。固定位置のbranch-level test。
+
+**判定：** 複数射手はblocker排除を大きく加速。次は同一tickのstale blocker／overflowが射線外後列へ損害を与えるかを確認。
