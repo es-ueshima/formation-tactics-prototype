@@ -773,3 +773,10 @@ No.337の9/9はfunctions.execのV8実行環境で実製品関数を抽出して�
 No.337の陣形追加ライン・既存ライン編集・サイズ変更でpointercancelが起きた際、操作開始前から存在したformationPreviewまで破棄される問題を修正。各ドラッグにoriginalLines／hadPreviewを保持し、pointercancel時は既存プレビューを復元、元プレビューがなければ今回のプレビューのみ取消。Ctrl折れ線分岐より前に再編中ガードを移動。production-source静的ハーネス7/7 PASS。製品commit `700dce563e4c5ce8af6981863036c71a378b01d3`。
 
 **残作業：** Chromium実canvas E2Eで既存プレビューあり／なしのpointercancel、Shift直線、Ctrl折れ線、スタンプslot分布、routeDraft／globalMovePending競合を確認。人間による初見プレイテストは引き続きスキップ。
+
+
+## 50. 2026-12-15追記：No.339 統合シミュレーター構文修正
+
+integrated-simulator.htmlのscript全体が`SyntaxError: Unexpected token ')'`で構文コンパイルできない問題を切り分け。runSlotHealthTests()の末尾に閉じ括弧が1つ不足していたため追加。単体関数と186,379 bytesのscript全体をfunctions.exec V8で構文コンパイルし2/2 PASS。製品commit `61463357ac28114772c10cac061774771f1fb93c`。
+
+**残作業：** 実ブラウザで初期化・DOM・Worker・canvas pointer eventを確認し、No.337/338の操作E2Eを実施。構文PASSだけでブラウザE2E完了とは扱わない。
