@@ -222,3 +222,16 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 同一位置・同一HPでtroopTypeだけshield→infantryへ変更し、600秒を再実行。最終HP、slot HP/alive、blocker IDが完全一致。
 
 **重要な仕様確認：** 現行findFriendlyFireBlockerはtroopTypeや盾面角度を参照しない。通常歩兵も盾兵も同じ身体遮蔽として味方射線を遮る。shieldのfrontGuard=.68は敵から受ける正面損害係数であり、味方誤射の身体遮蔽や被害軽減へは適用されていない。製品コード・製品値は未変更。
+
+
+## 14. No.306：複数弓兵の相互遮蔽・同tick誤射集約（2026-12-15）
+
+結果：[No.306レポート](306-multi-archer-crossfire.md)／[比較ページ](../../no306-multi-archer-crossfire.html)／[Chromium結果JSON](data/no306-multi-archer-crossfire-chromium-2026-12-15.json)。
+
+- No.305と同じ現行main由来のattackPairs、buildAttackResolution、findFriendlyFireBlocker、applyFriendlyFireDamage、applySectionDamageを使用。2弓兵・盾兵B・敵Xで600秒を2配置×units順2通り実行。
+- Chromium 144.0.7559.96 + Playwright page.set_contentで8/8 PASS、pageerror 0件。
+- 近接配置C=(150,160)：A/C攻撃pair143/128。friendlyFire event216,483。被遮蔽unit別eventはB185,095、A15,694、C15,694。A/C各1slot、B11slot死亡。
+- ずらし配置C=(130,190)：A/C攻撃pair143/20。event188,326は全てBが受け、A/Cは損耗なし。B12slot死亡。
+- 2配置ともunits配列順を逆転しても、全ユニットのHP・全slot状態・イベント集計が一致。
+
+**判定：** 弓兵同士も味方slotとして射線を遮り、配置次第で相互誤射が発生する。弓兵を離すと相互誤射を避けられる一方、Cの攻撃pair数は128→20へ減少。射手の配置そのものに戦術的なトレードオフが生まれる可能性がある。製品コード・製品値は未変更。
