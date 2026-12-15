@@ -871,3 +871,10 @@ formationPointerDown()は再編中を拒否していたが、スタンプ／プ�
 移動経路のrouteDraft／routePolylineDraft／routeEdit／drag／globalMovePending中に陣形プリセットを呼び出せたため、loadFormationPreset()の先頭でこれらの状態を検査し、競合時は既存移動操作を保持したまま呼び出しを拒否。production function extraction harnessでrouteDraft・routePolylineDraft両ケースPASS、source audit 3/3 PASS、inline script全体のV8構文コンパイルPASS。製品commit `52048fabd97800f88930939068277ef4bb7b2518`。
 
 **次工程：** No.353でスタンプ・プリセット・手描きラインの陣形編集ロック（再編中／移動予約中／未確定移動経路）を共通観点で監査する。実ブラウザE2Eは未完了。
+
+
+## 64. 2026-12-15追記：No.353 陣形編集モード／スタンプの共通ロック
+
+陣形編集モード切替時にrouteDraftを暗黙取消していた挙動をやめ、routeDraft／routePolylineDraft／routeEdit／drag／globalMovePending中は編集モード切替を拒否。選択部隊が戦闘中再編中の場合も拒否。createFormationStamp()自体にも移動経路状態・reformState.activeのガードを追加し、UI経由以外でも保護。production function extraction harness 4/4、source audit 4/4 PASS、inline script全体のV8構文コンパイルPASS。製品commit `c638472150b230a8b6bf0fd238c919e4d378e059`。
+
+**次工程：** No.354で手描き／Ctrl折れ線／スタンプ／プリセットの編集ロックと選択部隊・プレビュー残留を最終統合監査する。実ブラウザE2Eは未完了。
