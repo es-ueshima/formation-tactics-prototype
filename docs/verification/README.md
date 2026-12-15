@@ -790,3 +790,5 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 - [No.360：移動予約キャンセル・再予約・パラメータ変更の状態遷移監査](360-movement-reservation-state-transition-audit.md)：キャンセル3状態をproduction関数抽出で検証し、速度／旋回速度／兵種／将軍変更のpending再予約をsource audit。ブラウザ取消・再生復帰シナリオ追加。実Chromium E2Eは未実施。
 
 - [No.361：移動Workerの失敗・エラー・古いエラー応答の整合性](361-movement-worker-failure-and-stale-error-integrity.md)：候補経路no-safe-order／Worker onerrorで既存scheduleとdraftを維持するケース、古いWorker onerrorの無視をブラウザハーネスに追加。HTML／Worker／テスト構文PASS、source audit PASS。実Chromium E2Eは未実施。
+
+- [No.362：forceInvalidate時の安全停止と候補draft失敗時の既存指示維持](362-force-invalidate-safe-stop-contract.md)：通常draft失敗とforceInvalidate再予約失敗を分離。no-safe-order／Worker onerror／Worker生成失敗の安全停止ケースをブラウザハーネスに追加。HTML／Worker／ハーネス構文PASS、source audit PASS。実Chromium E2Eは未実施。
