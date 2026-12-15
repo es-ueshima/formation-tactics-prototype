@@ -1,0 +1,32 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>No.303 複数射線比較</title>
+<style>body{font:14px system-ui;background:#17212b;color:#eef4f8;margin:24px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #506273;padding:7px;text-align:right}td:first-child,th:first-child{text-align:left}pre{white-space:pre-wrap;background:#202e3a;padding:12px}canvas{background:#101820;width:100%;max-width:900px;border:1px solid #506273}</style>
+<h1>M2：代表射線と射手slot別の複数射線比較</h1>
+<p>製品コード・製品値を変更しない独立幾何モデル。各弓兵slotから敵slotへの射線を作り、味方slotによる遮蔽率を比較する。</p>
+<canvas id="view" width="900" height="260"></canvas><div id="out"></div><pre id="tests"></pre>
+<script>
+const R=8;
+function slots(cx,cy,missing){const a=[];for(let s=0;s<5;s++)for(let r=0;r<3;r++){if((missing||[]).includes(s))continue;a.push({id:s+':'+r,section:s,row:r,x:cx-r*11,y:cy+(s-2)*22})}return a}
+function pointSeg(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/l)):0;return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)}
+function firstBlock(a,b,blocks){let best=null;const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy;if(l<1)return null;for(const z of blocks){const t=((z.x-a.x)*dx+(z.y-a.y)*dy)/l;if(t<=.02||t>=.98)continue;const d=pointSeg(z,a,b);if(d<=R&&(!best||t<best.t))best={slot:z,t:t}}return best}
+const scenarios=[
+{name:'遮蔽なし',screen:[]},
+{name:'盾列・全面',screen:slots(450,130)},
+{name:'盾列・中央1区画欠損',screen:slots(450,130,[2])},
+{name:'盾列・中央3区画欠損',screen:slots(450,130,[1,2,3])},
+{name:'盾列・横に11pxずれ',screen:slots(450,141)},
+{name:'盾列・横に22pxずれ',screen:slots(450,152)}
+];
+function run(sc){const shooters=slots(180,130),targets=slots(760,130),blocks=sc.screen,rep=[],rays=[];for(let s=0;s<5;s++){const ts=targets.filter(x=>x.section===s),end={x:ts.reduce((n,x)=>n+x.x,0)/ts.length,y:ts.reduce((n,x)=>n+x.y,0)/ts.length},start={x:169,y:130+(s-2)*22};rep.push(!!firstBlock(start,end,blocks));for(const a of shooters)for(const t of ts)rays.push({section:s,hit:!!firstBlock(a,t,blocks)})}const bySection=[];for(let s=0;s<5;s++){const q=rays.filter(x=>x.section===s);bySection.push({section:s,blocked:q.filter(x=>x.hit).length,total:q.length})}return{rep:rep,rayCount:rays.length,blocked:rays.filter(x=>x.hit).length,rate:rays.filter(x=>x.hit).length/rays.length,bySection:bySection}}
+const results=scenarios.map(s=>({name:s.name,...run(s)})),checks=[];
+function ck(name,ok){checks.push({name:name,ok:!!ok})}
+ck('遮蔽なしは代表線・複数射線とも0',results[0].rep.every(x=>!x)&&results[0].blocked===0);
+ck('全面盾列で複数射線の遮蔽が発生',results[1].blocked>0);
+ck('中央欠損で遮蔽数が全面より増えない',results[2].blocked<=results[1].blocked);
+ck('遮蔽判定は配列順に依存しない',(()=>{const a=run(scenarios[1]),b=run({screen:scenarios[1].screen.slice().reverse()});return a.blocked===b.blocked&&JSON.stringify(a.rep)===JSON.stringify(b.rep)})());
+ck('代表線5本・射手slot別225本を評価',results[1].rep.length===5&&results[1].rayCount===225);
+ck('横ずれで複数射線遮蔽率が変化する',new Set(results.slice(1).map(x=>x.rate)).size>1);
+document.getElementById('out').innerHTML='<table><tr><th>配置</th><th>代表線遮蔽</th><th>複数射線遮蔽</th><th>遮蔽率</th></tr>'+results.map(x=>'<tr><td>'+x.name+'</td><td>'+x.rep.filter(Boolean).length+'/5</td><td>'+x.blocked+'/'+x.rayCount+'</td><td>'+(100*x.rate).toFixed(1)+'%</td></tr>').join('')+'</table>';
+document.getElementById('tests').textContent=checks.map(x=>(x.ok?'PASS ':'FAIL ')+x.name).join('\n')+'\n\n'+checks.filter(x=>x.ok).length+'/'+checks.length+' PASS';
+const c=document.getElementById('view'),ctx=c.getContext('2d');function dot(x,y,color,r){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}for(const p of slots(180,130))dot(p.x,p.y,'#62b5ff',3);for(const p of scenarios[1].screen)dot(p.x,p.y,'#f4c15d',4);for(const p of slots(760,130))dot(p.x,p.y,'#ef7777',3);ctx.strokeStyle='rgba(120,210,255,.13)';for(const a of slots(180,130))for(const t of slots(760,130).filter(x=>x.section===2)){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(t.x,t.y);ctx.stroke()}ctx.fillStyle='#fff';ctx.fillText('弓兵slot',145,28);ctx.fillText('盾列slot',420,28);ctx.fillText('敵slot',735,28);
+window.__result={results:results,checks:checks,pass:checks.every(x=>x.ok)};
+</script></html>
