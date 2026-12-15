@@ -1,0 +1,15 @@
+{
+  "runtime":"Node.js v22.16.0",
+  "checks":4,
+  "passed":4,
+  "support_pressure_ratio":0.55,
+  "pressure_reduction_percent":45,
+  "product_code_changed":false,
+  "cases":{
+    "supported_pressure_is_055_of_unsupported":true,
+    "routed_supporter_restores_pressure":true,
+    "out_of_range_supporter_has_no_effect":true,
+    "destroyed_target_section_has_no_attack_pressure":true
+  },
+  "scope":"buildAttackResolution branch-level harness; friendly-fire blocker stubbed; no full update/Worker E2E"
+}
