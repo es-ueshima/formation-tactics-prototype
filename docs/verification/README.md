@@ -771,3 +771,8 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 ## 2026-12-15追記：No.355 ブラウザ統合テスト実行環境
 
 Playwright Chromium用のローカル統合テスト入口を追加。Node標準HTTPサーバーで統合HTMLとWorkerを配信し、スタンプ、プリセット、Canvas上のCtrl折れ線／Shift直線操作を実際のPointer Eventsで検査する。GitHub Actionsは使用しない。実Chromiumでの実行は未実施。手順と範囲は [No.355記録](./355-browser-integration-harness.md)。
+
+
+## 2026-12-15追記：No.356 ブラウザ統合ハーネスの操作検証強化
+
+No.355のテストを製品HTMLと照合し、公開テストAPI・プリセット保存キー・保存後の選択挙動を確認。プリセットselect選択値、Ctrl折れ線確定後のformationPointCount増加、Shiftをpointer操作全体で保持した直線確定後のformationLineCount増加をassertするよう強化。実Chromium E2Eはローカルへリポジトリを配置できず未実行。詳細は [No.356記録](./356-browser-harness-strengthening.md)。
