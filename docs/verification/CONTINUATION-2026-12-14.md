@@ -826,3 +826,17 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.334 Node回帰テストcommit：`c9690cf13afc195f6afc62e78b6f06feb9e12cd6`（後続の出力改行修正commit：`5cf5a1231a8957e0eb3cb9c114106637f560eef1`）、レポート：`c43627f9ad7419fe062c049ab76cd73020bb5a39`、結果JSON：`d2cd02c14e2e3b619e323679c3ddd522567fcdd4`。以降README・監査・ロードマップ・継続資料を更新。
 - 次はNo.331〜333 friendly-fire回帰を修正版で再実行し、通常攻撃damageへの非影響を確認する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.335追加チェックポイント（2026-12-15）
+
+- 結果：[No.335レポート](335-friendly-fire-cap-isolation.md)／[Node回帰テスト](../../tests/no335-friendly-fire-cap-isolation.test.js)／[結果JSON](data/no335-friendly-fire-cap-isolation-node-2026-12-15.json)。
+- 通常applySectionDamage()の後列overflowは維持。friendly fireだけblocker slot残HPでcap。stale incidentは無視し、後列HP・圧力・乱れを追加変更しない。Node 3/3 PASS。
+- No.334修正の影響範囲確認。製品コード追加変更なし。
+
+## 再開時の基準点（No.335成果物追加後）
+
+- 製品修正commit：`5479031676932ddae7ce1f5b13364d69049859cf`（No.334 stale friendly-fire incident fix）。
+- No.335 Node回帰テストcommit：`49cc01b2d98d4d08aad46a4177c59297ae5bfd35`（後続の出力改行修正commit：`b8e402321bb61b5b56d549323ae66bbc0f62df68`）、レポート：`338d5fc7b6ac4e2fe037f8cd71a6af96e40113bd`、結果JSON：`b8bfe20c8f061851ce65512b537d6f24ab2a582d`。以降README・監査・ロードマップ・継続資料を更新。
+- 次はfriendly fire No.331〜335回帰の集約と、M1統合E2Eの実行環境再試行。
+- 人間による初見プレイテストは引き続きスキップ。
