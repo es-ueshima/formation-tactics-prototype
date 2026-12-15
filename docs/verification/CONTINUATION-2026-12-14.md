@@ -755,3 +755,17 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.329 Node回帰テストcommit：`c444c035b0374652a4d959a73915381d4c0956a1`（後続の出力改行修正commit：`ad5b6ce4018300b0aa2e5c6dc120e28734d6c3c0`）、レポート：`d03ff45a0ba329e4a0921cad6b87bdc14e5cad30`、結果JSON：`7c051a15423c133fd76d69f6eb68e2912529c473`。以降README・監査・ロードマップ・継続資料を更新。
 - 次は支援切替の同一tick同期と、弓兵friendly fireとの複合条件を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.330追加チェックポイント（2026-12-15）
+
+- 結果：[No.330レポート](330-friendly-fire-support-composition.md)／[Node回帰テスト](../../tests/no330-friendly-fire-support-composition.test.js)／[結果JSON](data/no330-friendly-fire-support-composition-node-2026-12-15.json)。
+- 射線クリア1.0、blockerあり0.35、blocker＋支援あり0.1925。friendly-fire incident pressureは対象側支援の有無で不変。Node 4/4 PASS。
+- buildAttackResolution/findFriendlyFireBlockerのbranch-level harness。applyFriendlyFireDamageのslot HP反映は未検証。製品コード変更なし。
+
+## 再開時の基準点（No.330成果物追加後）
+
+- 製品修正commit：`d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`（No.322 latest routeDraft button state fix）。
+- No.330 Node回帰テストcommit：`fa1db43f34a4f68068bb871b5f5c1bf4cc7a6164`（後続の出力改行修正commit：`8ceb1fbaebe2e132ff8b957b0fd8d466a82e33c9`）、レポート：`1395c06686a360e018451f189309c5140a828601`、結果JSON：`02c1d5d0134fbc5b4e0311646563225dcffc4be0`。以降README・監査・ロードマップ・継続資料を更新。
+- 次はfriendly-fire damageのslot／区画HP同期と、blocker移動・死亡時の再判定を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
