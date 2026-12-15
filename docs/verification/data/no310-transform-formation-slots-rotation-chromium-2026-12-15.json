@@ -1,0 +1,15 @@
+{
+  "browser":"Chromium 144.0.7559.96",
+  "method":"Playwright page.set_content",
+  "page_errors":[],
+  "checks":7,
+  "passed":7,
+  "angles":[
+    {"deg":0,"body_rep":"5/5","body_rays":"225/225","shield_front_rep":"0/5","shield_front_rays":"0/225","max_position_error":0,"max_distance_error":0},
+    {"deg":45,"body_rep":"5/5","body_rays":"225/225","shield_front_rep":"0/5","shield_front_rays":"0/225","max_position_error":4.0194366942304644e-14,"max_distance_error":3.552713678800501e-14},
+    {"deg":90,"body_rep":"5/5","body_rays":"216/225","shield_front_rep":"0/5","shield_front_rays":"9/225","max_position_error":0,"max_distance_error":0},
+    {"deg":135,"body_rep":"5/5","body_rays":"225/225","shield_front_rep":"5/5","shield_front_rays":"166/225","max_position_error":4.0194366942304644e-14,"max_distance_error":3.019806626980426e-14},
+    {"deg":180,"body_rep":"5/5","body_rays":"225/225","shield_front_rep":"5/5","shield_front_rays":"225/225","max_position_error":0,"max_distance_error":0}
+  ],
+  "translation_rotation":{"from":[215,130,0],"to":[240,150,90],"max_position_error":0}
+}
