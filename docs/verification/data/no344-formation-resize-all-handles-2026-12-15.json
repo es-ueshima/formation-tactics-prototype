@@ -1,0 +1,49 @@
+{
+  "id": "No.344",
+  "date": "2026-12-15",
+  "source": "integrated-simulator.html",
+  "sourceSha": "8a7504fb8361c8ea6542bc40cd18712abe6e6938",
+  "method": "production-function extraction harness in functions.exec V8; not Node.js or browser E2E",
+  "canvas": {
+    "width": 800,
+    "height": 600
+  },
+  "cases": 8,
+  "passed": 8,
+  "failed": 0,
+  "results": [
+    {
+      "handle": 0,
+      "status": "PASS"
+    },
+    {
+      "handle": 1,
+      "status": "PASS"
+    },
+    {
+      "handle": 2,
+      "status": "PASS"
+    },
+    {
+      "handle": 3,
+      "status": "PASS"
+    },
+    {
+      "handle": 4,
+      "status": "PASS"
+    },
+    {
+      "handle": 5,
+      "status": "PASS"
+    },
+    {
+      "handle": 6,
+      "status": "PASS"
+    },
+    {
+      "handle": 7,
+      "status": "PASS"
+    }
+  ],
+  "productCodeChanged": false
+}\n
