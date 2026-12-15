@@ -398,3 +398,17 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - Worker通信だけFakeWorker。製品コード変更なし。
 
 **判定：** endpoint直接編集とpointercancelの元route保持は成立。再予約中の再入力・cancel競合は未検証。
+
+
+## 28. No.321：Workerエラー・起動失敗時のroute安全性（2026-12-15）
+
+結果：[No.321レポート](321-worker-failure-paths.md)／[Node回帰テスト](../../tests/no321-worker-failure-paths.test.js)／[結果JSON](data/no321-worker-failure-paths-node-2026-12-15.json)。
+
+- requestGlobalMoveSchedule()のworker.onerror/catch分岐をbranch-level harnessで検証。Node.js 7/7 PASS。
+- draftありの候補予約失敗では既存schedule・routeを維持し、draftを未確定で保持。
+- draftなし／forceInvalidate=trueではscheduleをblockedにし、全route.globalStartAtをInfinityへ。
+- stale taskIdのerror callbackは状態を変更しない。
+- Worker constructor失敗も同じ維持／停止分岐を確認。
+- 製品コード変更なし。DOM/canvas/実Workerを含む統合E2Eではない。Chromium起動は環境内で完了せず。
+
+**判定：** Worker errorと起動失敗の分岐に想定外の状態遷移は見つからず。次はpending中のdraft再入力・commit/cancel競合と、予約中のrouteEdit入力抑止を確認。
