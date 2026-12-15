@@ -662,3 +662,10 @@ buildAttackResolution()で同一対象への攻撃者1〜4人を比較。1人時
 applyFriendlyFireDamage/applySectionDamage/ensureSlotHealthを確認。射線を遮った味方Yの前衛slotが損傷し、区画HP・sections表示用HPがslot合計と一致。圧力・乱れも増加。blocker移動／敗走後はfriendlyFire判定解除。NaN damage拒否。Node 4/4 PASS。製品コード変更なし。実update(dt)同一tick連続は未検証。
 
 **M5次作業：** 実update(dt)で弓兵射撃→blocker損傷→死亡→射線開通の連続tickを検証。
+
+
+## 38. 2026-12-15追記：M5 No.332
+
+固定位置で1/60秒tickを繰り返し、弓兵X→盾歩兵Aの射線を塞ぐ味方Y row0へfriendly-fire damageを適用。row0死亡まで11,575tick＝192.9秒。row1/2は射線8px外のためblockerなしとなり、Aへの圧力係数は0.35→1.0へ復帰。Node 1/1 PASS。製品コード変更なし。AI移動・複数射手・実update(dt)は未検証。
+
+**M5次作業：** 複数弓兵が同じblockerを射撃した場合の死亡時間、blocker移動／死亡／別兵士への再選定を検証。
