@@ -38,7 +38,7 @@ const functionNames = [
   'ensureSlotHealth', 'syncSectionHpFromSlots', 'syncUnitSections',
   'applySectionDamage', 'soldierSlots', 'sectionCenter', 'attackPairs',
   'spreadFrontlinePressure', 'findFriendlyFireBlocker',
-  'buildAttackResolution', 'applyFriendlyFireDamage', 'runFriendlyFireSlotTests'
+  'buildAttackResolution', 'applyFriendlyFireDamage', 'applyAttackResolutions', 'runFriendlyFireSlotTests'
 ];
 const productionFunctions = functionNames.map(extractFunction).join('\n');
 const fixtureGlobals = `
@@ -58,11 +58,11 @@ function generalMods(){return{attack:1,incoming:1}}
 function supportPressureFactor(){return 1}
 function sectionRows(){return 3}
 function sectionCenterFallback(u){return{x:u.x,y:u.y}}
-function say(){}
+function applyFrontlinePush(){}\nfunction say(){}
 `;
 const result = new Function(fixtureGlobals + productionFunctions + '\nreturn runFriendlyFireSlotTests();')();
-assert.equal(result.total, 17);
-assert.equal(result.passed, 17, result.cases.filter(c => !c.ok).map(c => c.name).join(', '));
+assert.equal(result.total, 18);
+assert.equal(result.passed, 18, result.cases.filter(c => !c.ok).map(c => c.name).join(', '));
 for (const test of result.cases) assert.equal(test.ok, true, test.name);
 process.stdout.write('No.331 production-source friendly-fire tests: ' + result.passed + '/' + result.total + ' PASS\n');
 for (const test of result.cases) process.stdout.write('PASS ' + test.name + '\n');
