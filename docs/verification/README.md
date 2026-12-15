@@ -673,3 +673,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.328：複数攻撃者のcrowdFactorと支援倍率の合成](328-crowd-factor-support-composition.md)：攻撃者1〜4人の圧力逓減と支援倍率0.55の乗算。Node 4/4 PASS。
 - [No.328 Node回帰テスト](../../tests/no328-crowd-factor-support-composition.test.js)
+
+- [No.329：6兵種×将軍×敵難易度での支援圧力倍率](329-support-pressure-matrix.md)：288条件で支援あり／なしの圧力比0.55を確認。Node 288/288 PASS。
+- [No.329 Node回帰テスト](../../tests/no329-support-pressure-matrix.test.js)
