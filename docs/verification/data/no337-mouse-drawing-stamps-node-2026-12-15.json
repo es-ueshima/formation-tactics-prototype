@@ -1,9 +1,9 @@
 {
   "date": "2026-12-15",
   "task": "No.337 mouse drawing modifiers and formation stamps",
-  "runner": "production helper extraction harness",
-  "passed": 7,
-  "total": 7,
+  "runner": "production helper extraction harness and static integration checks",
+  "passed": 9,
+  "total": 9,
   "results": [
     "square stamp: 3 parallel lines",
     "wedge stamp: 3 V lines",
@@ -11,7 +11,9 @@
     "wheel scale expands width and height",
     "resize: 4 corners + 4 edge handles",
     "Shift/Ctrl/double-click/Enter/Esc wiring",
-    "stamp buttons enter resize mode so wheel and handles are active"
+    "stamp buttons enter resize mode",
+    "Ctrl route drawing respects existing routeDraft guard",
+    "new formation lines extend the active preview"
   ],
   "limitations": [
     "No real pointer event / browser E2E executed",
