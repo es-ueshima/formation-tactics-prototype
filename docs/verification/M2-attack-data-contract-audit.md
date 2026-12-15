@@ -333,3 +333,16 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - requestGlobalMoveScheduleのWorker通信だけ同期stub。製品コード変更なし。
 
 **判定：** routed状態変化後の再予約と残部隊の軌道整合は、今回の3部隊routeで成立。
+
+
+## 23. No.315：既存移動中の新規route追加（2026-12-15）
+
+結果：[No.315レポート](315-add-route-during-movement.md)／[比較ページ](../../no315-add-route-during-movement.html)／[Chromium結果JSON](data/no315-add-route-during-movement-chromium-2026-12-15.json)。
+
+- 現行buildGlobalMoveInput、requestGlobalMoveSchedule成功callback、moveBlue、transformFormationSlots、worker planを使用。Chromium 7/7 PASS。
+- A/B移動中（1秒経過）に停止中のCへdraft routeを追加。初回routeIdsはA/B、再予約後はA/B/C。
+- 新plan delayはA/B/Cすべて0秒。Cのdraftはcommitされ、A/Bの既存routeも維持。
+- A/B/Cのworker/main最大軌道誤差は1.03e-12px以下。pair別最小間隔も一致。
+- Worker通信だけFakeWorker。製品コード変更なし。
+
+**判定：** 既存route進行中の新規route追加は、今回の3部隊条件で既存routeを維持して再予約・完了できた。衝突して予約失敗するdraftの扱いは未検証。
