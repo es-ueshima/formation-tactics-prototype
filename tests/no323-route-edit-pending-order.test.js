@@ -23,5 +23,5 @@ const cases=[
  ['cancel clears draft and re-reserves existing route only',()=>{const s=scenario();s.pointerUp();assert.equal(s.cancel(),true);const r=s.get();assert.equal(r.routeDraft,null);assert.equal(r.globalMovePending.draft,null);assert.ok(r.globalMovePending.taskId>1)}],
  ['pointercancel before pointerup leaves no draft',()=>{const s=scenario();s.pointerCancel();const r=s.get();assert.equal(r.routeDraft,null);assert.equal(r.routeEdit,null)}]
 ];
-for(const [name,fn] of cases){fn();process.stdout.write('PASS '+name+'\\n')}
-process.stdout.write(cases.length+'/'+cases.length+' PASS\\n');
+for(const [name,fn] of cases){fn();process.stdout.write('PASS '+name+'\n')}
+process.stdout.write(cases.length+'/'+cases.length+' PASS\n');
