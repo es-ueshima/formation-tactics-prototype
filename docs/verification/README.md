@@ -667,3 +667,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.326：支援切断AIの目標変更後の移動方向](326-support-cut-movement.md)：支援部隊への移動方向と切断後の前線目標復帰。Node 4/4 PASS。
 - [No.326 Node回帰テスト](../../tests/no326-support-cut-movement.test.js)
+
+- [No.327：支援圧力0.55倍の実攻撃式への影響](327-support-pressure-factor.md)：支援あり／なしの圧力比0.55、支援切断時の解除。Node 4/4 PASS。
+- [No.327 Node回帰テスト](../../tests/no327-support-pressure-factor.test.js)
