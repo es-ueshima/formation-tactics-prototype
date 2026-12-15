@@ -468,3 +468,14 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 製品コード変更なし。実update(dt)全体、接触割り込み、AI判断周期は未検証。
 
 **判定：** 支援目標の選択と移動方向は整合。次は実update(dt)の判断周期と支援効果・危機表示の同期を確認。
+
+
+## 34. No.327：支援圧力0.55倍の実攻撃式への影響（2026-12-15）
+
+結果：[No.327レポート](327-support-pressure-factor.md)／[Node回帰テスト](../../tests/no327-support-pressure-factor.test.js)／[結果JSON](data/no327-support-pressure-factor-node-2026-12-15.json)。
+
+- buildAttackResolution()とsupportUnitFor()の式をNode harnessへ転記。Node 4/4 PASS。
+- 支援あり／なしの圧力比は0.55（45%減）。支援部隊の敗走・105px圏外で補正解除。対象区画HP0では攻撃圧力なし。
+- 製品コード変更なし。実戦tick・AI移動・全兵種交差は未検証。
+
+**判定：** 0.55倍は実攻撃式に適用され、支援条件が切れると1.0へ戻る。倍率の強弱は機会費用・勝率比較と併せてM5/M6で評価。
