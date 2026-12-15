@@ -734,3 +734,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.344：8方向すべての陣形リサイズ境界検証](344-formation-resize-all-handles.md)：製品のformationPointerMoveを抽出し、四隅・四辺の全8ハンドルを画面外方向へドラッグ。境界内維持・角の縦横比・辺の片軸変更を8/8 PASS。実ブラウザE2Eは未完了。
 - [No.344 回帰テスト](../../tests/no344-formation-resize-all-handles.test.cjs)
+
+- [No.345：特殊形状・境界条件での陣形リサイズ](345-formation-resize-shape-boundaries.md)：小型／細長い／画面端／画面いっぱいの陣形で角の縦横比が崩れる問題を修正。角はX/Y共通倍率で制限し、辺は片軸変更を維持。production関数抽出ハーネス8/8 PASS。
+- [No.345 回帰テスト](../../tests/no345-formation-resize-shape-boundaries.test.cjs)
