@@ -723,3 +723,10 @@ friendly-fire slot内部テストをproduction sourceから抽出してNode実�
 ## 39. 2026-12-15追記：M5 No.332追加検証
 
 applyAttackResolutions()全体の実際の順序を使い、通常攻撃でblocker slotが死亡した後にfriendlyFireを適用するケースを追加。次rankへ損害が引き継がれることを確認し、Node 18/18 PASS。テスト関数は実製品ソースから抽出。Canvas/Worker E2Eは未検証。
+
+
+## 40. 2026-12-15追記：M5 No.333
+
+複数部隊が同じ射線上にいる場合の最前blocker選択と、撃破後の次回判定での後方部隊への切替を確認。同一対象の複数区画で別々のblocker slotを特定できることも確認。production source extraction harness 20/20 PASS。製品コード変更なし。実AI移動／Canvas/Worker E2Eは未検証。
+
+**M5次作業：** 複数弓兵が同じblocker slotを共有する条件で、攻撃順反転後のHP・slot座標が一致するかを検証し、射線変化・移動・再形成を統合する。
