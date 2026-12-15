@@ -627,3 +627,15 @@ No.332の17項目に、applyAttackResolutions()が通常攻撃を適用した後
 - 製品コード変更なし。
 
 **判定：** 複数部隊・複数区画のblocker選択は期待通り。実AI移動・Worker E2Eは未検証。
+
+
+## 42. No.334：複数弓兵のfriendly-fire event順序反転（2026-12-15）
+
+結果：[No.334レポート](334-friendly-fire-event-order.md)／[Node回帰テスト](../../tests/no334-friendly-fire-event-order.test.js)／[結果JSON](data/no334-friendly-fire-event-order-node-2026-12-15.json)。
+
+- 同じblocker slotに対する圧力10／6の2 eventを、batch順序を反転して比較。Node 21/21 PASS。
+- blocker slot HP0、次rank HP8.12、sectionPressure1.8、sectionDisorder1.296で一致（許容誤差1e-9）。
+- 初回のJSON完全一致は浮動小数点丸め差で失敗したため、数値許容誤差で比較し直してPASS。
+- 製品コード変更なし。
+
+**判定：** 同じblocker slotへ集まる2 eventは今回の条件で順序依存なし。
