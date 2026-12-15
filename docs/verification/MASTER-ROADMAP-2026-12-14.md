@@ -620,3 +620,10 @@ routeEdit中の速度変更でdraftなし予約がpendingとなった場合のpo
 supportUnitFor/supportUnitForAnySectionとsupportCutAI分岐を確認。Aの後方支援Bがいると敵XはBを戦略目標にし、Bが支援位置から離れる／敗走するとAへ戻る。Node branch-level harness 4/4 PASS。製品コード変更なし。実移動・再ターゲット時間は未検証。
 
 **M5次作業：** 敵Xの目標変更後の連続移動軌道、支援効果切替、危機表示を同一tickで照合する。
+
+
+## 32. 2026-12-15追記：M5 No.326
+
+支援選択・敵目標切替・移動stepを検証。支援Bが存在すると敵XはBへ向かい、Bの支援接続が切れる／敗走するとAへ戻る方向へ移動する。Node branch-level harness 4/4 PASS。製品コード変更なし。実update(dt)全体、接触割り込み、AI判断周期は未検証。
+
+**M5次作業：** supportCutAIを含む実update(dt)のAI判断周期、接触割り込み、支援効果と危機表示の同期を検証。
