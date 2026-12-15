@@ -34,7 +34,8 @@ updateGlobalMovementSchedule() は、予約対象部隊の routed 状態が予�
 
 ## 検証状況
 
-- Worker実装のV8実行：交差経路でA/Bの遅延差を確認（A=0秒、B=0.5秒のfixture）
+- Worker実装のV8実行：2スロットfixtureでA=0秒／B=0.5秒、15スロット相当のブラウザfixture形状でA=1.5秒／B=0秒を確認
+- 15スロット相当fixtureの所要時間はA/Bとも5.55秒、schedule.endは7.05秒で max(delay＋duration) と一致
 - Workerの end：最大遅延＋所要時間と一致
 - HTML inline script構文：確認対象
 - Worker script構文：確認対象
