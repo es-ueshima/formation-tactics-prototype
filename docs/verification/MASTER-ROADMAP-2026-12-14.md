@@ -669,3 +669,10 @@ applyFriendlyFireDamage/applySectionDamage/ensureSlotHealthを確認。射線を
 固定位置で1/60秒tickを繰り返し、弓兵X→盾歩兵Aの射線を塞ぐ味方Y row0へfriendly-fire damageを適用。row0死亡まで11,575tick＝192.9秒。row1/2は射線8px外のためblockerなしとなり、Aへの圧力係数は0.35→1.0へ復帰。Node 1/1 PASS。製品コード変更なし。AI移動・複数射手・実update(dt)は未検証。
 
 **M5次作業：** 複数弓兵が同じblockerを射撃した場合の死亡時間、blocker移動／死亡／別兵士への再選定を検証。
+
+
+## 39. 2026-12-15追記：M5 No.333
+
+1〜3射手で同一blockerへfriendly-fire損害を適用。row0死亡時間は1射手11,575tick（192.9秒）、2射手5,788tick（96.5秒）、3射手3,859tick（64.3秒）でほぼ射手数に反比例。Node 2/2 PASS。製品コード変更なし。同一tickの複数incident後のoverflowは未検証。
+
+**M5次作業：** 同一tickで同じblocker slotが死亡した後の後続incidentが、射線外の後列へ誤射損害を移すかを検証。
