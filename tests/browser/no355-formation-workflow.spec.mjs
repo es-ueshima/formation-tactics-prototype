@@ -795,6 +795,61 @@ try {
   record('pause preserves schedule; rout without remaining routes records visible interruption',async()=>{});
 
 
+  // No.370: one unit routs during a multi-unit reservation; survivors are replanned.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+    api.reset();
+    const makeRoute=(id,dx,dy)=>{const u=api.getState().units.find(v=>v.id===id);return{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),settling:false}};
+    api.setUnit('A',{route:makeRoute('A',120,0)});
+    api.setUnit('B',{route:makeRoute('B',0,140)});
+    api.requestGlobalMoveSchedule(null,false);
+    const first=workers.at(-1);
+    first.reply({taskId:first.message.taskId,ok:true,order:[0,1,2],delays:[0,2,0],durations:[5,6,0],end:8,minGap:18});
+    window.__no370Initial=api.getGlobalMoveSchedule();
+    // A routs while B is still travelling. The old reservation must be superseded.
+    api.setUnit('A',{route:null,routed:true});
+    api.updateGlobalMovementSchedule();
+    window.__no370ReplanMessage=workers.at(-1)?.message||null;
+    window.__no370ReplanCount=workers.length;
+    if(workers.length>1){
+      const next=workers.at(-1);
+      next.reply({taskId:next.message.taskId,ok:true,order:[1],delays:[0,1.5,0],durations:[0,4.5,0],end:6,minGap:18});
+    }
+  });
+  const survivorReplan=await page.evaluate(()=>({
+    initial:window.__no370Initial,
+    message:window.__no370ReplanMessage,
+    count:window.__no370ReplanCount,
+    schedule:window.__generalBattleTest.getGlobalMoveSchedule()
+  }));
+  assert.deepEqual(survivorReplan.initial.routeIds,['A','B'],'initial reservation contains both units');
+  assert.ok(survivorReplan.count>=2,'rout state change starts a replacement reservation');
+  assert.deepEqual(survivorReplan.message.units.map(u=>u.id),['B'],'the replacement Worker receives only the surviving unit');
+  assert.equal(survivorReplan.schedule.status,'scheduled','surviving route remains scheduled, not interrupted or complete');
+  assert.deepEqual(survivorReplan.schedule.routeIds,['B'],'routed A is excluded from the new schedule');
+  assert.deepEqual(survivorReplan.schedule.order,[1],'the survivor keeps its returned Worker order');
+  assert.deepEqual(survivorReplan.schedule.delays,[0,1.5,0],'survivor delay comes from the replacement plan');
+  assert.deepEqual(survivorReplan.schedule.durations,[0,4.5,0],'survivor duration comes from the replacement plan');
+  assert.equal(survivorReplan.schedule.end,6,'schedule end is recalculated for the survivor');
+  assert.equal(survivorReplan.schedule.interruptedAt,undefined,'partial rout does not interrupt the surviving reservation');
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest;
+    api.setUnit('B',{route:null,routed:false});
+    api.updateGlobalMovementSchedule();
+  });
+  const survivorComplete=await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule());
+  assert.equal(survivorComplete.status,'complete','surviving unit natural arrival completes the replacement schedule');
+  assert.ok(Number.isFinite(survivorComplete.completedAt),'completion timestamp is recorded after survivor arrival');
+  record('single-unit rout replans only survivors and preserves their eventual completion',async()=>{});
+
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
