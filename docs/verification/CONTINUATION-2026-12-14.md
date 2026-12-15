@@ -741,3 +741,17 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.328 Node回帰テストcommit：`10de9a321029f87700b65c7a8553def23c849591`（後続の出力改行修正commit：`90631a96130ec3f6b5ddd33fd542401f0c76341f`）、レポート：`d956397b90e870b4df5afdc5d17531e928733399`、結果JSON：`7aabacdc7227412aad64722345e0e84868d72934`。以降README・監査・ロードマップ・継続資料を更新。
 - 次は支援切替の実tick同期と兵種／将軍マトリクスを検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.329追加チェックポイント（2026-12-15）
+
+- 結果：[No.329レポート](329-support-pressure-matrix.md)／[Node回帰テスト](../../tests/no329-support-pressure-matrix.test.js)／[結果JSON](data/no329-support-pressure-matrix-node-2026-12-15.json)。
+- 6兵種×プレイヤー将軍4×敵将軍4×難易度3＝288条件。支援あり／なしの圧力比は全条件0.55。最大誤差1.11e-16。Node 288/288 PASS。
+- Friendly-fire blockerはnull stub。実戦・地形・AI移動は未検証。製品コード変更なし。
+
+## 再開時の基準点（No.329成果物追加後）
+
+- 製品修正commit：`d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`（No.322 latest routeDraft button state fix）。
+- No.329 Node回帰テストcommit：`c444c035b0374652a4d959a73915381d4c0956a1`（後続の出力改行修正commit：`ad5b6ce4018300b0aa2e5c6dc120e28734d6c3c0`）、レポート：`d03ff45a0ba329e4a0921cad6b87bdc14e5cad30`、結果JSON：`7c051a15423c133fd76d69f6eb68e2912529c473`。以降README・監査・ロードマップ・継続資料を更新。
+- 次は支援切替の同一tick同期と、弓兵friendly fireとの複合条件を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
