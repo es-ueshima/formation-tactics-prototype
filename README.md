@@ -210,3 +210,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.312：globalMoveWorkerとmain moveBlueの軌道一致](docs/verification/312-worker-main-route-parity.md)
 - [No.312比較ページ](no312-worker-main-route-parity.html)
+
+- [No.313：3部隊同時route予約とmain開始時刻](docs/verification/313-three-route-delay-integration.md)
+- [No.313比較ページ](no313-three-route-delay-integration.html)
