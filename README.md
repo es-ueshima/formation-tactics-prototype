@@ -201,3 +201,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.309：盾部隊の回転と遮蔽slotの変化](docs/verification/309-shield-rotation-occlusion.md)
 - [No.309比較ページ](no309-shield-rotation-occlusion.html)
+
+- [No.310：実transformFormationSlotsによる回転検証](docs/verification/310-transform-formation-slots-rotation.md)
+- [No.310比較ページ](no310-transform-formation-slots-rotation.html)
