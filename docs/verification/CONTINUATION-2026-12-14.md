@@ -504,3 +504,19 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - main commit：`893d3fd9aec9ff86366c0c39ddff41fb9b55d897`（No.312 JSON追加時点。以降のREADME・監査・ロードマップ・継続資料更新コミットが後続する）。
 - 次はglobalMoveWorkerの3部隊同時plan()とmain globalStartAt適用を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.313追加チェックポイント（2026-12-15）
+
+- 結果：[No.313レポート](313-three-route-delay-integration.md)／[比較ページ](../../no313-three-route-delay-integration.html)／[Chromium結果JSON](data/no313-three-route-delay-integration-chromium-2026-12-15.json)。
+- worker plan()のdelayをmainへ適用し、3部隊同時移動を検証。修正前はdelay=.5秒のB/Cが開始tickで1tick先行、最大4.32pxずれ。
+- integrated-simulator.htmlのmoveBlue()開始条件を`elapsed<=m.globalStartAt+1e-9`へ修正（commit d194d9c26e4cb2a82b1cf6016ea49c587c34b162）。
+- 修正後、3部隊全slotのworker/main軌道誤差は5.12e-13px以下。A-B/A-C/B-Cの最小間隔も一致。5/5 PASS。
+- 製品変更は1箇所のみ。別route・routed再予約・既存route追加は未検証。
+
+## 再開時の基準点（No.313成果物追加後）
+
+- 直近の製品修正commit：`d194d9c26e4cb2a82b1cf6016ea49c587c34b162`。
+- No.313検証ページ・レポート・JSON追加commit：`db7ccf314f4fbe78ccf18e005069e9ea6ca81efb`。その後README・監査・ロードマップ・継続資料を更新。
+- 次はroutedによる再予約、既存route進行中の新規route追加、複数waypointの3部隊衝突回避を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
