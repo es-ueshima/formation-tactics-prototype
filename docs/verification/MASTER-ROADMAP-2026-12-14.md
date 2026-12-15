@@ -546,3 +546,10 @@ worker simulateRoute()とmain moveBlue()/transformFormationSlots()を4 routeで�
 3部隊route進行中にCをroutedへ変更。updateGlobalMovementSchedule()が再予約を要求し、A/Bの現在位置・残りrouteを使って再plan。CはrouteIdsから除外されるが静止障害物として残る。再予約後の全軌道誤差4.13e-13px以下、pair間隔もworker/main一致。Chromium 7/7 PASS。Worker通信だけ同期stub、製品コード変更なし。
 
 **M2次作業：** 既存route進行中に新しいrouteを追加し、残りrouteと新規routeの予約・衝突回避・main移動整合を検証する。
+
+
+## 21. 2026-12-15追記：M2 No.315
+
+A/Bのroute進行中にCのdraft routeを追加。buildGlobalMoveInput(draft)がA/Bの残りrouteとCの新routeをまとめてworkerへ渡し、requestGlobalMoveSchedule成功callbackがCへrouteをcommit。A/Bの既存routeも維持され、A/B/C全軌道誤差1.03e-12px以下。pair別最小間隔も一致。Chromium 7/7 PASS。Worker通信だけFakeWorker、製品コード変更なし。
+
+**M2次作業：** 新draft routeが既存routeと衝突して予約できない場合に、既存routeが維持されるか確認する。続いて複数waypoint・anchor変更を含む新規route追加を検証。
