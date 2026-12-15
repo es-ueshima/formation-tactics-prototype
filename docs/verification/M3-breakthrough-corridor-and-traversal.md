@@ -115,3 +115,15 @@ findBreachPlanは敵がgapCenterから20px未満になった時にphase='rear'�
 結果：[M2/M3抽出ソース回帰JSON](data/M2-M3-extracted-source-regression-2026-12-15.json)
 
 これはV8での抽出ソース実行であり、generalMods・supportPressureFactor・UI／一部幾何依存などをstub化している。統合HTMLのChromium E2Eではない。
+
+
+## 実際のupdate(dt)経路の追加検証（2026-12-15）
+
+統合HTML内にrunEnemyBreachUpdateLoopTestsを追加し、製品のupdate(dt)本体を通して敵移動を進める回帰を実装した。findBreachPlan、実際の目的地移動、24px停止距離、速度上限36px/s、updateBreakthroughRiskを通し、次を4/4 PASS。
+
+- approachからrear phaseへ進む
+- 穴の中心線を実際に横切る
+- 守備側が突破危険100で「突破」敗走する
+- 0.1秒tickあたりの移動量が速度上限3.6px以内
+
+V8で製品のupdate(dt)関数とテスト関数を抽出して実行。generalMods、戦闘resolver、前線・敗走・UI・Worker・全軍命令依存はstub。したがって製品の移動分岐を通した回帰ではあるが、統合HTMLのChromium実ブラウザE2Eや完全な3対3戦闘ではない。M1ランナーにも4項目の実行を追加した。
