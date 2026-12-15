@@ -479,3 +479,15 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 製品コード変更なし。実戦tick・AI移動・全兵種交差は未検証。
 
 **判定：** 0.55倍は実攻撃式に適用され、支援条件が切れると1.0へ戻る。倍率の強弱は機会費用・勝率比較と併せてM5/M6で評価。
+
+
+## 35. No.328：複数攻撃者のcrowdFactorと支援倍率の合成（2026-12-15）
+
+結果：[No.328レポート](328-crowd-factor-support-composition.md)／[Node回帰テスト](../../tests/no328-crowd-factor-support-composition.test.js)／[結果JSON](data/no328-crowd-factor-support-composition-node-2026-12-15.json)。
+
+- buildAttackResolution()の集中攻撃式を同一条件で1〜4攻撃者比較。Node 4/4 PASS。
+- 1人時比で2人1.379倍、3人1.579倍、4人1.702倍。crowdFactorにより線形増加せず逓減。
+- 支援0.55倍は2人集中時にも乗算で適用。
+- 製品コード変更なし。全兵種・側面・将軍の網羅ではない。
+
+**判定：** 集中は有利だが人数比例ではなく逓減。次は支援切替の実tick同期と兵種／将軍マトリクスへ進む。
