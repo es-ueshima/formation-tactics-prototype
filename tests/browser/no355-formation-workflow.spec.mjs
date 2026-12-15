@@ -687,6 +687,78 @@ try {
 
 
 
+  // No.368: a completed reservation must not leak into the next one-unit order.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+    api.reset();
+    const makeRoute=(id,dx,dy)=>{const u=api.getState().units.find(v=>v.id===id);return{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),settling:false}};
+    const reply=(w,delays,durations,end)=>w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays,durations,end,minGap:18});
+    api.setUnit('A',{route:makeRoute('A',100,0)});
+    api.setUnit('B',{route:makeRoute('B',0,100)});
+    api.requestGlobalMoveSchedule(null,false);
+    reply(workers.at(-1),[0,1,2],[3,0,0],3);
+    api.setUnit('A',{route:null});
+    api.setUnit('B',{route:null});
+    api.updateGlobalMovementSchedule();
+    const completed=api.getGlobalMoveSchedule();
+    window.__no368Completed=completed;
+    // Start a new reservation for A only, after the previous schedule is complete.
+    api.setUnit('A',{route:makeRoute('A',140,20)});
+    api.requestGlobalMoveSchedule(null,false);
+    reply(workers.at(-1),[4,0,0],[6,0,0],10);
+  });
+  const freshA=await page.evaluate(()=>({previous:window.__no368Completed,current:window.__generalBattleTest.getGlobalMoveSchedule()}));
+  assert.equal(freshA.previous.status,'complete','the first reservation should reach complete before the next order');
+  assert.ok(Number.isFinite(freshA.previous.completedAt),'the previous schedule records its completion time');
+  assert.equal(freshA.current.status,'scheduled','a new one-unit order starts with scheduled status');
+  assert.deepEqual(freshA.current.routeIds,['A'],'the new schedule contains only A, not old route IDs');
+  assert.equal(freshA.current.completedAt,undefined,'completedAt from the previous schedule must not leak');
+  assert.equal(freshA.current.interruptedAt,undefined,'interruptedAt from the previous schedule must not leak');
+  assert.deepEqual(freshA.current.delays,[4,0,0],'new delays replace old delays');
+  assert.deepEqual(freshA.current.durations,[6,0,0],'new durations replace old durations');
+  assert.equal(freshA.current.end,10,'new end replaces old end');
+  record('new A-only reservation replaces completed schedule metadata and route set',async()=>{});
+
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+    const u=api.getState().units.find(v=>v.id==='B');
+    api.setUnit('B',{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x-120,y:u.y+30}],index:0,finalAngle:Math.atan2(30,-120),settling:false}});
+    api.requestGlobalMoveSchedule(null,false);
+    workers.at(-1).reply({taskId:workers.at(-1).message.taskId,ok:true,order:[0,1,2],delays:[0,2,0],durations:[0,5,0],end:7,minGap:16});
+  });
+  const freshB=await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule());
+  assert.equal(freshB.status,'scheduled','a subsequent B-only order remains scheduled');
+  assert.deepEqual(freshB.routeIds,['B'],'the next reservation replaces A rather than accumulating stale route IDs');
+  assert.deepEqual(freshB.delays,[0,2,0]);
+  assert.deepEqual(freshB.durations,[0,5,0]);
+  assert.equal(freshB.end,7);
+  record('successive one-unit reservation replaces prior one-unit schedule cleanly',async()=>{});
+
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest;
+    api.setUnit('B',{route:null});
+    api.updateGlobalMovementSchedule();
+    api.requestGlobalMoveSchedule(null,false);
+  });
+  const afterEmpty=await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule());
+  assert.equal(afterEmpty,null,'a no-route request after completion clears the previous schedule');
+  record('empty route request clears completed schedule instead of retaining stale metadata',async()=>{});
+
+
 
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
