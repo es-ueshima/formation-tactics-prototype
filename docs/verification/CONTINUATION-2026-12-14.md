@@ -600,3 +600,19 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.318比較ページcommit：`d69d8217f5bf98dc73e4574da08544a8317440f7`、レポート：`cac0a5716dc0ac61ec5437e14b37880ce5b4b613`、結果JSON：`c9dd645e5cd352a18ca196c68811e7ec3e6219ae`。以降README・監査・ロードマップ・継続資料を更新。
 - 次はendpoint直接編集・pointercancel・再予約中の再入力／cancel競合を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.319追加チェックポイント（2026-12-15）
+
+- 結果：[No.319レポート](319-endpoint-edit-pointercancel.md)／[比較ページ](../../no319-endpoint-edit-pointercancel.html)／[Chromium結果JSON](data/no319-endpoint-edit-pointercancel-chromium-2026-12-15.json)。
+- endpoint(400,130)を(420,120)へ編集。inserted=false、index1。11/11 PASS。
+- 1回目のpointercancelでrouteEditだけを破棄し、元route points・routeDraftを維持。
+- 2回目はcommit。worker/main軌道誤差4.01e-13px、anchor/pivot追従一致。
+- Worker通信だけFakeWorker。製品コード変更なし。
+
+## 再開時の基準点（No.319成果物追加後）
+
+- 製品修正commit：`d194d9c26e4cb2a82b1cf6016ea49c587c34b162`（No.313 start-boundary fix）。
+- No.319比較ページcommit：`5cdd0dcc9f48547503ef88d20c3924e39b29e909`、レポート：`aa17601e27205dd232e31d94bfd8c1710309a874`、結果JSON：`a344ebaf3ff5248ae42bd8c768870b817c3c6055`。以降README・監査・ロードマップ・継続資料を更新。
+- 次はWorker応答待ちの再入力・速度変更再予約・cancelRouteDraft競合とstale responseを検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
