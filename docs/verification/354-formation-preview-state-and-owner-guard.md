@@ -12,7 +12,7 @@
 - 手描き／Ctrl折れ線／スタンプ／プリセットの各入口は、既存のガードを維持したまま共通preview関数へ集約。
 
 ## 検証
-- production source audit: 5項目
+- production source audit: 5項目\n- production関数を抽出した実動作ハーネス: 11/11 PASS（preview側の5競合、commit側の5競合、別部隊への誤適用拒否）
 - production関数のV8抽出確認: preview競合拒否、確定競合拒否、部隊ID不一致拒否、再編・invalid維持、作成経路の共通化
 - inline script全体のV8構文コンパイル
 - Node用テストファイルを追加。Node実行はこの作業環境では未実施。
