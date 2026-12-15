@@ -25,6 +25,6 @@ for(const type of types)for(const pMode of generals)for(const eMode of generals)
  const deviation=Math.abs(yes/no-.55);maxDeviation=Math.max(maxDeviation,deviation);minimumPressure=Math.min(minimumPressure,no);
  assert.ok(deviation<1e-9,type+'/'+pMode+'/'+eMode+'/'+diff+': ratio '+yes/no);tested++;
 }
-process.stdout.write('PASS support ratio remains 0.55 across '+tested+' troop/general/difficulty combinations\\n');
-process.stdout.write('max ratio deviation='+maxDeviation.toExponential(2)+'; minimum unsupported pressure='+minimumPressure.toFixed(6)+'\\n');
-process.stdout.write(tested+'/'+tested+' PASS\\n');
+process.stdout.write('PASS support ratio remains 0.55 across '+tested+' troop/general/difficulty combinations\n');
+process.stdout.write('max ratio deviation='+maxDeviation.toExponential(2)+'; minimum unsupported pressure='+minimumPressure.toFixed(6)+'\n');
+process.stdout.write(tested+'/'+tested+' PASS\n');
