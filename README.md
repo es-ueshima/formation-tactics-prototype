@@ -270,3 +270,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.333：複数弓兵によるfriendly fire blocker損耗速度](docs/verification/333-multi-archer-blocker-time.md)
 - [No.333 Node回帰テスト](tests/no333-multi-archer-blocker-time.test.js)
+
+- [No.334：同一tickのfriendly fire重複incidentによる射線外損害](docs/verification/334-friendly-fire-stale-incident.md)
+- [No.334 Node回帰テスト](tests/no334-friendly-fire-stale-incident.test.js)
