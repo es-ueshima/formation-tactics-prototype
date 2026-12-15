@@ -213,3 +213,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.313：3部隊同時route予約とmain開始時刻](docs/verification/313-three-route-delay-integration.md)
 - [No.313比較ページ](no313-three-route-delay-integration.html)
+
+- [No.314：部隊routed時のglobalMoveSchedule再予約](docs/verification/314-routed-global-move-replan.md)
+- [No.314比較ページ](no314-routed-global-move-replan.html)
