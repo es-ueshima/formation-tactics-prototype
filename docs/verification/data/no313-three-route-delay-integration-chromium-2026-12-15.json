@@ -1,0 +1,13 @@
+{
+  "browser":"Chromium 144.0.7559.96",
+  "method":"Playwright page.set_content",
+  "page_errors":[],
+  "checks":5,
+  "passed":5,
+  "worker_plan":{"ok":true,"order":[0,1,2],"delays":[0,0.5,0.5],"durations":[1.7166666666666666,1.15,1.7166666666666666],"end":2.216666666666667,"minGap":26.026560523750362},
+  "pre_fix":{"max_position_error":{"A":2.2737367544323206e-13,"B":4.316920662850128,"C":2.9333333333338487},"first_divergence_seconds":{"A":null,"B":0.5,"C":0.5},"pair_min_gap":{"A-B":{"worker":26.026560523750362,"main":23.95},"A-C":{"worker":128.45,"main":128.45},"B-C":{"worker":34.51,"main":34.51}}},
+  "post_fix":{"max_position_error":{"A":2.2737367544323206e-13,"B":4.0194366942304643e-13,"C":5.115907697472721e-13},"first_divergence_seconds":{"A":null,"B":null,"C":null},"pair_min_gap":{"A-B":{"worker":26.026560523750362,"main":26.026560523750362},"A-C":{"worker":128.45,"main":128.45},"B-C":{"worker":34.51,"main":34.51}}},
+  "changed_file":"integrated-simulator.html",
+  "change":"if(m.globalStartAt!==undefined&&elapsed+1e-9<m.globalStartAt)return; => if(m.globalStartAt!==undefined&&elapsed<=m.globalStartAt+1e-9)return;",
+  "change_commit":"d194d9c26e4cb2a82b1cf6016ea49c587c34b162"
+}
