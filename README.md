@@ -240,3 +240,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.323：routeEditとpending予約の入力順序](docs/verification/323-route-edit-pending-order.md)
 - [No.323 Node回帰テスト](tests/no323-route-edit-pending-order.test.js)
+
+- [No.324：部隊敗走・軍全体敗北・時間切れ評価の境界](docs/verification/324-victory-thresholds.md)
+- [No.324 Node回帰テスト](tests/no324-victory-thresholds.test.js)
