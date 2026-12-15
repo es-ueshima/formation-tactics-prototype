@@ -192,3 +192,19 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - Chromium + Playwright page.set_contentで6/6 PASS、pageerror 0件。
 
 **判定：** 代表線は遮蔽を区画単位で二値化し、部分遮蔽や横ずれを十分に表現できない可能性がある。ただし、今回の幾何は合成配置であり、実formationSlots・実攻撃解決・ダメージ・勝敗・CPU負荷を検証していない。製品コード・製品値は未変更。次は現行mainの実formationSlotsを使って同じ比較を行う。
+
+
+## 12. No.304：現行formationSlots形状での射線比較（2026-12-15）
+
+結果：[No.304レポート](304-real-formation-slot-ray-comparison.md)／[比較ページ](../../no304-real-formation-slot-ray-comparison.html)／[Chromium結果JSON](data/no304-real-formation-slot-ray-comparison-chromium-2026-12-15.json)。
+
+- 現行mainのsectionLocal、5区画×3列、列depth、陣営向き、slot生存抽出、sectionCenter、findFriendlyFireBlockerの代表線判定式を独立ページへ再現。ユニット中心は比較用に配置し直している。
+- 弓兵15slot→敵15slotの225射線を評価。Chromium 144.0.7559.96で8/8 PASS、pageerror 0件。
+- 全面盾列は代表線5/5、複数射線225/225（100%）。
+- 中央1区画欠損は代表線4/5、複数射線166/225（73.8%）。
+- 中央3区画欠損は代表線0/5、複数射線38/225（16.9%）。
+- 横11px/22pxずれは代表線5/5のまま、複数射線96.0%/88.0%。
+- 中央前列slotを1人失っても、他列が残るため遮蔽数は変わらなかった。
+- 225射線×15遮蔽slotの1回評価は2,000回平均約0.176ms（slot生成込み。低性能端末や複数部隊の保証ではない）。
+
+**No.303の訂正：** 合成配置で出た「横11pxずれで代表線0/5」は、現行formationSlots形状では再現しなかった。合成配置固有の結果であり、一般化しない。一方、代表線では部分遮蔽率の差を表せない点は残る。製品コード・製品値は未変更。
