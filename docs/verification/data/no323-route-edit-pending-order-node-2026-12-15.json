@@ -1,0 +1,13 @@
+{
+  "runtime":"Node.js v22.16.0",
+  "checks":4,
+  "passed":4,
+  "product_code_changed":false,
+  "cases":{
+    "commit_gated_while_existing_worker_pending":true,
+    "draft_commit_allowed_after_pending_success":true,
+    "cancel_clears_draft_and_replans_existing_routes":true,
+    "pointercancel_before_pointerup_creates_no_draft":true
+  },
+  "scope":"state-transition harness; no DOM/canvas/real Worker E2E"
+}
