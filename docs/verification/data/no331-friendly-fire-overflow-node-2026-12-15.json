@@ -1,0 +1,13 @@
+{
+  "date":"2026-12-15",
+  "checks":15,
+  "passed":15,
+  "failed":0,
+  "test_method":"Extract actual production function declarations from integrated-simulator.html and execute runFriendlyFireSlotTests() in Node.js with deterministic fixture globals",
+  "bug":"Friendly-fire requested damage was capped at blocker slot HP before applySectionDamage, discarding overflow",
+  "fix":"Pass full requested damage into applySectionDamage with blocker slot preferred",
+  "product_code_changed":true,
+  "product_fix_commit":"9a594b08d90a95eb1895bc55124d61214d0151b2",
+  "test_export_and_cases_commit":"7fdc6a47de6eae1ec4b0091edf984f1345714eb8",
+  "browser_worker_e2e":false
+}
