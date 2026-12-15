@@ -885,3 +885,10 @@ formationPointerDown()は再編中を拒否していたが、スタンプ／プ�
 **状態：実装・局所検証完了／ブラウザE2E未完了。** previewFormationLines()とconfirmFormationPreview()に移動ドラフト・経路編集・globalMovePendingの共通ガードを追加。プレビュー作成元unitIdを保持し、確定時の選択部隊と照合する。再編中／配置invalid／未確定折れ線の既存ガードは維持。検証記録： [354-formation-preview-state-and-owner-guard.md](./354-formation-preview-state-and-owner-guard.md)。
 
 **次工程：** No.355で操作全体を統合したブラウザ実行環境を整備し、実canvas pointer操作、プレビュー確定／取消、プリセット永続化、Worker予約競合を一連で確認する。人間による初見プレイテストは対象外。
+
+
+## No.355 — ブラウザ統合テスト実行環境
+
+**状態：実行スクリプト・手順追加／Chromium実行待ち。** Playwrightで統合HTMLをHTTP配信し、スタンプ・プリセット・実CanvasのCtrl折れ線／Shift直線を検査するローカルE2E入口を追加。GitHub Actionsは不要。ブラウザ実行済みとは扱わない。記録：[355-browser-integration-harness.md](./355-browser-integration-harness.md)。
+
+**次工程：** No.356でローカルChromium実行結果を取得し、実際の操作・Worker通信・予約競合を確認。人間による初見プレイテストは引き続き別枠。
