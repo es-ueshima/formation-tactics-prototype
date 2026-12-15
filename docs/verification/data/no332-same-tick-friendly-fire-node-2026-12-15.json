@@ -1,0 +1,15 @@
+{
+  "date":"2026-12-15",
+  "checks":17,
+  "passed":17,
+  "failed":0,
+  "new_cases":[
+    "same-tick killed blocker spills friendly-fire damage into next live rank",
+    "repeated friendly-fire hits on one blocker continue accumulating after its death"
+  ],
+  "fix":"Do not return solely because the captured blocker slot has died since the attack snapshot; preserve membership guard and route damage through applySectionDamage",
+  "product_code_changed":true,
+  "product_fix_commit":"c734015a7fd4271036e7a2c92844b7fc27f678b2",
+  "test_fixture_commit":"351e456ce031c180e4982b72b3e0d71644924b75",
+  "test_method":"Production-source extraction harness; no Canvas/Worker browser E2E"
+}
