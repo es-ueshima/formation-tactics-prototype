@@ -643,3 +643,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.317：複数waypoint・off-center anchorのroute追加](317-multi-waypoint-offcenter-anchor.md)：既存route中の新規routeで複数waypoint・pivot追従を比較。Chromium 9/9 PASS。
 - [No.317比較ページ](../../no317-multi-waypoint-offcenter-anchor.html)
+
+- [No.318：既存route線の任意点編集](318-edit-existing-route-line.md)：routeEditで中間点を挿入・移動し、元route保持からcommit後まで比較。Chromium 10/10 PASS。
+- [No.318比較ページ](../../no318-edit-existing-route-line.html)
