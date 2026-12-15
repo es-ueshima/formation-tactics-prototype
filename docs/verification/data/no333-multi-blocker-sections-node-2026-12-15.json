@@ -1,0 +1,13 @@
+{
+  "date":"2026-12-15",
+  "checks":20,
+  "passed":20,
+  "failed":0,
+  "new_cases":[
+    "nearest of multiple friendly blocker units is selected, then next unit is selected after first blocker is destroyed",
+    "different target sections identify distinct blocker slots"
+  ],
+  "product_code_changed":false,
+  "test_method":"Extract actual production function declarations from integrated-simulator.html and execute runFriendlyFireSlotTests() with deterministic fixture globals",
+  "browser_worker_e2e":false
+}
