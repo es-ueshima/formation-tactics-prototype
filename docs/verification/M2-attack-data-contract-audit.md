@@ -412,3 +412,15 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 製品コード変更なし。DOM/canvas/実Workerを含む統合E2Eではない。Chromium起動は環境内で完了せず。
 
 **判定：** Worker errorと起動失敗の分岐に想定外の状態遷移は見つからず。次はpending中のdraft再入力・commit/cancel競合と、予約中のrouteEdit入力抑止を確認。
+
+
+## 29. No.322：routeEdit完了とpending Worker失敗の競合（2026-12-15）
+
+結果：[No.322レポート](322-route-edit-pending-error.md)／[Node回帰テスト](../../tests/no322-route-edit-pending-error.test.js)／[結果JSON](data/no322-route-edit-pending-error-node-2026-12-15.json)。
+
+- routeEdit中に速度変更でdraftなし予約がpendingになり、その後pointerupでrouteDraftが作られる競合を発見。
+- Worker error／constructor failureがpending.draft=nullを見てcommit/cancelボタンを無効化し、最新routeDraftを操作不能にする。
+- 両失敗分岐のボタン状態を最新routeDraftから導出するよう修正。Node harness 4/4 PASS。
+- 製品修正commit `d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`。DOM/canvas/実Worker統合E2Eではない。
+
+**判定：** pending開始後に生成されたrouteDraftの操作不能問題を修正。次はrouteEdit中の速度変更・pointercancel・pointerup順序と連続commit/cancelを検証する。
