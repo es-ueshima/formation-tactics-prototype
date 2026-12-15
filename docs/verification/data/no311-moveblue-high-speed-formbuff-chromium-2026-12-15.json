@@ -1,0 +1,11 @@
+{
+  "browser":"Chromium 144.0.7559.96",
+  "method":"Playwright page.set_content",
+  "page_errors":[],
+  "checks":8,
+  "passed":8,
+  "high_speed":{"moveSpeed":200,"turnSpeed":3,"ticks":37,"turnTicks":22,"warningCount":10,"maxFormationLag":7.588950221216416e-14,"formBuffAlways":true,"completed":true,"maxAnchorError":2.842170943040401e-14},
+  "low_speed":{"moveSpeed":50,"turnSpeed":0.5,"ticks":139,"turnTicks":0,"warningCount":0,"maxFormationLag":1.702374824757194e-13,"formBuffAlways":true,"completed":true,"maxAnchorError":2.842170943040401e-14},
+  "stubs":["generalMods move=1 turn=1"],
+  "functions_extracted":["moveBlue","transformFormationSlots","updateSectionGeometry","updateFormationBuff","turnAngle"]
+}
