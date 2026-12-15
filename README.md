@@ -282,3 +282,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.331：弓兵friendly fireのslot損害・区画HP同期とoverflow修正](docs/verification/331-friendly-fire-overflow.md)
 - [No.331 production-source Node回帰テスト](tests/no331-friendly-fire-overflow.test.js)
+
+- [No.332：同一tick内のblocker死亡と複数弓兵の誤射損害](docs/verification/332-same-tick-friendly-fire.md)
+- [No.332 Node回帰テスト](tests/no332-same-tick-friendly-fire.test.js)
