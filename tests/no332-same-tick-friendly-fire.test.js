@@ -61,8 +61,8 @@ function sectionCenterFallback(u){return{x:u.x,y:u.y}}
 function applyFrontlinePush(){}\nfunction say(){}
 `;
 const result = new Function(fixtureGlobals + productionFunctions + '\nreturn runFriendlyFireSlotTests();')();
-assert.equal(result.total, 20);
-assert.equal(result.passed, 20, result.cases.filter(c => !c.ok).map(c => c.name).join(', '));
+assert.equal(result.total, 21);
+assert.equal(result.passed, 21, result.cases.filter(c => !c.ok).map(c => c.name).join(', '));
 for (const test of result.cases) assert.equal(test.ok, true, test.name);
 process.stdout.write('No.332 production-source friendly-fire tests: ' + result.passed + '/' + result.total + ' PASS\n');
 for (const test of result.cases) process.stdout.write('PASS ' + test.name + '\n');
