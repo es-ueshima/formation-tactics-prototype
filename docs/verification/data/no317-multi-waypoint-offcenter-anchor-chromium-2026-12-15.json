@@ -1,0 +1,15 @@
+{
+  "browser":"Chromium 144.0.7559.96",
+  "method":"Playwright page.set_content",
+  "page_errors":[],
+  "checks":9,
+  "passed":9,
+  "initial_schedule":{"route_ids":["A","B"],"delays":[0,0.5,0]},
+  "draft":{"unit":"C","anchor":[0,30],"initial_pivot":[100,330],"waypoints":[[250,330],[400,230]],"final_angle_radians":-2.1587989303424644,"delays":[0,0,0],"route_ids":["A","B","C"]},
+  "max_position_error":{"A":3.979039320256561e-13,"B":4.121147867408581e-13,"C":1.3981632351088642e-12},
+  "max_active_anchor_pivot_error":5.684341886080802e-14,
+  "final_anchor_to_waypoint_distance":1.19373623661185,
+  "pair_min_gap":{"A-B":26.026560523750312,"A-C":77.17,"B-C":102.35},
+  "fake_worker_used":true,
+  "product_code_changed":false
+}
