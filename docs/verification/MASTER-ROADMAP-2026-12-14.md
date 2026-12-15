@@ -959,3 +959,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-15追記：No.365 複数部隊の移動予約・敗走再予約
 
 [No.365記録](365-multi-unit-movement-reservation-integrity.md)：2部隊の交差経路について、異なる出発遅延・各所要時間・最終到着時刻（schedule.end＝max(delay＋duration)）を確認する実Workerシナリオを追加。移動中に1部隊が敗走した場合はその部隊のrouteを除外して残存部隊だけを再予約し、全経路が敗走で無効化された場合に「移動完了」と誤判定しないことを検査。製品ロジック変更なし。HTML／Worker／Playwrightハーネス構文とV8 Worker関数実行を確認。実Chromium E2Eは未実施。
+
+
+## 2026-12-15追記：No.366 移動予約中の状態変化・再予約重複
+
+[No.366記録](366-movement-pending-state-change-deduplication.md)：Worker予約時にA/B/Cの敗走状態と経路有無をスナップショット化。pending中は同一状態での再予約を抑止し、別の状態変化が起きた場合のみ旧Workerを無効化して再予約。成功応答／Workerエラー到着時にも予約時スナップショットと現在状態を照合し、古い状態に基づく結果を採用せず最新状態で再予約する。Playwrightケースに連続状態変化、pending task維持、古い成功応答・古いエラー応答の検証を追加。HTML／Worker／Playwrightハーネス構文PASS、ソース監査6項目PASS。実Chromium E2E未実施。
