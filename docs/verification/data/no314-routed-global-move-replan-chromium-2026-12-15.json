@@ -1,0 +1,17 @@
+{
+  "browser":"Chromium 144.0.7559.96",
+  "method":"Playwright page.set_content",
+  "page_errors":[],
+  "checks":7,
+  "passed":7,
+  "initial_plan":{"ok":true,"delays":[0,0.5,0.5],"durations":[1.7166666666666666,1.15,1.7166666666666666],"minGap":26.026560523750362},
+  "routed_change":{"unit":"C","at_elapsed_seconds":1.016666666666668,"updateGlobalMovementSchedule_returned":true,"request_count":1},
+  "replan":{"ok":true,"route_ids":["A","B"],"delays":[0,0,0],"durations":[0.7166666666666667,0.65,0],"end":0.7166666666666667,"minGap":26.026560523750312},
+  "max_position_error":{"A":3.979039320256561e-13,"B":4.121147867408581e-13,"C":0},
+  "pair_min_gap":{
+    "A-B":{"worker":45.5571333599563,"main":45.5571333599563},
+    "A-C":{"worker":152.05262246998566,"main":152.05262246998566},
+    "B-C":{"worker":29.658472151046624,"main":29.658472151046624}
+  },
+  "product_code_changed":false
+}
