@@ -1,0 +1,22 @@
+{
+  "id": 342,
+  "date": "2026-12-15",
+  "title": "Formation preset save/load integrity",
+  "status": "PASS",
+  "checks": 5,
+  "total": 5,
+  "product_commit": "73546488f77ef27fc570c42591d0dfe8ae8c4c9d",
+  "scope": "Extracted production function harness; browser UI and reload persistence not tested",
+  "checks_detail": [
+    "Multi-line/multi-point save-load coordinate roundtrip",
+    "Reapply relative geometry at changed unit position and angle",
+    "Reject malformed preset data",
+    "Reject load without selected friendly unit",
+    "Storage quota failure leaves no phantom in-memory preset"
+  ],
+  "remaining": [
+    "Browser UI save/select/load",
+    "Persistence after page reload",
+    "Preset interaction integrated with formation confirm/cancel"
+  ]
+}\n
