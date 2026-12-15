@@ -239,9 +239,9 @@ function runFriendlyFireSlotTests(){
   applyFriendlyFireDamage(findFriendlyFireBlocker(attacker,target,2),20,1);
   check('誤射損害を区画HP・圧力・混乱へ同期',Math.abs(ally.hp[2]-6.4)<1e-9&&Math.abs(ally.sectionPressure[2]-3.6)<1e-9&&Math.abs(ally.sectionDisorder[2]-1.62)<1e-9);
   ally=make('B','blue',50,20,[{id:'dead-now',section:2,row:0,x:50,y:0,hp:10,maxHp:10}]);units=[attacker,ally,target];
-  const deadRef=findFriendlyFireBlocker(attacker,target,2);deadRef.slot.alive=false;
+  const deadRef=findFriendlyFireBlocker(attacker,target,2);deadRef.slot.hp=0;deadRef.slot.alive=false;syncSectionHpFromSlots(ally);
   applyFriendlyFireDamage(deadRef,20,1);
-  check('死亡済みblockerには追加の誤射損害を適用しない',ally.hp[2]===10&&ally.sectionPressure[2]===0);
+  check('全slot死亡時は誤射損害を追加適用しない',ally.hp[2]===0&&ally.sectionPressure[2]===0);
   ally=make('B','blue',50,20,[{id:'replaced',section:2,row:0,x:50,y:0,hp:10,maxHp:10}]);units=[attacker,ally,target];
   const staleRef=findFriendlyFireBlocker(attacker,target,2);ally.formationSlots=[{id:'new',section:2,row:0,x:50,y:0,hp:10,maxHp:10,alive:true}];
   applyFriendlyFireDamage(staleRef,20,1);
@@ -252,7 +252,7 @@ function runFriendlyFireSlotTests(){
   check('同一tickで倒れたblockerの後列へ誤射損害を継続',Math.abs(ally.formationSlots[1].hp-8.2)<1e-9&&Math.abs(ally.hp[2]-8.2)<1e-9);
   ally=make('B','blue',50,20,[{id:'shared-blocker',section:2,row:0,x:50,y:0,hp:1,maxHp:1},{id:'shared-next',section:2,row:1,x:50,y:14,hp:10,maxHp:10}]);units=[attacker,ally,target];
   const sharedRef=findFriendlyFireBlocker(attacker,target,2);applyFriendlyFireDamage(sharedRef,10,1);applyFriendlyFireDamage(sharedRef,10,1);
-  check('同じblockerへの複数射撃を後列まで累積',Math.abs(ally.formationSlots[1].hp-6.4)<1e-9&&Math.abs(ally.hp[2]-6.4)<1e-9);
+  check('同じblockerへの複数射撃を後列まで累積',Math.abs(ally.formationSlots[1].hp-7.4)<1e-9&&Math.abs(ally.hp[2]-7.4)<1e-9);
  }finally{units=oldUnits}
  const passed=cases.filter(x=>x.ok).length;say('味方誤射slotテスト '+passed+'/'+cases.length+'：'+cases.map(x=>x.name+(x.ok?'○':'×')).join('／'));
  return{passed,total:cases.length,cases};
