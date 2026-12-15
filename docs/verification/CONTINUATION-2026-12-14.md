@@ -862,3 +862,12 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - 対象：No.321〜333、No.334修正後、No.335、No.336のローカル再現ハーネス。No.321のWorker error／constructor failure専用ページは別途7/7 PASS。
 - これは関数分岐・固定条件のChromium実行であり、integrated-simulator.html全体の実canvas pointer event／実Worker通信を含むM1統合E2Eではない。
 - Chromiumは起動可能。file://は管理者ポリシーでblockedだが、page.set_contentは成功。次回はGitHubの現行HTML内容を取得できる手段を整え、実HTMLの統合検証を再試行する。
+
+
+## 検証ハーネスの最終整合（2026-12-15）
+
+- No.321のWorker constructor failure harnessをNo.322の最新routeDraft状態参照へ更新。テストcommit：`8c9e517d8457f663c3171ee70d6efb8fbd85c886`。レポート更新commit：`327d0cb014bcb32a729e88ee32e72b3f210a67fe`、JSON更新commit：`692b51d943d184ffdada20467a3116dd7848a190`。Chromium 7/7 PASS。
+- No.321〜336のNode回帰テスト16ファイルは全てJavaScript構文チェックPASS。
+- 製品側の変更対象3関数（requestGlobalMoveSchedule、applyFriendlyFireDamage、cancelRouteDraft）も構文チェックPASS。
+- Chromium branch-level harnessは16 suite／342 assertion PASS、pageerror 0件。No.321専用ページは7/7 PASS。
+- 実integrated-simulator.htmlはGitHub Pages／file URLへのChromiumアクセスが管理者ポリシーでblocked。page.set_contentによるbranch-level検証は可能だが、実HTML全体・実canvas・実WorkerのM1統合E2Eはまだ未実施。
