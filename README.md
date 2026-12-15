@@ -234,3 +234,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.321：Workerエラー・起動失敗時のroute安全性](docs/verification/321-worker-failure-paths.md)
 - [No.321 Node回帰テスト](tests/no321-worker-failure-paths.test.js)
+
+- [No.322：routeEdit完了とpending Worker失敗の競合](docs/verification/322-route-edit-pending-error.md)
+- [No.322 Node回帰テスト](tests/no322-route-edit-pending-error.test.js)
