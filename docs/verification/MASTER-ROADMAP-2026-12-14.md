@@ -780,3 +780,10 @@ No.337の陣形追加ライン・既存ライン編集・サイズ変更でpoint
 integrated-simulator.htmlのscript全体が`SyntaxError: Unexpected token ')'`で構文コンパイルできない問題を切り分け。runSlotHealthTests()の末尾に閉じ括弧が1つ不足していたため追加。単体関数と186,379 bytesのscript全体をfunctions.exec V8で構文コンパイルし2/2 PASS。製品commit `61463357ac28114772c10cac061774771f1fb93c`。
 
 **残作業：** 実ブラウザで初期化・DOM・Worker・canvas pointer eventを確認し、No.337/338の操作E2Eを実施。構文PASSだけでブラウザE2E完了とは扱わない。
+
+
+## 51. 2026-12-15追記：No.340 陣形スタンプ幾何ヘルパー検証
+
+integrated-simulator.htmlのproduction関数を抽出して、四角／楔／円スタンプの形状、中心維持拡縮、折れ線segment選択を確認。5/5 PASS。これは幾何データの局所ハーネスであり、canvas実描画・兵士slot配置・実ブラウザE2Eの成功を意味しない。
+
+**残作業：** Chromium実画面でスタンプ適用後の兵士slot分布、8ハンドル操作、Shift直線／Ctrl折れ線、プリセット保存・再読込を確認。No.337〜340の操作フローを通したE2Eが必要。
