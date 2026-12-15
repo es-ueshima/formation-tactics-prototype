@@ -288,3 +288,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.333：複数部隊・複数区画のfriendly-fire blocker選択](docs/verification/333-multi-blocker-sections.md)
 - [No.333 Node回帰テスト](tests/no333-multi-blocker-sections.test.js)
+
+- [No.334：複数弓兵のfriendly-fire event順序反転](docs/verification/334-friendly-fire-event-order.md)
+- [No.334 Node回帰テスト](tests/no334-friendly-fire-event-order.test.js)
