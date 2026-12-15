@@ -183,3 +183,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [No.303：代表射線と射手slot別の複数射線比較](docs/verification/303-multi-ray-shield-geometry.md)
 - [No.303比較ページ](no303-multi-ray-shield-geometry.html)
 - [継続作業チェックポイント](docs/verification/CONTINUATION-2026-12-14.md)
+
+- [No.304：現行formationSlots形状での代表射線・複数射線比較](docs/verification/304-real-formation-slot-ray-comparison.md)
+- [No.304比較ページ](no304-real-formation-slot-ray-comparison.html)
