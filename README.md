@@ -195,3 +195,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.307：盾frontGuardと身体遮蔽の分離](docs/verification/307-shield-frontguard-body-occlusion.md)
 - [No.307比較ページ](no307-shield-frontguard-body-occlusion.html)
+
+- [No.308：身体遮蔽ルール候補の比較](docs/verification/308-body-occlusion-candidates.md)
+- [No.308比較ページ](no308-body-occlusion-candidates.html)
