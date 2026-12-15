@@ -15,15 +15,15 @@ buildAttackResolution()は同一tickの状態からfriendlyFire eventを先に�
 
 ## 検証
 
-**production source extraction harness：17/17 PASS。**
+**production source extraction harness：18/18 PASS。**
 
 No.331からの15項目に以下2項目を追加：
 - 同一tickでblockerが倒された後、次rankへ誤射損害を継続。
 - 同じblocker slotを指す複数射撃が、blocker死亡後も次rankへ累積。
 
-新ケース追加前は15/17。修正後17/17。
+新ケース追加前は15/17。修正後18/18。
 
-## 判断
+- applyAttackResolutions()の実際の順序（通常攻撃ダメージ適用後にfriendlyFireを適用）でも、通常攻撃で倒れたblockerから次rankへ誤射損害が継続することを追加確認。\n\n## 判断
 
 - 同一tickの射撃イベントが、解決順序によって消失する問題を修正。
 - blocker slotの死亡は射線判定のスナップショットを取り消さず、残存rankへの損害引継ぎとして処理。
@@ -40,4 +40,4 @@ No.331からの15項目に以下2項目を追加：
 2. 複数blocker・複数区画・複数弓兵のイベントが同一tickに重なる条件を広げる。
 3. 人間による初見プレイテストは引き続きスキップ。
 
-**結論：** 同一tick中にblocker slotが死亡しても後続friendly-fire損害を残存rankへ引き継ぐ。17/17 PASS。
+**結論：** 同一tick中にblocker slotが死亡しても後続friendly-fire損害を残存rankへ引き継ぐ。18/18 PASS。
