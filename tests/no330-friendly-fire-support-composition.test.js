@@ -24,11 +24,11 @@ function shot(opts){
 const clear=shot({support:false,blocker:false}),blocked=shot({support:false,blocker:true}),both=shot({support:true,blocker:true});
 assert.ok(clear.pressure>0&&clear.friendlyFire.length===0);
 assert.ok(Math.abs(blocked.pressure/clear.pressure-.35)<1e-9&&blocked.friendlyFire.length===1&&blocked.friendlyFire[0].blocker.unit.id==='Y');
-process.stdout.write('PASS friendly blocker reduces target pressure to 0.35 and identifies ally Y\\n');
+process.stdout.write('PASS friendly blocker reduces target pressure to 0.35 and identifies ally Y\n');
 assert.ok(Math.abs(both.pressure/clear.pressure-(.35*.55))<1e-9);
-process.stdout.write('PASS blocker and support factors compose to 0.1925 of clear unsupported pressure\\n');
+process.stdout.write('PASS blocker and support factors compose to 0.1925 of clear unsupported pressure\n');
 assert.equal(blocked.friendlyFire[0].pressure,both.friendlyFire[0].pressure);
-process.stdout.write('PASS support behind target does not alter bow friendly-fire incident pressure\\n');
+process.stdout.write('PASS support behind target does not alter bow friendly-fire incident pressure\n');
 assert.ok(Math.abs(blocked.pressure/clear.pressure-.35)<1e-9);
-process.stdout.write('PASS removing target support restores blocked-shot pressure to 0.35\\n');
-process.stdout.write('4/4 PASS\\n');
+process.stdout.write('PASS removing target support restores blocked-shot pressure to 0.35\n');
+process.stdout.write('4/4 PASS\n');
