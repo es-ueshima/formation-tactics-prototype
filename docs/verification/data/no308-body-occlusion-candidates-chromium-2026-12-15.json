@@ -1,0 +1,13 @@
+{
+  "browser":"Chromium 144.0.7559.96",
+  "method":"Playwright page.set_content",
+  "page_errors":[],
+  "checks":6,
+  "passed":6,
+  "conditions":[
+    {"name":"味方矢：盾は敵方向を向く","all_body":{"representative":"5/5","slot_rays":"225/225"},"shield_only":{"representative":"5/5","slot_rays":"225/225"},"shield_front":{"representative":"0/5","slot_rays":"0/225"}},
+    {"name":"味方矢：通常歩兵が射線上","all_body":{"representative":"5/5","slot_rays":"225/225"},"shield_only":{"representative":"0/5","slot_rays":"0/225"},"shield_front":{"representative":"0/5","slot_rays":"0/225"}},
+    {"name":"敵矢：盾は射手方向を向く","all_body":{"representative":"5/5","slot_rays":"225/225"},"shield_only":{"representative":"5/5","slot_rays":"225/225"},"shield_front":{"representative":"5/5","slot_rays":"225/225"}},
+    {"name":"敵矢：盾は射手と反対を向く","all_body":{"representative":"5/5","slot_rays":"225/225"},"shield_only":{"representative":"5/5","slot_rays":"225/225"},"shield_front":{"representative":"0/5","slot_rays":"0/225"}}
+  ]
+}
