@@ -746,3 +746,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.348：移動指示予約中の陣形確定ガード](348-formation-commit-pending-movement.md)：globalMovePending中に陣形配置を確定すると、予約Workerが参照したslot座標と確定後のslot配置がずれる可能性を防止。production関数抽出ハーネス／ソース監査3/3 PASS。Worker実通信E2Eは未完了。
 - [No.348 回帰テスト](../../tests/no348-formation-commit-pending-movement.test.cjs)
+
+- [No.349：戦闘中再編と陣形編集ロックの一貫性](349-formation-reform-edit-lock.md)：直接編集だけでなく、スタンプ／プリセット経由のプレビュー生成と配置確定も再編中は拒否。production関数抽出ハーネス・ソース監査3/3 PASS。
+- [No.349 回帰テスト](../../tests/no349-formation-reform-edit-lock.test.cjs)
