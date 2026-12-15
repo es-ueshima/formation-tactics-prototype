@@ -880,3 +880,12 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - 製品修正commit：`9a594b08d90a95eb1895bc55124d61214d0151b2`。test exposure/additional assertions：`7fdc6a47de6eae1ec4b0091edf984f1345714eb8`。テストスクリプト：`eb7f561b4abc653e0eeac295277ca22da696024d`、レポート：`e9730a8d15974f68a14d8d21d74f27f1746dae87`、結果JSON：`80cfbbf1e5e1f1b3bcaed2110eb406face544aae`。
 - 次は同一tickのblocker死亡・複数射撃時にfriendly-fire損害が失われないかを検証。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.332追加チェックポイント（2026-12-15）
+
+- 結果：[No.332レポート](332-same-tick-friendly-fire.md)／[Node回帰テスト](../../tests/no332-same-tick-friendly-fire.test.js)／[結果JSON](data/no332-same-tick-friendly-fire-node-2026-12-15.json)。
+- 同一tickでblocker slotが死亡した場合の後列へのdamage引継ぎ、同じblockerへの複数射撃累積を追加検証。死亡slot即returnを撤去し、membership guardは維持。Node 17/17 PASS。
+- 製品修正commit：`c734015a7fd4271036e7a2c92844b7fc27f678b2`、fixture commit：`351e456ce031c180e4982b72b3e0d71644924b75`、No.332 test：`0f45db85a2cc1155e985ec7ce4615e42e635d1c3`、report：`0ff95771b8d829ffbb6792f9b3c0944fe5ae6bc4`、JSON：`a1e41acd7f09f393eae98e8bfa2ec34e7917b884`。No.331 harnessも17項目へ追従：`1a1e856695b358b3a5ffae47975892e229cd6b83`。
+- 次はapplyAttackResolutions全体の同時damage順序と複数blocker／複数区画／複数弓兵イベントの組合せ。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
