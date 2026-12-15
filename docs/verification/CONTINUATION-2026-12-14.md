@@ -950,3 +950,10 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - 陣形ライン追加／Ctrl折れ線は現在のformationPreview.linesを基準にし、プレビュー中の既存ラインを維持する。
 - pointercancel／reset／モード切替で折れ線下書きを破棄。
 - No.337 harness：9/9 PASS（helper生成、拡縮、ハンドル、入力配線、競合ガード）。実ブラウザE2Eは未完了。
+
+
+## No.337検証環境表記訂正（2026-12-15）
+
+- 9/9はfunctions.execのV8環境で実製品関数を抽出実行した結果。Node.jsでテストファイルを実行した結果ではない。
+- Node用テストファイルは作成・構文検査済みだが、Node実行は未実施。実ブラウザE2Eも未完了。
+- 以降はproduction-helper extraction harness 9/9 PASSとして扱う。
