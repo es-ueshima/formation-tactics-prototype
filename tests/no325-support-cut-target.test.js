@@ -13,5 +13,5 @@ const cases=[
  ['support cut returns X to A',()=>{const A=make('A','blue',100,100),B=make('B','blue',50,100),X=make('X','red',0,0);assert.equal(supportCutPolicy([A,B,X]).target,'B');B.y=300;assert.equal(supportCutPolicy([A,B,X]).target,'A')}],
  ['routed support unit is excluded and target resets',()=>{const A=make('A','blue',100,100),B=make('B','blue',50,100),X=make('X','red',0,0);B.routed=true;const r=supportCutPolicy([A,B,X]);assert.equal(r.supporter,null);assert.equal(r.target,'A')}]
 ];
-for(const [name,fn] of cases){fn();process.stdout.write('PASS '+name+'\\n')}
-process.stdout.write(cases.length+'/'+cases.length+' PASS\\n');
+for(const [name,fn] of cases){fn();process.stdout.write('PASS '+name+'\n')}
+process.stdout.write(cases.length+'/'+cases.length+' PASS\n');
