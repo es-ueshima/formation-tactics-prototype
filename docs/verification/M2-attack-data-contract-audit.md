@@ -574,3 +574,14 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 製品コード追加変更なし。No.334修正の回帰確認。
 
 **判定：** No.334修正はfriendly fireに限定され、通常攻撃の後列overflowは維持。M5の誤射損害ロジックを閉じる。
+
+
+## 43. No.336：支援部隊の離脱・代替・敗走による圧力切替（2026-12-15）
+
+結果：[No.336レポート](336-support-reallocation-pressure.md)／[Node回帰テスト](../../tests/no336-support-reallocation-pressure.test.js)／[結果JSON](data/no336-support-reallocation-pressure-node-2026-12-15.json)。
+
+- buildAttackResolution()を再実行し、支援B離脱→C代替→C敗走の圧力を比較。Node 4/4 PASS。
+- 圧力比は0.55→1.0→0.55→1.0。支援状態は各攻撃解決時に再評価される。
+- 製品コード変更なし。実update(dt)・AI移動・表示同期は未検証。
+
+**判定：** 支援切断・代替・敗走による圧力切替は次の攻撃解決で反映。次は実update(dt)同tick同期へ。
