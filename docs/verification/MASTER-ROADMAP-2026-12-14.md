@@ -683,3 +683,10 @@ applyFriendlyFireDamage/applySectionDamage/ensureSlotHealthを確認。射線を
 2射手が同じblocker row0を指す同一tickで、row0死亡後のstale incidentが射線8px外のrow1へoverflow損害を与える問題を再現。applyFriendlyFireDamage()でblocker slotの生存・所属を再確認し、damageを残HPでcap。死亡済みslotへのstale incidentを無視。Node 2/2 PASS。次tickでblocker消失・friendlyFire 0件・弓圧力0.35→1.0。製品修正commit `5479031676932ddae7ce1f5b13364d69049859cf`。
 
 **M5次作業：** No.331〜333のfriendly-fire回帰を修正版で再実行し、通常攻撃damageへの非影響も確認。
+
+
+## 41. 2026-12-15追記：M5 No.335
+
+No.334修正の影響範囲を確認。通常applySectionDamage()はpreferred前衛slot死亡後に後列へoverflow（既存挙動維持）。friendly fire専用applyFriendlyFireDamage()はblocker slot残HPでcapし、死亡済みblockerのstale incidentを無視。後列HP・圧力・乱れに追加変化なし。Node 3/3 PASS。製品コード追加変更なし。
+
+**M5次作業：** friendly fireのNo.331〜335回帰を集約し、支援／誤射の複合条件を閉じる。次にM1統合E2Eの実行環境を再試行。
