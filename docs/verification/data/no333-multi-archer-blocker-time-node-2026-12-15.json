@@ -1,10 +1,20 @@
 {
-  "runtime":"Node.js v22.16.0",
-  "checks":2,
-  "passed":2,
-  "product_code_changed":false,
-  "blocker_death_ticks":{"one_archer":11575,"two_archers":5788,"three_archers":3859},
-  "blocker_death_seconds":{"one_archer":192.9167,"two_archers":96.4667,"three_archers":64.3167},
-  "simultaneous_incidents_applied_in_sequence":true,
-  "scope":"fixed-position repeated tick harness; no AI movement/full update E2E"
+  "runtime": "Node.js v22.16.0",
+  "checks": 2,
+  "passed": 2,
+  "product_code_changed": false,
+  "blocker_death_ticks": {
+    "one_archer": 11575,
+    "two_archers": 5788,
+    "three_archers": 3859
+  },
+  "blocker_death_seconds": {
+    "one_archer": 192.9167,
+    "two_archers": 96.4667,
+    "three_archers": 64.3167
+  },
+  "simultaneous_incidents_applied_in_sequence": true,
+  "scope": "fixed-position repeated tick harness; no AI movement/full update E2E",
+  "retested_after_no334_fix": true,
+  "retest_result": "Node.js 2/2 PASS。1／2／3射手で11,575／5,788／3,859tickを再確認。"
 }
