@@ -1,0 +1,13 @@
+{
+  "runtime":"Node.js v22.16.0",
+  "checks":4,
+  "passed":4,
+  "product_code_changed":false,
+  "cases":{
+    "support_link_causes_enemy_to_target_supporter":true,
+    "no_support_link_keeps_base_target":true,
+    "support_cut_returns_enemy_to_frontline_target":true,
+    "routed_support_unit_is_excluded_and_target_resets":true
+  },
+  "scope":"branch-level support policy harness; no full update(dt) or movement E2E"
+}
