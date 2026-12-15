@@ -690,3 +690,10 @@ applyFriendlyFireDamage/applySectionDamage/ensureSlotHealthを確認。射線を
 No.334修正の影響範囲を確認。通常applySectionDamage()はpreferred前衛slot死亡後に後列へoverflow（既存挙動維持）。friendly fire専用applyFriendlyFireDamage()はblocker slot残HPでcapし、死亡済みblockerのstale incidentを無視。後列HP・圧力・乱れに追加変化なし。Node 3/3 PASS。製品コード追加変更なし。
 
 **M5次作業：** friendly fireのNo.331〜335回帰を集約し、支援／誤射の複合条件を閉じる。次にM1統合E2Eの実行環境を再試行。
+
+
+## 42. 2026-12-15追記：M5 No.336
+
+支援B離脱→C代替→C敗走の各状態でbuildAttackResolution()を再実行。支援圧力比は0.55→1.0→0.55→1.0。Node 4/4 PASS。supportPressureFactor()は攻撃解決時に支援状態を再評価。製品コード変更なし。実update(dt)・AI移動・表示同期は未検証。
+
+**M5次作業：** supportCutAIの目標変更と支援圧力の切替が実update(dt)同tickで整合するか検証。
