@@ -941,3 +941,10 @@ fake Workerにfail()を追加し、候補draftのno-safe-order時に既存schedu
 通常候補draftのno-safe-order／Worker onerrorでは既存scheduleを維持する一方、forceInvalidate=trueの再予約失敗では既存routeを安全停止する契約を確認。forceInvalidateのno-safe-order、Worker onerror、Worker constructor例外の3ケースをPlaywrightハーネスに追加。統合HTML／Worker／ハーネス構文PASS、source audit PASS。実Chromium／実Worker E2Eは未実施。詳細：[No.362](./362-force-invalidate-safe-stop-contract.md)。
 
 **次工程：** No.363でパラメータ変更後のWorker入力反映と旧予約データの非継承を監査する。
+
+
+## 2026-12-15追記：No.363 移動再予約時のWorker入力・旧schedule非継承
+
+速度・旋回速度・兵種・将軍の変更後、buildGlobalMoveInput()が最新値を各unitのmoveSpeed／turnSpeed／moveMod／turnModへ反映し、Workerが補正値を移動／旋回計算へ使うことを監査。pending中の連続変更では旧Workerをterminateしtask IDを更新。前回scheduleのdelays／durations／endはWorker入力へ渡さず、新Worker成功応答でglobalMoveSchedule全体を置換する。連続4変更と新旧schedule値の差をPlaywrightハーネスへ追加。HTML／ハーネス構文コンパイルPASS、source audit 5/5。実Chromium／実Worker E2Eは未実施。詳細：[No.363](./363-movement-reservation-worker-input-integrity.md)。
+
+**次工程：** No.364で、予約成功後の実移動進行がWorkerの計画値（遅延・所要時間・最終位置）と一致するか、実時間更新側のschedule消費を監査する。
