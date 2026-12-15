@@ -758,3 +758,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.352：移動経路編集中の陣形プリセット呼び出し競合](352-preset-load-route-edit-guard.md)：routeDraft／routePolylineDraft／routeEdit／drag／globalMovePending中はプリセット呼び出しを拒否し、既存の移動操作を保持。production function extraction harnessとsource audit 3/3 PASS。
 - [No.352 回帰テスト](../../tests/no352-preset-load-route-edit-guard.test.cjs)
+
+- [No.353：陣形編集モード／スタンプの共通ロック](353-formation-mode-stamp-lock.md)：移動経路編集中・予約中は陣形編集モード切替を拒否し、移動操作を保持。戦闘中再編も編集モード・スタンプ生成の双方で拒否。production function extraction harness／source audit 4/4 PASS。
+- [No.353 回帰テスト](../../tests/no353-formation-mode-stamp-lock.test.cjs)
