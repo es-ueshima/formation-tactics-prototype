@@ -954,3 +954,8 @@ fake Workerにfail()を追加し、候補draftのno-safe-order時に既存schedu
 WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・settlingを同じ順序で処理することを監査。globalStartAtのdelay判定もWorkerのdelay適用と対応。全route消滅時にactive=falseだけでstatus='scheduled'が残る不備を修正し、status='complete'／completedAt／「移動完了」表示を設定。実Workerで予約し、実moveBlue完了時間とWorker予測durationを1tick以内で比較するブラウザシナリオを追加。製品HTML／ハーネス構文PASS。実Chromium E2Eは未実施。詳細：[No.364](./364-worker-live-movement-timing-parity.md)。
 
 **次工程：** No.365で複数部隊が異なるdelayで出発するケースを実移動とWorker予測で照合し、schedule.endが最後の部隊の完了時刻を正しく表すか、途中の敗走・route再予約時に完了状態が誤判定されないかを検証する。
+
+
+## 2026-12-15追記：No.365 複数部隊の移動予約・敗走再予約
+
+[No.365記録](365-multi-unit-movement-reservation-integrity.md)：2部隊の交差経路について、異なる出発遅延・各所要時間・最終到着時刻（schedule.end＝max(delay＋duration)）を確認する実Workerシナリオを追加。移動中に1部隊が敗走した場合はその部隊のrouteを除外して残存部隊だけを再予約し、全経路が敗走で無効化された場合に「移動完了」と誤判定しないことを検査。製品ロジック変更なし。HTML／Worker／Playwrightハーネス構文とV8 Worker関数実行を確認。実Chromium E2Eは未実施。
