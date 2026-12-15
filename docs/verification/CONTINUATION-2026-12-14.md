@@ -427,3 +427,18 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - main commit：`38f47d145c348ac4fb1be6196ca49802048a9127`。
 - 次は全兵士／盾兵のみ／盾面方向考慮の身体遮蔽候補比較、移動・旋回中の遮蔽変化、3部隊以上の弓兵を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.308追加チェックポイント（2026-12-15）
+
+- 結果：[No.308レポート](308-body-occlusion-candidates.md)／[比較ページ](../../no308-body-occlusion-candidates.html)／[Chromium結果JSON](data/no308-body-occlusion-candidates-chromium-2026-12-15.json)。
+- all-body／shield-only／shield-front-onlyの3候補を4配置で比較。Chromium 6/6 PASS。
+- 味方矢が敵向き盾の背後から来る場合、shield-front-onlyは0/225だがall-bodyは225/225。通常歩兵が射線上の場合、all-bodyは225/225、shield-onlyは0/225。
+- 敵矢が盾正面から来る場合は盾面候補も225/225。盾を反転すると盾面候補だけ0/225。
+- 身体遮蔽と盾面防御は別ルールにするのが一貫する。製品コード・製品値は未変更。最終採用は未決。
+
+## 再開時の基準点（No.308成果物追加後）
+
+- main commit：`eaaba957d8741f42306872b9647a8ea02a3b7c3e`。
+- 次は陣形の回転中に遮蔽slotがどう変わるか、3部隊以上の弓兵・遮蔽連鎖、移動中の射線変化を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
