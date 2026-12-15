@@ -1,0 +1,16 @@
+{
+  "browser":"Chromium 144.0.7559.96",
+  "method":"Playwright page.set_content",
+  "page_errors":[],
+  "checks":10,
+  "passed":10,
+  "initial":{"unit":"A","anchor":[0,30],"pivot":[188,130],"points":[[300,130],[400,130]],"advanced_ticks":30},
+  "route_edit":{"pointerdown":[260,130],"hit_radius":14,"near_soldier":false,"segment_index":0,"inserted":true,"pointermove":[260,170],"points_after":[[260,170],[300,130],[400,130]],"simplification_tolerance":0.5,"points_after_simplification":3},
+  "preview":{"original_route_unchanged":true,"anchor_preserved":true,"pivot_preserved":true},
+  "commit":{"success":true,"route_completed":true},
+  "max_main_worker_position_error":8.9e-13,
+  "max_active_anchor_pivot_error":5.68e-14,
+  "final_anchor_to_waypoint_distance":1.19,
+  "fake_worker_used":true,
+  "product_code_changed":false
+}
