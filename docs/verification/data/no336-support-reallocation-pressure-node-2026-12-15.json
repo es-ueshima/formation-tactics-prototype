@@ -1,0 +1,14 @@
+{
+  "runtime":"Node.js v22.16.0",
+  "checks":4,
+  "passed":4,
+  "pressure_factor_sequence":[0.55,1.0,0.55,1.0],
+  "product_code_changed":false,
+  "cases":{
+    "supporter_B_applies_055":true,
+    "B_leaves_range_restores_1":true,
+    "C_replaces_B_and_applies_055":true,
+    "C_routed_restores_1":true
+  },
+  "scope":"buildAttackResolution/supportUnitFor branch-level harness; no full update E2E"
+}
