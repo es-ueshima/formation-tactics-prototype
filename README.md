@@ -186,3 +186,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.304：現行formationSlots形状での代表射線・複数射線比較](docs/verification/304-real-formation-slot-ray-comparison.md)
 - [No.304比較ページ](no304-real-formation-slot-ray-comparison.html)
+
+- [No.305：実攻撃解決式による味方誤射・盾slot損耗](docs/verification/305-live-slot-attrition.md)
+- [No.305比較ページ](no305-live-slot-attrition.html)
