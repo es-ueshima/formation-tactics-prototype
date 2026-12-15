@@ -670,3 +670,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.327：支援圧力0.55倍の実攻撃式への影響](327-support-pressure-factor.md)：支援あり／なしの圧力比0.55、支援切断時の解除。Node 4/4 PASS。
 - [No.327 Node回帰テスト](../../tests/no327-support-pressure-factor.test.js)
+
+- [No.328：複数攻撃者のcrowdFactorと支援倍率の合成](328-crowd-factor-support-composition.md)：攻撃者1〜4人の圧力逓減と支援倍率0.55の乗算。Node 4/4 PASS。
+- [No.328 Node回帰テスト](../../tests/no328-crowd-factor-support-composition.test.js)
