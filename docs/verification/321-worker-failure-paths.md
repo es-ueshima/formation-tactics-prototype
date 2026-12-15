@@ -47,3 +47,8 @@ No.320で確認したWorker再予約・cancelに続き、実行中Workerのerror
 4. 人間による初見プレイテストは引き続き行わない。
 
 **結論：** Worker error／起動失敗の各分岐は想定した既存route維持・安全停止を行い、7/7 PASS。製品コード変更なし。
+
+
+## Chromium再確認（2026-12-15）
+
+Playwright 1.57.0 + Chromium 144.0.7559.96 + page.set_contentで、Worker error 4ケース＋constructor failure 3ケースを再実行。**7/7 PASS、pageerror 0件。** No.322の最新routeDraftボタン状態を反映したbranch-level harness。実Worker/実アプリ統合ではない。
