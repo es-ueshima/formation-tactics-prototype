@@ -359,3 +359,16 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - A/Bは元のworker軌道どおり完了。最大誤差3.70e-13px。製品コード変更なし。
 
 **判定：** 衝突draftだけを拒否し、既存routeを維持する失敗処理は今回の条件で成立。
+
+
+## 25. No.317：複数waypoint・off-center anchorのroute追加（2026-12-15）
+
+結果：[No.317レポート](317-multi-waypoint-offcenter-anchor.md)／[比較ページ](../../no317-multi-waypoint-offcenter-anchor.html)／[Chromium結果JSON](data/no317-multi-waypoint-offcenter-anchor-chromium-2026-12-15.json)。
+
+- 現行buildGlobalMoveInput/requestGlobalMoveSchedule/moveBlue/transformFormationSlotsとworker planを使用。Chromium 9/9 PASS。
+- A/B移動中にCへanchor=(0,30)、waypoint=(250,330)→(400,230)のrouteを追加。delayはA/B/Cすべて0秒。
+- A/B既存route維持、C draft commit。全slot軌道のworker/main最大誤差1.40e-12px以下。
+- 移動中anchorとroute.pivotの誤差5.68e-14px。終端anchorは最終waypointから1.19px（既存の4px到着判定内）。
+- Worker通信だけFakeWorker。製品コード変更なし。
+
+**判定：** 複数waypointとoff-center anchorを含むroute追加でも、worker/mainの軌道は一致。
