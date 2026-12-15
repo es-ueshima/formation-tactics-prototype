@@ -857,3 +857,10 @@ formationPointerDown()は再編中を拒否していたが、スタンプ／プ�
 移動Ctrl折れ線の途中で選択部隊を変更するとroutePolylineDraftが残り、以降の節点が旧部隊の経路へ追加される可能性を修正。選択ハンドラでroutePolylineDraft／routeEdit／dragを破棄し、cancelFormationPreview()で陣形側のformationDrag／formationPolylineDraft／formationPreviewも破棄。production callback extraction harness・source audit 3/3 PASS、inline script全体のV8構文コンパイルPASS。製品commit `5e5dfc309d542f86f147c48adbcd4b2f1008eb38`。
 
 **次工程：** No.351でCtrl折れ線の開始部隊IDと現在選択部隊IDの整合を開始・節点追加・確定の各段階で検証する。実ブラウザE2Eは未完了。
+
+
+## 62. 2026-12-15追記：No.351 Ctrl折れ線の開始部隊バインド
+
+陣形折れ線にunitIdを保持し、確定時に現在選択中の味方・未敗走部隊と一致するか検証。移動折れ線も節点追加前と確定時にunitオブジェクトの同一性・選択部隊ID・所属・敗走状態を確認し、不一致ドラフトは破棄。production function extraction harness 2/2、source audit 4/4 PASS、inline script全体のV8構文コンパイルPASS。製品commit `2b78ceb6ff92df647cfb96023154961f7b7b0525`。
+
+**次工程：** No.352で陣形／移動のモード切替、再生開始、スタンプ、プリセット呼び出し時のdraftとpreviewの扱いを検証し、操作途中の状態が残留しないことを確認する。実ブラウザE2Eは未完了。
