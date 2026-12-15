@@ -676,3 +676,10 @@ applyFriendlyFireDamage/applySectionDamage/ensureSlotHealthを確認。射線を
 1〜3射手で同一blockerへfriendly-fire損害を適用。row0死亡時間は1射手11,575tick（192.9秒）、2射手5,788tick（96.5秒）、3射手3,859tick（64.3秒）でほぼ射手数に反比例。Node 2/2 PASS。製品コード変更なし。同一tickの複数incident後のoverflowは未検証。
 
 **M5次作業：** 同一tickで同じblocker slotが死亡した後の後続incidentが、射線外の後列へ誤射損害を移すかを検証。
+
+
+## 40. 2026-12-15追記：M5 No.334
+
+2射手が同じblocker row0を指す同一tickで、row0死亡後のstale incidentが射線8px外のrow1へoverflow損害を与える問題を再現。applyFriendlyFireDamage()でblocker slotの生存・所属を再確認し、damageを残HPでcap。死亡済みslotへのstale incidentを無視。Node 2/2 PASS。次tickでblocker消失・friendlyFire 0件・弓圧力0.35→1.0。製品修正commit `5479031676932ddae7ce1f5b13364d69049859cf`。
+
+**M5次作業：** No.331〜333のfriendly-fire回帰を修正版で再実行し、通常攻撃damageへの非影響も確認。
