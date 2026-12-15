@@ -723,5 +723,5 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 - [No.340：陣形スタンプ生成・拡縮・ライン選択](340-formation-stamp-geometry.md)：四角／楔／円の生成、中心維持拡縮、最短segment選択。production-helper抽出ハーネス5/5 PASS。実ブラウザE2Eは未完了。
 - [No.340 回帰テスト](../../tests/no340-formation-stamp-geometry.test.cjs)
 
-- [No.341：陣形スタンプの兵士配置成立性・円形重複修正](341-formation-stamp-slot-layout.md)：円周の閉ループ配置を重複しないよう修正し、閉ループ群の区画配分を均等化。四角・楔・円で15 slot／5区画／配置invalid 0。抽出関数テスト11/11 PASS。実ブラウザE2Eは未完了。
+- [No.341：陣形スタンプの兵士配置成立性・円形重複修正](341-formation-stamp-slot-layout.md)：円周の閉ループ配置を重複しないよう修正し、閉ループ群の区画配分を均等化。楔の間隔を調整し円を正円化。角度0°／45°×生存区画1〜5×3スタンプの30ケースで配置invalid 0。実ブラウザE2Eは未完了。
 - [No.341 回帰テスト](../../tests/no341-formation-stamp-slot-layout.test.cjs)
