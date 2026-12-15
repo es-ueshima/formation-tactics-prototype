@@ -15,7 +15,24 @@
     "invalid layout guard retained",
     "creation paths funnel through preview"
   ],
-  "status": "PASS_LOCAL_AUDIT_ONLY",
+  "status": "PASS_LOCAL_FUNCTION_HARNESS_AND_SOURCE_AUDIT",
   "browserE2E": "NOT_RUN",
-  "nodeTest": "ADDED_NOT_EXECUTED"
+  "nodeTest": "ADDED_NOT_EXECUTED",
+  "productionFunctionHarness": {
+    "passed": 11,
+    "total": 11,
+    "cases": [
+      "preview routeDraft",
+      "preview routePolylineDraft",
+      "preview routeEdit",
+      "preview drag",
+      "preview globalMovePending",
+      "commit routeDraft",
+      "commit routePolylineDraft",
+      "commit routeEdit",
+      "commit drag",
+      "commit globalMovePending",
+      "commit selected-unit mismatch"
+    ]
+  }
 }
