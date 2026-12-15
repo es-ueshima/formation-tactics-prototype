@@ -264,3 +264,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.331：friendly fire損害のslot反映・区画HP同期](docs/verification/331-friendly-fire-slot-damage.md)
 - [No.331 Node回帰テスト](tests/no331-friendly-fire-slot-damage.test.js)
+
+- [No.332：friendly fireで射線blockerが死亡するまでの時間](docs/verification/332-friendly-fire-blocker-time.md)
+- [No.332 Node回帰テスト](tests/no332-friendly-fire-blocker-time.test.js)
