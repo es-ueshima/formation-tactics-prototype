@@ -1,0 +1,15 @@
+{
+  "browser":"Chromium 144.0.7559.96",
+  "method":"Playwright page.set_content",
+  "page_errors":[],
+  "checks":9,
+  "passed":9,
+  "initial_schedule":{"route_ids":["A","B"],"delays":[0,0.5,0],"start_elapsed":0},
+  "draft":{"unit":"C","target":[400,100],"worker_ok":false,"reason":"no-safe-order","conflict":{"unitA":"C","unitB":"A","distance":4.248166423534214,"chordDistance":4.264321406742542,"time":2.2,"count":82}},
+  "existing_schedule_after_failure":{"active":true,"status":"candidate-blocked","route_ids":["A","B"],"globalStartAt":{"A":0,"B":0.5}},
+  "draft_pending":true,
+  "controls":{"commit_enabled":true,"cancel_enabled":true},
+  "running_resumed":true,
+  "existing_route_main_worker_max_error":{"A":2.2737367544323206e-13,"B":3.694822225952521e-13},
+  "product_code_changed":false
+}
