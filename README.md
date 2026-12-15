@@ -192,3 +192,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.306：複数弓兵の相互遮蔽・同tick誤射集約](docs/verification/306-multi-archer-crossfire.md)
 - [No.306比較ページ](no306-multi-archer-crossfire.html)
+
+- [No.307：盾frontGuardと身体遮蔽の分離](docs/verification/307-shield-frontguard-body-occlusion.md)
+- [No.307比較ページ](no307-shield-frontguard-body-occlusion.html)
