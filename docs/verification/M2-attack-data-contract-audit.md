@@ -247,3 +247,16 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - shieldのsectionAnglesを反転しても身体遮蔽blocker IDは不変。troopTypeをinfantryに変更しても不変。
 
 **判定：** frontGuardは敵から受ける正面圧力を減らす。一方、身体遮蔽はslot位置だけで決まり、盾の向き・兵種に依存しない。現行の身体遮蔽は全兵士共通で、盾固有の遮蔽ではない。製品コード・製品値は未変更。
+
+
+## 16. No.308：身体遮蔽ルール候補の比較（2026-12-15）
+
+結果：[No.308レポート](308-body-occlusion-candidates.md)／[比較ページ](../../no308-body-occlusion-candidates.html)／[Chromium結果JSON](data/no308-body-occlusion-candidates-chromium-2026-12-15.json)。
+
+- 全兵士の身体遮蔽（現行）、盾兵のみ、盾面が射手を向く場合のみ、の3候補を比較。
+- 味方矢が敵向き盾の背後から来る場合：all-body 225/225、shield-only 225/225、shield-front 0/225。
+- 通常歩兵が射線上の場合：all-body 225/225、shield-only 0/225。
+- 敵矢が盾正面から来る場合：3候補すべて225/225。盾を反転するとshield-frontだけ0/225。
+- Chromium 144.0.7559.96で6/6 PASS、pageerror 0件。
+
+**判定：** 身体遮蔽と盾面防御は同じルールにしない方がよい。all-bodyは身体が射線を遮るルール、frontGuard/盾面は方向依存の防御効果として分離する。最終採用は未決。製品コード・製品値は未変更。
