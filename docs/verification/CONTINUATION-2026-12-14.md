@@ -616,3 +616,24 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.319比較ページcommit：`5cdd0dcc9f48547503ef88d20c3924e39b29e909`、レポート：`aa17601e27205dd232e31d94bfd8c1710309a874`、結果JSON：`a344ebaf3ff5248ae42bd8c768870b817c3c6055`。以降README・監査・ロードマップ・継続資料を更新。
 - 次はWorker応答待ちの再入力・速度変更再予約・cancelRouteDraft競合とstale responseを検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.320追加チェックポイント（2026-12-15）
+
+- 結果：[No.320レポート](320-pending-worker-retry-cancel.md)／[比較ページ](../../no320-pending-worker-retry-cancel.html)／[結果JSON](data/no320-pending-worker-retry-cancel-chromium-2026-12-15.json)。
+- pending中の速度変更再予約でrunning意図を引き継ぐ修正。FakeWorker 9/9 PASS。
+- 修正commit：`0133d8ac865a1fb01cb896c0274444b6a8fc3277`。
+
+## No.321追加チェックポイント（2026-12-15）
+
+- 結果：[No.321レポート](321-worker-failure-paths.md)／[Node回帰テスト](../../tests/no321-worker-failure-paths.test.js)／[結果JSON](data/no321-worker-failure-paths-node-2026-12-15.json)。
+- worker.onerror／Worker constructor failureをbranch-level Node harnessで検証。7/7 PASS。
+- draftありなら既存schedule維持、draftなし／forceInvalidateならblocked＋全route停止。stale errorは無視。
+- 製品コード変更なし。Chromium/実Worker統合E2Eではない。
+
+## 再開時の基準点（No.321成果物追加後）
+
+- 製品修正commit：`0133d8ac865a1fb01cb896c0274444b6a8fc3277`（No.320 pending再予約時のrunning意図継承）。
+- No.321 Node回帰テストcommit：`54f7aa2e6e1a4a0dbcd99cd9b19b8c1adc1829bb`、レポート：`e8d9354dc83a6d84446916f8c6cc31f49e12633a`、結果JSON：`be00b8f78153f8b46cbee5217a7efb8095096663`。以降README・監査・ロードマップ・継続資料を更新。
+- 次はpending中のdraft再入力・commit/cancel競合、予約中のrouteEdit開始抑止を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
