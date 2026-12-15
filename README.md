@@ -231,3 +231,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.319：route endpoint編集とpointercancel](docs/verification/319-endpoint-edit-pointercancel.md)
 - [No.319比較ページ](no319-endpoint-edit-pointercancel.html)
+
+- [No.321：Workerエラー・起動失敗時のroute安全性](docs/verification/321-worker-failure-paths.md)
+- [No.321 Node回帰テスト](tests/no321-worker-failure-paths.test.js)
