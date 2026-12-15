@@ -822,3 +822,10 @@ No.343の代表ケースを拡張し、四隅4方向・四辺4方向の全8ハ�
 小さい／横長で薄い／縦長で細い／左上・右下境界付近／画面いっぱいの陣形を検証。角ハンドルのX/Y倍率を個別に境界制限すると縦横比が崩れるケースを発見。角はX/Y両方の許容倍率の小さい方を共通倍率として使うよう修正し、辺ハンドルの片軸変更は維持。production関数抽出ハーネス8/8 PASS、inline script全体構文コンパイルPASS。製品commit `cdc5b11744eb5d3c2eda9bb9578d84687157796e`。
 
 **残作業：** 実ブラウザCanvasでpointer操作、ハンドル視認性・ヒット領域、slot再配置と戦闘中の陣形効果を確認する。テストファイルは作成済みだがNode.js実行・ブラウザE2Eは未実施。
+
+
+## 57. 2026-12-15追記：No.346 描画ショートカットと入力フォーカスの競合
+
+Enter／Escapeの折れ線ショートカットがdocument全体で処理され、プリセット名入力欄・選択欄・ボタン等にフォーカス中でも陣形／移動折れ線を確定・取消する問題を修正。input／textarea／select／button／contenteditable内ではショートカット処理をreturnする。production source audit 9/9、抽出keydown handlerの入力欄・ボタン抑止／canvas側Enter確定の局所確認3/3 PASS。inline script全体のV8構文コンパイルPASS。製品commit `b5c8f625129ceb96925daf38d780c055419868da`。
+
+**次工程：** No.347で陣形描画→スタンプ／折れ線編集→サイズ調整→配置確定→プリセット保存／呼び出しを連続実行し、routeDraft／globalMovePendingとの相互排他も検証する。実ブラウザCanvas E2Eは未完了。
