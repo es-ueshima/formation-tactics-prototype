@@ -648,3 +648,10 @@ buildAttackResolution()で同一対象への攻撃者1〜4人を比較。1人時
 6兵種×プレイヤー将軍4×敵将軍4×敵難易度3＝288条件で支援圧力倍率を比較。全条件で支援あり／なしの圧力比0.55、最大誤差1.11e-16。Node 288/288 PASS。Friendly-fire blockerはnull stub。製品コード変更なし。
 
 **M5次作業：** 支援切替の同一tick同期と、弓兵friendly fireとの複合条件を検証。
+
+
+## 36. 2026-12-15追記：M5 No.330
+
+弓兵の射線blockerと対象側支援を同時に検証。射線クリア時1.0、blockerあり0.35、blocker＋支援あり0.1925（0.35×0.55）。friendly-fire incident pressureは対象側支援の有無で変わらない。Node 4/4 PASS。製品コード変更なし。applyFriendlyFireDamage()のslot HP反映は未検証。
+
+**M5次作業：** friendly-fire damageがblocker slotへ実際に反映され、区画HPと同期するか、blocker移動・死亡時の再判定を検証。
