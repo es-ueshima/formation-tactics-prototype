@@ -1,0 +1,18 @@
+{
+  "id": "No.338",
+  "date": "2026-12-15",
+  "environment": "functions.exec V8",
+  "method": "static checks against current integrated-simulator.html production source",
+  "passed": 7,
+  "total": 7,
+  "checks": [
+    "reform guard precedes Ctrl polyline branch",
+    "new line snapshots original preview",
+    "line point edit snapshots original preview",
+    "line move snapshots original preview",
+    "resize snapshots original preview",
+    "pointercancel restores prior preview",
+    "pointercancel clears only new preview when none existed"
+  ],
+  "browserE2E": false
+}
