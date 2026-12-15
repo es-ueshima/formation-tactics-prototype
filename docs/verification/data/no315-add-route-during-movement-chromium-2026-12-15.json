@@ -1,0 +1,13 @@
+{
+  "browser":"Chromium 144.0.7559.96",
+  "method":"Playwright page.set_content",
+  "page_errors":[],
+  "checks":7,
+  "passed":7,
+  "initial_schedule":{"route_ids":["A","B"],"delays":[0,0.5,0],"C_route":null},
+  "draft_addition":{"unit":"C","target":[400,300],"new_route_delays":[0,0,0],"route_ids":["A","B","C"],"min_gap":26.026560523750312},
+  "main_worker_max_position_error":{"A":3.979039320256561e-13,"B":4.121147867408581e-13,"C":1.0231815394945443e-12},
+  "pair_min_gap":{"A-B":26.026560523750312,"A-C":128.44582472000673,"B-C":96.73723864240506},
+  "fake_worker_used":true,
+  "product_code_changed":false
+}
