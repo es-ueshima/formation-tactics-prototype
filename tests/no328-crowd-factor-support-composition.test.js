@@ -24,11 +24,11 @@ function pressureWithAttackers(n,withSupport=false){
 const p1=pressureWithAttackers(1),p2=pressureWithAttackers(2),p3=pressureWithAttackers(3),p4=pressureWithAttackers(4),ps2=pressureWithAttackers(2,true);
 assert.ok(p1>0&&p2>p1&&p3>p2&&p4>p3);
 assert.ok(Math.abs(p2/p1-(2/1.45))<1e-9);
-process.stdout.write('PASS two attackers produce 2/1.45 of single-attacker pressure\\n');
+process.stdout.write('PASS two attackers produce 2/1.45 of single-attacker pressure\n');
 assert.ok(Math.abs(p3/p1-(3/1.9))<1e-9);
-process.stdout.write('PASS three attackers produce 3/1.9 of single-attacker pressure\\n');
+process.stdout.write('PASS three attackers produce 3/1.9 of single-attacker pressure\n');
 assert.ok(Math.abs(p4/p1-(4/2.35))<1e-9);
-process.stdout.write('PASS four attackers produce 4/2.35 of single-attacker pressure\\n');
+process.stdout.write('PASS four attackers produce 4/2.35 of single-attacker pressure\n');
 assert.ok(Math.abs(ps2/p2-.55)<1e-9);
-process.stdout.write('PASS support 0.55 factor composes multiplicatively with crowdFactor\\n');
-process.stdout.write('4/4 PASS\\n');
+process.stdout.write('PASS support 0.55 factor composes multiplicatively with crowdFactor\n');
+process.stdout.write('4/4 PASS\n');
