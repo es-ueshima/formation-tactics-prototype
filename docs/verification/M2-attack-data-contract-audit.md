@@ -585,3 +585,15 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 製品コード変更なし。実update(dt)・AI移動・表示同期は未検証。
 
 **判定：** 支援切断・代替・敗走による圧力切替は次の攻撃解決で反映。次は実update(dt)同tick同期へ。
+
+
+## 38. No.331：弓兵friendly fireのslot損害・区画HP同期とoverflow修正（2026-12-15）
+
+結果：[No.331レポート](331-friendly-fire-overflow.md)／[Node回帰テスト](../../tests/no331-friendly-fire-overflow.test.js)／[結果JSON](data/no331-friendly-fire-overflow-node-2026-12-15.json)。
+
+- 内部runFriendlyFireSlotTests()を実際のintegrated-simulator.htmlから抽出してNodeで実行。15/15 PASS。
+- 既存の1ケースが失敗し、blocker slot HPでrequestedDamageを事前capしていたため余剰ダメージが次rankへ渡らない不具合を発見。
+- capを除去しapplySectionDamage()へ全量を渡すよう修正。誤射損害の区画HP・pressure・disorder同期、死亡済み／古いslot参照の拒否も確認。
+- テスト関数をwindow.runFriendlyFireSlotTestsとして公開。製品コード修正commit：`9a594b08d90a95eb1895bc55124d61214d0151b2`。テスト公開・3ケース追加commit：`7fdc6a47de6eae1ec4b0091edf984f1345714eb8`。
+
+**判定：** 余剰誤射ダメージ消失を修正し15/15 PASS。Canvas/Worker/実ブラウザtickは未検証。
