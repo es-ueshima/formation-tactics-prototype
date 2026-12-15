@@ -878,3 +878,10 @@ formationPointerDown()は再編中を拒否していたが、スタンプ／プ�
 陣形編集モード切替時にrouteDraftを暗黙取消していた挙動をやめ、routeDraft／routePolylineDraft／routeEdit／drag／globalMovePending中は編集モード切替を拒否。選択部隊が戦闘中再編中の場合も拒否。createFormationStamp()自体にも移動経路状態・reformState.activeのガードを追加し、UI経由以外でも保護。production function extraction harness 4/4、source audit 4/4 PASS、inline script全体のV8構文コンパイルPASS。製品commit `c638472150b230a8b6bf0fd238c919e4d378e059`。
 
 **次工程：** No.354で手描き／Ctrl折れ線／スタンプ／プリセットの編集ロックと選択部隊・プレビュー残留を最終統合監査する。実ブラウザE2Eは未完了。
+
+
+## No.354 — 陣形プレビューの状態・部隊所有者の統合ガード
+
+**状態：実装・局所検証完了／ブラウザE2E未完了。** previewFormationLines()とconfirmFormationPreview()に移動ドラフト・経路編集・globalMovePendingの共通ガードを追加。プレビュー作成元unitIdを保持し、確定時の選択部隊と照合する。再編中／配置invalid／未確定折れ線の既存ガードは維持。検証記録： [354-formation-preview-state-and-owner-guard.md](./354-formation-preview-state-and-owner-guard.md)。
+
+**次工程：** No.355で操作全体を統合したブラウザ実行環境を整備し、実canvas pointer操作、プレビュー確定／取消、プリセット永続化、Worker予約競合を一連で確認する。人間による初見プレイテストは対象外。
