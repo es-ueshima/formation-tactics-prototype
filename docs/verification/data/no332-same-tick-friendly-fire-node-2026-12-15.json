@@ -1,9 +1,9 @@
 {
   "date":"2026-12-15",
-  "checks":17,
-  "passed":17,
+  "checks":18,
+  "passed":18,
   "failed":0,
-  "new_cases":[
+  "new_cases":[\n    "applyAttackResolutions preserves friendly-fire overflow after normal same-tick attack kills blocker",
     "same-tick killed blocker spills friendly-fire damage into next live rank",
     "repeated friendly-fire hits on one blocker continue accumulating after its death"
   ],
