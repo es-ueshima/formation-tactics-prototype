@@ -1,0 +1,17 @@
+{
+  "browser": "Chromium 144.0.7559.96",
+  "method": "Playwright page.set_content",
+  "page_errors": [],
+  "checks": 8,
+  "passed": 8,
+  "performance": {"iterations":2000,"total_ms":351.6,"mean_ms":0.1758,"includes_slot_setup":true},
+  "results": [
+    {"name":"遮蔽なし","representative":"0/5","rays":"0/225","rate":"0.0%"},
+    {"name":"盾列・全面","representative":"5/5","rays":"225/225","rate":"100.0%"},
+    {"name":"盾列・中央区画欠損","representative":"4/5","rays":"166/225","rate":"73.8%"},
+    {"name":"盾列・中央3区画欠損","representative":"0/5","rays":"38/225","rate":"16.9%"},
+    {"name":"盾列・横に11pxずれ","representative":"5/5","rays":"216/225","rate":"96.0%"},
+    {"name":"盾列・横に22pxずれ","representative":"5/5","rays":"198/225","rate":"88.0%"},
+    {"name":"盾列・中央前列slot死亡","representative":"5/5","rays":"225/225","rate":"100.0%"}
+  ]
+}
