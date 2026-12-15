@@ -550,3 +550,15 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 製品コード変更なし。固定位置のbranch-level test。
 
 **判定：** 複数射手はblocker排除を大きく加速。次は同一tickのstale blocker／overflowが射線外後列へ損害を与えるかを確認。
+
+
+## 41. No.334：同一tickのfriendly fire重複incidentによる射線外損害（2026-12-15）
+
+結果：[No.334レポート](334-friendly-fire-stale-incident.md)／[Node回帰テスト](../../tests/no334-friendly-fire-stale-incident.test.js)／[結果JSON](data/no334-friendly-fire-stale-incident-node-2026-12-15.json)。
+
+- 2射手が同じblocker row0を指す同一tickで、row0死亡後のstale incidentがrow1へoverflow損害を与える問題を再現。
+- applyFriendlyFireDamage()でblocker slotの生存・所属を再確認し、damageを残HPでcap。死亡済みslotへのstale incidentを無視。Node 2/2 PASS。
+- 次tickでblocker消失・friendlyFire 0件・弓圧力0.35→1.0を確認。
+- 製品修正commit `5479031676932ddae7ce1f5b13364d69049859cf`。実update(dt)/Worker E2Eではない。
+
+**判定：** 射線外後列へ誤射損害がoverflowする不具合を修正。次はNo.331〜333回帰と通常攻撃damageへの非影響を確認。
