@@ -1,0 +1,39 @@
+{
+  "id": 341,
+  "date": "2026-12-15",
+  "title": "Formation stamp soldier-slot placement and circular overlap fix",
+  "status": "PASS",
+  "checks": 8,
+  "total": 8,
+  "details": {
+    "square": {
+      "slots": 15,
+      "sections": 5,
+      "invalid": 0
+    },
+    "wedge": {
+      "slots": 15,
+      "sections": 5,
+      "invalid": 0
+    },
+    "circle": {
+      "slots": 15,
+      "sections": 5,
+      "counts": [
+        2,
+        2,
+        1
+      ],
+      "invalid": 0,
+      "minGap": 8.84159060675178
+    }
+  },
+  "scope": "Extracted production-function layout harness; not browser E2E",
+  "product_commit": "cedb3b3129e5875ba6ece7c141d03f67d1103e5e",
+  "remaining": [
+    "Visual canvas verification",
+    "Nonzero unit-angle rotation",
+    "Surviving section counts 1-4",
+    "Edge-clamp shape preservation"
+  ]
+}\n
