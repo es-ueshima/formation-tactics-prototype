@@ -725,3 +725,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.341：陣形スタンプの兵士配置成立性・円形重複修正](341-formation-stamp-slot-layout.md)：円周の閉ループ配置を重複しないよう修正し、閉ループ群の区画配分を均等化。楔の間隔を調整し円を正円化。角度0°／45°×生存区画1〜5×3スタンプの30ケースで配置invalid 0。実ブラウザE2Eは未完了。
 - [No.341 回帰テスト](../../tests/no341-formation-stamp-slot-layout.test.cjs)
+
+- [No.342：陣形プリセット保存・呼び出しの整合性](342-formation-preset-integrity.md)：複数ラインの座標復元、別位置・角度への再配置、不正データ拒否、保存失敗時の不整合防止。production関数抽出ハーネス5/5 PASS。
+- [No.342 回帰テスト](../../tests/no342-formation-preset-integrity.test.cjs)
