@@ -737,3 +737,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.345：特殊形状・境界条件での陣形リサイズ](345-formation-resize-shape-boundaries.md)：小型／細長い／画面端／画面いっぱいの陣形で角の縦横比が崩れる問題を修正。角はX/Y共通倍率で制限し、辺は片軸変更を維持。production関数抽出ハーネス8/8 PASS。
 - [No.345 回帰テスト](../../tests/no345-formation-resize-shape-boundaries.test.cjs)
+
+- [No.346：描画ショートカットと入力フォーカスの競合](346-drawing-shortcut-focus-guard.md)：Enter／Escapeがプリセット入力欄やボタンの操作を横取りしないよう、フォーム系コントロールにフォーカス中はショートカットを無効化。production source audit 9/9 PASS、局所ショートカット確認3/3 PASS。実ブラウザE2Eは未完了。
+- [No.346 回帰テスト](../../tests/no346-drawing-shortcut-focus-guard.test.cjs)
