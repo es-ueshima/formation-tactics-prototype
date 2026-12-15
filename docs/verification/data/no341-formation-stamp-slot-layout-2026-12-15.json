@@ -3,8 +3,8 @@
   "date": "2026-12-15",
   "title": "Formation stamp soldier-slot placement and circular overlap fix",
   "status": "PASS",
-  "checks": 8,
-  "total": 8,
+  "checks": 11,
+  "total": 11,
   "details": {
     "square": {
       "slots": 15,
