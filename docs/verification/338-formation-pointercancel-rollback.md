@@ -39,7 +39,7 @@ No.337で陣形スタンプ・折れ線描画を追加した後、既存プレ�
 | 元プレビューがない場合は今回のプレビューを取消 | PASS |
 | 移動／陣形折れ線の取消処理を維持 | PASS |
 
-**7/7 PASS。** 実際のcanvas pointer eventを動かすChromium E2Eではなく、production sourceの静的結線検査である。操作中の描画・配置slot・確定処理の実ブラウザ確認は未完了。
+**7/7 PASS。** さらに、production sourceからformationPointerDown()とpointercancel callbackを抽出し、mock state上で実関数を実行する動作ハーネスを追加。既存プレビューありの復元、既存プレビューなしの取消、再編中Ctrl入力拒否、点編集途中の復元を4/4 PASS。テスト：[no338-formation-pointercancel-rollback.test.mjs](../../tests/no338-formation-pointercancel-rollback.test.mjs)。実際のcanvas pointer eventを動かすChromium E2Eではなく、DOM／canvas外のproduction-function harnessである。操作中の描画・配置slot・確定処理の実ブラウザ確認は未完了。
 
 ## 次工程
 
