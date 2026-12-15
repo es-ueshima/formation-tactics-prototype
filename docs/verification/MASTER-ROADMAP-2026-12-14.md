@@ -766,3 +766,10 @@ Ctrl移動折れ線の開始・追加は既存routeDraftがある場合に拒否
 ## 48. 2026-12-15追記：No.337検証実行環境の表記訂正
 
 No.337の9/9はfunctions.execのV8実行環境で実製品関数を抽出して実行した局所ハーネス結果であり、Node.jsプロセスでtestファイルを実行した結果ではない。Node用テストファイルは作成済み・構文検査済みだが、このターンではNode実行していない。実ブラウザE2Eも未完了。前項の「Node harness」表記はこの記録で訂正する。
+
+
+## 49. 2026-12-15追記：No.338 陣形操作pointercancel復元
+
+No.337の陣形追加ライン・既存ライン編集・サイズ変更でpointercancelが起きた際、操作開始前から存在したformationPreviewまで破棄される問題を修正。各ドラッグにoriginalLines／hadPreviewを保持し、pointercancel時は既存プレビューを復元、元プレビューがなければ今回のプレビューのみ取消。Ctrl折れ線分岐より前に再編中ガードを移動。production-source静的ハーネス7/7 PASS。製品commit `700dce563e4c5ce8af6981863036c71a378b01d3`。
+
+**残作業：** Chromium実canvas E2Eで既存プレビューあり／なしのpointercancel、Shift直線、Ctrl折れ線、スタンプslot分布、routeDraft／globalMovePending競合を確認。人間による初見プレイテストは引き続きスキップ。
