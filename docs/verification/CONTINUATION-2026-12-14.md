@@ -338,3 +338,21 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - M2/M3抽出ソース横断回帰は45/45 PASS。JSON：data/M2-M3-extracted-source-regression-2026-12-15.json。
 - M1ランナー資料の回廊テスト数を9項目へ訂正。
 - 次はブラウザ遷移制限のない実行環境でランナーを実行する。それができない場合は、M2の弓／盾の攻撃経路・slot HP・区画HP同期の静的監査とV8テストを続行し、Chromium未実施を明示する。
+
+
+## No.303追加チェックポイント（2026-12-15）
+
+- 結果：[No.303レポート](303-multi-ray-shield-geometry.md)／[比較ページ](../../no303-multi-ray-shield-geometry.html)／[Chromium結果JSON](data/no303-multi-ray-shield-geometry-chromium-2026-12-15.json)。
+- 合成5区画×3列の弓兵15slot・敵15slotで、代表射線5本と複数射線225本を比較。
+- 全面盾列：代表線5/5、複数射線145/225（64.4%）。
+- 中央1区画欠損：代表線4/5、複数射線86/225（38.2%）。
+- 中央3区画欠損：代表線2/5、複数射線18/225（8.0%）。
+- 横11pxずれ：代表線0/5、複数射線132/225（58.7%）。
+- Chromium + Playwright page.set_contentで6/6 PASS、pageerror 0件。独立幾何モデルであり、統合HTML E2Eではない。
+- 製品コード・製品値は未変更。次は現行mainの実formationSlotsを使った同一比較、続いてslot損耗による遮蔽開口と計算量を検証する。
+
+## 再開時の基準点（2026-12-15）
+
+- No.303のテストページ・レポート・結果JSON追加後のmain commit：`c88e53081e4bb44320ae76ccc83915f5bee35496`。
+- 主な製品ソースblob：integrated-simulator.html `7b7a0460d607c28d8028cb94547568d541ef4a88`、integrated-simulator-worker.js `f6474f0891fa08b086aae2d6c009960b14b78df9`、integrated-global-movement-worker.js `aaf0ce13e802a47fed8b7d7819f01d3d6d1791a2`、integrated-global-reform-worker.js `e82a6593672a62f095fb0b645498f20985134a4f`。
+- GitHub Actionsは使わない。人間による初見プレイテストは引き続きスキップ。実Chromium統合HTML E2Eは未完了。
