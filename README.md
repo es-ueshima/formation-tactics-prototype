@@ -204,3 +204,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.310：実transformFormationSlotsによる回転検証](docs/verification/310-transform-formation-slots-rotation.md)
 - [No.310比較ページ](no310-transform-formation-slots-rotation.html)
+
+- [No.311：moveBlue高速旋回とformBuff](docs/verification/311-moveblue-high-speed-formbuff.md)
+- [No.311比較ページ](no311-moveblue-high-speed-formbuff.html)
