@@ -658,3 +658,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.323：routeEditとpending予約の入力順序](323-route-edit-pending-order.md)：pending中の二重commit抑止・cancel再予約・pointercancelを確認。Node 4/4 PASS。
 - [No.323 Node回帰テスト](../../tests/no323-route-edit-pending-order.test.js)
+
+- [No.324：部隊敗走・軍全体敗北・時間切れ評価の境界](324-victory-thresholds.md)：部隊敗走と軍全体敗北の区別、崩壊タイマー、時間切れ評価境界。Node 8/8 PASS。
+- [No.324 Node回帰テスト](../../tests/no324-victory-thresholds.test.js)
