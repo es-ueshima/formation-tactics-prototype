@@ -61,6 +61,11 @@ check('Shift, Ctrl, double-click, Enter and Escape input paths are wired', () =>
   source.includes("canvas.addEventListener('dblclick'") &&
   source.includes("e.key==='Enter'") && source.includes("e.key==='Escape'"));
 
+check('stamp buttons enter resize mode so wheel and handles are immediately available', () =>
+  source.includes("$('stampSquare').onclick=()=>{setFormationMode('resize');createFormationStamp('square')}") &&
+  source.includes("$('stampWedge').onclick=()=>{setFormationMode('resize');createFormationStamp('wedge')}") &&
+  source.includes("$('stampCircle').onclick=()=>{setFormationMode('resize');createFormationStamp('circle')}"));
+
 const passed = results.filter(x => x.ok).length;
 console.log(JSON.stringify({ passed, total: results.length, results }, null, 2));
 if (passed !== results.length) process.exitCode = 1;
