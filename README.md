@@ -276,3 +276,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.335：friendly fire slot capと通常攻撃overflowの分離](docs/verification/335-friendly-fire-cap-isolation.md)
 - [No.335 Node回帰テスト](tests/no335-friendly-fire-cap-isolation.test.js)
+
+- [No.336：支援部隊の離脱・代替・敗走による圧力切替](docs/verification/336-support-reallocation-pressure.md)
+- [No.336 Node回帰テスト](tests/no336-support-reallocation-pressure.test.js)
