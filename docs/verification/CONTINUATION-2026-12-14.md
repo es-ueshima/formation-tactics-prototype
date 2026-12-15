@@ -769,3 +769,17 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.330 Node回帰テストcommit：`fa1db43f34a4f68068bb871b5f5c1bf4cc7a6164`（後続の出力改行修正commit：`8ceb1fbaebe2e132ff8b957b0fd8d466a82e33c9`）、レポート：`1395c06686a360e018451f189309c5140a828601`、結果JSON：`02c1d5d0134fbc5b4e0311646563225dcffc4be0`。以降README・監査・ロードマップ・継続資料を更新。
 - 次はfriendly-fire damageのslot／区画HP同期と、blocker移動・死亡時の再判定を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.331追加チェックポイント（2026-12-15）
+
+- 結果：[No.331レポート](331-friendly-fire-slot-damage.md)／[Node回帰テスト](../../tests/no331-friendly-fire-slot-damage.test.js)／[結果JSON](data/no331-friendly-fire-slot-damage-node-2026-12-15.json)。
+- 射線blockerの前衛slotが損傷。区画HP・sections HPがslot合計と一致。圧力・乱れも増加。blocker移動／敗走後はfriendlyFire解除。NaN damage拒否。Node 4/4 PASS。
+- applyFriendlyFireDamage/applySectionDamageのbranch-level harness。実update(dt)同一tick連続は未検証。製品コード変更なし。
+
+## 再開時の基準点（No.331成果物追加後）
+
+- 製品修正commit：`d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`（No.322 latest routeDraft button state fix）。
+- No.331 Node回帰テストcommit：`25611e9be01feaf6ea61d87e247b3b754d1eff99`（後続の出力改行修正commit：`905ac34b5c5de7b548de3c0f3b5d5dc6f2791232`）、レポート：`c08095d7b7bbc059758749a1d2ca58e5162492f0`、結果JSON：`04af7b34a0dc3edc25292333e835ecf3fedb3a9a`。以降README・監査・ロードマップ・継続資料を更新。
+- 次は実update(dt)で射撃→blocker損傷→死亡→射線開通の連続tickを検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
