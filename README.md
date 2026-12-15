@@ -298,3 +298,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.338：陣形操作のpointercancel復元・再編中入力ガード](docs/verification/338-formation-pointercancel-rollback.md)
 - [No.338 回帰テスト](tests/no338-formation-pointercancel-rollback.test.mjs)
+
+- [No.339：統合シミュレーターのJavaScript構文エラー修正](docs/verification/339-integrated-simulator-syntax-fix.md)
+- [No.339 構文回帰テスト](tests/no339-integrated-simulator-syntax.test.mjs)
