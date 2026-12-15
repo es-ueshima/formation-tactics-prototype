@@ -3,8 +3,8 @@
   "date": "2026-12-15",
   "title": "Formation stamp soldier-slot placement and circular overlap fix",
   "status": "PASS",
-  "checks": 11,
-  "total": 11,
+  "checks": 92,
+  "total": 92,
   "details": {
     "square": {
       "slots": 15,
@@ -25,11 +25,11 @@
         1
       ],
       "invalid": 0,
-      "minGap": 8.84159060675178
+      "minGap": 11
     }
   },
   "scope": "Extracted production-function layout harness; not browser E2E",
-  "product_commit": "cedb3b3129e5875ba6ece7c141d03f67d1103e5e",
+  "product_commit": "80e46b988bbb34194527e167e82636ad93f66523",
   "remaining": [
     "Visual canvas verification",
     "Nonzero unit-angle rotation",
