@@ -755,3 +755,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.351：Ctrl折れ線の開始部隊と選択部隊の整合性](351-polyline-origin-unit-guard.md)：陣形折れ線に開始部隊IDを記録し、陣形／移動の両折れ線で節点追加・確定時に開始部隊と選択部隊の一致を検証。production関数抽出ハーネス2/2、ソース監査4/4 PASS。
 - [No.351 回帰テスト](../../tests/no351-polyline-origin-unit-guard.test.cjs)
+
+- [No.352：移動経路編集中の陣形プリセット呼び出し競合](352-preset-load-route-edit-guard.md)：routeDraft／routePolylineDraft／routeEdit／drag／globalMovePending中はプリセット呼び出しを拒否し、既存の移動操作を保持。production function extraction harnessとsource audit 3/3 PASS。
+- [No.352 回帰テスト](../../tests/no352-preset-load-route-edit-guard.test.cjs)
