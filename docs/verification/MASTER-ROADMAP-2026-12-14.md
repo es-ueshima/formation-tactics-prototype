@@ -969,3 +969,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-15追記：No.367 移動完了と敗走による経路消失の区別
 
 [No.367記録](367-movement-completion-vs-rout.md)：予約対象部隊のrouteがnullになった時、routeの有無だけで完了判定すると、敗走と同時に経路が消えたケースを正常到着と誤認する可能性がある。全予約対象のroutedFlags差分を先に検査し、状態変化があれば最新状態で再予約。その後、非敗走部隊の経路がすべて自然消滅した場合だけcompleteとする。敗走経路消失／正常完了の両ケースをPlaywrightハーネスに追加。HTML／Worker／ハーネス構文PASS、ソース監査4項目PASS。実Chromium E2E未実施。
+
+
+## 2026-12-15追記：No.368 完了後の新規移動予約とschedule残留
+
+[No.368記録](368-fresh-movement-schedule-after-completion.md)：A/Bの移動予約を自然完了させた後、A単独・続けてB単独の新規予約を行う回帰ケースをPlaywrightハーネスへ追加。新予約でstatus／routeIds／delays／durations／endが新しいWorker応答から作り直され、前回のcompletedAt／interruptedAtが残らないこと、空経路要求でscheduleがnullへ解除されることを検査する。現行requestGlobalMoveSchedule()は成功時にschedule全体を新規オブジェクトで置換し、経路なし時はscheduleを解除するため製品コード変更は不要と判断。HTML inline script／Worker構文PASS、source audit PASS。実Chromium E2E未実施。
