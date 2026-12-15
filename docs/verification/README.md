@@ -613,3 +613,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.307：盾frontGuardと身体遮蔽の分離](307-shield-frontguard-body-occlusion.md)：正面・側面・背面の圧力比較と身体遮蔽の独立性。Chromium 7/7 PASS。
 - [No.307比較ページ](../../no307-shield-frontguard-body-occlusion.html)
+
+- [No.308：身体遮蔽ルール候補の比較](308-body-occlusion-candidates.md)：all-body／shield-only／shield-front-onlyの比較。Chromium 6/6 PASS。
+- [No.308比較ページ](../../no308-body-occlusion-candidates.html)
