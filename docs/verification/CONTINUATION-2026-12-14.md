@@ -905,3 +905,12 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - fixture追加commit：`2543fd8873506aae243bd52f3820990875069431`。No.331/332 harnessを20ケースへ更新：`0eadc7642cbe72dc8e5fccb9a0f640adf851a74c`／`235053d171fc3687a7a40549cc7cba6090d2239b`。No.333 test：`e5ca708e6dc2eb80fab1fb20389a6bbe8586fb66`、report：`b870e2817ad3cd10bf8f45a46ae4e7624ec834ba`、JSON：`6074851b49a8c3196337bc2313f3bedee6ed5b29`。
 - 次は複数弓兵が同じblocker slotを共有する条件で攻撃順反転のHP／slot座標一致を検証し、射線変化・移動・再形成を統合する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.334追加チェックポイント（2026-12-15）
+
+- 結果：[No.334レポート](334-friendly-fire-event-order.md)／[Node回帰テスト](../../tests/no334-friendly-fire-event-order.test.js)／[結果JSON](data/no334-friendly-fire-event-order-node-2026-12-15.json)。
+- 同じblocker slotへのfriendlyFire event（pressure10／6）のbatch順序を反転。slot HP・次rank HP・sectionPressure・sectionDisorderは1e-9許容誤差内で一致。Node 21/21 PASS。
+- 製品コード変更なし。test case commit：`b1bb7c5807cd72d5ce7e2d791a01a97bc8fb62c3`、float tolerance fix：`8eb353627117e5a8502ce557257ec061e0a30356`。No.331/332/333 harness更新：`cf54fdf8161b76c6146ee2d9ce41736141269606`／`875225f6c503025c991c7a7d9502671438bf868d`／`5fd5633e0dd071e2b00203d77979cf0d4e2539c8`。No.334 test：`e633d0087ce5aaca4cdb4c125830806de87b7f9c`、report：`932145160dd457e9e7c52808092fb909564a38a6`、JSON：`22ee14b0b4ea6a5e91cf514020fc4ed88ed8ea84`。
+- 次は異なるblocker unit／異なるsectionが混在する条件とresolveCombatTick()の両陣営batch反転。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
