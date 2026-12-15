@@ -941,3 +941,12 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - Ctrl折れ線はダブルクリック／Enterでのみ確定（非Ctrlクリックで早期確定しない）。Shift直線は描画中に有効化後、pointerupまで維持。
 - 楔スタンプのループ変数を修正。production helper抽出で関数構文10/10、動作・静的結線9/9 PASS。Nodeテストファイル構文もPASS。
 - No.337のNodeレポートは7/7 PASS。実canvas pointer操作と兵士slot配置のE2Eは未完了。次に実ブラウザ検証経路を再試行する。
+
+
+## No.337競合ガード補正チェックポイント（2026-12-15）
+
+- 最新製品commit：`a4f39173e1e6628bd3056ec22874d3c633885a25`。
+- routeDraftが存在する間はCtrl折れ線を開始できず、既存の未確定移動指示を上書きしない。
+- 陣形ライン追加／Ctrl折れ線は現在のformationPreview.linesを基準にし、プレビュー中の既存ラインを維持する。
+- pointercancel／reset／モード切替で折れ線下書きを破棄。
+- No.337 harness：9/9 PASS（helper生成、拡縮、ハンドル、入力配線、競合ガード）。実ブラウザE2Eは未完了。
