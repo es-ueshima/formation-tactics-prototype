@@ -601,3 +601,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 - [No.303：代表射線と射手slot別の複数射線比較](303-multi-ray-shield-geometry.md)：合成配置の225射線比較。Chromium 6/6 PASS。
 - [No.303比較ページ](../../no303-multi-ray-shield-geometry.html)
 - [継続作業チェックポイント](CONTINUATION-2026-12-14.md)
+
+- [No.304：現行formationSlots形状での射線比較](304-real-formation-slot-ray-comparison.md)：現行のslot生成式を再現した独立モデル。225射線、Chromium 8/8 PASS。No.303合成配置の横ずれ結果を訂正。
+- [No.304比較ページ](../../no304-real-formation-slot-ray-comparison.html)
