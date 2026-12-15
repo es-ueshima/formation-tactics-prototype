@@ -13,5 +13,5 @@ const cases=[
  ['after support cut X retargets and approaches A',()=>{const A={id:'A',side:'blue',x:200,y:100,angle:0,routed:false},B={id:'B',side:'blue',x:150,y:400,angle:0,routed:false},X={id:'X',side:'red',x:0,y:0,angle:0,routed:false,baseTargetId:'A',strategicTargetId:'B'};policy(A,X,[A,B,X]);assert.equal(X.strategicTargetId,'A');const before=dist(X,A);moveToward(X,A,.1);assert.ok(dist(X,A)<before)}],
  ['routed support unit cannot retain X target',()=>{const A={id:'A',side:'blue',x:200,y:100,angle:0,routed:false},B={id:'B',side:'blue',x:150,y:100,angle:0,routed:true},X={id:'X',side:'red',x:0,y:0,angle:0,routed:false,baseTargetId:'A',strategicTargetId:'B'};policy(A,X,[A,B,X]);assert.equal(X.strategicTargetId,'A')}]
 ];
-for(const [name,fn] of cases){fn();process.stdout.write('PASS '+name+'\\n')}
-process.stdout.write(cases.length+'/'+cases.length+' PASS\\n');
+for(const [name,fn] of cases){fn();process.stdout.write('PASS '+name+'\n')}
+process.stdout.write(cases.length+'/'+cases.length+' PASS\n');
