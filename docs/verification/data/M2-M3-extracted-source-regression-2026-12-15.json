@@ -2,7 +2,7 @@
   "date": "2026-12-15",
   "source": {
     "path": "integrated-simulator.html",
-    "blobSha": "297c0cbf4b2f16a717d04d858fa4829f2c5bb827"
+    "blobSha": "7b7a0460d607c28d8028cb94547568d541ef4a88"
   },
   "execution": {
     "runtime": "V8 via functions.exec",
@@ -106,16 +106,18 @@
       "passed": 4,
       "total": 4,
       "includes": [
-        "update",
         "findBreachPlan",
+        "update(dt)",
         "updateBreakthroughRisk",
         "runEnemyBreachUpdateLoopTests"
       ],
+      "movement": "Production update(dt) branch with production stop distance and speed cap; combat/UI/Worker dependencies stubbed",
       "stubs": [
         "generalMods",
         "enemyPolicyInterval",
-        "movement schedule/reform",
-        "contact/combat/UI dependencies"
+        "combat resolver",
+        "frontline/rout/UI hooks",
+        "global movement/reform hooks"
       ]
     }
   ],
@@ -129,6 +131,7 @@
     "The listed dependencies were stubbed; no DOM, Canvas, actual Worker, full update() loop, or real 3v3 AI match was run.",
     "The deterministic traversal test applies the same movement stop distance and max step, but is not the full app frame loop.",
     "The breakthrough corridor suite was extended with gap-closure and enemy-leaves-corridor risk-decay checks.",
-    "The update(dt) suite executes the actual production update function with movement, findBreachPlan, and breakthrough-risk logic intact, while contact/combat/UI dependencies are stubbed."
+    "The update(dt) suite executes the actual production update function with movement, findBreachPlan, and breakthrough-risk logic intact, while contact/combat/UI dependencies are stubbed.",
+    "Actual update(dt) breach movement test passed 4/4 in V8 with surrounding combat, UI, Worker and global-order dependencies stubbed; not full Chromium E2E."
   ]
 }
