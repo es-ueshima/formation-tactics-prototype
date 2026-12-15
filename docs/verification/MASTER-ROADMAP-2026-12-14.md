@@ -704,3 +704,10 @@ No.334修正の影響範囲を確認。通常applySectionDamage()はpreferred前
 Playwright 1.57.0 + Chromium 144.0.7559.96でbranch-level harness 16 suite／342 assertionをpage.set_content実行。全suite PASS、pageerror 0件。No.321 Worker error／constructor failure専用ページは7/7 PASS。これは固定条件・関数分岐のChromium実行であり、integrated-simulator.html全体の実canvas／実Worker統合E2Eではない。M1統合E2Eは引き続き未完了。
 
 **次工程：** 実HTMLをChromiumへ渡せる方法を整え、実canvas pointer event＋実Worker通信の統合E2Eを再試行する。
+
+
+## 37. 2026-12-15追記：M5 No.331
+
+friendly-fire slot内部テストをproduction sourceから抽出してNode実行。15/15 PASS。初回は14/15で、blocker slot HPによる事前capが余剰誤射ダメージを次rankへ渡さず消失させる不具合を検出。capを除去し、applySectionDamage()へ全量を渡すよう修正。誤射損害の区画HP・pressure・disorder同期も確認。Canvas/Worker/実ブラウザtickは未検証。
+
+**M5次作業：** blockerが同一tick内に通常攻撃で倒された場合、または複数弓兵の射撃が同じblocker slotへ重なった場合にfriendly-fire損害が失われないかを検証。
