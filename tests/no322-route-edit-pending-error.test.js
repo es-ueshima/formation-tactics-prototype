@@ -23,5 +23,5 @@ const cases=[
  ['no draft keeps both controls disabled after worker error',()=>{const s=setup();const r=s.error();assert.equal(r.commitDisabled,true);assert.equal(r.cancelDisabled,true);assert.equal(r.canCommit,false)}],
  ['draft remains commit-eligible after pending request clears',()=>{const s=setup();s.finishEdit();const r=s.error();assert.equal(r.canCommit,true);assert.equal(r.routeDraft.unit.id,'A')}]
 ];
-for(const [name,fn] of cases){fn();process.stdout.write('PASS '+name+'\\n')}
-process.stdout.write(cases.length+'/'+cases.length+' PASS\\n');
+for(const [name,fn] of cases){fn();process.stdout.write('PASS '+name+'\n')}
+process.stdout.write(cases.length+'/'+cases.length+' PASS\n');
