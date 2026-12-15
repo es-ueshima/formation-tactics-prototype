@@ -243,3 +243,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.324：部隊敗走・軍全体敗北・時間切れ評価の境界](docs/verification/324-victory-thresholds.md)
 - [No.324 Node回帰テスト](tests/no324-victory-thresholds.test.js)
+
+- [No.325：支援切断を狙う敵AIの目標変更・復帰](docs/verification/325-support-cut-target.md)
+- [No.325 Node回帰テスト](tests/no325-support-cut-target.test.js)
