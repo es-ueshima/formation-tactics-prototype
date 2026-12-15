@@ -520,3 +520,19 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.313検証ページ・レポート・JSON追加commit：`db7ccf314f4fbe78ccf18e005069e9ea6ca81efb`。その後README・監査・ロードマップ・継続資料を更新。
 - 次はroutedによる再予約、既存route進行中の新規route追加、複数waypointの3部隊衝突回避を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.314追加チェックポイント（2026-12-15）
+
+- 結果：[No.314レポート](314-routed-global-move-replan.md)／[比較ページ](../../no314-routed-global-move-replan.html)／[Chromium結果JSON](data/no314-routed-global-move-replan-chromium-2026-12-15.json)。
+- 3部隊移動中にCをroutedへ変更。updateGlobalMovementSchedule()が再予約を1回要求し、そのtickの移動をスキップ。7/7 PASS。
+- 再plan後A/Bの残りrouteは現在位置から再計算。CはrouteIdsから除外され、静止障害物としてworkerへ渡る。
+- A/B/Cのworker/main軌道誤差4.13e-13px以下、pair別最小間隔も一致。
+- requestGlobalMoveScheduleのWorker通信は同期stub。製品コード変更なし。
+
+## 再開時の基準点（No.314成果物追加後）
+
+- 製品修正commit：`d194d9c26e4cb2a82b1cf6016ea49c587c34b162`（No.313 start-boundary fix）。
+- No.314比較ページcommit：`1b0831fbb7dfbc4567fa9b8b07a27d55ceb18d19`、レポート：`ff47784faea2c225b922b17e6ea31b0aa63cd622`、結果JSON：`5e9086464d8447f7c4816f238f4486956d16f8f1`。以降README・監査・ロードマップ・継続資料を更新。
+- 次は既存route進行中の新規route追加と再予約を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
