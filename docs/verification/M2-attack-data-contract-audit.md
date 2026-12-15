@@ -562,3 +562,15 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 製品修正commit `5479031676932ddae7ce1f5b13364d69049859cf`。実update(dt)/Worker E2Eではない。
 
 **判定：** 射線外後列へ誤射損害がoverflowする不具合を修正。次はNo.331〜333回帰と通常攻撃damageへの非影響を確認。
+
+
+## 42. No.335：friendly fire slot capと通常攻撃overflowの分離（2026-12-15）
+
+結果：[No.335レポート](335-friendly-fire-cap-isolation.md)／[Node回帰テスト](../../tests/no335-friendly-fire-cap-isolation.test.js)／[結果JSON](data/no335-friendly-fire-cap-isolation-node-2026-12-15.json)。
+
+- 通常applySectionDamage()とfriendly-fire専用applyFriendlyFireDamage()を比較。Node 3/3 PASS。
+- 通常攻撃はpreferred前衛slot死亡後も後列へoverflow（既存挙動維持）。
+- friendly fireはblocker slot残HPでcap。死亡済みblockerへのstale incidentは無視し、後列HP・圧力・乱れを変更しない。
+- 製品コード追加変更なし。No.334修正の回帰確認。
+
+**判定：** No.334修正はfriendly fireに限定され、通常攻撃の後列overflowは維持。M5の誤射損害ロジックを閉じる。
