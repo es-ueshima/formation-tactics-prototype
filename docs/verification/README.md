@@ -743,3 +743,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.347：陣形折れ線ドラフトとプレビュー／プリセットの競合](347-formation-draft-preview-conflict.md)：プレビュー取消で折れ線ドラフトも破棄し、ドラフト中の配置確定を拒否。正常なプリセット呼び出しでは検証後にドラフトを置換。不正データ時は維持。production関数抽出ハーネス3/3 PASS。
 - [No.347 回帰テスト](../../tests/no347-formation-draft-preview-conflict.test.cjs)
+
+- [No.348：移動指示予約中の陣形確定ガード](348-formation-commit-pending-movement.md)：globalMovePending中に陣形配置を確定すると、予約Workerが参照したslot座標と確定後のslot配置がずれる可能性を防止。production関数抽出ハーネス／ソース監査3/3 PASS。Worker実通信E2Eは未完了。
+- [No.348 回帰テスト](../../tests/no348-formation-commit-pending-movement.test.cjs)
