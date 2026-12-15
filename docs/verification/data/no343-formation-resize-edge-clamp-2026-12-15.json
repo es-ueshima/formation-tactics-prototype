@@ -1,0 +1,21 @@
+{
+  "id": 343,
+  "date": "2026-12-15",
+  "title": "Formation resize edge clamping preserves geometry",
+  "status": "PASS",
+  "checks": 4,
+  "total": 4,
+  "product_commit": "85939257bc2a1981a175578bb47612b7992b7adc",
+  "scope": "Extracted production helper harness; not browser E2E",
+  "checks_detail": [
+    "Wheel scaling near top-left boundary preserves center and aspect ratio",
+    "Wheel scaling in free space applies requested scale",
+    "Corner resize at boundary preserves center and aspect ratio",
+    "Side handle modifies only its axis"
+  ],
+  "remaining": [
+    "Browser canvas visual check",
+    "Pointer-driven resize E2E",
+    "Try all four corners and four side handles at each canvas edge"
+  ]
+}\n
