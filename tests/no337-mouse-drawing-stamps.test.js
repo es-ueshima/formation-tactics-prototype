@@ -56,7 +56,7 @@ check('wheel scaling expands both stamp dimensions', () => {
 });
 check('resize exposes four corner and four edge handles', () => api.formationHandles({ x: 0, y: 0, w: 100, h: 60 }).length === 8);
 check('Shift, Ctrl, double-click, Enter and Escape input paths are wired', () =>
-  source.includes('if(e.shiftKey)drag.points=[drag.points[0],p]') &&
+  source.includes('if(e.shiftKey)drag.straight=true') && source.includes('if(e.shiftKey)d.straight=true') &&
   source.includes('if(e.ctrlKey||routePolylineDraft)') &&
   source.includes("canvas.addEventListener('dblclick'") &&
   source.includes("e.key==='Enter'") && source.includes("e.key==='Escape'"));
