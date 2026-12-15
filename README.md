@@ -261,3 +261,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.330：弓兵friendly fireと支援圧力の複合条件](docs/verification/330-friendly-fire-support-composition.md)
 - [No.330 Node回帰テスト](tests/no330-friendly-fire-support-composition.test.js)
+
+- [No.331：friendly fire損害のslot反映・区画HP同期](docs/verification/331-friendly-fire-slot-damage.md)
+- [No.331 Node回帰テスト](tests/no331-friendly-fire-slot-damage.test.js)
