@@ -653,3 +653,18 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.322 Node回帰テストcommit：`8537989c47ba9a18c3803fd9f034581908bf97cf`、レポート：`6cfd771e1027ef3d8fb5d49c6938d8bc2fedd27c`、結果JSON：`a0cac3d7be1e333d858529e72693cba9f0b45068`。以降README・監査・ロードマップ・継続資料を更新。
 - 次はrouteEdit中の速度変更・pointercancel・pointerup順序と、pending中の連続commit/cancelを検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.323追加チェックポイント（2026-12-15）
+
+- 結果：[No.323レポート](323-route-edit-pending-order.md)／[Node回帰テスト](../../tests/no323-route-edit-pending-order.test.js)／[結果JSON](data/no323-route-edit-pending-order-node-2026-12-15.json)。
+- routeEdit中の速度変更によるpending予約後にpointerup／commit／cancel／pointercancelする順序を検証。Node 4/4 PASS。
+- pending中のcommitはguardで抑止。pending完了後はcommit可能。cancelは既存routeのみ再予約。pointercancelはdraft未生成。
+- 製品コード変更なし。
+
+## 再開時の基準点（No.323成果物追加後）
+
+- 製品修正commit：`d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`（No.322 latest routeDraft button state fix）。
+- No.323 Node回帰テストcommit：`83a46c72b8452caa3fafaa2d1e66b7d05504e471`、レポート：`28edbcebcbee57ad5e5447f899b69323a3fbd237`、結果JSON：`8512bc0d53ec12de224ad6573f7e6912134d249a`。以降README・監査・ロードマップ・継続資料を更新。
+- 次は実HTML統合E2Eの再試行。Chromium起動が継続できなければM2の戦闘・陣形未検証項目へ戻る。
+- 人間による初見プレイテストは引き続きスキップ。
