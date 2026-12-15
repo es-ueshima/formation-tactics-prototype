@@ -1,0 +1,17 @@
+{
+  "runtime":"Node.js v22.16.0",
+  "checks":8,
+  "passed":8,
+  "product_code_changed":false,
+  "cases":{
+    "three_of_five_sections_lost_no_unit_rout":true,
+    "four_of_five_sections_lost_unit_rout":true,
+    "two_of_three_units_routed_army_loses":true,
+    "two_collapsed_units_and_remaining_ratio_at_most_35pct_starts_timer":true,
+    "twelve_second_timer_causes_army_loss":true,
+    "recovery_resets_collapse_timer":true,
+    "timeout_score_delta_within_plus_minus_five_is_draw":true,
+    "timeout_score_delta_above_five_wins":true
+  },
+  "scope":"Node branch-level harness; no full battle/DOM/Worker E2E"
+}
