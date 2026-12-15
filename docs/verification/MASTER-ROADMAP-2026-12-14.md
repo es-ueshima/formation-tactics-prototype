@@ -539,3 +539,10 @@ worker simulateRoute()とmain moveBlue()/transformFormationSlots()を4 routeで�
 3部隊同時route予約をmain移動へ反映した際、delay=.5秒の部隊がscheduled start時刻のtickで1tick先行する問題を発見。worker予測と最大4.32pxずれていた。moveBlue()のglobalStartAt判定を`elapsed<=m.globalStartAt+1e-9`へ修正。修正後、3部隊の全slot軌道誤差は5.12e-13px以下、pair別最小間隔もworkerと一致。Chromium 5/5 PASS。
 
 製品変更はintegrated-simulator.htmlの開始判定1箇所（commit d194d9c）。次はroutedによる再予約、既存routeへの新規route追加、複数waypointの3部隊衝突回避を検証する。
+
+
+## 20. 2026-12-15追記：M2 No.314
+
+3部隊route進行中にCをroutedへ変更。updateGlobalMovementSchedule()が再予約を要求し、A/Bの現在位置・残りrouteを使って再plan。CはrouteIdsから除外されるが静止障害物として残る。再予約後の全軌道誤差4.13e-13px以下、pair間隔もworker/main一致。Chromium 7/7 PASS。Worker通信だけ同期stub、製品コード変更なし。
+
+**M2次作業：** 既存route進行中に新しいrouteを追加し、残りrouteと新規routeの予約・衝突回避・main移動整合を検証する。
