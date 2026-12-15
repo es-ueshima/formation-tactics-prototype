@@ -604,3 +604,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.304：現行formationSlots形状での射線比較](304-real-formation-slot-ray-comparison.md)：現行のslot生成式を再現した独立モデル。225射線、Chromium 8/8 PASS。No.303合成配置の横ずれ結果を訂正。
 - [No.304比較ページ](../../no304-real-formation-slot-ray-comparison.html)
+
+- [No.305：実攻撃解決式による味方誤射・盾slot損耗](305-live-slot-attrition.md)：600秒・36,000tickでslot死亡から遮蔽開口までを確認。盾兵／通常歩兵の結果一致、Chromium 11/11 PASS。
+- [No.305比較ページ](../../no305-live-slot-attrition.html)
