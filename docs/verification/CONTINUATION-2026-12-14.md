@@ -584,3 +584,19 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.317比較ページcommit：`843115ac10022bc9a3aded5e4dacf6448b87e1a2`、レポート：`5f836a3ce1553c56b35dc8d8ce7fa5b675e04ed0`、結果JSON：`c1987e97c14e84e2242ebad24dae40bef2be2ba7`。以降README・監査・ロードマップ・継続資料を更新。
 - 次は既存route上の任意点を掴み直した場合のanchor変更と再予約整合を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.318追加チェックポイント（2026-12-15）
+
+- 結果：[No.318レポート](318-edit-existing-route-line.md)／[比較ページ](../../no318-edit-existing-route-line.html)／[Chromium結果JSON](data/no318-edit-existing-route-line-chromium-2026-12-15.json)。
+- 既存routeを30tick進め、線上(260,130)を掴んで(260,170)へ移動。中間点を挿入し、preview中の元route/anchor/pivot保持を確認。10/10 PASS。
+- prepareRouteDraftForCommit後もdetour点を保持し、requestGlobalMoveSchedule成功callbackでcommit。
+- 編集後worker/main軌道誤差1e-12px未満。anchor/pivot追従も一致。
+- Worker通信だけFakeWorker。製品コード変更なし。endpoint編集・pointercancelは未検証。
+
+## 再開時の基準点（No.318成果物追加後）
+
+- 製品修正commit：`d194d9c26e4cb2a82b1cf6016ea49c587c34b162`（No.313 start-boundary fix）。
+- No.318比較ページcommit：`d69d8217f5bf98dc73e4574da08544a8317440f7`、レポート：`cac0a5716dc0ac61ec5437e14b37880ce5b4b613`、結果JSON：`c9dd645e5cd352a18ca196c68811e7ec3e6219ae`。以降README・監査・ロードマップ・継続資料を更新。
+- 次はendpoint直接編集・pointercancel・再予約中の再入力／cancel競合を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
