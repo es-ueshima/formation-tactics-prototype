@@ -31,7 +31,7 @@ No.304までの静的幾何比較から進み、現行mainの攻撃ペア・攻�
 - 各tickでbuildAttackResolution('blue','red',dt)を実行し、生成されたfriendlyFireをapplyFriendlyFireDamageへ渡す。
 - 各60秒で生存slot数・死亡slot数・盾HP合計・代表線遮蔽数・slot別225射線の遮蔽数を記録。
 
-**Chromium 144.0.7559.96 + Playwright page.set_content：10/10 PASS、pageerror 0件。** 600秒シミュレーションの実行時間は約1.53秒。
+**Chromium 144.0.7559.96 + Playwright page.set_content：11/11 PASS、pageerror 0件。** 盾兵の600秒試験は約1.97秒、通常歩兵の同条件対照は約1.42秒。
 
 ## 結果
 
@@ -79,3 +79,8 @@ No.304までの静的幾何比較から進み、現行mainの攻撃ペア・攻�
 5. M1の統合Chromium E2Eは別ゲートとして維持する。人間による初見テストは行わない。
 
 **結論：** 現行の製品関数でも、味方誤射によるslot損耗から局所的な遮蔽開口までが600秒以内に連続して発生する。製品コード・製品値は変更していない。
+
+
+## 追試：通常歩兵の身体遮蔽対照
+
+同じB配置・同じ14slot・同じHPを維持し、troopTypeだけをshieldからinfantryへ変更して、600秒・36,000tickを再実行した。最終section HP、各slotのHP/alive、5区画のblocker IDがすべて完全一致した。つまり、現行findFriendlyFireBlockerは盾兵種別を参照せず、すべての味方slotを同じ身体遮蔽として扱う。盾frontGuard=.68はこの味方誤射経路へ適用されない。
