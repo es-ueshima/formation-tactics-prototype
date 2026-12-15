@@ -282,6 +282,30 @@ try {
   });
   assert.equal((await state()).movementPending,false);
   record('stale Worker onerror cannot clear newer reservation', async()=>{});
+
+  // forceInvalidate is used after troop/general parameter changes: unlike a
+  // normal candidate draft, a failed replacement must stop the old schedule.
+  await page.evaluate(() => window.__generalBattleTest.requestGlobalMoveSchedule(null,false,true));
+  const forcedFailure = await page.evaluate(() => {
+    const w=window.__fakeMoveWorkers.at(-1);
+    w.reply({taskId:w.message.taskId,ok:false,reason:'no-safe-order',conflict:{unitA:'A',unitB:'B',distance:2,time:3}});
+    return {pending:window.__generalBattleTest.getGlobalMovePending(),schedule:window.__generalBattleTest.getGlobalMoveSchedule()};
+  });
+  assert.equal(forcedFailure.pending,null);
+  assert.equal(forcedFailure.schedule.active,false,'forceInvalidate failure must stop old schedule');
+  assert.equal(forcedFailure.schedule.status,'blocked');
+  record('forceInvalidate no-safe-order stops previous schedule', async()=>{});
+
+  // A forced replacement that errors must also invalidate the old schedule.
+  await page.evaluate(() => window.__generalBattleTest.requestGlobalMoveSchedule(null,false,true));
+  const forcedError = await page.evaluate(() => {
+    window.__fakeMoveWorkers.at(-1).fail();
+    return {pending:window.__generalBattleTest.getGlobalMovePending(),schedule:window.__generalBattleTest.getGlobalMoveSchedule()};
+  });
+  assert.equal(forcedError.pending,null);
+  assert.equal(forcedError.schedule.active,false,'forceInvalidate Worker error must stop old schedule');
+  assert.equal(forcedError.schedule.reason,'worker-error');
+  record('forceInvalidate Worker error stops previous schedule', async()=>{});
   await click('cancelFormation');
 
   // If an in-flight draft reservation is superseded by a reschedule with
