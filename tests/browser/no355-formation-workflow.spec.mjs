@@ -153,6 +153,73 @@ try {
   await click('cancelRouteDraft');
   record('movement Shift-drag creates cancellable route preview', async()=>{});
 
+
+  // Reservation vs. formation commit, then stale Worker response isolation.
+  await click('reset');
+  await page.evaluate(() => {
+    const workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){this.url=url;this.terminated=false;workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+  });
+  const baselineA = await unitA();
+  const linesA = await page.evaluate(() => window.__generalBattleTest.getFormationLines('A'));
+  await page.evaluate(lines => window.__generalBattleTest.previewFormationLines(lines), linesA);
+  await assertPreview(true);
+  const moveCanvas = await page.locator('canvas').boundingBox();
+  const moveSlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
+  const moveStart = {x:moveCanvas.x+moveSlot.x,y:moveCanvas.y+moveSlot.y};
+  await page.keyboard.down('Shift');
+  try {
+    await page.mouse.move(moveStart.x,moveStart.y);
+    await page.mouse.down();
+    await page.mouse.move(moveStart.x+145,moveStart.y+35,{steps:8});
+    await page.mouse.up();
+  } finally { await page.keyboard.up('Shift'); }
+  assert.equal((await state()).hasRouteDraft,true);
+  await click('commitRoute');
+  assert.equal((await state()).movementPending,true,'route reservation should be pending');
+  const pendingBeforeConfirm = await page.evaluate(() => window.__generalBattleTest.getGlobalMovePending());
+  assert.ok(pendingBeforeConfirm?.taskId);
+  await page.evaluate(() => window.__generalBattleTest.confirmFormationPreview());
+  assert.equal((await state()).hasFormationPreview,true,'formation preview must remain uncommitted while movement is pending');
+  assert.equal((await unitA()).formationLineCount,baselineA.formationLineCount,'formation data must not change during pending reservation');
+  await page.evaluate(() => {
+    const w=window.__fakeMoveWorkers.at(-1), id=w.message.taskId;
+    w.reply({taskId:id,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
+  });
+  assert.equal((await state()).movementPending,false,'successful reservation should clear pending');
+  assert.equal((await state()).hasRouteDraft,false,'successful reservation should commit the route draft');
+  assert.equal((await state()).globalMovement.status,'scheduled');
+  await assertPreview(true);
+  record('formation commit blocked during movement reservation; preview preserved', async()=>{});
+
+  // Start two subsequent reservations. A late response from the terminated
+  // older worker must not clear or overwrite the newer pending task.
+  await page.evaluate(() => {
+    window.__generalBattleTest.requestGlobalMoveSchedule(null,false);
+    window.__generalBattleTest.requestGlobalMoveSchedule(null,false);
+  });
+  const workerPair = await page.evaluate(() => window.__fakeMoveWorkers.slice(-2).map(w=>({message:w.message,terminated:w.terminated})));
+  assert.equal(workerPair[0].terminated,true,'superseded worker should be terminated');
+  assert.equal(workerPair[1].terminated,false);
+  const latestPending = await page.evaluate(() => window.__generalBattleTest.getGlobalMovePending());
+  await page.evaluate(() => {
+    const old=window.__fakeMoveWorkers.at(-2), id=old.message.taskId;
+    old.reply({taskId:id,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
+  });
+  assert.equal((await page.evaluate(() => window.__generalBattleTest.getGlobalMovePending())).taskId,latestPending.taskId,'stale response must not clear newer pending task');
+  await page.evaluate(() => {
+    const w=window.__fakeMoveWorkers.at(-1), id=w.message.taskId;
+    w.reply({taskId:id,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
+  });
+  assert.equal((await state()).movementPending,false);
+  record('stale movement Worker response cannot overwrite newer reservation', async()=>{});
+  await click('cancelFormation');
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
