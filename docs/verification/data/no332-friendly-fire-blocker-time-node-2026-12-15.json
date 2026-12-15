@@ -1,13 +1,15 @@
 {
-  "runtime":"Node.js v22.16.0",
-  "checks":1,
-  "passed":1,
-  "tick_seconds":0.016666666666666666,
-  "blocker_front_slot_death_ticks":11575,
-  "blocker_front_slot_death_seconds":192.91666666666666,
-  "pressure_factor_before":0.35,
-  "pressure_factor_after":1.0,
-  "remaining_rows_outside_corridor":true,
-  "product_code_changed":false,
-  "scope":"fixed-position repeated tick harness; no AI movement or full update E2E"
+  "runtime": "Node.js v22.16.0",
+  "checks": 1,
+  "passed": 1,
+  "tick_seconds": 0.016666666666666666,
+  "blocker_front_slot_death_ticks": 11575,
+  "blocker_front_slot_death_seconds": 192.91666666666666,
+  "pressure_factor_before": 0.35,
+  "pressure_factor_after": 1,
+  "remaining_rows_outside_corridor": true,
+  "product_code_changed": false,
+  "scope": "fixed-position repeated tick harness; no AI movement or full update E2E",
+  "retested_after_no334_fix": true,
+  "retest_result": "Node.js 1/1 PASS。row0死亡まで11,575tick（192.9秒）、射線開通を再確認。"
 }
