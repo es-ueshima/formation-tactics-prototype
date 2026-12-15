@@ -249,3 +249,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.326：支援切断AIの目標変更後の移動方向](docs/verification/326-support-cut-movement.md)
 - [No.326 Node回帰テスト](tests/no326-support-cut-movement.test.js)
+
+- [No.327：支援圧力0.55倍の実攻撃式への影響](docs/verification/327-support-pressure-factor.md)
+- [No.327 Node回帰テスト](tests/no327-support-pressure-factor.test.js)
