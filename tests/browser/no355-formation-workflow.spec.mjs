@@ -249,7 +249,6 @@ try {
   // Cancelling a pending draft must invalidate its Worker and restore the
   // prior running state when the reservation had paused an active match.
   await click('reset');
-  await page.evaluate(() => window.__generalBattleTest.setRunning(true));
   const cancelCanvas = await page.locator('canvas').boundingBox();
   const cancelSlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
   const cancelStart = {x:cancelCanvas.x+cancelSlot.x,y:cancelCanvas.y+cancelSlot.y};
@@ -260,6 +259,7 @@ try {
     await page.mouse.move(cancelStart.x+125,cancelStart.y+48,{steps:8});
     await page.mouse.up();
   } finally { await page.keyboard.up('Shift'); }
+  await page.evaluate(() => window.__generalBattleTest.setRunning(true));
   await click('commitRoute');
   assert.equal((await state()).movementPending,true);
   assert.equal((await state()).running,false,'reservation should pause a running match');
