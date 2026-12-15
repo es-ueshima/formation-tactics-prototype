@@ -728,3 +728,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.342：陣形プリセット保存・呼び出しの整合性](342-formation-preset-integrity.md)：複数ラインの座標復元、別位置・角度への再配置、不正データ拒否、保存失敗時の不整合防止。production関数抽出ハーネス5/5 PASS。
 - [No.342 回帰テスト](../../tests/no342-formation-preset-integrity.test.cjs)
+
+- [No.343：画面端での陣形拡縮・形状維持](343-formation-resize-edge-clamp.md)：個別clampによる歪みを修正し、wheel／ハンドル拡縮の最大倍率を境界に合わせて制限。production関数抽出ハーネス4/4 PASS。
+- [No.343 回帰テスト](../../tests/no343-formation-resize-edge-clamp.test.cjs)
