@@ -718,3 +718,8 @@ friendly-fire slot内部テストをproduction sourceから抽出してNode実�
 同一tick内に通常攻撃または先行射撃でblocker slotが死亡すると、後続friendly-fire eventが即returnで消失する問題を修正。formationSlots membership guardは維持しつつ、死亡slot IDをpreferredにapplySectionDamage()へ渡して残存rankへoverflow。複数射撃も同じ処理で累積。production source extraction harness 17/17 PASS。実AI／Worker E2Eは未検証。
 
 **M5次作業：** applyAttackResolutions()全体で通常攻撃とfriendlyFireの同時ダメージ順序、複数blocker／複数区画／複数弓兵イベントの組合せを検証。
+
+
+## 39. 2026-12-15追記：M5 No.332追加検証
+
+applyAttackResolutions()全体の実際の順序を使い、通常攻撃でblocker slotが死亡した後にfriendlyFireを適用するケースを追加。次rankへ損害が引き継がれることを確認し、Node 18/18 PASS。テスト関数は実製品ソースから抽出。Canvas/Worker E2Eは未検証。
