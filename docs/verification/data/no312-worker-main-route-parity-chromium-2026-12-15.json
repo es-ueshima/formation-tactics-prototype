@@ -1,0 +1,18 @@
+{
+  "browser":"Chromium 144.0.7559.96",
+  "method":"Playwright page.set_content",
+  "page_errors":[],
+  "checks":4,
+  "passed":4,
+  "worker_source":"integrated-global-movement-worker.js",
+  "main_source":"integrated-simulator.html",
+  "routes":[
+    {"anchor":[0,0],"waypoints":[[350,130]],"samples":48,"duration_seconds":0.7833333333333333,"max_position_error":0},
+    {"anchor":[0,30],"waypoints":[[300,220]],"samples":38,"duration_seconds":0.6166666666666667,"max_position_error":1.2710574864626038e-13},
+    {"anchor":[0,-32],"waypoints":[[120,240]],"samples":62,"duration_seconds":1.0166666666666666,"max_position_error":1.4210854715202004e-13},
+    {"anchor":[18,0],"waypoints":[[260,180],[360,80]],"samples":70,"duration_seconds":1.15,"max_position_error":2.3437142008433856e-13}
+  ],
+  "speed_modifiers":{"shield_speed":0.88,"shield_turn":0.85,"general_move":1,"general_turn":1},
+  "dt":0.016666666666666666,
+  "worker_sample_steps":1
+}
