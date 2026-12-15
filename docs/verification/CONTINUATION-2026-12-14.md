@@ -568,3 +568,19 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.316比較ページcommit：`453dba28e3d248acee698d52ca5cb91e66de0d7e`、レポート：`48ec088ff9910a6f758d6a448010064569bddf43`、結果JSON：`3340866600c5b4b41b81d203ba0797810c348f41`。以降README・監査・ロードマップ・継続資料を更新。
 - 次は複数waypoint・anchor変更を含む新規route追加と再予約を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.317追加チェックポイント（2026-12-15）
+
+- 結果：[No.317レポート](317-multi-waypoint-offcenter-anchor.md)／[比較ページ](../../no317-multi-waypoint-offcenter-anchor.html)／[Chromium結果JSON](data/no317-multi-waypoint-offcenter-anchor-chromium-2026-12-15.json)。
+- A/B移動中にCへanchor=(0,30)・2 waypointのrouteを追加。9/9 PASS。
+- A/B既存route維持、C draft commit。worker/main全slot軌道誤差1.40e-12px以下。
+- 移動中anchorとroute.pivotの誤差5.68e-14px。最終anchorは最終waypointから1.19px（4px到着判定内）。
+- Worker通信だけFakeWorker。製品コード変更なし。
+
+## 再開時の基準点（No.317成果物追加後）
+
+- 製品修正commit：`d194d9c26e4cb2a82b1cf6016ea49c587c34b162`（No.313 start-boundary fix）。
+- No.317比較ページcommit：`843115ac10022bc9a3aded5e4dacf6448b87e1a2`、レポート：`5f836a3ce1553c56b35dc8d8ce7fa5b675e04ed0`、結果JSON：`c1987e97c14e84e2242ebad24dae40bef2be2ba7`。以降README・監査・ロードマップ・継続資料を更新。
+- 次は既存route上の任意点を掴み直した場合のanchor変更と再予約整合を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
