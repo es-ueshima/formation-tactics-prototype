@@ -713,3 +713,17 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.326 Node回帰テストcommit：`2f3055bb1e2aff1682bd4d10f04e549fb32d101c`、レポート：`6c4a919e9cb44f96b03887a89e8b6ff12ce7ac86`、結果JSON：`10524c88fef5f4bc3734529e077eb329c0425c53`。以降README・監査・ロードマップ・継続資料を更新。
 - 次はsupportCutAIを含む実update(dt)の判断周期・接触割り込みと、支援効果／危機表示の同期を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.327追加チェックポイント（2026-12-15）
+
+- 結果：[No.327レポート](327-support-pressure-factor.md)／[Node回帰テスト](../../tests/no327-support-pressure-factor.test.js)／[結果JSON](data/no327-support-pressure-factor-node-2026-12-15.json)。
+- 支援あり／なしの圧力比0.55（45%減）。支援部隊の敗走・105px圏外で補正解除。対象区画HP0では攻撃圧力なし。Node 4/4 PASS。
+- buildAttackResolution/supportUnitForのbranch-level harness。実戦tick・全兵種交差は未検証。製品コード変更なし。
+
+## 再開時の基準点（No.327成果物追加後）
+
+- 製品修正commit：`d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`（No.322 latest routeDraft button state fix）。
+- No.327 Node回帰テストcommit：`5233a6539af25a0eacb975a0db56e46a1bc36a50`（後続の出力改行修正commit：`06dbd91cac44b2fe7cccfa7354b818c8172d2068`）、レポート：`3ff4b0a393e31dc1fa992f301dcc237bde944ee7`、結果JSON：`536203ebef9754ee029c0ef5ea12870c54b1c336`。以降README・監査・ロードマップ・継続資料を更新。
+- 次は支援部隊の移動・接敵・敗走に伴う補正切替のタイミングと、複数攻撃者のcrowdFactorとの合成を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
