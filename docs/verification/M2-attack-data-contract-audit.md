@@ -597,3 +597,14 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - テスト関数をwindow.runFriendlyFireSlotTestsとして公開。製品コード修正commit：`9a594b08d90a95eb1895bc55124d61214d0151b2`。テスト公開・3ケース追加commit：`7fdc6a47de6eae1ec4b0091edf984f1345714eb8`。
 
 **判定：** 余剰誤射ダメージ消失を修正し15/15 PASS。Canvas/Worker/実ブラウザtickは未検証。
+
+
+## 39. No.332：同一tick内のblocker死亡と複数弓兵の誤射損害（2026-12-15）
+
+結果：[No.332レポート](332-same-tick-friendly-fire.md)／[Node回帰テスト](../../tests/no332-same-tick-friendly-fire.test.js)／[結果JSON](data/no332-same-tick-friendly-fire-node-2026-12-15.json)。
+
+- No.331の15項目に、同一tickでblockerが倒れた後の次rankへの損害引継ぎ、同じblockerへの複数射撃累積を追加。Node 17/17 PASS。
+- applyFriendlyFireDamage()の死亡slot即returnを撤去。ただしformationSlotsへのmembership guardは維持。build時のblockerが同一tick中に倒れた場合、applySectionDamage()が残存rankへdamageを渡す。
+- 製品修正commit：`c734015a7fd4271036e7a2c92844b7fc27f678b2`。fixture commit：`351e456ce031c180e4982b72b3e0d71644924b75`。
+
+**判定：** 同一tick内のblocker死亡・複数射撃で誤射損害が消失する問題を修正。実AI／Worker E2Eは未検証。
