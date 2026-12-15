@@ -515,3 +515,15 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 製品コード変更なし。applyFriendlyFireDamage()のslot HP反映は未検証。
 
 **判定：** fireFactorとsupportFactorは乗算合成。次は誤射損害のslot／区画HP同期とblocker移動・死亡時の再判定を確認。
+
+
+## 38. No.331：friendly fire損害のslot反映・区画HP同期（2026-12-15）
+
+結果：[No.331レポート](331-friendly-fire-slot-damage.md)／[Node回帰テスト](../../tests/no331-friendly-fire-slot-damage.test.js)／[結果JSON](data/no331-friendly-fire-slot-damage-node-2026-12-15.json)。
+
+- applyFriendlyFireDamage/applySectionDamage/ensureSlotHealthの分岐を検証。Node 4/4 PASS。
+- 射線を遮った味方Yの前衛slotが損傷。区画HP・sections表示用HPはslot合計と一致し、圧力・乱れも増加。
+- blocker移動・敗走後はfriendlyFire判定解除。NaN damageは拒否。
+- 製品コード変更なし。実update(dt)同一tick連続は未検証。
+
+**判定：** 誤射損害のslot反映と区画HP同期は成立。次は実update(dt)で射撃→blocker損傷→死亡→射線開通の連続tickを確認。
