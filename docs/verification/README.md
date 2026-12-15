@@ -766,3 +766,8 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 ## 2026-12-15追記：M1操作改善 No.354
 
 陣形プレビュー生成関数にrouteDraft／routePolylineDraft／routeEdit／drag／globalMovePendingの共通ガードを追加。プレビューへ作成元unitIdを保存し、確定時にも移動操作との競合と選択部隊IDを再確認する。別部隊へ誤適用される状態を拒否。再編中・未確定折れ線・invalid配置の既存ガードは維持。詳細は [No.354検証記録](./354-formation-preview-state-and-owner-guard.md)。局所ソース監査・V8抽出確認・script構文コンパイルのみ。実Canvas／Worker統合E2Eは未実施。
+
+
+## 2026-12-15追記：No.355 ブラウザ統合テスト実行環境
+
+Playwright Chromium用のローカル統合テスト入口を追加。Node標準HTTPサーバーで統合HTMLとWorkerを配信し、スタンプ、プリセット、Canvas上のCtrl折れ線／Shift直線操作を実際のPointer Eventsで検査する。GitHub Actionsは使用しない。実Chromiumでの実行は未実施。手順と範囲は [No.355記録](./355-browser-integration-harness.md)。
