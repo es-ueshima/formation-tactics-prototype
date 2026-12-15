@@ -66,6 +66,12 @@ check('stamp buttons enter resize mode so wheel and handles are immediately avai
   source.includes("$('stampWedge').onclick=()=>{setFormationMode('resize');createFormationStamp('wedge')}") &&
   source.includes("$('stampCircle').onclick=()=>{setFormationMode('resize');createFormationStamp('circle')}"));
 
+check('Ctrl route drawing cannot bypass an existing uncommitted route draft', () =>
+  source.includes("if(routeDraft){say('先に未確定の移動経路を確定または取消してください。');return}if(e.ctrlKey||routePolylineDraft)"));
+check('new formation lines extend the current preview rather than discarding it', () =>
+  source.includes("cloneFormationLines(formationPreview?.lines||u.formationLines||[])") &&
+  source.includes("lines:cloneFormationLines(formationPreview?.lines||u.formationLines||[])"));
+
 const passed = results.filter(x => x.ok).length;
 console.log(JSON.stringify({ passed, total: results.length, results }, null, 2));
 if (passed !== results.length) process.exitCode = 1;
