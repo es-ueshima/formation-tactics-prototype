@@ -761,6 +761,40 @@ try {
 
 
 
+  // No.369: distinguish a pause, natural completion, and rout interruption.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class {
+      constructor(url){workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+    api.reset();
+    const u=api.getState().units.find(v=>v.id==='A');
+    const route={pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+120,y:u.y}],index:0,finalAngle:0,settling:false};
+    api.setUnit('A',{route});
+    api.requestGlobalMoveSchedule(null,false);
+    const w=workers.at(-1);
+    w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[4,0,0],end:4,minGap:18});
+    api.setRunning(false);
+    api.updateGlobalMovementSchedule();
+    window.__no369Paused=api.getGlobalMoveSchedule();
+    api.setUnit('A',{routed:true,route:null});
+    api.updateGlobalMovementSchedule();
+  });
+  const routResult=await page.evaluate(()=>({paused:window.__no369Paused,current:window.__generalBattleTest.getGlobalMoveSchedule(),status:document.querySelector('#status').textContent}));
+  assert.equal(routResult.paused.status,'scheduled','manual pause preserves the active movement reservation');
+  assert.equal(routResult.paused.active,true,'manual pause does not deactivate the reservation');
+  assert.equal(routResult.current.status,'interrupted','rout with no remaining routes is recorded as interrupted, not complete');
+  assert.equal(routResult.current.active,false,'an interrupted schedule is inactive');
+  assert.equal(routResult.current.reason,'rout-no-valid-routes','the interruption reason is explicit');
+  assert.ok(Number.isFinite(routResult.current.interruptedAt),'the interruption timestamp is recorded');
+  assert.equal(routResult.current.completedAt,undefined,'an interrupted schedule has no completion timestamp');
+  assert.ok(routResult.status.includes('移動予約中断'),'the visible status says movement reservation interrupted');
+  record('pause preserves schedule; rout without remaining routes records visible interruption',async()=>{});
+
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
