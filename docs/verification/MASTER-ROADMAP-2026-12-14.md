@@ -920,3 +920,10 @@ No.355のPlaywrightシナリオを製品HTMLと照合し、テストAPI・プリ
 requestGlobalMoveSchedule()が既存Workerを停止・task ID更新した後、入力経路なしで早期returnするとglobalMovePendingが残る問題を修正。古いpendingを先に解除し、経路なし時はrouteDraftを保持して確定／取消ボタンを復元、以前の再生状態も復元する。製品関数抽出ハーネス1/1 PASS、inline script／Playwrightハーネス構文コンパイルPASS。ブラウザテストへ空経路再予約ケースを追加。実Chromium／実Worker E2Eは未実施。詳細：[No.359](./359-empty-movement-reschedule-pending-cleanup.md)。
 
 **次工程：** No.360で予約キャンセル・再予約・速度変更・兵種／将軍変更時のdraft・既存経路保持契約を状態遷移表で監査する。
+
+
+## 2026-12-15追記：No.360 移動予約状態遷移監査
+
+routeDraft取消のpending有無・既存route有無3状態を実関数抽出ハーネスで検証。Worker停止、pending／draft解除、ボタン状態、再生復帰、既存route再予約を確認。moveSpeed／turnSpeed／troopType／playerGeneral変更時はpending中のdraftを引き継いで再予約することをsource audit。統合HTMLとPlaywrightハーネス構文PASS。実Canvasでpending取消→再生復帰するシナリオを追加。実Chromium／実Worker E2Eは未実施。詳細：[No.360](./360-movement-reservation-state-transition-audit.md)。
+
+**次工程：** No.361でWorker成功／no-safe-order／onerrorと、pending中の連続キャンセル・再予約・パラメータ変更の結果整合性を検証する。
