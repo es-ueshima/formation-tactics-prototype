@@ -711,3 +711,10 @@ Playwright 1.57.0 + Chromium 144.0.7559.96でbranch-level harness 16 suite／342
 friendly-fire slot内部テストをproduction sourceから抽出してNode実行。15/15 PASS。初回は14/15で、blocker slot HPによる事前capが余剰誤射ダメージを次rankへ渡さず消失させる不具合を検出。capを除去し、applySectionDamage()へ全量を渡すよう修正。誤射損害の区画HP・pressure・disorder同期も確認。Canvas/Worker/実ブラウザtickは未検証。
 
 **M5次作業：** blockerが同一tick内に通常攻撃で倒された場合、または複数弓兵の射撃が同じblocker slotへ重なった場合にfriendly-fire損害が失われないかを検証。
+
+
+## 38. 2026-12-15追記：M5 No.332
+
+同一tick内に通常攻撃または先行射撃でblocker slotが死亡すると、後続friendly-fire eventが即returnで消失する問題を修正。formationSlots membership guardは維持しつつ、死亡slot IDをpreferredにapplySectionDamage()へ渡して残存rankへoverflow。複数射撃も同じ処理で累積。production source extraction harness 17/17 PASS。実AI／Worker E2Eは未検証。
+
+**M5次作業：** applyAttackResolutions()全体で通常攻撃とfriendlyFireの同時ダメージ順序、複数blocker／複数区画／複数弓兵イベントの組合せを検証。
