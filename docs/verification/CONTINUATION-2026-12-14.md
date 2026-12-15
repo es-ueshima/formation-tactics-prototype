@@ -914,3 +914,12 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - 製品コード変更なし。test case commit：`b1bb7c5807cd72d5ce7e2d791a01a97bc8fb62c3`、float tolerance fix：`8eb353627117e5a8502ce557257ec061e0a30356`。No.331/332/333 harness更新：`cf54fdf8161b76c6146ee2d9ce41736141269606`／`875225f6c503025c991c7a7d9502671438bf868d`／`5fd5633e0dd071e2b00203d77979cf0d4e2539c8`。No.334 test：`e633d0087ce5aaca4cdb4c125830806de87b7f9c`、report：`932145160dd457e9e7c52808092fb909564a38a6`、JSON：`22ee14b0b4ea6a5e91cf514020fc4ed88ed8ea84`。
 - 次は異なるblocker unit／異なるsectionが混在する条件とresolveCombatTick()の両陣営batch反転。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## 操作改善・陣形スタンプ追加チェックポイント（2026-12-15）
+
+- 仕様：[マウス描画補助・陣形スタンプ](../design/mouse-drawing-and-formation-stamps.md)。
+- 移動／陣形共通の通常自由線、Shift直線、Ctrl複数節点折れ線を追加要件として定義。
+- Ctrl折れ線はダブルクリック／Enter確定、Esc／pointercancel取消。既存routeDraft／formationPreviewのcommit/cancelへ接続する。
+- 四角・楔・円スタンプ、ホイール拡縮、横幅／縦幅の独立ハンドル、角の比率維持ハンドルを定義。
+- **状態：仕様追加のみ。実装・ブラウザ操作検証は未完了。** 次は入力状態機械の実装から開始する。既存の移動速度ホイール、routeEdit、formation resizeとの競合を重点確認する。
