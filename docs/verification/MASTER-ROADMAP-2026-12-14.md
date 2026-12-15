@@ -532,3 +532,10 @@ all-body／shield-only／shield-front-onlyの身体遮蔽候補を4配置で比�
 worker simulateRoute()とmain moveBlue()/transformFormationSlots()を4 routeで比較。anchor中心・前後頂点・複数waypointを含み、全sampleのunit中心・全slot位置が一致。sample数・durationも一致、最大誤差2.34e-13px。Chromium 4/4 PASS。
 
 **M2次作業：** globalMoveWorkerの3部隊同時plan()、delay・globalStartAt適用、複数route衝突回避後のmain移動整合を検証する。M1統合Chromium E2Eは別ゲートとして維持。
+
+
+## 19. 2026-12-15追記：M2 No.313
+
+3部隊同時route予約をmain移動へ反映した際、delay=.5秒の部隊がscheduled start時刻のtickで1tick先行する問題を発見。worker予測と最大4.32pxずれていた。moveBlue()のglobalStartAt判定を`elapsed<=m.globalStartAt+1e-9`へ修正。修正後、3部隊の全slot軌道誤差は5.12e-13px以下、pair別最小間隔もworkerと一致。Chromium 5/5 PASS。
+
+製品変更はintegrated-simulator.htmlの開始判定1箇所（commit d194d9c）。次はroutedによる再予約、既存routeへの新規route追加、複数waypointの3部隊衝突回避を検証する。
