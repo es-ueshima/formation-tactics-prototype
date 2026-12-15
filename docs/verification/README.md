@@ -634,3 +634,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.314：部隊routed時のglobalMoveSchedule再予約](314-routed-global-move-replan.md)：routed変更後の再予約と残部隊のworker/main整合。Chromium 7/7 PASS。
 - [No.314比較ページ](../../no314-routed-global-move-replan.html)
+
+- [No.315：既存移動中の新規route追加](315-add-route-during-movement.md)：A/B移動中にCのdraftを追加し、既存route維持とworker/main整合を検証。Chromium 7/7 PASS。
+- [No.315比較ページ](../../no315-add-route-during-movement.html)
