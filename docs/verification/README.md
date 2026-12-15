@@ -685,3 +685,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.332：friendly fireで射線blockerが死亡するまでの時間](332-friendly-fire-blocker-time.md)：固定位置1射手でrow0死亡まで192.9秒、射線開通後の圧力0.35→1.0。Node 1/1 PASS。
 - [No.332 Node回帰テスト](../../tests/no332-friendly-fire-blocker-time.test.js)
+
+- [No.333：複数弓兵によるfriendly fire blocker損耗速度](333-multi-archer-blocker-time.md)：1〜3射手でblocker死亡時間192.9／96.5／64.3秒。Node 2/2 PASS。
+- [No.333 Node回帰テスト](../../tests/no333-multi-archer-blocker-time.test.js)
