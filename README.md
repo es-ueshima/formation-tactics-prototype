@@ -207,3 +207,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.311：moveBlue高速旋回とformBuff](docs/verification/311-moveblue-high-speed-formbuff.md)
 - [No.311比較ページ](no311-moveblue-high-speed-formbuff.html)
+
+- [No.312：globalMoveWorkerとmain moveBlueの軌道一致](docs/verification/312-worker-main-route-parity.md)
+- [No.312比較ページ](no312-worker-main-route-parity.html)
