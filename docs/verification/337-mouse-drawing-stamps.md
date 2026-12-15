@@ -17,12 +17,13 @@
 
 ## 検証
 
-Node production-helper extraction harness：6/6 PASS。
+Node production-helper extraction harness：7/7 PASS。
 - 四角：平行ライン3本
 - 楔：3点V字ライン3本
 - 円：33点の閉じたポリライン3本
 - wheel scale：幅・高さが拡大
 - resize：角4＋辺4の8ハンドル
+- スタンプボタン押下時にサイズ変更モードへ自動移行し、ホイール／ハンドル操作が直ちに有効
 - Shift／Ctrl／ダブルクリック／Enter／Escの入力経路接続
 
 テスト：[no337-mouse-drawing-stamps.test.js](../../tests/no337-mouse-drawing-stamps.test.js)  
