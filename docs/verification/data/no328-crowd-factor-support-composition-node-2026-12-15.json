@@ -1,0 +1,20 @@
+{
+  "runtime":"Node.js v22.16.0",
+  "checks":4,
+  "passed":4,
+  "product_code_changed":false,
+  "pressure_relative_to_one_attacker":{
+    "one":1.0,
+    "two":1.3793103448275863,
+    "three":1.5789473684210527,
+    "four":1.702127659574468
+  },
+  "support_factor_with_two_attackers":0.55,
+  "cases":{
+    "two_attacker_pressure_matches_2_over_1_45":true,
+    "three_attacker_pressure_matches_3_over_1_90":true,
+    "four_attacker_pressure_matches_4_over_2_35":true,
+    "support_factor_multiplies_crowd_factor":true
+  },
+  "scope":"buildAttackResolution branch-level fixture; no full battle/Worker E2E"
+}
