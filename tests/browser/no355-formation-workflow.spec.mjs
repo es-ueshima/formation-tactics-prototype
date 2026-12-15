@@ -106,6 +106,53 @@ try {
   assert.ok(afterShift.formationLineCount > beforeShift.formationLineCount, 'Shift-drag should commit a straight formation line');
   record('Shift-drag straight formation line with held keyboard modifier', async()=>{});
 
+  // Movement Ctrl polyline: start from a real friendly slot, finish with Enter.
+  await page.evaluate(() => window.__generalBattleTest.setFormationMode('move'));
+  await click('reset');
+  const routeCanvas = await page.locator('canvas').boundingBox();
+  const routeSlotA = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
+  const routeStart = {x:routeCanvas.x+routeSlotA.x,y:routeCanvas.y+routeSlotA.y};
+  await page.mouse.click(routeStart.x,routeStart.y,{modifiers:['Control']});
+  assert.equal((await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()))?.unitId,'A');
+  await page.mouse.click(routeStart.x+110,routeStart.y+65,{modifiers:['Control']});
+  await page.keyboard.press('Enter');
+  assert.equal((await state()).hasRouteDraft,true,'Enter should finish movement Ctrl polyline into route preview');
+  assert.ok((await page.evaluate(() => window.__generalBattleTest.getRouteDraftInfo())).points.length >= 1);
+  await click('stampSquare');
+  assert.equal((await state()).formationMode,'move','formation stamp must not switch mode during route draft');
+  await assertPreview(false);
+  assert.equal((await state()).hasRouteDraft,true,'formation edit attempt must preserve route draft');
+  await click('cancelRouteDraft');
+  assert.equal((await state()).hasRouteDraft,false);
+  record('movement Ctrl polyline, Enter finish, formation-edit exclusion, cancel', async()=>{});
+
+  // A unit switch while a movement polyline is unfinished must discard its owner-bound draft.
+  const routeSlotA2 = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
+  const routeStart2 = {x:routeCanvas.x+routeSlotA2.x,y:routeCanvas.y+routeSlotA2.y};
+  await page.mouse.click(routeStart2.x,routeStart2.y,{modifiers:['Control']});
+  assert.ok(await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()));
+  await click('unit-B');
+  assert.equal(await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()),null,'unit switch should discard movement polyline draft');
+  record('unit switch clears unfinished movement polyline', async()=>{});
+
+  // Shift-drag from a real soldier creates a movement route draft.
+  await click('unit-A');
+  const routeSlotA3 = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
+  const shiftRouteStart = {x:routeCanvas.x+routeSlotA3.x,y:routeCanvas.y+routeSlotA3.y};
+  await page.keyboard.down('Shift');
+  try {
+    await page.mouse.move(shiftRouteStart.x,shiftRouteStart.y);
+    await page.mouse.down();
+    await page.mouse.move(shiftRouteStart.x+130,shiftRouteStart.y+40,{steps:8});
+    await page.mouse.up();
+  } finally {
+    await page.keyboard.up('Shift');
+  }
+  assert.equal((await state()).hasRouteDraft,true,'Shift-drag should create movement route preview');
+  assert.ok((await page.evaluate(() => window.__generalBattleTest.getRouteDraftInfo())).points.length >= 1);
+  await click('cancelRouteDraft');
+  record('movement Shift-drag creates cancellable route preview', async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
