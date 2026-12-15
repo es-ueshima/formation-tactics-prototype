@@ -964,3 +964,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-15追記：No.366 移動予約中の状態変化・再予約重複
 
 [No.366記録](366-movement-pending-state-change-deduplication.md)：Worker予約時にA/B/Cの敗走状態と経路有無をスナップショット化。pending中は同一状態での再予約を抑止し、別の状態変化が起きた場合のみ旧Workerを無効化して再予約。成功応答／Workerエラー到着時にも予約時スナップショットと現在状態を照合し、古い状態に基づく結果を採用せず最新状態で再予約する。未確定draftは所有部隊が有効なら引き継ぎ、所有部隊が敗走済みなら破棄する。Playwrightケースに連続状態変化、pending task維持、古い成功応答・古いエラー応答の検証を追加。HTML／Worker／Playwrightハーネス構文PASS、ソース監査6項目PASS。実Chromium E2E未実施。
+
+
+## 2026-12-15追記：No.367 移動完了と敗走による経路消失の区別
+
+[No.367記録](367-movement-completion-vs-rout.md)：予約対象部隊のrouteがnullになった時、routeの有無だけで完了判定すると、敗走と同時に経路が消えたケースを正常到着と誤認する可能性がある。全予約対象のroutedFlags差分を先に検査し、状態変化があれば最新状態で再予約。その後、非敗走部隊の経路がすべて自然消滅した場合だけcompleteとする。敗走経路消失／正常完了の両ケースをPlaywrightハーネスに追加。HTML／Worker／ハーネス構文PASS、ソース監査4項目PASS。実Chromium E2E未実施。
