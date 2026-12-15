@@ -1,0 +1,13 @@
+{
+  "runtime":"Node.js v22.16.0",
+  "checks":4,
+  "passed":4,
+  "product_code_changed":false,
+  "cases":{
+    "support_unit_selected_as_enemy_target":true,
+    "enemy_step_reduces_distance_to_supporter":true,
+    "support_cut_returns_target_and_step_to_frontline":true,
+    "routed_supporter_is_excluded":true
+  },
+  "scope":"branch-level target and movement-step harness; no full update(dt) E2E"
+}
