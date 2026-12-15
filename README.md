@@ -255,3 +255,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.328：複数攻撃者のcrowdFactorと支援倍率の合成](docs/verification/328-crowd-factor-support-composition.md)
 - [No.328 Node回帰テスト](tests/no328-crowd-factor-support-composition.test.js)
+
+- [No.329：6兵種×将軍×敵難易度での支援圧力倍率](docs/verification/329-support-pressure-matrix.md)
+- [No.329 Node回帰テスト](tests/no329-support-pressure-matrix.test.js)
