@@ -637,3 +637,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.315：既存移動中の新規route追加](315-add-route-during-movement.md)：A/B移動中にCのdraftを追加し、既存route維持とworker/main整合を検証。Chromium 7/7 PASS。
 - [No.315比較ページ](../../no315-add-route-during-movement.html)
+
+- [No.316：衝突draftと既存route維持](316-blocked-draft-preserves-existing-routes.md)：no-safe-order時にdraftだけ拒否し既存routeを維持。Chromium 9/9 PASS。
+- [No.316比較ページ](../../no316-blocked-draft-preserves-existing-routes.html)
