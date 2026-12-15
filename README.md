@@ -258,3 +258,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.329：6兵種×将軍×敵難易度での支援圧力倍率](docs/verification/329-support-pressure-matrix.md)
 - [No.329 Node回帰テスト](tests/no329-support-pressure-matrix.test.js)
+
+- [No.330：弓兵friendly fireと支援圧力の複合条件](docs/verification/330-friendly-fire-support-composition.md)
+- [No.330 Node回帰テスト](tests/no330-friendly-fire-support-composition.test.js)
