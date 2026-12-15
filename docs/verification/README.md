@@ -719,3 +719,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.339：統合シミュレーターのJavaScript構文エラー修正](339-integrated-simulator-syntax-fix.md)：runSlotHealthTests()の不足括弧を修正し、inline script全体の構文コンパイルを回復。production-source V8検査2/2 PASS。実ブラウザE2Eは未完了。
 - [No.339 構文回帰テスト](../../tests/no339-integrated-simulator-syntax.test.mjs)
+
+- [No.340：陣形スタンプ生成・拡縮・ライン選択](340-formation-stamp-geometry.md)：四角／楔／円の生成、中心維持拡縮、最短segment選択。production-helper抽出ハーネス5/5 PASS。実ブラウザE2Eは未完了。
+- [No.340 回帰テスト](../../tests/no340-formation-stamp-geometry.test.cjs)
