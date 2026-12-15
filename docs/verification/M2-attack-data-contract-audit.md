@@ -503,3 +503,15 @@ No.302で暫定第一候補とした「即時圧力＋slot単位遮蔽＋slot単
 - 製品コード変更なし。
 
 **判定：** 支援倍率は兵種・将軍・難易度に依存せず一貫。次は支援切替の同一tick同期と弓兵friendly fireとの複合条件へ進む。
+
+
+## 37. No.330：弓兵friendly fireと支援圧力の複合条件（2026-12-15）
+
+結果：[No.330レポート](330-friendly-fire-support-composition.md)／[Node回帰テスト](../../tests/no330-friendly-fire-support-composition.test.js)／[結果JSON](data/no330-friendly-fire-support-composition-node-2026-12-15.json)。
+
+- 弓兵の射線blockerと対象の後方支援を同時に検証。Node 4/4 PASS。
+- 射線クリア1.0、blockerあり0.35、blocker＋支援あり0.1925（0.35×0.55）。
+- friendly-fire incident pressureは対象側支援の有無で変わらない。
+- 製品コード変更なし。applyFriendlyFireDamage()のslot HP反映は未検証。
+
+**判定：** fireFactorとsupportFactorは乗算合成。次は誤射損害のslot／区画HP同期とblocker移動・死亡時の再判定を確認。
