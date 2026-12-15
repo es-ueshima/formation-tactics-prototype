@@ -641,3 +641,10 @@ buildAttackResolution()とsupportUnitFor()の式をNode harnessへ転記し、�
 buildAttackResolution()で同一対象への攻撃者1〜4人を比較。1人時比で2人1.379倍、3人1.579倍、4人1.702倍となり、crowdFactorで線形増加を抑制。支援0.55倍は2人集中時にも乗算で適用。Node 4/4 PASS。製品コード変更なし。全兵種・側面・将軍網羅は未完了。
 
 **M5次作業：** 支援切替の実tick同期と兵種／将軍マトリクスを検証。
+
+
+## 35. 2026-12-15追記：M5 No.329
+
+6兵種×プレイヤー将軍4×敵将軍4×敵難易度3＝288条件で支援圧力倍率を比較。全条件で支援あり／なしの圧力比0.55、最大誤差1.11e-16。Node 288/288 PASS。Friendly-fire blockerはnull stub。製品コード変更なし。
+
+**M5次作業：** 支援切替の同一tick同期と、弓兵friendly fireとの複合条件を検証。
