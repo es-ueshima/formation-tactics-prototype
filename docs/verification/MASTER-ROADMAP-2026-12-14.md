@@ -737,3 +737,10 @@ applyAttackResolutions()全体の実際の順序を使い、通常攻撃でblock
 同じblocker slotへ向かうfriendlyFire eventを圧力10／6で2件用意し、applyAttackResolutions()へ渡す順序を反転。blocker slot HP0、次rank HP8.12、sectionPressure1.8、sectionDisorder1.296が許容誤差内で一致。Node 21/21 PASS。製品コード変更なし。
 
 **M5次作業：** 異なるblocker unit／異なるsectionが同一tickに混在する場合と、resolveCombatTick()の両陣営batch反転で実buildAttackResolution()を含む状態一致を検証。
+
+
+## 44. 2026-12-15追記：操作改善・陣形スタンプ
+
+新仕様 [マウス描画補助・陣形スタンプ](../design/mouse-drawing-and-formation-stamps.md) を追加。移動経路と陣形ラインに共通して、通常ドラッグ＝自由線、Shift＋ドラッグ＝直線、Ctrl＋クリック＝複数節点の折れ線を導入する。折れ線はダブルクリック／Enter確定、Esc／pointercancel取消。陣形には四角・楔・円のスタンプを追加し、ホイール拡縮・辺ハンドルの縦横独立変形・角ハンドルの比率維持変形を行う。スタンプは既存のformation layout計算に渡す編集可能な下書きとする。
+
+**実装順：** 共通入力状態機械→移動のShift/Ctrl操作→陣形のShift/Ctrl操作→スタンプ生成→サイズ調整→ブラウザ操作E2E。現在は仕様確定段階で、製品コード変更・操作E2Eは未実施。既存routeDraft／formationPreviewの確定・取消フローを再利用し、pending競合と既存ホイール速度操作への影響を回帰確認する。
