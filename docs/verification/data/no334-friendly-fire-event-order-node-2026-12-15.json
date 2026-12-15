@@ -1,0 +1,19 @@
+{
+  "date":"2026-12-15",
+  "checks":21,
+  "passed":21,
+  "failed":0,
+  "order_invariance":{
+    "event_pressures":[10,6],
+    "dt":1,
+    "blocker_slot_hp_initial":1,
+    "next_rank_hp_initial":10,
+    "blocker_slot_hp_final":0,
+    "next_rank_hp_final":8.12,
+    "section_pressure_final":1.8,
+    "section_disorder_final":1.296,
+    "comparison_tolerance":1e-9
+  },
+  "product_code_changed":false,
+  "test_method":"Production-source extraction harness; applyAttackResolutions batches supplied in forward and reverse order; no Canvas/Worker browser E2E"
+}
