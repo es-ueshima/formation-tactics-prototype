@@ -979,3 +979,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-15追記：No.369 移動予約の一時停止・正常完了・敗走中断の区別
 
 [No.369記録](369-movement-pause-completion-rout-interruption.md)：手動一時停止ではactiveな移動予約を維持し、戦闘中再編開始では従来どおり予約を解除することを確認。敗走で予約対象の全経路が失われた場合、従来はscheduleをnullへ消して中断状態を残さなかったため、`status='interrupted'`／`interruptedAt`／理由を記録し「移動予約中断」と表示するよう修正。正常完了のcomplete／completedAtとは分離。Playwrightケース追加。HTML／Worker／ハーネス構文PASS、source audit 6/6 PASS。実Chromium E2E未実施。
+
+
+## 2026-12-15追記：No.370 複数部隊移動中の部分敗走と残存部隊の再予約
+
+[No.370記録](370-partial-rout-survivor-replanning.md)：A/Bの複数部隊予約中にAだけが敗走した場合、routedFlags差分から再予約へ進み、Worker入力には残存Bのrouteだけが有効に渡されることをPlaywright回帰ケースへ追加。新Worker成功後はrouteIds／order／delays／durations／endを再構築し、Aの部分敗走ではscheduleを中断扱いにせず、Bの自然到着でcompleteとする。現行製品コードの追加修正は不要と判断。HTML inline script／Worker／Playwrightハーネス構文PASS。実Chromium／実Worker E2E未実施。
+
+**次工程：** No.371で部分敗走の再予約中に残存部隊も敗走する、または残存部隊の経路が手動解除されるケースを検査し、古いWorker応答を含めて中断・解除・正常完了の状態が混線しないことを確認する。
