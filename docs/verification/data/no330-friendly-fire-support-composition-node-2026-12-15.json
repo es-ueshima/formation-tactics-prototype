@@ -1,0 +1,12 @@
+{
+  "runtime":"Node.js v22.16.0",
+  "checks":4,
+  "passed":4,
+  "product_code_changed":false,
+  "clear_shot_factor":1.0,
+  "blocked_shot_factor":0.35,
+  "blocked_plus_supported_factor":0.1925,
+  "friendly_fire_blocker":"Y",
+  "friendly_fire_incident_pressure_support_independent":true,
+  "scope":"buildAttackResolution and findFriendlyFireBlocker branch-level harness; no applyFriendlyFireDamage or full battle E2E"
+}
