@@ -1,3 +1,4 @@
+| 370 | 複数部隊移動中の部分敗走と残存部隊の再予約 | A/B予約中にAだけが敗走した際、BだけをWorkerへ再予約し、新しいorder／delay／duration／endでscheduleを置換。Bの自然到着でcompleteとなる回帰ケースを追加。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施 | [370-部分敗走と残存部隊の再予約](370-partial-rout-survivor-replanning.md) |
 | 369 | 移動予約の一時停止・正常完了・敗走中断の区別 | 手動一時停止は予約維持、敗走で全経路を失った場合はinterrupted／interruptedAt／理由を記録し画面表示。製品修正、Playwright回帰ケース追加。構文PASS・source audit 6/6 PASS。実Chromium E2E未実施 | [369-移動予約の中断判定](369-movement-pause-completion-rout-interruption.md) |
 | 368 | 完了後の新規移動予約で前回scheduleが残留しないこと | A/B完了後にA単独・B単独の新規予約を行い、status／routeIds／completedAt／遅延／所要時間／endが新しいWorker応答で置換されること、空経路要求でschedule解除されることをPlaywrightへ追加。製品変更なし。構文・ソース監査PASS。実Chromium E2E未実施 | [368-完了後の新規移動予約](368-fresh-movement-schedule-after-completion.md) |
 | 367 | 移動完了と敗走による経路消失の区別 | 経路null化の前にroutedFlags差分を検査し、敗走を正常到着と誤認しない。敗走時の再予約／自然完了の両ケースをPlaywrightへ追加。構文・ソース監査PASS。実Chromium E2E未実施 | [367-移動完了と敗走の区別](367-movement-completion-vs-rout.md) |
