@@ -525,3 +525,10 @@ all-body／shield-only／shield-front-onlyの身体遮蔽候補を4配置で比�
 **重要な仕様ギャップ：** 高速旋回の警告は表示されるが、毎tickの剛体変換でslot lagが生じず、formBuff解除も発生しない。高速旋回中の一時変形・陣形効果解除は未実装候補として残す。
 
 **M2次作業：** globalMoveWorkerのsimulateRoute()とmain moveBlue()の終端姿勢・時間整合を確認し、高速旋回lag候補・formBuff解除しきい値を比較する。M1統合Chromium E2Eは別ゲートとして維持。
+
+
+## 18. 2026-12-15追記：M2 No.312
+
+worker simulateRoute()とmain moveBlue()/transformFormationSlots()を4 routeで比較。anchor中心・前後頂点・複数waypointを含み、全sampleのunit中心・全slot位置が一致。sample数・durationも一致、最大誤差2.34e-13px。Chromium 4/4 PASS。
+
+**M2次作業：** globalMoveWorkerの3部隊同時plan()、delay・globalStartAt適用、複数route衝突回避後のmain移動整合を検証する。M1統合Chromium E2Eは別ゲートとして維持。
