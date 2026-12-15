@@ -811,3 +811,18 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.333 Node回帰テストcommit：`1131b7ec6c1925a42cb9e3deb53a91b3d10f165c`（後続の出力改行修正commit：`8aabab20eeee62b3d20dcdfb5ad44a66d355a0e6`）、レポート：`3258749af8280748067127b3c94ff63030770e4f`、結果JSON：`879e3ee544beb39938845910132fa35edab5e6bb`。以降README・監査・ロードマップ・継続資料を更新。
 - 次は同一tickのstale blocker／overflowが射線外後列へ損害を与えるかを検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.334追加チェックポイント（2026-12-15）
+
+- 結果：[No.334レポート](334-friendly-fire-stale-incident.md)／[Node回帰テスト](../../tests/no334-friendly-fire-stale-incident.test.js)／[結果JSON](data/no334-friendly-fire-stale-incident-node-2026-12-15.json)。
+- 同一tickの2射手が同じblocker row0を指し、1件目でrow0が死亡した後、2件目のstale incidentがrow1へoverflowする問題を再現。
+- applyFriendlyFireDamage()でblocker slot生存・所属を再確認し、damageをslot残HPでcap。stale incidentを無視。Node 2/2 PASS。
+- 次tickでblocker解除、friendlyFire 0件、弓圧力0.35→1.0。製品修正commit：`5479031676932ddae7ce1f5b13364d69049859cf`。
+
+## 再開時の基準点（No.334成果物追加後）
+
+- 製品修正commit：`5479031676932ddae7ce1f5b13364d69049859cf`（No.334 stale friendly-fire incident fix）。直前のrouteDraft UI修正：`d06cfe58c6a465e7bf55488504e4541f2b2d2bb3`。
+- No.334 Node回帰テストcommit：`c9690cf13afc195f6afc62e78b6f06feb9e12cd6`（後続の出力改行修正commit：`5cf5a1231a8957e0eb3cb9c114106637f560eef1`）、レポート：`c43627f9ad7419fe062c049ab76cd73020bb5a39`、結果JSON：`d2cd02c14e2e3b619e323679c3ddd522567fcdd4`。以降README・監査・ロードマップ・継続資料を更新。
+- 次はNo.331〜333 friendly-fire回帰を修正版で再実行し、通常攻撃damageへの非影響を確認する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
