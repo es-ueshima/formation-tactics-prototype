@@ -794,3 +794,5 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 - [No.362：forceInvalidate時の安全停止と候補draft失敗時の既存指示維持](362-force-invalidate-safe-stop-contract.md)：通常draft失敗とforceInvalidate再予約失敗を分離。no-safe-order／Worker onerror／Worker生成失敗の安全停止ケースをブラウザハーネスに追加。HTML／Worker／ハーネス構文PASS、source audit PASS。実Chromium E2Eは未実施。
 
 - [No.363：移動再予約時のWorker入力・旧schedule非継承](363-movement-reservation-worker-input-integrity.md)：速度／旋回速度／兵種／将軍を連続変更するPlaywrightシナリオを追加。Worker入力の最新値反映、旧Worker停止・task ID更新、前回scheduleの遅延／所要時間を新入力へ持ち越さないこと、新応答でschedule全体を置換することを監査。HTML／ハーネス構文PASS、source audit 5/5。実Chromium E2Eは未実施。
+
+- [No.364：Worker予測と実移動進行の時間整合性](364-worker-live-movement-timing-parity.md)：WorkerとmoveBlueの1/60秒刻み・旋回／直進／整列処理を照合。全経路完了後もstatusがscheduledのまま残る問題を修正し、complete／completedAt／移動完了表示を追加。実Workerで予約し、実移動時間とWorker予測durationの差を1tick以内で検査するPlaywrightシナリオを追加。構文PASS。実Chromium E2Eは未実施。
