@@ -934,3 +934,10 @@ routeDraft取消のpending有無・既存route有無3状態を実関数抽出ハ
 fake Workerにfail()を追加し、候補draftのno-safe-order時に既存scheduleを維持すること、候補draftのWorker onerrorでも既存scheduleとdraftを維持すること、古いWorkerの遅延onerrorが最新pendingを解除しないことをPlaywrightハーネスに追加。製品HTML／Worker／ハーネス構文コンパイルPASS、source audit PASS。製品ロジックの追加変更は不要と判断。実Chromium／実Worker E2Eは未実施。詳細：[No.361](./361-movement-worker-failure-and-stale-error-integrity.md)。
 
 **次工程：** No.362でforceInvalidate有無による成功・失敗・エラー時の安全停止と既存指示維持の差を重点監査する。
+
+
+## 2026-12-15追記：No.362 forceInvalidate時の安全停止契約
+
+通常候補draftのno-safe-order／Worker onerrorでは既存scheduleを維持する一方、forceInvalidate=trueの再予約失敗では既存routeを安全停止する契約を確認。forceInvalidateのno-safe-order、Worker onerror、Worker constructor例外の3ケースをPlaywrightハーネスに追加。統合HTML／Worker／ハーネス構文PASS、source audit PASS。実Chromium／実Worker E2Eは未実施。詳細：[No.362](./362-force-invalidate-safe-stop-contract.md)。
+
+**次工程：** No.363でパラメータ変更後のWorker入力反映と旧予約データの非継承を監査する。
