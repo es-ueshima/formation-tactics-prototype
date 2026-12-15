@@ -896,3 +896,12 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - applyAttackResolutions()の実順序（通常攻撃を先に適用、その後friendlyFire）で、同一tickに倒れたblockerの後列へ誤射損害が届くことを確認。全18/18 PASS。
 - 追加ケースcommit：`786112470934adda2775812a00f6845a9efb4ad1`。No.331/332 production-source test harness更新：`97409adbd90aa7e562ab3b8ec8c7c6f9a04fef78`／`132db7a1416ee49039db3a56e14a449926974cfe`。No.332 report/JSON/roadmap/audit updated in subsequent commits.
 - 次は複数blocker・複数区画・複数弓兵イベントの交差条件と、通常攻撃／friendlyFireの同時損害順序を広げる。
+
+
+## No.333追加チェックポイント（2026-12-15）
+
+- 結果：[No.333レポート](333-multi-blocker-sections.md)／[Node回帰テスト](../../tests/no333-multi-blocker-sections.test.js)／[結果JSON](data/no333-multi-blocker-sections-node-2026-12-15.json)。
+- 複数部隊の最前blocker選択、撃破後の次回判定での後方部隊切替、複数区画の別slot選択を追加。既存ケースと合わせ20/20 PASS。製品コード変更なし。
+- fixture追加commit：`2543fd8873506aae243bd52f3820990875069431`。No.331/332 harnessを20ケースへ更新：`0eadc7642cbe72dc8e5fccb9a0f640adf851a74c`／`235053d171fc3687a7a40549cc7cba6090d2239b`。No.333 test：`e5ca708e6dc2eb80fab1fb20389a6bbe8586fb66`、report：`b870e2817ad3cd10bf8f45a46ae4e7624ec834ba`、JSON：`6074851b49a8c3196337bc2313f3bedee6ed5b29`。
+- 次は複数弓兵が同じblocker slotを共有する条件で攻撃順反転のHP／slot座標一致を検証し、射線変化・移動・再形成を統合する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
