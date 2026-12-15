@@ -590,3 +590,5 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 - [M3：突破回廊・敵の実通過検証](M3-breakthrough-corridor-and-traversal.md)
 
 - [M2/M3：抽出ソース横断回帰 39/39](data/M2-M3-extracted-source-regression-2026-12-15.json)
+
+- [実update(dt)突破移動テスト](M3-breakthrough-corridor-and-traversal.md#実際のupdatedt経路の追加検証2026-12-15)
