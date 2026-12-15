@@ -220,6 +220,31 @@ try {
   assert.equal((await state()).movementPending,false);
   record('stale movement Worker response cannot overwrite newer reservation', async()=>{});
   await click('cancelFormation');
+
+  // If an in-flight draft reservation is superseded by a reschedule with
+  // no committed routes, the old pending state must be cleared and the
+  // editable draft controls restored.
+  await click('reset');
+  const emptyCanvas = await page.locator('canvas').boundingBox();
+  const emptySlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
+  const emptyStart = {x:emptyCanvas.x+emptySlot.x,y:emptyCanvas.y+emptySlot.y};
+  await page.keyboard.down('Shift');
+  try {
+    await page.mouse.move(emptyStart.x,emptyStart.y);
+    await page.mouse.down();
+    await page.mouse.move(emptyStart.x+135,emptyStart.y+42,{steps:8});
+    await page.mouse.up();
+  } finally { await page.keyboard.up('Shift'); }
+  assert.equal((await state()).hasRouteDraft,true);
+  await click('commitRoute');
+  assert.equal((await state()).movementPending,true);
+  await page.evaluate(() => window.__generalBattleTest.requestGlobalMoveSchedule(null,false));
+  assert.equal((await state()).movementPending,false,'empty reschedule must clear superseded pending task');
+  assert.equal((await state()).hasRouteDraft,true,'uncommitted route draft must be preserved');
+  assert.equal(await page.locator('#commitRoute').isDisabled(),false,'commit button should be restored');
+  assert.equal(await page.locator('#cancelRouteDraft').isDisabled(),false,'cancel button should be restored');
+  await click('cancelRouteDraft');
+  record('empty reschedule clears stale pending state and restores draft controls', async()=>{});
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
