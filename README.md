@@ -225,3 +225,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.317：複数waypoint・off-center anchorのroute追加](docs/verification/317-multi-waypoint-offcenter-anchor.md)
 - [No.317比較ページ](no317-multi-waypoint-offcenter-anchor.html)
+
+- [No.318：既存route線の任意点編集](docs/verification/318-edit-existing-route-line.md)
+- [No.318比較ページ](no318-edit-existing-route-line.html)
