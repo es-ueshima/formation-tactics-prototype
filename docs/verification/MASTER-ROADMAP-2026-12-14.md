@@ -843,3 +843,10 @@ Ctrl折れ線ドラフト中に「プレビュー取消」を押してもドラ�
 globalMovePending中はCanvas pointerdownを拒否していたが、既存formationPreviewの配置確定ボタンは押せたため、Worker予約中にslot座標が変更される可能性を修正。confirmFormationPreview()にもglobalMovePending guardを追加。production関数抽出ハーネス／ソース監査3/3 PASS、inline script全体のV8構文コンパイルPASS。製品commit `4c4a948e567ebbfc5b8c842e54be09c8ad24287c`。
 
 **次工程：** No.349で陣形編集と移動中／再編中の操作可否をまとめて監査し、UI操作可否と内部ガードの不整合、状態遷移後の古いプレビュー残存を確認する。Worker実通信・実ブラウザE2Eは未完了。
+
+
+## 60. 2026-12-15追記：No.349 戦闘中再編と陣形編集ロック
+
+formationPointerDown()は再編中を拒否していたが、スタンプ／プリセット経由のpreviewFormationLines()と、プレビュー後に再編が始まった場合のconfirmFormationPreview()に同じガードがなかった。両関数でreformState.activeを確認し、再編中のプレビュー生成・配置確定を拒否。production関数抽出ハーネス／source audit 3/3 PASS、inline script全体のV8構文コンパイルPASS。製品commit `95b1595b8977b5dd14b2aa1d0e93ed12d95d820e`。
+
+**次工程：** No.350でrouteDraft・formationPreview・polylineDraftの残留を、モード切替／部隊切替／リセット／Worker pendingごとに状態遷移表で検証する。実ブラウザE2Eは未完了。
