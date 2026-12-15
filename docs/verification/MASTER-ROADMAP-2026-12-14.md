@@ -927,3 +927,10 @@ requestGlobalMoveSchedule()が既存Workerを停止・task ID更新した後、�
 routeDraft取消のpending有無・既存route有無3状態を実関数抽出ハーネスで検証。Worker停止、pending／draft解除、ボタン状態、再生復帰、既存route再予約を確認。moveSpeed／turnSpeed／troopType／playerGeneral変更時はpending中のdraftを引き継いで再予約することをsource audit。統合HTMLとPlaywrightハーネス構文PASS。実Canvasでpending取消→再生復帰するシナリオを追加。実Chromium／実Worker E2Eは未実施。詳細：[No.360](./360-movement-reservation-state-transition-audit.md)。
 
 **次工程：** No.361でWorker成功／no-safe-order／onerrorと、pending中の連続キャンセル・再予約・パラメータ変更の結果整合性を検証する。
+
+
+## 2026-12-15追記：No.361 移動Workerの失敗・エラー・古いエラー応答
+
+fake Workerにfail()を追加し、候補draftのno-safe-order時に既存scheduleを維持すること、候補draftのWorker onerrorでも既存scheduleとdraftを維持すること、古いWorkerの遅延onerrorが最新pendingを解除しないことをPlaywrightハーネスに追加。製品HTML／Worker／ハーネス構文コンパイルPASS、source audit PASS。製品ロジックの追加変更は不要と判断。実Chromium／実Worker E2Eは未実施。詳細：[No.361](./361-movement-worker-failure-and-stale-error-integrity.md)。
+
+**次工程：** No.362でforceInvalidate有無による成功・失敗・エラー時の安全停止と既存指示維持の差を重点監査する。
