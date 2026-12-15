@@ -781,3 +781,6 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-15追記：No.357 移動描画・陣形編集ロックのブラウザテスト追加
 
 [No.357記録](357-movement-drawing-and-formation-lock-browser-tests.md)：実Canvasの移動Ctrl折れ線／Shift直線、部隊切替時の未確定下書き破棄、移動routeDraft中の陣形スタンプ拒否をテストへ追加。HTML・テストスクリプト構文PASS、ソース結線監査5/5。ChromiumとPython Playwrightは環境にあるが、リポジトリ一式をローカルへ取得できず実行未実施。
+
+
+- [No.358：移動予約Workerと陣形確定・古い応答の競合検証](358-movement-worker-formation-commit-stale-response.md)：pending中の陣形確定拒否、予約成功後のdraft確定、古いWorker応答の無視をPlaywrightハーネスへ追加。製品HTML／ハーネス構文PASS、source audit PASS。実Chromium／実Worker E2Eは未実施。
