@@ -740,3 +740,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.346：描画ショートカットと入力フォーカスの競合](346-drawing-shortcut-focus-guard.md)：Enter／Escapeがプリセット入力欄やボタンの操作を横取りしないよう、フォーム系コントロールにフォーカス中はショートカットを無効化。production source audit 9/9 PASS、局所ショートカット確認3/3 PASS。実ブラウザE2Eは未完了。
 - [No.346 回帰テスト](../../tests/no346-drawing-shortcut-focus-guard.test.cjs)
+
+- [No.347：陣形折れ線ドラフトとプレビュー／プリセットの競合](347-formation-draft-preview-conflict.md)：プレビュー取消で折れ線ドラフトも破棄し、ドラフト中の配置確定を拒否。正常なプリセット呼び出しでは検証後にドラフトを置換。不正データ時は維持。production関数抽出ハーネス3/3 PASS。
+- [No.347 回帰テスト](../../tests/no347-formation-draft-preview-conflict.test.cjs)
