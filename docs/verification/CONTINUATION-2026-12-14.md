@@ -552,3 +552,19 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - No.315比較ページcommit：`3e16f8c995d06b9e56bf5d5a70923873d32a4d8e`、レポート：`09b637b5f250aa9605abf56a7a9889b47cc189d5`、結果JSON：`342e8ca12453b8916c4d71977e9192f2a7e18a02`。以降README・監査・ロードマップ・継続資料を更新。
 - 次は新draft routeが既存routeと衝突して予約失敗する場合の既存route維持を検証する。
 - M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
+
+
+## No.316追加チェックポイント（2026-12-15）
+
+- 結果：[No.316レポート](316-blocked-draft-preserves-existing-routes.md)／[比較ページ](../../no316-blocked-draft-preserves-existing-routes.html)／[Chromium結果JSON](data/no316-blocked-draft-preserves-existing-routes-chromium-2026-12-15.json)。
+- A/B移動中にCのdraftをAの終点へ重ね、worker no-safe-orderを確認。9/9 PASS。
+- conflict C-A、slot距離4.25px。既存scheduleはcandidate-blocked、routeIds A/B・globalStartAtを維持。C.routeは未commit、draftは保持。
+- commit/cancel操作とrunning状態が復帰。A/Bは元のworker軌道どおり完了、最大誤差3.70e-13px。
+- 製品コード変更なし。
+
+## 再開時の基準点（No.316成果物追加後）
+
+- 製品修正commit：`d194d9c26e4cb2a82b1cf6016ea49c587c34b162`（No.313 start-boundary fix）。
+- No.316比較ページcommit：`453dba28e3d248acee698d52ca5cb91e66de0d7e`、レポート：`48ec088ff9910a6f758d6a448010064569bddf43`、結果JSON：`3340866600c5b4b41b81d203ba0797810c348f41`。以降README・監査・ロードマップ・継続資料を更新。
+- 次は複数waypoint・anchor変更を含む新規route追加と再予約を検証する。
+- M1統合Chromium E2Eは未完了。人間による初見プレイテストは引き続きスキップ。
