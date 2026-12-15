@@ -622,3 +622,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.310：実transformFormationSlotsによる回転検証](310-transform-formation-slots-rotation.md)：製品の剛体変換関数を抽出し、回転・平行移動を検証。Chromium 7/7 PASS。
 - [No.310比較ページ](../../no310-transform-formation-slots-rotation.html)
+
+- [No.311：moveBlue高速旋回とformBuff](311-moveblue-high-speed-formbuff.md)：実移動関数を組み合わせて高速・低速を比較。高速でもformBuff解除が発生しない点を確認。Chromium 8/8 PASS。
+- [No.311比較ページ](../../no311-moveblue-high-speed-formbuff.html)
