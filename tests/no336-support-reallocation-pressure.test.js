@@ -19,12 +19,12 @@ function pressureNow(){return buildAttackResolution('red','blue',1/60).resolutio
 const A=unit('A','blue',100,100,'shield'),X=unit('X','red',112,100,'infantry'),B=unit('B','blue',50,190,'infantry'),C=unit('C','blue',50,190,'infantry');
 units=[A,X];const basePressure=pressureNow();
 units=[A,B,X];const withB=pressureNow();assert.ok(Math.abs(withB/basePressure-.55)<1e-9);
-process.stdout.write('PASS B support applies 0.55\\n');
+process.stdout.write('PASS B support applies 0.55\n');
 B.y=260;B.formationSlots.forEach(s=>s.y=260+s.row*.5);
 const afterBCut=pressureNow();assert.ok(Math.abs(afterBCut/basePressure-1)<1e-9);
-process.stdout.write('PASS B leaving support range restores pressure to 1.0\\n');
+process.stdout.write('PASS B leaving support range restores pressure to 1.0\n');
 units=[A,B,C,X];const withC=pressureNow();assert.ok(Math.abs(withC/basePressure-.55)<1e-9);
-process.stdout.write('PASS C immediately replaces B as supporter and restores 0.55\\n');
+process.stdout.write('PASS C immediately replaces B as supporter and restores 0.55\n');
 C.routed=true;const afterCRout=pressureNow();assert.ok(Math.abs(afterCRout/basePressure-1)<1e-9);
-process.stdout.write('PASS C rout removes support and restores pressure to 1.0\\n');
-process.stdout.write('4/4 PASS\\n');
+process.stdout.write('PASS C rout removes support and restores pressure to 1.0\n');
+process.stdout.write('4/4 PASS\n');
