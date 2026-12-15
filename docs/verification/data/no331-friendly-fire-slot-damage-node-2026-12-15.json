@@ -1,0 +1,14 @@
+{
+  "runtime":"Node.js v22.16.0",
+  "checks":4,
+  "passed":4,
+  "product_code_changed":false,
+  "cases":{
+    "blocker_front_slot_takes_damage":true,
+    "slot_hp_matches_section_hp_and_section_view":true,
+    "blocker_movement_removes_friendly_fire_and_restores_target_pressure":true,
+    "routed_blocker_is_excluded":true,
+    "invalid_nan_damage_is_ignored":true
+  },
+  "scope":"applyFriendlyFireDamage/applySectionDamage branch-level harness; no full update/Worker E2E"
+}
