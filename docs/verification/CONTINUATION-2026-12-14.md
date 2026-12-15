@@ -933,3 +933,11 @@ No.256〜260は独立した運動学・幾何モデルであり、統合ゲー�
 - テスト：[No.337レポート](337-mouse-drawing-stamps.md)、[Nodeテスト](../../tests/no337-mouse-drawing-stamps.test.js)、[結果JSON](data/no337-mouse-drawing-stamps-node-2026-12-15.json)。局所6/6 PASS。
 - 主な製品commit：`09cfab88acdb97c10f88995b562bf51cc2d58948`、`1cd1c479aa0e89a5331f6681cfb442c284cb68ae`、`436c5c5aa31de005708159f02de5f3e1056e8198`。楔スタンプloop修正：`c88aea5b63349d002f667303cec423b512ac861d`。
 - **未完了：** 実ブラウザのpointer操作・実際の兵士配置・route予約競合E2E。次工程で優先検証する。
+
+
+## No.337実装補正チェックポイント（2026-12-15）
+
+- 最新製品commit：`fa8c6b7e1418c2ad8754835dfd2d1afbf4c1e52c`。スタンプボタンからサイズ変更モードへ自動移行。
+- Ctrl折れ線はダブルクリック／Enterでのみ確定（非Ctrlクリックで早期確定しない）。Shift直線は描画中に有効化後、pointerupまで維持。
+- 楔スタンプのループ変数を修正。production helper抽出で関数構文10/10、動作・静的結線9/9 PASS。Nodeテストファイル構文もPASS。
+- No.337のNodeレポートは7/7 PASS。実canvas pointer操作と兵士slot配置のE2Eは未完了。次に実ブラウザ検証経路を再試行する。
