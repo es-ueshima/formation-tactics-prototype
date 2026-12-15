@@ -631,3 +631,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.313：3部隊同時route予約とmain開始時刻](313-three-route-delay-integration.md)：開始delayの1tickずれを修正し、worker/main軌道とpair間隔が一致。Chromium 5/5 PASS。
 - [No.313比較ページ](../../no313-three-route-delay-integration.html)
+
+- [No.314：部隊routed時のglobalMoveSchedule再予約](314-routed-global-move-replan.md)：routed変更後の再予約と残部隊のworker/main整合。Chromium 7/7 PASS。
+- [No.314比較ページ](../../no314-routed-global-move-replan.html)
