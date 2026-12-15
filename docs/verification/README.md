@@ -752,3 +752,6 @@ No.100では、先頭リーダーが後続を引っ張る方式を今回の意�
 
 - [No.350：部隊切替時の描画ドラフト残留](350-unit-switch-clears-drawing-drafts.md)：移動Ctrl折れ線を描画中に部隊を切り替えると旧部隊のdraftが残る問題を修正。routePolylineDraft／routeEdit／dragを破棄し、陣形側のdraft／previewも同時に取消。production callback extraction harness・source audit 3/3 PASS。
 - [No.350 回帰テスト](../../tests/no350-unit-switch-clears-drawing-drafts.test.cjs)
+
+- [No.351：Ctrl折れ線の開始部隊と選択部隊の整合性](351-polyline-origin-unit-guard.md)：陣形折れ線に開始部隊IDを記録し、陣形／移動の両折れ線で節点追加・確定時に開始部隊と選択部隊の一致を検証。production関数抽出ハーネス2/2、ソース監査4/4 PASS。
+- [No.351 回帰テスト](../../tests/no351-polyline-origin-unit-guard.test.cjs)
