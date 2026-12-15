@@ -730,3 +730,10 @@ applyAttackResolutions()全体の実際の順序を使い、通常攻撃でblock
 複数部隊が同じ射線上にいる場合の最前blocker選択と、撃破後の次回判定での後方部隊への切替を確認。同一対象の複数区画で別々のblocker slotを特定できることも確認。production source extraction harness 20/20 PASS。製品コード変更なし。実AI移動／Canvas/Worker E2Eは未検証。
 
 **M5次作業：** 複数弓兵が同じblocker slotを共有する条件で、攻撃順反転後のHP・slot座標が一致するかを検証し、射線変化・移動・再形成を統合する。
+
+
+## 41. 2026-12-15追記：M5 No.334
+
+同じblocker slotへ向かうfriendlyFire eventを圧力10／6で2件用意し、applyAttackResolutions()へ渡す順序を反転。blocker slot HP0、次rank HP8.12、sectionPressure1.8、sectionDisorder1.296が許容誤差内で一致。Node 21/21 PASS。製品コード変更なし。
+
+**M5次作業：** 異なるblocker unit／異なるsectionが同一tickに混在する場合と、resolveCombatTick()の両陣営batch反転で実buildAttackResolution()を含む状態一致を検証。
