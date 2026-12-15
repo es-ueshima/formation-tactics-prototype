@@ -36,6 +36,7 @@ try {
   await page.waitForFunction(() => !!window.__generalBattleTest);
   await page.evaluate(() => window.__generalBattleTest.setUIMode('dev'));
   const state = () => page.evaluate(() => window.__generalBattleTest.getState());
+  const unitA = async () => (await state()).units.find(u=>u.id==='A');
   const click = id => page.locator('#'+id).click();
   const assertPreview = async expected => assert.equal((await state()).hasFormationPreview, expected);
 
@@ -54,6 +55,7 @@ try {
 
   await page.locator('#formationPresetName').fill('No355 browser preset');
   await click('saveFormationPreset');
+  assert.equal(await page.locator('#formationPresetSelect').inputValue(), '0', 'saved preset should become selected');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('formation-tactics-presets-v1') || '[]'));
   assert.ok(saved.some(p=>p.name==='No355 browser preset'));
   await click('loadFormationPreset');
@@ -69,6 +71,7 @@ try {
 
   // Actual canvas pointer path: Ctrl-click creates vertices; Enter finishes.
   await page.evaluate(() => window.__generalBattleTest.setFormationMode('add'));
+  const beforePolyline = await unitA();
   const slot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
   const canvas = await page.locator('canvas').boundingBox();
   const p1 = {x:Math.max(24,Math.min(canvas.width-24,slot.x)), y:Math.max(24,Math.min(canvas.height-24,slot.y))};
@@ -77,20 +80,31 @@ try {
   await page.mouse.click(canvas.x+p2.x,canvas.y+p2.y,{modifiers:['Control']});
   await page.keyboard.press('Enter');
   await assertPreview(true);
-  await click('cancelFormation');
+  await click('confirmFormation');
   await assertPreview(false);
+  const afterPolyline = await unitA();
+  assert.ok(afterPolyline.formationPointCount > beforePolyline.formationPointCount, 'Ctrl polyline should add formation points');
   record('Ctrl polyline vertices through real canvas pointer events', async()=>{});
 
   // Shift-drag creates a straight hand-drawn line through the real canvas.
+  const beforeShift = await unitA();
   const start = {x:canvas.x+canvas.width*0.35,y:canvas.y+canvas.height*0.35};
   const end = {x:canvas.x+canvas.width*0.55,y:canvas.y+canvas.height*0.42};
-  await page.mouse.move(start.x,start.y);
-  await page.mouse.down({modifiers:['Shift']});
-  await page.mouse.move(end.x,end.y,{steps:8});
-  await page.mouse.up();
+  await page.keyboard.down('Shift');
+  try {
+    await page.mouse.move(start.x,start.y);
+    await page.mouse.down();
+    await page.mouse.move(end.x,end.y,{steps:8});
+    await page.mouse.up();
+  } finally {
+    await page.keyboard.up('Shift');
+  }
   await assertPreview(true);
-  await click('cancelFormation');
-  record('Shift-drag straight formation line', async()=>{});
+  await click('confirmFormation');
+  await assertPreview(false);
+  const afterShift = await unitA();
+  assert.ok(afterShift.formationLineCount > beforeShift.formationLineCount, 'Shift-drag should commit a straight formation line');
+  record('Shift-drag straight formation line with held keyboard modifier', async()=>{});
 
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
