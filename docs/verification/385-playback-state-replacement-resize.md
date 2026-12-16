@@ -16,7 +16,7 @@
 - [x] 初期running → 予約中リサイズ → 新Worker成功：runningへ復帰、変換済みdraftを確定
 
 ## 判定
-リサイズ時の再生状態引継ぎ不備を修正し、4シナリオをNo.355 browser workflow harnessへ追加。構文検査・ソース監査を実施。実Chromium E2Eは未実行。
+リサイズ時の再生状態引継ぎ不備を修正し、4シナリオをNo.355 browser workflow harnessへ追加。統合HTML inline script・Worker・Playwright harnessの構文検査はすべてPASS。リサイズの状態退避・再予約前復元・draft置換・競合失敗・起動例外・Worker世代照合を含むソース監査11/11 PASS。実Chromium E2Eは未実行。
 
 ## 次
 No.386：予約中の連続リサイズ、draftなし既存経路、初期paused、Worker起動例外後の再試行を確認する。
