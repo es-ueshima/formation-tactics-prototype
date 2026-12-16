@@ -704,8 +704,8 @@ try {
     api.setUnit('B',{route:makeRoute('B',0,100)});
     api.requestGlobalMoveSchedule(null,false);
     reply(workers.at(-1),[0,1,2],[3,0,0],3);
-    api.setUnit('A',{route:null});
-    api.setUnit('B',{route:null});
+    api.setUnit('A',{route:null,routeCompletedAt:api.getState().elapsed});
+    api.setUnit('B',{route:null,routeCompletedAt:api.getState().elapsed});
     api.updateGlobalMovementSchedule();
     const completed=api.getGlobalMoveSchedule();
     window.__no368Completed=completed;
