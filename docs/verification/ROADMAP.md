@@ -4668,3 +4668,18 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 ### 次の検証：No.387
 連続リサイズ中の古いWorker success/error割込み、draft取消、既存経路の継続・中断と再生状態の組合せを確認する。
 
+
+### No.387：連続リサイズ中の旧Worker応答・draft取消（2026-12-16）
+
+- [x] 連続リサイズ後に旧Worker success/errorが割り込んでも最新予約を維持
+- [x] リサイズ後draft取消で既存経路のみを再予約
+- [x] 取消後の旧Worker応答で候補経路を復活させない
+- [x] 初期running状態を最新予約成功後に復元
+- [x] 2シナリオをNo.355 browser workflow harnessへ追加
+- [ ] 実Chromium E2E
+
+詳細：[No.387](387-stale-worker-and-draft-cancel-after-resize.md)。
+
+### 次の検証：No.388
+既存経路の自然完了・手動解除・敗走が候補draftの再予約中／取消直後に発生した場合のschedule完了・中断状態を確認する。
+
