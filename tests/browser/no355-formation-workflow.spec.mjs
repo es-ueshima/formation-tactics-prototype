@@ -303,14 +303,12 @@ try {
   await page.mouse.up();
   assert.equal((await state()).hasRouteDraft,true,'route edit should produce a draft while reservation is pending');
   assert.equal((await state()).movementPending,true,'editing alone must not silently replace the pending reservation');
-  const committedMarkerBefore = (await unitA()).routeCompletedAt;
   await click('commitRoute');
   const replacementPending = await page.evaluate(() => window.__generalBattleTest.getGlobalMovePending());
-  const replacementWorker = await page.evaluate(() => window.__fakeMoveWorkers.at(-1));
   assert.ok(replacementPending && replacementPending.taskId);
   assert.notEqual(replacementPending.taskId, supersededRouteWorker.message.taskId);
   assert.equal(supersededRouteWorker.terminated,true,'committing edited route must terminate old Worker');
-  assert.equal((await state()).hasRouteDraft,false,'committed draft should be owned by the new pending reservation');
+  assert.equal((await state()).hasRouteDraft,true,'draft remains visible until the replacement Worker accepts it');
   assert.equal((await unitA()).routeCompletedAt,null,'committing a replacement route must clear the old arrival marker immediately');
   await page.evaluate(() => {
     const old=window.__fakeMoveWorkers.at(-2),id=old.message.taskId;
@@ -353,7 +351,6 @@ try {
   assert.ok(afterEditCancel.pending,'cancelling edit should re-reserve the preserved route');
   assert.notEqual(afterEditCancel.pending.taskId,pendingBeforeCancel.taskId);
   assert.equal(afterEditCancel.workers[0].terminated,true,'cancel should terminate pending reservation based on old route');
-  const cancelReplacementWorker = await page.evaluate(() => window.__fakeMoveWorkers.at(-1));
   await page.evaluate(() => {
     const w=window.__fakeMoveWorkers.at(-1);
     w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
