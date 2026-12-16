@@ -1028,3 +1028,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 [No.376記録](376-resize-speed-pause-pending-reservation.md)：Canvasリサイズ時の座標同比率変換、旧Worker停止、変換後routeでの再予約を確認。移動速度／旋回速度の変更確定では旧Workerを無効化し、最新値で再予約する。pending中は手動再開を拒否し、予約開始前のrunning状態をWorker完了後に復元する。Playwrightハーネスへリサイズ／連続速度変更／pause-resumeの3ケースを追加。HTML inline script／Worker／ハーネス構文PASS。実Chromium／実Worker E2E未実施。
 
 **次工程：** No.377で、pending中の敗走・route消失とリサイズ／速度変更が重なった場合の再予約優先順位、draft所有者の維持、旧Worker応答の破棄を統合監査する。
+
+
+## 2026-12-16追記：No.377 敗走・経路消失と再予約／リサイズの競合
+
+[No.377記録](377-rout-route-removal-resize-draft-owner-race.md)：pending中のdraft ownerが敗走した後のresizeで、draft routeを敗走部隊へ再付与し得る経路を修正。requestGlobalMoveSchedule入口でdraft ownerを検証し、無効draftを破棄して残存部隊だけを再予約する。敗走と手動route解除が混在する場合の中断理由も、全対象が敗走した場合だけrout、それ以外はroute-removedとなるよう修正。回帰テスト2件追加。HTML inline script／Worker／Playwrightハーネス構文PASS、ソース監査11/11。実Chromium／実Worker E2E未実施。
+
+**次工程：** No.378で、pending draft owner以外の部隊が敗走・route解除された際にdraftの維持と再予約対象が正しく分離されるか、さらに状態変化後に届くWorker失敗／onerrorが古いdraftやscheduleを復活させないかを検証する。
