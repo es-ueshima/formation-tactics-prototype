@@ -1385,7 +1385,7 @@ try {
     };
     api.reset();
     const route=(x,y,ex,ey)=>({pivot:{x,y},anchor:{x:0,y:0},anchorSection:2,points:[{x:ex,y:ey}],index:0,finalAngle:Math.atan2(ey-y,ex-x),globalStartAt:0,settling:false});
-    const a=api.getState().units.find(u=>u.id==='A'),b=api.getState().units.find(u=>u.id==='B');
+    const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
     api.setUnit('B',{route:route(b.x,b.y,b.x+30,b.y+120)});
     api.setRouteDraftForTest('A',route(a.x,a.y,a.x+120,a.y+10));
     api.commitRouteDraft();
