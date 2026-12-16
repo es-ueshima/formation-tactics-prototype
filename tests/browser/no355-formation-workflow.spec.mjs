@@ -1309,7 +1309,7 @@ try {
     };
     api.reset();
     const route=(x,y,ex,ey)=>({pivot:{x,y},anchor:{x:0,y:0},points:[{x:ex,y:ey}],index:0,finalAngle:Math.atan2(ey-y,ex-x),settling:false});
-    const a=api.getState().units.find(u=>u.id==='A'),b=api.getState().units.find(u=>u.id==='B');
+    const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
     api.setUnit('B',{route:route(b.x,b.y,b.x+30,b.y+120)});
     api.setRouteDraftForTest('A',route(a.x,a.y,a.x+120,a.y+10));
     api.commitRouteDraft();
@@ -1389,10 +1389,10 @@ try {
     api.setUnit('B',{route:route(b.x,b.y,b.x+30,b.y+120)});
     api.setRouteDraftForTest('A',route(a.x,a.y,a.x+120,a.y+10));
     api.commitRouteDraft();
-    const oldWorker=workers.at(-1),oldA=a;
+    const oldWorker=workers.at(-1),oldA=api.getUnitRefForTest('A');
     api.saveScenario();
     api.loadScenario();
-    const loadedA=api.getState().units.find(u=>u.id==='A');
+    const loadedA=api.getUnitRefForTest('A');
     window.__no379Load={oldWorker,oldA,loadedA,latest:workers.at(-1),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),routes:api.getRoutes()};
   });
   const loadDraftAudit=await page.evaluate(()=>({oldTerminated:window.__no379Load.oldWorker.terminated,oldRefReplaced:window.__no379Load.oldA!==window.__no379Load.loadedA,pending:window.__no379Load.pending,draft:window.__no379Load.draft,latestMessage:window.__no379Load.latest?.message||null,routes:window.__no379Load.routes.map(u=>({id:u.id,route:!!u.route}))}));
@@ -1427,13 +1427,13 @@ try {
       fail(){this.onerror?.()}
     };
     api.reset();
-    const a=api.getState().units.find(u=>u.id==='A');
+    const a=api.getUnitRefForTest('A');
     const route={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+80,y:a.y}],index:0,finalAngle:0,settling:false};
     api.setRouteDraftForTest('A',route);
     api.commitRouteDraft();
-    const oldWorker=workers.at(-1),oldA=a;
+    const oldWorker=workers.at(-1),oldA=api.getUnitRefForTest('A');
     api.reset();
-    const newA=api.getState().units.find(u=>u.id==='A');
+    const newA=api.getUnitRefForTest('A');
     oldWorker.reply({taskId:oldWorker.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
     oldWorker.fail();
     window.__no379Reset={oldWorker,oldA,newA,pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),routes:api.getRoutes(),schedule:api.getGlobalMoveSchedule()};
