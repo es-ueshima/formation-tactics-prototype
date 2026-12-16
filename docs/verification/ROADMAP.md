@@ -4779,3 +4779,21 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 
 ### 次の検証：No.396
 混在終端状態からの再計画で最新Workerが失敗した場合、旧schedule metadataや終了済みrouteを復活させずblocked状態へ収束することを確認する。
+
+
+### No.396：混在終端状態からの最新Worker失敗とblocked収束（2026-12-17）
+
+- [x] A自然完了＋B手動解除後のC-only再計画で最新Worker失敗を検証
+- [x] 再計画中のC解除＋B route追加後、旧C-only successから最新B-only Worker失敗を検証
+- [x] 最新Worker失敗後にpending解除・blocked／worker-errorへ収束
+- [x] completedAt／interruptedAtを継承せず、Aの到着markerと終了routeの不在を維持
+- [x] B routeは未予約状態（globalStartAt=Infinity）で保持
+- [x] No.355 browser workflow harnessへ2ケース・31 assertion追加
+- [x] 製品コード変更不要
+- [x] HTML／Worker／Playwright構文PASS、source audit 12/12
+- [ ] 実Chromium E2E
+
+詳細：[No.396](396-mixed-terminal-latest-worker-failure.md)。
+
+### 次の検証：No.397
+blocked後にrouteを編集・再確定した場合、古いblocked metadataやInfinity開始値を引き継がず、新規scheduleとして正常復帰できることを確認する。
