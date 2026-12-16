@@ -1216,6 +1216,85 @@ try {
   assert.equal((await state()).running,true,'player can resume after reservation completes');
   record('pause/resume remains locked during planning and restores the prior run state',async()=>{});
 
+
+  // No.377: a draft owner that routs while pending must not be revived by resize.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){this.url=url;this.terminated=false;workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+      fail(){this.onerror?.()}
+    };
+    api.reset();
+    const route=(x,y,ex,ey)=>({pivot:{x,y},anchor:{x:0,y:0},points:[{x:ex,y:ey}],index:0,finalAngle:Math.atan2(ey-y,ex-x),settling:false});
+    const a=api.getState().units.find(u=>u.id==='A'),b=api.getState().units.find(u=>u.id==='B');
+    api.setUnit('A',{route:null});
+    api.setUnit('B',{route:route(b.x,b.y,b.x+90,b.y+70)});
+    api.setRouteDraftForTest('A',route(a.x,a.y,a.x+130,a.y+35));
+    api.requestGlobalMoveSchedule(api.getRouteDraftInfo()?{unit:a,route:{pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+130,y:a.y+35}],index:0,finalAngle:0,settling:false},simplification:null}:null,false);
+    const old=workers.at(-1);
+    api.setUnit('A',{routed:true});
+    const canvas=document.querySelector('canvas'),rect=canvas.getBoundingClientRect();
+    Object.defineProperty(canvas,'getBoundingClientRect',{configurable:true,value:()=>({...rect,width:rect.width*1.1,height:rect.height*1.1,right:rect.left+rect.width*1.1,bottom:rect.top+rect.height*1.1})});
+    api.resize();
+    window.__no377DraftResize={old,latest:workers.at(-1)};
+  });
+  const draftResize=await page.evaluate(()=>{
+    const api=window.__generalBattleTest,latest=window.__no377DraftResize.latest;
+    return {oldTerminated:window.__no377DraftResize.old.terminated,latestInput:latest.message.units.map(u=>({id:u.id,hasRoute:!!u.route})),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),routedA:api.getState().units.find(u=>u.id==='A').routed};
+  });
+  assert.equal(draftResize.oldTerminated,true,'resize must invalidate the Worker that included the now-routed draft owner');
+  assert.deepEqual(draftResize.latestInput.filter(u=>u.hasRoute).map(u=>u.id),['B'],'replacement input must contain only the surviving B route');
+  assert.equal(draftResize.pending.hasDraft,false,'routed owner draft must be discarded from pending reservation');
+  assert.equal(draftResize.draft,null,'routed owner draft must not be restored by resize');
+  assert.equal(draftResize.routedA,true);
+  await page.evaluate(()=>{
+    const w=window.__no377DraftResize.latest;
+    w.reply({taskId:w.message.taskId,ok:true,order:[1,0,2],delays:[0,0,0],durations:[0,3,0],end:3,minGap:20});
+  });
+  const afterDraftRout=await page.evaluate(()=>({a:window.__generalBattleTest.getRoutes().find(u=>u.id==='A').route,b:window.__generalBattleTest.getRoutes().find(u=>u.id==='B').route,s:window.__generalBattleTest.getGlobalMoveSchedule()}));
+  assert.equal(afterDraftRout.a,null,'successful replacement must never attach the discarded draft to a routed unit');
+  assert.ok(afterDraftRout.b,'surviving B route should be scheduled');
+  assert.deepEqual(afterDraftRout.s.routeIds,['B']);
+  record('routed draft owner is discarded during resize and cannot be revived by Worker success',async()=>{});
+
+  // No.377: route removal and a second rout while a replacement Worker is pending.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){this.url=url;this.terminated=false;workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+      fail(){this.onerror?.()}
+    };
+    api.reset();
+    const route=(x,y,ex,ey)=>({pivot:{x,y},anchor:{x:0,y:0},points:[{x:ex,y:ey}],index:0,finalAngle:Math.atan2(ey-y,ex-x),settling:false});
+    const a=api.getState().units.find(u=>u.id==='A'),b=api.getState().units.find(u=>u.id==='B');
+    api.setUnit('A',{route:route(a.x,a.y,a.x+120,a.y+10)});
+    api.setUnit('B',{route:route(b.x,b.y,b.x+30,b.y+120)});
+    api.requestGlobalMoveSchedule(null,false);
+    const first=workers.at(-1);
+    first.reply({taskId:first.message.taskId,ok:true,order:[0,1,2],delays:[0,1,0],durations:[5,4,0],end:5,minGap:20});
+    api.requestGlobalMoveSchedule(null,false);
+    const pendingWorker=workers.at(-1);
+    api.setUnit('A',{route:null});
+    api.setUnit('B',{routed:true});
+    pendingWorker.reply({taskId:pendingWorker.message.taskId,ok:true,order:[0,1,2],delays:[0,1,0],durations:[5,4,0],end:5,minGap:20});
+    window.__no377Removal={pendingWorker,latest:workers.at(-1),count:workers.length,schedule:api.getGlobalMoveSchedule(),pending:api.getGlobalMovePending()};
+  });
+  const removalAudit=await page.evaluate(()=>({pending:window.__no377Removal.pending,schedule:window.__no377Removal.schedule,count:window.__no377Removal.count,latestMessage:window.__no377Removal.latest?.message||null,workerTerminated:window.__no377Removal.pendingWorker.terminated}));
+  assert.equal(removalAudit.pending,null,'when every remaining route is invalid, no empty Worker reservation should remain pending');
+  assert.equal(removalAudit.schedule.status,'interrupted','invalidated prior schedule should be recorded as interrupted, not completed');
+  assert.equal(removalAudit.schedule.reason,'route-removed','mixed manual route removal and rout should be classified as route removal');
+  assert.equal(removalAudit.schedule.active,false);
+  assert.equal(removalAudit.workerTerminated,false,'response source is the active worker before it is handled');
+  record('route removal plus another unit rout rejects stale plan and records interruption',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
