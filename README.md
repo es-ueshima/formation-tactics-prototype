@@ -315,3 +315,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [No.389：複数既存経路の部分終了と残存経路の再計画](docs/verification/389-partial-terminal-routes-replanning.md)
 - [No.390：部分再計画後の最終経路終了とschedule終端記録](docs/verification/390-terminal-state-after-partial-replan.md)
 - [No.391：終端済みschedule後の新規移動予約分離](docs/verification/391-fresh-schedule-after-terminal-state.md)
+
+
+- [No.392：終端済みschedule後の旧Worker世代競合](docs/verification/392-stale-worker-generations-after-terminal-schedule.md)
