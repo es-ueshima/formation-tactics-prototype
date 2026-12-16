@@ -1897,11 +1897,11 @@ try {
     second.fail();
     const mid={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,routes:api.getRoutes()};
     latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
-    window.__no387StaleResult={firstTerminated:first.terminated,secondTerminated:second.terminated,latestTerminated:latest.terminated,mid,after:{pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes()}};
+    window.__no387StaleResult={firstTerminated:first.terminated,secondTerminated:second.terminated,latestTerminated:latest.terminated,latestTaskId:latest.message.taskId,mid,after:{pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes()}};
   });
   const stale387=await page.evaluate(()=>window.__no387StaleResult);
   assert.equal(stale387.firstTerminated,true);assert.equal(stale387.secondTerminated,true);assert.equal(stale387.latestTerminated,false);
-  assert.equal(stale387.mid.pending.taskId,stale387.latestTerminated?null:stale387.mid.pending.taskId);assert.equal(stale387.mid.draft.unitId,'B');assert.equal(stale387.mid.running,false);
+  assert.equal(stale387.mid.pending.taskId,stale387.latestTaskId);assert.equal(stale387.mid.draft.unitId,'B');assert.equal(stale387.mid.running,false);
   assert.equal(stale387.after.pending,null);assert.equal(stale387.after.draft,null);assert.equal(stale387.after.running,true);assert.deepEqual(stale387.after.schedule.routeIds,['A','B']);
   record('stale success and error from consecutive pre-resize Workers cannot supersede latest reservation',async()=>{});
 
