@@ -4621,3 +4621,19 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 - [ ] 10分相当固定tick・兵種別回帰
 
 詳細：[No.282](282-slot-hp-stress-tests.md)・[検証ページ](../../no282-slot-hp-stress-tests.html)。
+
+### No.384：連続再計画中の再生状態保持（2026-12-16）
+
+- [x] 初期runningからの連続再計画後、最新Worker成功でrunningへ復元
+- [x] 初期pausedからの連続再計画後、最新Worker成功でもpausedを維持
+- [x] 最新Worker失敗時に初期runningを復元し、draftを保持
+- [x] paused中のdraft取消後、古いWorker成功・失敗で再生・経路を復活させない
+- [x] 4シナリオをNo.355 browser workflow harnessへ追加
+- [x] 製品コード変更不要（既存wasRunning継承とtask ID無効化で成立）
+- [ ] 実Chromium E2Eの実行
+
+詳細：[No.384](384-playback-state-across-replans.md)。
+
+### 次の検証：No.385
+候補draft置換・競合失敗・Worker起動例外・リサイズ時の再生状態保持を横断確認する。
+
