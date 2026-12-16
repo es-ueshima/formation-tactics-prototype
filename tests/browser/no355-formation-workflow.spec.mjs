@@ -678,7 +678,7 @@ try {
     api.requestGlobalMoveSchedule(null,false);
     const w=workers.at(-1);
     w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[2,0,0],end:2,minGap:20});
-    api.setUnit('A',{route:null,routed:false});
+    api.setUnit('A',{route:null,routed:false,routeCompletedAt:api.getState().elapsed});
     api.updateGlobalMovementSchedule();
   });
   const naturalCompletion=await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule());
@@ -841,13 +841,71 @@ try {
   assert.equal(survivorReplan.schedule.interruptedAt,undefined,'partial rout does not interrupt the surviving reservation');
   await page.evaluate(()=>{
     const api=window.__generalBattleTest;
-    api.setUnit('B',{route:null,routed:false});
+    api.setUnit('B',{route:null,routed:false,routeCompletedAt:api.getState().elapsed});
     api.updateGlobalMovementSchedule();
   });
   const survivorComplete=await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule());
   assert.equal(survivorComplete.status,'complete','surviving unit natural arrival completes the replacement schedule');
   assert.ok(Number.isFinite(survivorComplete.completedAt),'completion timestamp is recorded after survivor arrival');
   record('single-unit rout replans only survivors and preserves their eventual completion',async()=>{});
+
+
+  // No.371: a survivor that disappears during replan must not be treated as arrived.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class {
+      constructor(url){workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+    api.reset();
+    const route=id=>{const u=api.getState().units.find(v=>v.id===id);return{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+100,y:u.y+20}],index:0,finalAngle:0,settling:false}};
+    api.setUnit('A',{route:route('A')});
+    api.setUnit('B',{route:route('B')});
+    api.requestGlobalMoveSchedule(null,false);
+    const first=workers.at(-1);
+    first.reply({taskId:first.message.taskId,ok:true,order:[0,1],delays:[0,1,0],durations:[3,4,0],end:5,minGap:18});
+    api.setUnit('A',{route:null,routed:true});
+    api.updateGlobalMovementSchedule();
+    const replanning=workers.at(-1);
+    api.setUnit('B',{route:null,routed:true});
+    api.updateGlobalMovementSchedule();
+    window.__no371Stale={old:replanning,count:workers.length};
+    replanning.reply({taskId:replanning.message.taskId,ok:true,order:[1],delays:[0,0,0],durations:[0,4,0],end:4,minGap:18});
+  });
+  const bothRouted=await page.evaluate(()=>({count:window.__no371Stale.count,oldTerminated:window.__no371Stale.old.terminated,schedule:window.__generalBattleTest.getGlobalMoveSchedule(),pending:window.__generalBattleTest.getGlobalMovePending()}));
+  assert.ok(bothRouted.count>=3,'second rout while replan is pending triggers a newer state evaluation');
+  assert.equal(bothRouted.oldTerminated,true,'the now-stale survivor Worker is terminated');
+  assert.equal(bothRouted.schedule.status,'interrupted','all routed units leave an interrupted schedule');
+  assert.equal(bothRouted.schedule.reason,'rout-no-valid-routes','the interruption reason identifies that no route survives');
+  assert.equal(bothRouted.pending,null,'no obsolete Worker reservation remains pending');
+  record('second rout during survivor replan invalidates stale Worker result and interrupts reservation',async()=>{});
+
+  // Manual route removal is not natural arrival; only moveBlue's completion marker is.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class {
+      constructor(url){workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+    api.reset();
+    const u=api.getState().units.find(v=>v.id==='B');
+    api.setUnit('B',{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+90,y:u.y}],index:0,finalAngle:0,settling:false},routeCompletedAt:null});
+    api.requestGlobalMoveSchedule(null,false);
+    const w=workers.at(-1);
+    w.reply({taskId:w.message.taskId,ok:true,order:[1],delays:[0,0,0],durations:[0,3,0],end:3,minGap:18});
+    api.setUnit('B',{route:null,routed:false});
+    api.updateGlobalMovementSchedule();
+  });
+  const manualRemoval=await page.evaluate(()=>({schedule:window.__generalBattleTest.getGlobalMoveSchedule(),status:document.querySelector('#status').textContent}));
+  assert.equal(manualRemoval.schedule.status,'interrupted','manual route removal cannot be mistaken for natural completion');
+  assert.equal(manualRemoval.schedule.reason,'route-removed','manual route removal has a distinct interruption reason');
+  assert.ok(Number.isFinite(manualRemoval.schedule.interruptedAt),'manual route removal records interruption time');
+  assert.ok(manualRemoval.status.includes('移動予約中断'),'manual route removal is visible as interruption');
+  record('manual route removal is distinguished from natural arrival',async()=>{});
 
 
   assert.deepEqual(pageErrors, [], 'browser console page errors');
