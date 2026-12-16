@@ -4761,3 +4761,21 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 
 ### 次の検証：No.395
 混在状態の残存route再計画中にさらに状態変化が発生した場合、旧Worker応答を無効化し、最新route集合だけを確定することを確認する。
+
+
+### No.395：混在終端後の残存route再計画中の状態変化（2026-12-16）
+
+- [x] A自然完了＋B手動解除後のC-only再計画を開始
+- [x] pending中にC routeを解除し、Bへ新routeを追加
+- [x] 旧Worker successで状態差分を検出し、最新B-only Workerを再生成
+- [x] 旧Worker error callbackが最新pending／scheduleを変更しない
+- [x] 最新Worker successだけがB-only scheduleを確定
+- [x] Aの完了markerとCのroute解除状態を維持
+- [x] No.355 browser workflow harnessへ回帰ケース追加（追加assertion 18件）
+- [x] 製品コード変更不要
+- [ ] 実Chromium E2E
+
+詳細：[No.395](395-mixed-terminal-replan-state-race.md)。
+
+### 次の検証：No.396
+混在終端状態からの再計画で最新Workerが失敗した場合、旧schedule metadataや終了済みrouteを復活させずblocked状態へ収束することを確認する。
