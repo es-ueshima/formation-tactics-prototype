@@ -825,3 +825,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-16追記：No.377 敗走・経路消失と再予約／リサイズの競合
 
 [No.377検証記録](377-rout-route-removal-resize-draft-owner-race.md)：pending中のdraft ownerが敗走した後にresizeが入ると、敗走部隊へdraft routeを再付与する経路を発見。requestGlobalMoveSchedule入口でdraft ownerの所属・陣営・敗走状態を検証し、無効draftを破棄するよう修正。さらに敗走と手動route解除が混在した全経路無効化を、全対象が敗走した場合と区別するためsome判定をeveryへ修正。回帰テスト2件追加。HTML／Worker／ハーネス構文PASS、ソース監査11/11。実Chromium／実Worker E2E未実施。
+
+
+## 2026-12-16追記：No.378 draft owner以外の敗走・経路解除とWorkerエラー時のdraft維持
+
+[No.378検証記録](378-non-owner-rout-route-removal-draft-preservation.md)：Worker onerror時、予約時と現在の部隊状態に差があればdraftを渡さず再予約していたため、draft owner以外の部隊が敗走／経路解除されると有効draftが失われる問題を修正。onerrorもreplanLatestGlobalMove(pending)へ統一し、有効ownerのdraftを維持して最新状態で再予約する。敗走ケースと手動route解除ケースをPlaywrightハーネスへ追加。HTML inline script／Worker／ハーネス構文PASS、ソース監査7/7。実Chromium／実Worker E2E未実施。
