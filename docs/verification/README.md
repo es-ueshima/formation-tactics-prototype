@@ -875,3 +875,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-16追記：No.395 混在終端後の残存route再計画競合
 
 [No.395検証記録](395-mixed-terminal-replan-state-race.md)：A自然完了＋B手動解除後のC-only再計画中にCを解除しBへ新routeを追加するケースを追加。旧Worker successは状態差分を検出して最新B-only計画へ切替え、旧Worker error callbackは最新pending／scheduleを変更しない。最新Worker successだけがBのscheduleを確定。製品コード変更なし。HTML inline script／Worker／Playwrightハーネス構文PASS、追加assertion 18件。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.396 混在終端状態からの最新Worker失敗
+
+[No.396検証記録](396-mixed-terminal-latest-worker-failure.md)：A自然完了＋B手動解除後のC-only再計画で最新Workerを失敗させるケースと、再計画中にC解除・B route追加→旧C-only success→最新B-only Worker失敗となるケースを追加。最新失敗後はpending解除・blocked／worker-errorへ収束し、completedAt／interruptedAtを継承せず、Aの到着markerと終了routeの不在を維持。B routeは未予約（globalStartAt=Infinity）で保持。製品コード変更なし。31 assertion追加、HTML／Worker／Playwright構文PASS、source audit 12/12。実Chromium E2E未実施。
