@@ -2340,6 +2340,57 @@ try {
   assert.ok(freshFailure392.routes.every(x=>x.route===null || x.id==='B' || x.id==='C'));
   record('latest Worker error after stale generations creates clean blocked state without inheriting old interruption metadata',async()=>{});
 
+
+  // No.393: the first schedule update immediately after latest Worker success
+  // must classify natural completion, manual removal, and rout independently.
+  const terminal393 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest;
+    function run(kind){
+      const workers=[];
+      window.Worker=class{constructor(){workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+      api.reset();
+      const a=api.getUnitRefForTest('A');
+      api.setUnit('A',{route:{pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+100,y:a.y+20}],index:0,finalAngle:0,settling:false}});
+      api.requestGlobalMoveSchedule();
+      const worker=workers[0];
+      worker.reply({taskId:worker.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+      const committed=api.getGlobalMoveSchedule();
+      const at=api.getState().elapsed;
+      if(kind==='natural')api.setUnit('A',{route:null,routeCompletedAt:at});
+      if(kind==='manual')api.setUnit('A',{route:null,routeCompletedAt:null});
+      if(kind==='rout')api.setUnit('A',{route:null,routeCompletedAt:null,routed:true});
+      const updateResult=api.updateGlobalMovementSchedule();
+      return {kind,committed,after:api.getGlobalMoveSchedule(),updateResult,pending:api.getGlobalMovePending(),elapsed:api.getState().elapsed,unit:api.getState().units.find(u=>u.id==='A'),workerCount:workers.length};
+    }
+    return {natural:run('natural'),manual:run('manual'),rout:run('rout')};
+  });
+  assert.equal(terminal393.natural.committed.status,'scheduled');
+  assert.equal(terminal393.natural.committed.active,true);
+  assert.equal(terminal393.natural.after.status,'complete');
+  assert.equal(terminal393.natural.after.active,false);
+  assert.equal(terminal393.natural.after.completedAt,terminal393.natural.elapsed);
+  assert.equal(terminal393.natural.after.interruptedAt,undefined);
+  assert.equal(terminal393.natural.after.reason,undefined);
+  assert.equal(terminal393.natural.pending,null);
+  assert.equal(terminal393.natural.unit.routeCompletedAt,terminal393.natural.elapsed);
+  assert.equal(terminal393.manual.committed.status,'scheduled');
+  assert.equal(terminal393.manual.after.status,'interrupted');
+  assert.equal(terminal393.manual.after.active,false);
+  assert.equal(terminal393.manual.after.reason,'route-removed');
+  assert.equal(terminal393.manual.after.interruptedAt,terminal393.manual.elapsed);
+  assert.equal(terminal393.manual.after.completedAt,undefined);
+  assert.equal(terminal393.manual.pending,null);
+  assert.equal(terminal393.rout.committed.status,'scheduled');
+  assert.equal(terminal393.rout.after.status,'interrupted');
+  assert.equal(terminal393.rout.after.active,false);
+  assert.equal(terminal393.rout.after.reason,'rout-no-valid-routes');
+  assert.equal(terminal393.rout.after.interruptedAt,terminal393.rout.elapsed);
+  assert.equal(terminal393.rout.after.completedAt,undefined);
+  assert.equal(terminal393.rout.pending,null);
+  assert.equal(terminal393.rout.unit.routed,true);
+  assert.equal(terminal393.rout.workerCount,1,'rout after success must not start an empty Worker');
+  record('first update after latest Worker success classifies natural completion, manual removal, and rout correctly',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
