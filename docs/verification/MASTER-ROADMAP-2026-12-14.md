@@ -1007,3 +1007,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 [No.373記録](373-same-tick-reservation-and-scenario-time-rewind.md)：同一elapsed時刻での再予約時に旧到着マーカーがクリアされ、手動経路解除が正常完了にならないことを回帰テスト化。さらにシナリオ読込による時間巻き戻し時、pending Workerを停止・無効化し、古い成功応答でscheduleが復活しないことを追加検査。製品コード変更なし。HTML／3 Worker／Playwrightハーネス構文PASS、ソース監査8/8。実Chromium／実Worker E2E未実施。
 
 **次工程：** No.374で予約中の経路再編集・置換に対し、旧経路の到着マーカーや旧Worker応答が新経路へ漏れないことを監査する。
+
+
+## 2026-12-16追記：No.374 移動予約中の経路再編集・置換
+
+[No.374記録](374-route-edit-during-pending-reservation.md)：pending中のCanvas経路編集を一律拒否していたpointerdownガードを除去し、既存経路を編集できるよう修正。routeDraft確定時はpendingの旧Workerをterminateしてtask IDを更新し、新経路で再予約する。到着マーカーは編集プレビュー中は保持し、確定時点でnullへ戻す。Playwrightハーネスに実Canvas編集、旧Workerの遅延成功／失敗、最新Workerによるroute確定、編集取消後の旧経路再予約を追加。HTML inline script／Worker／Playwrightハーネス構文PASS。実Chromium／実Worker E2E未実施。
+
+**次工程：** No.375で、経路編集のpointercancel・部隊切替・経路取消がpending予約と混在した場合のdraft所有者／予約所有者を監査する。
