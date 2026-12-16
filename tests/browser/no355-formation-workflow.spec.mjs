@@ -1925,6 +1925,68 @@ try {
   assert.equal(cancel387.after.pending,null);assert.equal(cancel387.after.draft,null);assert.equal(cancel387.after.running,true);assert.deepEqual(cancel387.after.schedule.routeIds,['A']);
   record('cancel after resize replans committed route only and ignores late candidate success/error',async()=>{});
 
+
+  // No.388: a natural completion during candidate-draft reservation replans the candidate only.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no388NaturalPending=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
+    const routeA={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+130,y:a.y}],index:0,finalAngle:0,settling:false};
+    const routeB={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+10,y:b.y+130}],index:0,finalAngle:Math.PI/2,settling:false};
+    api.setUnit('A',{route:routeA});api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    api.setRouteDraftForTest('B',routeB);api.setRunning(true);api.commitRouteDraft();const candidate=workers.at(-1);
+    const completedAt=api.getState().elapsed+1;api.setUnit('A',{route:null,routeCompletedAt:completedAt});api.updateGlobalMovementSchedule();const latest=workers.at(-1);
+    const mid={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running};
+    latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    window.__no388NaturalPendingResult={candidateTerminated:candidate.terminated,mid,after:{pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule()}};
+  });
+  const naturalPending388=await page.evaluate(()=>window.__no388NaturalPendingResult);
+  assert.equal(naturalPending388.candidateTerminated,true);assert.equal(naturalPending388.mid.pending.hasDraft,true);assert.equal(naturalPending388.mid.pending.wasRunning,true);
+  assert.equal(naturalPending388.after.pending,null);assert.equal(naturalPending388.after.draft,null);assert.equal(naturalPending388.after.running,true);assert.deepEqual(naturalPending388.after.schedule.routeIds,['B']);
+  record('natural completion during candidate reservation replans and commits only remaining draft route',async()=>{});
+
+  // No.388: cancellation after a natural completion closes the old schedule as complete.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no388NaturalCancel=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
+    const routeA={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+130,y:a.y}],index:0,finalAngle:0,settling:false};
+    const routeB={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+10,y:b.y+130}],index:0,finalAngle:Math.PI/2,settling:false};
+    api.setUnit('A',{route:routeA});api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    api.setRouteDraftForTest('B',routeB);api.setRunning(true);api.commitRouteDraft();const candidate=workers.at(-1);
+    api.setUnit('A',{route:null,routeCompletedAt:api.getState().elapsed+1});api.cancelRouteDraft();
+    const after={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule()};
+    candidate.reply({taskId:candidate.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    window.__no388NaturalCancelResult={candidateTerminated:candidate.terminated,after,late:{pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule()}};
+  });
+  const naturalCancel388=await page.evaluate(()=>window.__no388NaturalCancelResult);
+  assert.equal(naturalCancel388.candidateTerminated,true);assert.equal(naturalCancel388.after.pending,null);assert.equal(naturalCancel388.after.draft,null);assert.equal(naturalCancel388.after.running,true);
+  assert.equal(naturalCancel388.after.schedule.active,false);assert.equal(naturalCancel388.after.schedule.status,'complete');assert.ok(Number.isFinite(naturalCancel388.after.schedule.completedAt));
+  assert.equal(naturalCancel388.late.pending,null);assert.equal(naturalCancel388.late.draft,null);assert.equal(naturalCancel388.late.schedule.status,'complete');
+  record('cancel after natural completion records complete and ignores candidate late success',async()=>{});
+
+  // No.388: manual route removal and rout after cancellation become explicit interruptions.
+  await page.evaluate(()=>{
+    const run=(kind)=>{
+      const api=window.__generalBattleTest,workers=[];window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+      api.reset();const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
+      const routeA={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+130,y:a.y}],index:0,finalAngle:0,settling:false};
+      const routeB={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+10,y:b.y+130}],index:0,finalAngle:Math.PI/2,settling:false};
+      api.setUnit('A',{route:routeA});api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+      initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+      api.setRouteDraftForTest('B',routeB);api.setRunning(true);api.commitRouteDraft();const candidate=workers.at(-1);
+      if(kind==='rout')api.setUnit('A',{routed:true});else api.setUnit('A',{route:null,routeCompletedAt:null});
+      api.cancelRouteDraft();return{candidateTerminated:candidate.terminated,running:api.getState().running,pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule()};
+    };
+    window.__no388Interruptions={removed:run('removed'),routed:run('rout')};
+  });
+  const interruptions388=await page.evaluate(()=>window.__no388Interruptions);
+  for(const item of Object.values(interruptions388)){assert.equal(item.candidateTerminated,true);assert.equal(item.running,true);assert.equal(item.pending,null);assert.equal(item.draft,null);assert.equal(item.schedule.active,false);assert.equal(item.schedule.status,'interrupted')}
+  assert.equal(interruptions388.removed.schedule.reason,'route-removed');assert.equal(interruptions388.routed.schedule.reason,'rout-no-valid-routes');
+  record('manual removal and rout after candidate cancellation are recorded as interruptions',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
