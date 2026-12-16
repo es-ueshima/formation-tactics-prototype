@@ -4653,3 +4653,18 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 ### 次の検証：No.386
 予約中の連続リサイズ、draftなし既存経路、初期paused、Worker起動例外後の再試行を確認する。
 
+
+### No.386：連続リサイズ・既存経路・paused・Worker再試行（2026-12-16）
+
+- [x] 連続2回リサイズで初期runningと最新draftを保持
+- [x] draftなし既存経路のリサイズで初期pausedを維持
+- [x] Worker起動例外後にdraftとrunningを保持
+- [x] Worker再試行後もwasRunningを引き継ぎ、成功後runningへ復帰
+- [x] 3シナリオをNo.355 browser workflow harnessへ追加
+- [ ] 実Chromium E2E
+
+詳細：[No.386](386-resize-retry-playback-state.md)。
+
+### 次の検証：No.387
+連続リサイズ中の古いWorker success/error割込み、draft取消、既存経路の継続・中断と再生状態の組合せを確認する。
+
