@@ -1447,6 +1447,62 @@ try {
   assert.equal(resetDraftAudit.schedule,null);
   record('reset regenerates units and stale Worker success/error cannot restore prior draft or schedule',async()=>{});
 
+
+  // No.380: Worker construction exceptions must unwind pending state and restore playback.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest;
+    api.reset();api.saveScenario();
+    const a=api.getUnitRefForTest('A');
+    const route={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+90,y:a.y+20}],index:0,finalAngle:0,settling:false};
+    api.setRouteDraftForTest('A',route);api.setRunning(true);
+    window.Worker=class {constructor(){throw new Error('constructor failed')}};
+    api.commitRouteDraft();
+    window.__no380Constructor={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),state:api.getState(),commitDisabled:document.querySelector('#commitRoute').disabled,cancelDisabled:document.querySelector('#cancelRouteDraft').disabled};
+    api.loadScenario();
+    window.__no380AfterLoad={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),state:api.getState(),routes:api.getRoutes()};
+  });
+  const constructorFailure=await page.evaluate(()=>({pending:window.__no380Constructor.pending,draft:window.__no380Constructor.draft,running:window.__no380Constructor.state.running,commitDisabled:window.__no380Constructor.commitDisabled,cancelDisabled:window.__no380Constructor.cancelDisabled,afterLoad:window.__no380AfterLoad}));
+  assert.equal(constructorFailure.pending,null);
+  assert.equal(constructorFailure.draft.unitId,'A');
+  assert.equal(constructorFailure.running,true);
+  assert.equal(constructorFailure.commitDisabled,false);
+  assert.equal(constructorFailure.cancelDisabled,false);
+  assert.equal(constructorFailure.afterLoad.pending,null);
+  assert.equal(constructorFailure.afterLoad.draft,null);
+  assert.equal(constructorFailure.afterLoad.state.running,false);
+  assert.ok(constructorFailure.afterLoad.routes.every(u=>!u.route));
+  record('Worker constructor exception unwinds pending, preserves editable draft and restores playback; scenario load clears failed state',async()=>{});
+
+  // No.380: postMessage exceptions must also terminate the newly-created Worker.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    api.reset();
+    const a=api.getUnitRefForTest('A');
+    const route={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+80,y:a.y+10}],index:0,finalAngle:0,settling:false};
+    api.setRouteDraftForTest('A',route);api.setRunning(true);
+    window.Worker=class {
+      constructor(){this.terminated=false;workers.push(this)}
+      postMessage(){throw new Error('postMessage failed')}
+      terminate(){this.terminated=true}
+    };
+    api.commitRouteDraft();
+    window.__no380PostMessage={worker:workers[0],pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),state:api.getState(),commitDisabled:document.querySelector('#commitRoute').disabled,cancelDisabled:document.querySelector('#cancelRouteDraft').disabled};
+    api.reset();
+    window.__no380AfterReset={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),state:api.getState(),routes:api.getRoutes()};
+  });
+  const postMessageFailure=await page.evaluate(()=>({terminated:window.__no380PostMessage.worker.terminated,pending:window.__no380PostMessage.pending,draft:window.__no380PostMessage.draft,running:window.__no380PostMessage.state.running,commitDisabled:window.__no380PostMessage.commitDisabled,cancelDisabled:window.__no380PostMessage.cancelDisabled,afterReset:window.__no380AfterReset}));
+  assert.equal(postMessageFailure.terminated,true);
+  assert.equal(postMessageFailure.pending,null);
+  assert.equal(postMessageFailure.draft.unitId,'A');
+  assert.equal(postMessageFailure.running,true);
+  assert.equal(postMessageFailure.commitDisabled,false);
+  assert.equal(postMessageFailure.cancelDisabled,false);
+  assert.equal(postMessageFailure.afterReset.pending,null);
+  assert.equal(postMessageFailure.afterReset.draft,null);
+  assert.equal(postMessageFailure.afterReset.state.running,false);
+  assert.ok(postMessageFailure.afterReset.routes.every(u=>!u.route));
+  record('postMessage exception terminates Worker, restores playback and leaves no state after reset',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
