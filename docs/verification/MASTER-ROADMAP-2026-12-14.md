@@ -1071,3 +1071,9 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 [No.383検証記録](./383-sequential-replan-draft-edit-cancel-worker-order.md)：A/Cのroute状態変化が連続した後にB draftを編集確定し、先行Workerの遅延成功／エラー応答を順不同で返すケースを追加。最新taskと編集後routeだけが有効であること、pending中の取消で最新Workerが停止し、取消後の遅延応答でもB route／scheduleが復活しないことを確認。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース監査14/14。実Chromium／実Worker E2E未実施。
 
 **次工程：** No.384で、連続再計画中の再生状態（予約開始前のrunning／paused）とWorker成功・失敗・取消の組合せを監査し、複数世代の予約が重なっても再生状態が古いWorkerにより誤復元されないことを確認する。
+
+## 2026-12-16追記：No.390 部分再計画後のschedule終端状態
+
+[No.390検証記録](./390-terminal-state-after-partial-replan.md)：No.389でCだけに部分再計画した後、Cの自然完了・手動解除・敗走を連続検証。自然完了はcomplete／completedAt、手動解除はinterrupted／route-removed、敗走はinterrupted／rout-no-valid-routesとなり、終端時刻・理由が後続updateで不変であることを確認。敗走時は空Workerを起動しない。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース監査13/13。実Chromium E2E未実施。
+
+**次工程：** No.391で、終端済みscheduleの後に新しいrouteを追加・再予約した場合、前回の終端時刻・理由が新scheduleへ持ち越されないことを確認する。
