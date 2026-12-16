@@ -2242,6 +2242,104 @@ try {
   assert.equal(afterInterrupt391.workerCount,2);
   record('fresh reservation after interruption clears old reason/time and schedules only new route',async()=>{});
 
+
+  // No.392: stale Worker generations must not overwrite a fresh reservation
+  // started after a terminal schedule. The latest generation alone may set
+  // the new start time or terminal metadata.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no392FreshSuccess=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic worker failure'})}};
+    api.reset();
+    const a=api.getUnitRefForTest('A');
+    api.setUnit('A',{route:{pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+100,y:a.y+20}],index:0,finalAngle:0,settling:false}});
+    api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[4,0,0],end:4,minGap:20});
+    const terminalElapsed=api.getState().elapsed;
+    api.setUnit('A',{route:null,routeCompletedAt:terminalElapsed+1});
+    api.updateGlobalMovementSchedule();
+    const terminal=api.getGlobalMoveSchedule();
+    api.setRunning(true);
+    const nextA=api.getUnitRefForTest('A');
+    api.setUnit('A',{route:{pivot:{x:nextA.x,y:nextA.y},anchor:{x:0,y:0},points:[{x:nextA.x+120,y:nextA.y+35}],index:0,finalAngle:0,settling:false}});
+    api.requestGlobalMoveSchedule();const stale=workers.at(-1);
+    const b=api.getUnitRefForTest('B');
+    api.setUnit('B',{route:{pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+20,y:b.y+115}],index:0,finalAngle:Math.PI/2,settling:false}});
+    api.requestGlobalMoveSchedule();const latest=workers.at(-1);
+    const pending=api.getGlobalMovePending();
+    stale.reply({taskId:stale.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[99,0,0],end:99,minGap:20});
+    stale.fail();
+    const afterStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),running:api.getState().running};
+    latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[7,8,0],end:8,minGap:20});
+    window.__no392FreshSuccessResult={terminal,pending,staleTerminated:stale.terminated,latestTask:latest.message.taskId,afterStale,latest:api.getGlobalMoveSchedule(),running:api.getState().running,routeA:api.getState().units.find(u=>u.id==='A'),routeB:api.getState().units.find(u=>u.id==='B')};
+  });
+  const freshSuccess392=await page.evaluate(()=>window.__no392FreshSuccessResult);
+  assert.equal(freshSuccess392.terminal.status,'complete');
+  assert.equal(freshSuccess392.pending.wasRunning,true);
+  assert.equal(freshSuccess392.staleTerminated,true);
+  assert.equal(freshSuccess392.afterStale.pending.taskId,freshSuccess392.latestTask);
+  assert.deepEqual(freshSuccess392.afterStale.schedule,freshSuccess392.terminal,'stale success/error must not mutate prior terminal record');
+  assert.equal(freshSuccess392.afterStale.running,false);
+  assert.deepEqual(freshSuccess392.latest.routeIds,['A','B']);
+  assert.equal(freshSuccess392.latest.status,'scheduled');
+  assert.equal(freshSuccess392.latest.active,true);
+  assert.ok(freshSuccess392.latest.startElapsed>=freshSuccess392.terminal.completedAt);
+  assert.equal(freshSuccess392.latest.completedAt,undefined);
+  assert.equal(freshSuccess392.latest.interruptedAt,undefined);
+  assert.equal(freshSuccess392.latest.reason,undefined);
+  assert.equal(freshSuccess392.latest.lastError,undefined);
+  assert.equal(freshSuccess392.running,true,'latest success restores the original running state');
+  assert.equal(freshSuccess392.routeA.routeCompletedAt,null);
+  assert.equal(freshSuccess392.routeB.routeCompletedAt,null);
+  record('stale success and error cannot overwrite a fresh post-completion reservation; latest generation alone commits and restores playback',async()=>{});
+
+  // No.392: after an interrupted schedule, a later generation's Worker error
+  // must produce a clean blocked record, never inherit old interruption data.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no392FreshFailure=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic worker failure'})}};
+    api.reset();
+    const a=api.getUnitRefForTest('A');
+    api.setUnit('A',{route:{pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+90,y:a.y+25}],index:0,finalAngle:0,settling:false}});
+    api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[4,0,0],end:4,minGap:20});
+    const interruptedElapsed=api.getState().elapsed;
+    api.setUnit('A',{route:null,routeCompletedAt:null});
+    api.updateGlobalMovementSchedule();
+    const terminal=api.getGlobalMoveSchedule();
+    const b=api.getUnitRefForTest('B');
+    api.setUnit('B',{route:{pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+20,y:b.y+105}],index:0,finalAngle:Math.PI/2,settling:false}});
+    api.requestGlobalMoveSchedule();const stale=workers.at(-1);
+    const c=api.getUnitRefForTest('C');
+    api.setUnit('C',{route:{pivot:{x:c.x,y:c.y},anchor:{x:0,y:0},points:[{x:c.x+105,y:c.y+20}],index:0,finalAngle:0,settling:false}});
+    api.requestGlobalMoveSchedule();const latest=workers.at(-1);
+    const pending=api.getGlobalMovePending();
+    stale.reply({taskId:stale.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[70,70,0],end:70,minGap:20});
+    stale.fail();
+    const afterStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule()};
+    latest.fail();
+    window.__no392FreshFailureResult={terminal,interruptedElapsed,pending,staleTerminated:stale.terminated,latestTask:latest.message.taskId,afterStale,failed:api.getGlobalMoveSchedule(),pendingAfter:api.getGlobalMovePending(),routes:api.getRoutes()};
+  });
+  const freshFailure392=await page.evaluate(()=>window.__no392FreshFailureResult);
+  assert.equal(freshFailure392.terminal.status,'interrupted');
+  assert.equal(freshFailure392.terminal.reason,'route-removed');
+  assert.equal(freshFailure392.terminal.interruptedAt,freshFailure392.interruptedElapsed);
+  assert.equal(freshFailure392.pending.wasRunning,false);
+  assert.equal(freshFailure392.staleTerminated,true);
+  assert.equal(freshFailure392.afterStale.pending.taskId,freshFailure392.latestTask);
+  assert.deepEqual(freshFailure392.afterStale.schedule,freshFailure392.terminal);
+  assert.equal(freshFailure392.failed.active,false);
+  assert.equal(freshFailure392.failed.status,'blocked');
+  assert.equal(freshFailure392.failed.reason,'worker-error');
+  assert.deepEqual(freshFailure392.failed.routeIds,[]);
+  assert.equal(freshFailure392.failed.completedAt,undefined);
+  assert.equal(freshFailure392.failed.interruptedAt,undefined);
+  assert.equal(freshFailure392.failed.lastError,undefined);
+  assert.equal(freshFailure392.pendingAfter,null);
+  assert.ok(freshFailure392.routes.every(x=>x.route===null || x.id==='B' || x.id==='C'));
+  record('latest Worker error after stale generations creates clean blocked state without inheriting old interruption metadata',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
