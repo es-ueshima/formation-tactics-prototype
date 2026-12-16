@@ -1671,6 +1671,63 @@ try {
   assert.deepEqual(arrivalCommit.schedule.routeIds,['B']);assert.equal(arrivalCommit.schedule.status,'scheduled');assert.equal(arrivalCommit.schedule.completedAt,undefined);assert.equal(arrivalCommit.routes.find(u=>u.id==='A').route,null);assert.ok(arrivalCommit.routes.find(u=>u.id==='B').route);assert.equal(arrivalCommit.draft,null);
   record('natural A arrival during B candidate pending never completes old schedule and B is independently scheduled',async()=>{});
 
+
+  // No.383: sequential A/C state changes, B draft edit, then cancellation; only latest intent survives.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no383Workers=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.()}};
+    api.reset();
+    const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),globalStartAt:0,settling:false});
+    const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B'),c=api.getUnitRefForTest('C');
+    api.setUnit('A',{route:route(a,110,0)});api.setUnit('C',{route:route(c,-110,0)});
+    api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,0,8],end:8,minGap:20});
+    api.setRouteDraftForTest('B',route(b,0,120));api.commitRouteDraft();
+    const candidate0=workers.at(-1);
+    api.setUnit('A',{route:null});
+    candidate0.reply({taskId:candidate0.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[6,0,6],end:6,minGap:20});
+    const afterA=workers.at(-1);
+    api.setUnit('C',{route:null,routed:true});
+    afterA.fail();
+    const afterC=workers.at(-1);
+    const editedRoute=route(b,35,145),editedExpectedX=editedRoute.points[0].x;
+    api.setRouteDraftForTest('B',editedRoute);api.commitRouteDraft();
+    const afterEdit=workers.at(-1);
+    window.__no383Stage={initial,candidate0,afterA,afterC,afterEdit,editedExpectedX,afterAInput:afterA.message,afterCInput:afterC.message,afterEditInput:afterEdit.message};
+  });
+  const stage383=await page.evaluate(()=>({workers:window.__no383Stage,pending:window.__generalBattleTest.getGlobalMovePending(),draft:window.__generalBattleTest.getRouteDraftInfo()}));
+  assert.equal(stage383.workers.candidate0.terminated,true,'A state change invalidates original candidate Worker');
+  assert.equal(stage383.workers.afterA.terminated,true,'C state change invalidates first replacement Worker');
+  assert.equal(stage383.workers.afterC.terminated,true,'B edit invalidates second replacement Worker');
+  assert.deepEqual(stage383.workers.afterAInput.units.filter(u=>u.route).map(u=>u.id),['B','C']);
+  assert.deepEqual(stage383.workers.afterCInput.units.filter(u=>u.route).map(u=>u.id),['B']);
+  assert.deepEqual(stage383.workers.afterEditInput.units.filter(u=>u.route).map(u=>u.id),['B']);
+  assert.equal(stage383.workers.afterEditInput.units.find(u=>u.id==='B').route.points[0].x,stage383.workers.editedExpectedX,'latest edited route geometry must reach Worker');
+  assert.equal(stage383.pending.hasDraft,true);assert.equal(stage383.draft.unitId,'B');
+
+  // Old successes/errors must not replace the newest edited-draft Worker.
+  await page.evaluate(()=>{
+    const {candidate0,afterA,afterC}=window.__no383Stage;
+    candidate0.reply({taskId:candidate0.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,0,1],end:1,minGap:20});
+    afterA.fail();afterC.reply({taskId:afterC.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,0,1],end:1,minGap:20});
+    window.__no383AfterStale={pending:window.__generalBattleTest.getGlobalMovePending(),draft:window.__generalBattleTest.getRouteDraftInfo(),latest:window.__no383Stage.afterEdit};
+  });
+  const stale383=await page.evaluate(()=>window.__no383AfterStale);
+  assert.equal(stale383.pending.taskId,stage383.pending.taskId,'late prior Worker responses must not replace current task');
+  assert.equal(stale383.draft.unitId,'B');assert.equal(stale383.latest.terminated,false);
+
+  // Cancel the edited draft while its Worker is pending; no stale response may resurrect it.
+  await page.evaluate(()=>{window.__generalBattleTest.cancelRouteDraft();window.__no383AfterCancel={pending:window.__generalBattleTest.getGlobalMovePending(),draft:window.__generalBattleTest.getRouteDraftInfo(),schedule:window.__generalBattleTest.getGlobalMoveSchedule(),latest:window.__no383Stage.afterEdit};});
+  const cancel383=await page.evaluate(()=>window.__no383AfterCancel);
+  assert.equal(cancel383.pending,null);assert.equal(cancel383.draft,null);assert.equal(cancel383.schedule,null);
+  assert.equal(cancel383.latest.terminated,true,'cancel terminates latest pending Worker');
+  await page.evaluate(()=>{const w=window.__no383Stage.afterEdit;w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[4,0,0],end:4,minGap:20});w.fail();});
+  const afterCancel383=await page.evaluate(()=>({pending:window.__generalBattleTest.getGlobalMovePending(),draft:window.__generalBattleTest.getRouteDraftInfo(),schedule:window.__generalBattleTest.getGlobalMoveSchedule(),routes:window.__generalBattleTest.getRoutes(),units:window.__generalBattleTest.getState().units}));
+  assert.equal(afterCancel383.pending,null);assert.equal(afterCancel383.draft,null);assert.equal(afterCancel383.schedule,null);
+  assert.equal(afterCancel383.routes.find(u=>u.id==='B').route,null);
+  assert.equal(afterCancel383.units.find(u=>u.id==='C').routed,true);
+  record('sequential A/C changes, B draft edit, stale Worker ordering, and final cancellation preserve latest intent',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
