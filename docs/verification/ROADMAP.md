@@ -4696,6 +4696,18 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 
 詳細：[No.388](388-existing-route-terminal-state-during-draft.md)。
 
-### 次の検証：No.389
-複数既存経路の一部完了・解除・敗走後に残存経路を再計画し、完了済み部隊を再混入させないことを確認する。
+### No.389：複数既存経路の部分終了と残存経路の再計画（2026-12-16）
+
+- [x] A自然完了＋B手動解除後、Cだけを再計画
+- [x] A自然完了＋B敗走後、Cだけを再計画
+- [x] A自然完了＋B手動解除＋C敗走でscheduleをinterruptedとして閉じる
+- [x] 完了済み・解除済み・敗走済み部隊を再計画入力へ混入させない
+- [x] 3シナリオをNo.355 browser workflow harnessへ追加
+- [x] 製品コード変更不要（既存のroute/routed抽出で成立）
+- [ ] 実Chromium E2E
+
+詳細：[No.389](389-partial-terminal-routes-replanning.md)。
+
+### 次の検証：No.390
+部分再計画後の残存経路がさらに自然完了・手動解除・敗走する連続遷移と、scheduleの完了／中断理由・時刻の一貫性を確認する。
 
