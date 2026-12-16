@@ -1836,6 +1836,53 @@ try {
   assert.equal(resize385.after.running,true);assert.equal(resize385.after.pending,null);assert.equal(resize385.after.draft,null);assert.deepEqual(resize385.after.schedule.routeIds,['B']);
   record('resize replacement Worker preserves initial running state and transformed draft',async()=>{});
 
+
+  // No.386: repeated resize generations preserve the initial running state.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no386Repeated=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();const b=api.getUnitRefForTest('B'),route={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+15,y:b.y+125}],index:0,finalAngle:Math.PI/2,settling:false};
+    api.setRouteDraftForTest('B',route);api.setRunning(true);api.commitRouteDraft();const first=workers.at(-1);
+    api.resize();const second=workers.at(-1);api.resize();const third=workers.at(-1);
+    window.__no386RepeatedBefore={first,second,third,pending:api.getGlobalMovePending(),running:api.getState().running,draft:api.getRouteDraftInfo()};
+    third.reply({taskId:third.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    window.__no386RepeatedAfter={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule()};
+  });
+  const repeated386=await page.evaluate(()=>({first:window.__no386RepeatedBefore.first.terminated,second:window.__no386RepeatedBefore.second.terminated,third:window.__no386RepeatedBefore.third.terminated,pending:window.__no386RepeatedBefore.pending,runningBefore:window.__no386RepeatedBefore.running,draft:window.__no386RepeatedBefore.draft,after:window.__no386RepeatedAfter}));
+  assert.equal(repeated386.first,true);assert.equal(repeated386.second,true);assert.equal(repeated386.third,false);assert.equal(repeated386.pending.wasRunning,true);assert.equal(repeated386.runningBefore,false);assert.equal(repeated386.draft.unitId,'B');
+  assert.equal(repeated386.after.running,true);assert.equal(repeated386.after.pending,null);assert.equal(repeated386.after.draft,null);assert.deepEqual(repeated386.after.schedule.routeIds,['B']);
+  record('two consecutive resize generations preserve initial running state and latest draft',async()=>{});
+
+  // No.386: committed routes without a candidate draft retain initially-paused state through resize.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no386Committed=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();const a=api.getUnitRefForTest('A'),route={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+140,y:a.y+5}],index:0,finalAngle:0,settling:false};
+    api.setUnit('A',{route});api.setRunning(false);api.requestGlobalMoveSchedule();const first=workers.at(-1);api.resize();const latest=workers.at(-1);
+    window.__no386CommittedBefore={first,latest,pending:api.getGlobalMovePending(),running:api.getState().running,draft:api.getRouteDraftInfo()};
+    latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    window.__no386CommittedAfter={pending:api.getGlobalMovePending(),running:api.getState().running,schedule:api.getGlobalMoveSchedule()};
+  });
+  const committed386=await page.evaluate(()=>({first:window.__no386CommittedBefore.first.terminated,pending:window.__no386CommittedBefore.pending,runningBefore:window.__no386CommittedBefore.running,draft:window.__no386CommittedBefore.draft,after:window.__no386CommittedAfter}));
+  assert.equal(committed386.first,true);assert.equal(committed386.pending.wasRunning,false);assert.equal(committed386.runningBefore,false);assert.equal(committed386.draft,null);
+  assert.equal(committed386.after.running,false);assert.equal(committed386.after.pending,null);assert.deepEqual(committed386.after.schedule.routeIds,['A']);
+  record('draftless committed route resize preserves initially-paused state',async()=>{});
+
+  // No.386: constructor failure followed by retry preserves the initial running state.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest;api.reset();const b=api.getUnitRefForTest('B'),route={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+25,y:b.y+120}],index:0,finalAngle:Math.PI/2,settling:false};
+    api.setRouteDraftForTest('B',route);api.setRunning(true);window.Worker=class{constructor(){throw new Error('first startup fails')}};
+    api.commitRouteDraft();const failed={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running};
+    const workers=[];window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.commitRouteDraft();const latest=workers.at(-1);const pending=api.getGlobalMovePending();
+    latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    window.__no386Retry={failed,pending,runningAfter:api.getState().running,after:{pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule()}};
+  });
+  const retry386=await page.evaluate(()=>window.__no386Retry);
+  assert.equal(retry386.failed.pending,null);assert.equal(retry386.failed.draft.unitId,'B');assert.equal(retry386.failed.running,true);
+  assert.equal(retry386.pending.wasRunning,true);assert.equal(retry386.runningAfter,true);assert.equal(retry386.after.pending,null);assert.equal(retry386.after.draft,null);assert.deepEqual(retry386.after.schedule.routeIds,['B']);
+  record('Worker startup retry preserves original running state and commits retained draft',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
