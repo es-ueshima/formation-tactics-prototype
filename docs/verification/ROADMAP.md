@@ -4728,3 +4728,20 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 
 ### 次の検証：No.393
 最新Worker成功直後の自然完了・手動解除・敗走と、schedule初回updateの競合を確認する。
+
+
+### No.393：最新Worker成功直後の経路終端判定（2026-12-16）
+
+- [x] Worker成功直後の自然完了をcomplete／completedAtとして記録
+- [x] Worker成功直後の手動解除をinterrupted／route-removedとして記録
+- [x] Worker成功直後の敗走をinterrupted／rout-no-valid-routesとして記録
+- [x] routeCompletedAtとstartElapsedの比較を確認
+- [x] 敗走時に空Workerを起動しないことを確認
+- [x] 3パターンをNo.355 browser workflow harnessへ追加
+- [x] 製品コード変更不要
+- [ ] 実Chromium E2E
+
+詳細：[No.393](393-terminal-state-immediately-after-schedule-success.md)。
+
+### 次の検証：No.394
+複数部隊の同一tick内の自然完了・手動解除・敗走の混在と、残存routeの再計画・schedule終端判定を確認する。
