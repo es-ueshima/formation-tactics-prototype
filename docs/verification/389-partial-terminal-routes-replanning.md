@@ -14,7 +14,11 @@ A/B/Cの複数経路が同じscheduleに属する状態で、一部だけが自�
 現行のupdateGlobalMovementSchedule()とrequestGlobalMoveSchedule()の経路抽出は、routeが存在し、かつroutedでない部隊だけをWorker入力へ含める。混在した終了状態でも残存Cのみが再予約され、全経路終了時は空のWorkerを起動せず中断状態へ収束することを回帰シナリオで固定した。製品コード変更は不要。
 
 ## 検査
-HTML inline script・Worker・Playwright harnessの構文検査を実施。ソース契約監査は後続記録を参照。実Chromium E2Eは未実行。
+- [x] HTML inline script構文 PASS
+- [x] Worker構文 PASS
+- [x] Playwright harness構文 PASS
+- [x] ソース契約監査11/11 PASS
+- [ ] 実Chromium E2E（未実行）
 
 ## 次
 No.390：部分再計画後の残存経路がさらに自然完了・手動解除・敗走する連続遷移と、scheduleの完了／中断理由・時刻の一貫性を確認する。
