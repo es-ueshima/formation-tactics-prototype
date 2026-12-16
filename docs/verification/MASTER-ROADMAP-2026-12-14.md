@@ -1058,4 +1058,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 
 [No.381検証記録](381-candidate-draft-failure-preserves-active-schedule.md)：既存A scheduleを維持したままB候補の予約検査失敗／Workerエラーを処理し、Aのroute開始時刻とrouteIdsが維持されることを回帰テスト化。B候補取消後はAだけを再予約し、成功後のscheduleもAのみ。既存製品コードで要件を満たすため製品変更なし。HTML inline script／Worker／Playwrightハーネス構文PASS、ソース監査14/14。実Chromium／実Worker E2E未実施。
 
-**次工程：** No.382で、既存scheduleがある状態の候補draft予約中に既存部隊のroute解除・敗走・到着が起きた場合の再計画とschedule完了判定を検証する。
+
+
+## 2026-12-16追記：No.382 既存schedule中の候補draft予約と既存部隊の状態変化
+
+[No.382検証記録](./382-existing-schedule-candidate-draft-state-change.md)：Aの既存schedule中にB候補draftを予約し、Aの手動route解除・敗走・自然到着が重なる3ケースを追加。古いWorker成功／エラー応答は状態差分で無効化され、有効なB draftを維持してBのみを再計画・確定する。自然到着ケースではpending中に旧A-only scheduleをcompleteへ誤遷移させないことも確認。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース監査14/14。実Chromium／実Worker E2E未実施。
+
+**次工程：** No.383で、既存schedule中の候補draft再計画が連続して発生する場合（A状態変化→B状態変化→候補経路編集／取消）を検証し、draft所有権・scheduleの世代・Worker応答順が交差しても最新の意図だけが確定することを確認する。
