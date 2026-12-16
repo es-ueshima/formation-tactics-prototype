@@ -803,3 +803,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 - [No.363：移動再予約時のWorker入力・旧schedule非継承](363-movement-reservation-worker-input-integrity.md)：速度／旋回速度／兵種／将軍を連続変更するPlaywrightシナリオを追加。Worker入力の最新値反映、旧Worker停止・task ID更新、前回scheduleの遅延／所要時間を新入力へ持ち越さないこと、新応答でschedule全体を置換することを監査。HTML／ハーネス構文PASS、source audit 5/5。実Chromium E2Eは未実施。
 
 - [No.364：Worker予測と実移動進行の時間整合性](364-worker-live-movement-timing-parity.md)：WorkerとmoveBlueの1/60秒刻み・旋回／直進／整列処理を照合。全経路完了後もstatusがscheduledのまま残る問題を修正し、complete／completedAt／移動完了表示を追加。実Workerで予約し、実移動時間とWorker予測durationの差を1tick以内で検査するPlaywrightシナリオを追加。構文PASS。実Chromium E2Eは未実施。
+
+
+## 2026-12-16追記：No.372 到着マーカーの試合境界・シナリオ保存監査
+
+[No.372検証記録](372-route-completion-marker-lifecycle.md)：`routeCompletedAt` は試合中だけの一時状態として扱い、シナリオ保存対象から除外。シナリオ読込・新規試合リセット時に `null` へ初期化し、新規予約成功時の再初期化も確認。新規経路予約後の手動解除、保存JSONへの非混入、読込時のクリア、リセット時の全ユニット初期化をPlaywrightハーネスへ追加。HTML／3 Worker／ハーネス構文PASS、ソース監査8/8。実Chromium／実Worker E2E未実施。
