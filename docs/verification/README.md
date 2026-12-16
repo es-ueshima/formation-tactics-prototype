@@ -844,3 +844,6 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 
 
 - [No.382：既存schedule中の候補draft予約と既存部隊の状態変化](382-existing-schedule-candidate-draft-state-change.md)：候補Bの予約pending中に既存Aのroute解除・敗走・自然到着が起きた場合を検証。古いWorker応答を破棄し、有効なB draftだけで再計画・確定すること、pending中にA-only scheduleを誤ってcompleteにしないことを回帰ケース3件で確認。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース監査14/14。実Chromium／実Worker E2E未実施。
+
+
+- [No.383：連続再計画・候補経路編集・取消とWorker応答順](383-sequential-replan-draft-edit-cancel-worker-order.md)：A/Cの状態変化2回→B draft編集→先行Workerの遅延成功／エラー→B draft取消を連続させ、最新のtask／draftだけが有効で取消後にroute／scheduleが復活しない回帰ケースを追加。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース監査14/14。実Chromium／実Worker E2E未実施。
