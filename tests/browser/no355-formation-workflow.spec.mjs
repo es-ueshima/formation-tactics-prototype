@@ -2446,20 +2446,20 @@ try {
     api.setUnit('B',{route:null,routeCompletedAt:null});
     api.updateGlobalMovementSchedule();
     const replanner=workers.at(-1),beforeReply=api.getGlobalMovePending();
-    const planned=JSON.parse(replanner.message.units.map(u=>JSON.stringify(u)).join(' '));
+    const plannedRouteIds=replanner.message.units.filter(u=>u.route).map(u=>u.id);
     replanner.reply({taskId:replanner.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,6],end:6,minGap:20});
-    return {workerCount:workers.length,initialTerminated:initial.terminated,beforeReply,planned,schedule:api.getGlobalMoveSchedule(),units:api.getState().units.filter(u=>['A','B','C'].includes(u.id))};
+    return {workerCount:workers.length,initialTerminated:initial.terminated,beforeReply,plannedRouteIds,at,schedule:api.getGlobalMoveSchedule(),units:api.getState().units.filter(u=>['A','B','C'].includes(u.id))};
   });
   assert.equal(mixedSurvivor394.workerCount,2,'only one survivor replan should be created');
   assert.equal(mixedSurvivor394.initialTerminated,true);
-  assert.deepEqual(mixedSurvivor394.beforeReply.movementSnapshot.map(x=>x.id).sort(),['C'],'only C should be in the movement snapshot');
+  assert.deepEqual(mixedSurvivor394.plannedRouteIds,['C'],'only C should be sent to the Worker');
   assert.deepEqual(mixedSurvivor394.schedule.routeIds,['C'],'completed A and removed B must not re-enter the schedule');
   assert.equal(mixedSurvivor394.schedule.status,'scheduled');
   assert.equal(mixedSurvivor394.schedule.active,true);
   assert.equal(mixedSurvivor394.schedule.completedAt,undefined);
   assert.equal(mixedSurvivor394.schedule.interruptedAt,undefined);
   assert.equal(mixedSurvivor394.units.find(u=>u.id==='A').route,null);
-  assert.equal(mixedSurvivor394.units.find(u=>u.id==='A').routeCompletedAt,mixedSurvivor394.beforeReply.movementSnapshot.length?mixedSurvivor394.units.find(u=>u.id==='A').routeCompletedAt:null);
+  assert.equal(mixedSurvivor394.units.find(u=>u.id==='A').routeCompletedAt,mixedSurvivor394.at,'natural completion marker must survive survivor replan');
   assert.equal(mixedSurvivor394.units.find(u=>u.id==='B').route,null);
   record('mixed terminal units are excluded while the sole surviving route is re-reserved',async()=>{});
 
