@@ -1,3 +1,4 @@
+| 374 | 移動予約中の経路再編集・置換 | pending中のCanvas経路編集を許可し、確定時に旧Workerを無効化して最新経路を再予約。到着マーカーの確定時初期化、旧成功／失敗応答の破棄、編集取消後の旧経路再予約を検査。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施 | [374-予約中の経路再編集](374-route-edit-during-pending-reservation.md) |
 | 371 | 部分敗走後の再予約競合と経路手動解除 | 残存部隊も再予約中に敗走する競合、古いWorker応答、手動経路解除を検査。自然到着だけにrouteCompletedAtを付与し、手動解除はroute-removedで中断とする製品修正を実施。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施 | [371-部分敗走と手動経路解除](371-partial-rout-stale-replan-and-manual-route-removal.md) |
 | 370 | 複数部隊移動中の部分敗走と残存部隊の再予約 | A/B予約中にAだけが敗走した際、BだけをWorkerへ再予約し、新しいorder／delay／duration／endでscheduleを置換。Bの自然到着でcompleteとなる回帰ケースを追加。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施 | [370-部分敗走と残存部隊の再予約](370-partial-rout-survivor-replanning.md) |
 | 369 | 移動予約の一時停止・正常完了・敗走中断の区別 | 手動一時停止は予約維持、敗走で全経路を失った場合はinterrupted／interruptedAt／理由を記録し画面表示。製品修正、Playwright回帰ケース追加。構文PASS・source audit 6/6 PASS。実Chromium E2E未実施 | [369-移動予約の中断判定](369-movement-pause-completion-rout-interruption.md) |
