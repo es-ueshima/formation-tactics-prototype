@@ -1104,3 +1104,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 [No.394検証記録](./394-mixed-terminal-routes-same-tick.md)：自然完了・手動解除・敗走が同時に混在するケースでは、全対象が敗走したわけではないためroute-removedとしてinterruptedを保持し、空Workerを起動しないことを確認。自然完了A＋手動解除B＋残存route CのケースではCのみを再計画し、Aの完了markerとBの解除状態を保持。製品コード変更なし。HTML inline script／Worker／Playwrightハーネス構文PASS。実Chromium E2E未実施。
 
 **次工程：** No.395で、混在状態の残存route再計画中にさらに状態変化が発生した場合の旧Worker応答・最新route集合の整合性を確認する。
+
+
+## 2026-12-16追記：No.395 混在終端後の残存route再計画競合
+
+[No.395検証記録](395-mixed-terminal-replan-state-race.md)：A自然完了＋B手動解除後のC-only再計画pending中にC routeを解除し、B routeを追加。旧Worker successでmovement snapshot差分を検出し、最新WorkerをB-onlyで再生成すること、旧Worker error callbackが最新pending／scheduleを変更しないこと、最新success後もAの完了markerとCの解除状態が維持されることを確認。製品コード変更なし。HTML inline script／Worker／Playwrightハーネス構文PASS、追加assertion 18件。実Chromium E2E未実施。
+
+**次工程：** No.396で、混在終端状態からの再計画における最新Worker失敗時のblocked収束と、旧schedule metadata／終了routeの非復活を確認する。
