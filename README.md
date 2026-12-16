@@ -304,3 +304,5 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.384：連続再計画中の再生状態保持](docs/verification/384-playback-state-across-replans.md)
 - [No.384 回帰テスト（No.355 browser workflow harness）](tests/browser/no355-formation-workflow.spec.mjs)
+
+- [No.385：候補置換・競合・Worker例外・リサイズ時の再生状態](docs/verification/385-playback-state-replacement-resize.md)
