@@ -993,3 +993,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 [No.371記録](371-partial-rout-stale-replan-and-manual-route-removal.md)：A敗走後のB再予約pending中にBも敗走するケースを追加し、古いWorker応答が採用されず、全対象敗走で中断となることを検査。さらに、route=nullだけで正常完了としていた判定を修正。moveBlue()が実際に最終旋回を終えた場合だけrouteCompletedAtを記録し、新予約時にマーカーをリセット。手動route解除はroute-removedとして中断表示し、敗走中断と理由を区別する。HTML／Worker／Playwright構文PASS、ソース監査8項目PASS。実Chromium／実Worker E2E未実施。
 
 **次工程：** No.372でrouteCompletedAtの保存・シナリオ読込・リセット・新規指示時初期化を監査し、過去の到着マーカーが別試合や新経路に漏れないことを確認。
+
+
+## 2026-12-16追記：No.372 到着マーカーの試合境界・シナリオ保存監査
+
+[No.372記録](372-route-completion-marker-lifecycle.md)：`routeCompletedAt` をシナリオ保存対象から除外し、読込・リセット時に `null` へ初期化。新規予約成功時のマーカークリア、過去マーカーを持つ部隊の新規経路手動解除、保存JSONへの非混入、読込後の初期化、リセット後の全ユニット初期化を回帰テストへ追加。HTML inline script／3 Worker／Playwrightハーネス構文PASS、ソース監査8/8。実Chromium／実Worker E2E未実施。
+
+**次工程：** No.373で自然到着直後の即時再予約、同一elapsed内の複数予約、読込後の時間巻き戻しに対し、古い `routeCompletedAt` が新scheduleの完了条件を満たさないことを検証する。
