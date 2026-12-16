@@ -855,3 +855,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-16追記：No.391 終端済みschedule後の新規移動予約分離
 
 [No.391検証記録](391-fresh-schedule-after-terminal-state.md)：complete後にB route、interrupted／route-removed後にC routeを追加して再予約する2ケースを追加。新scheduleが新route集合・予約時elapsed・最新Worker計画で再構築され、旧completedAt／interruptedAt／reason／lastErrorを継承しないこと、新routeのrouteCompletedAtがnullへ戻ることを確認。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース契約監査15/15。実Chromium E2E未実施。
+
+
+## 2026-12-16追記：No.392 終端済みschedule後の旧Worker世代競合
+
+[No.392検証記録](392-stale-worker-generations-after-terminal-schedule.md)：complete後／interrupted後の新規予約pending中に再予約し、先行Workerの遅延success／errorを送る2ケースを追加。旧応答では最新pending・terminal schedule・再生状態が変化せず、最新Worker successだけが新scheduleを確定すること、最新Worker errorは旧interrupted metadataを継承しないcleanなblocked状態になることを確認。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース契約監査12/12。実Chromium E2E未実施。
