@@ -851,3 +851,7 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-16追記：No.390 部分再計画後の最終経路終了とschedule終端記録
 
 [No.390検証記録](390-terminal-state-after-partial-replan.md)：A自然完了＋B手動解除後にCだけを再計画し、Cの自然完了／手動解除／敗走を連続させる3ケースを追加。complete／interruptedの状態、理由、completedAt／interruptedAtの一致と終端後の不変性、敗走時に空Workerを起動しないことを確認。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース契約監査13/13。実Chromium E2E未実施。
+
+## 2026-12-16追記：No.391 終端済みschedule後の新規移動予約分離
+
+[No.391検証記録](391-fresh-schedule-after-terminal-state.md)：complete後にB route、interrupted／route-removed後にC routeを追加して再予約する2ケースを追加。新scheduleが新route集合・予約時elapsed・最新Worker計画で再構築され、旧completedAt／interruptedAt／reason／lastErrorを継承しないこと、新routeのrouteCompletedAtがnullへ戻ることを確認。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース契約監査15/15。実Chromium E2E未実施。
