@@ -1883,6 +1883,48 @@ try {
   assert.equal(retry386.pending.wasRunning,true);assert.equal(retry386.runningAfter,true);assert.equal(retry386.after.pending,null);assert.equal(retry386.after.draft,null);assert.deepEqual(retry386.after.schedule.routeIds,['B']);
   record('Worker startup retry preserves original running state and commits retained draft',async()=>{});
 
+
+  // No.387: stale success/error from both pre-resize Worker generations cannot replace the newest plan.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no387Stale=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.()}};
+    api.reset();const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
+    const routeA={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+125,y:a.y}],index:0,finalAngle:0,settling:false};
+    const routeB={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+10,y:b.y+130}],index:0,finalAngle:Math.PI/2,settling:false};
+    api.setUnit('A',{route:routeA});api.setRouteDraftForTest('B',routeB);api.setRunning(true);api.commitRouteDraft();const first=workers.at(-1);
+    api.resize();const second=workers.at(-1);api.resize();const latest=workers.at(-1);
+    first.reply({taskId:first.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    second.fail();
+    const mid={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,routes:api.getRoutes()};
+    latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    window.__no387StaleResult={firstTerminated:first.terminated,secondTerminated:second.terminated,latestTerminated:latest.terminated,mid,after:{pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes()}};
+  });
+  const stale387=await page.evaluate(()=>window.__no387StaleResult);
+  assert.equal(stale387.firstTerminated,true);assert.equal(stale387.secondTerminated,true);assert.equal(stale387.latestTerminated,false);
+  assert.equal(stale387.mid.pending.taskId,stale387.latestTerminated?null:stale387.mid.pending.taskId);assert.equal(stale387.mid.draft.unitId,'B');assert.equal(stale387.mid.running,false);
+  assert.equal(stale387.after.pending,null);assert.equal(stale387.after.draft,null);assert.equal(stale387.after.running,true);assert.deepEqual(stale387.after.schedule.routeIds,['A','B']);
+  record('stale success and error from consecutive pre-resize Workers cannot supersede latest reservation',async()=>{});
+
+  // No.387: cancelling a resized candidate keeps committed routes and rejects late candidate responses.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no387Cancel=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.()}};
+    api.reset();const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
+    const routeA={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+135,y:a.y+8}],index:0,finalAngle:0,settling:false};
+    const routeB={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+20,y:b.y+135}],index:0,finalAngle:Math.PI/2,settling:false};
+    api.setUnit('A',{route:routeA});api.setRouteDraftForTest('B',routeB);api.setRunning(true);api.commitRouteDraft();const first=workers.at(-1);
+    api.resize();const second=workers.at(-1);api.cancelRouteDraft();const latest=workers.at(-1);
+    first.fail();second.reply({taskId:second.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    const mid={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running};
+    latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    window.__no387CancelResult={firstTerminated:first.terminated,secondTerminated:second.terminated,latestTerminated:latest.terminated,mid,after:{pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes()}};
+  });
+  const cancel387=await page.evaluate(()=>window.__no387CancelResult);
+  assert.equal(cancel387.firstTerminated,true);assert.equal(cancel387.secondTerminated,true);assert.equal(cancel387.latestTerminated,false);
+  assert.equal(cancel387.mid.draft,null);assert.equal(cancel387.mid.pending.wasRunning,true);assert.equal(cancel387.mid.running,false);
+  assert.equal(cancel387.after.pending,null);assert.equal(cancel387.after.draft,null);assert.equal(cancel387.after.running,true);assert.deepEqual(cancel387.after.schedule.routeIds,['A']);
+  record('cancel after resize replans committed route only and ignores late candidate success/error',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
