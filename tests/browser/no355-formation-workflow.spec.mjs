@@ -2512,6 +2512,89 @@ try {
   assert.equal(mixedReplanRace395.units.find(u=>u.id==='C').route,null);
   record('mixed-terminal survivor replan invalidates stale Worker and commits only latest B route',async()=>{});
 
+
+  // No.396: a latest Worker failure after a mixed-terminal survivor replan
+  // must close the schedule as a clean blocked state without reviving terminal routes.
+  const mixedReplanFailure396 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no396MixedReplanFailure=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic worker failure'})}};
+    const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),settling:false});
+    api.reset();
+    for(const id of ['A','B','C']){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,90,25)});}
+    api.requestGlobalMoveSchedule();
+    const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,5,5],end:5,minGap:20});
+    const at=api.getState().elapsed;
+    api.setUnit('A',{route:null,routeCompletedAt:at});
+    api.setUnit('B',{route:null,routeCompletedAt:null});
+    api.updateGlobalMovementSchedule();
+    const latest=workers.at(-1),pendingBefore=api.getGlobalMovePending();
+    const plannedIds=latest.message.units.filter(u=>u.route).map(u=>u.id);
+    latest.fail();
+    const schedule=api.getGlobalMoveSchedule(),state=api.getState();
+    return {workerCount:workers.length,initialTerminated:initial.terminated,pendingBefore,plannedIds,pendingAfter:api.getGlobalMovePending(),schedule,units:state.units.filter(u=>['A','B','C'].includes(u.id)),at};
+  });
+  assert.equal(mixedReplanFailure396.workerCount,2,'mixed terminal state should create exactly one survivor replan');
+  assert.equal(mixedReplanFailure396.initialTerminated,true);
+  assert.deepEqual(mixedReplanFailure396.plannedIds,['C'],'only surviving C should be planned');
+  assert.ok(mixedReplanFailure396.pendingBefore.taskId);
+  assert.equal(mixedReplanFailure396.pendingAfter,null,'latest Worker error must clear pending');
+  assert.equal(mixedReplanFailure396.schedule.active,false);
+  assert.equal(mixedReplanFailure396.schedule.status,'blocked');
+  assert.equal(mixedReplanFailure396.schedule.reason,'worker-error');
+  assert.deepEqual(mixedReplanFailure396.schedule.routeIds,[]);
+  assert.equal(mixedReplanFailure396.schedule.completedAt,undefined,'blocked state must not inherit completion time');
+  assert.equal(mixedReplanFailure396.schedule.interruptedAt,undefined,'blocked state must not inherit interruption time');
+  assert.equal(mixedReplanFailure396.schedule.lastError,undefined,'blocked state must not inherit old error metadata');
+  assert.equal(mixedReplanFailure396.units.find(u=>u.id==='A').route,null);
+  assert.equal(mixedReplanFailure396.units.find(u=>u.id==='A').routeCompletedAt,mixedReplanFailure396.at,'natural completion marker must remain intact');
+  assert.equal(mixedReplanFailure396.units.find(u=>u.id==='B').route,null,'manually removed route must remain absent');
+  assert.notEqual(mixedReplanFailure396.units.find(u=>u.id==='C').route,null,'failed plan must not recreate or delete the surviving route');
+  record('latest survivor Worker error converges to clean blocked state after mixed terminal routes',async()=>{});
+
+  // No.396 follow-up: stale C-only success notices a newer B-only route set;
+  // failure of that latest Worker must not revive A/C or inherit old schedule metadata.
+  const changedRouteSetFailure396 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no396ChangedRouteSetFailure=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic worker failure'})}};
+    const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),settling:false});
+    api.reset();
+    for(const id of ['A','B','C']){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,90,25)});}
+    api.requestGlobalMoveSchedule();
+    const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,5,5],end:5,minGap:20});
+    const at=api.getState().elapsed;
+    api.setUnit('A',{route:null,routeCompletedAt:at});
+    api.setUnit('B',{route:null,routeCompletedAt:null});
+    api.updateGlobalMovementSchedule();
+    const stale=workers.at(-1);
+    const b=api.getUnitRefForTest('B'),c=api.getUnitRefForTest('C');
+    api.setUnit('B',{route:route(b,20,105),routeCompletedAt:null});
+    api.setUnit('C',{route:null,routeCompletedAt:null});
+    stale.reply({taskId:stale.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,80],end:80,minGap:20});
+    const latest=workers.at(-1),latestIds=latest.message.units.filter(u=>u.route).map(u=>u.id);
+    latest.fail();
+    return {workerCount:workers.length,initialTerminated:initial.terminated,staleTerminated:stale.terminated,latestIds,pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),units:api.getState().units.filter(u=>['A','B','C'].includes(u.id)),at};
+  });
+  assert.equal(changedRouteSetFailure396.workerCount,3,'stale success must spawn one latest B-only Worker before its failure');
+  assert.equal(changedRouteSetFailure396.initialTerminated,true);
+  assert.equal(changedRouteSetFailure396.staleTerminated,true);
+  assert.deepEqual(changedRouteSetFailure396.latestIds,['B']);
+  assert.equal(changedRouteSetFailure396.pending,null);
+  assert.equal(changedRouteSetFailure396.schedule.status,'blocked');
+  assert.equal(changedRouteSetFailure396.schedule.reason,'worker-error');
+  assert.equal(changedRouteSetFailure396.schedule.active,false);
+  assert.deepEqual(changedRouteSetFailure396.schedule.routeIds,[]);
+  assert.equal(changedRouteSetFailure396.schedule.completedAt,undefined);
+  assert.equal(changedRouteSetFailure396.schedule.interruptedAt,undefined);
+  assert.equal(changedRouteSetFailure396.units.find(u=>u.id==='A').route,null);
+  assert.equal(changedRouteSetFailure396.units.find(u=>u.id==='A').routeCompletedAt,changedRouteSetFailure396.at);
+  assert.equal(changedRouteSetFailure396.units.find(u=>u.id==='B').route.globalStartAt,Infinity,'failed latest plan must leave B route unscheduled, not resurrect a prior start');
+  assert.equal(changedRouteSetFailure396.units.find(u=>u.id==='C').route,null);
+  record('latest B-only Worker error after stale C-only response preserves terminal A/C and blocks B',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
