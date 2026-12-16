@@ -360,6 +360,74 @@ try {
   assert.equal((await state()).movementPending,false);
   record('cancelling route edit preserves prior route and re-reserves it', async()=>{});
 
+  // pointercancel during a route edit must discard only the transient edit.
+  // The committed route and its in-flight reservation remain authoritative.
+  const routeBeforePointerCancel = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route);
+  await page.evaluate(() => window.__generalBattleTest.requestGlobalMoveSchedule(null,false));
+  const pointerCancelPending = await page.evaluate(() => window.__generalBattleTest.getGlobalMovePending());
+  const pointerCancelWorker = await page.evaluate(() => window.__fakeMoveWorkers.at(-1));
+  const pointerCancelMid = {
+    x:(routeBeforePointerCancel.pivot.x+routeBeforePointerCancel.points[0].x)/2,
+    y:(routeBeforePointerCancel.pivot.y+routeBeforePointerCancel.points[0].y)/2
+  };
+  await page.mouse.move(routeBox.x+pointerCancelMid.x,routeBox.y+pointerCancelMid.y);
+  await page.mouse.down();
+  await page.mouse.move(routeBox.x+pointerCancelMid.x+28,routeBox.y+pointerCancelMid.y-34,{steps:4});
+  assert.equal((await state()).hasRouteEdit,true);
+  await page.locator('canvas').evaluate(canvas => canvas.dispatchEvent(new PointerEvent('pointercancel',{pointerId:1,bubbles:true})));
+  await page.mouse.up();
+  const afterPointerCancel = await page.evaluate(() => ({
+    route:window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route,
+    pending:window.__generalBattleTest.getGlobalMovePending(),
+    state:window.__generalBattleTest.getState()
+  }));
+  assert.equal(afterPointerCancel.state.hasRouteEdit,false);
+  assert.equal(afterPointerCancel.state.hasRouteDraft,false);
+  assert.deepEqual(afterPointerCancel.route.points,routeBeforePointerCancel.points,'pointercancel must not mutate committed route');
+  assert.equal(afterPointerCancel.pending.taskId,pointerCancelPending.taskId,'pointercancel must retain the existing reservation');
+  assert.equal(pointerCancelWorker.terminated,false,'pointercancel must not terminate the valid Worker');
+  await page.evaluate(() => {
+    const w=window.__fakeMoveWorkers.at(-1);
+    w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
+  });
+  record('pointercancel discards route edit and preserves pending reservation', async()=>{});
+
+  // Switching selected units with an uncommitted route draft must discard
+  // that draft, cancel its Worker, and replan only from committed routes.
+  const routeBeforeUnitSwitch = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route);
+  await page.evaluate(() => window.__generalBattleTest.requestGlobalMoveSchedule(null,false));
+  const unitSwitchOldWorker = await page.evaluate(() => window.__fakeMoveWorkers.at(-1));
+  const unitSwitchMid = {
+    x:(routeBeforeUnitSwitch.pivot.x+routeBeforeUnitSwitch.points[0].x)/2,
+    y:(routeBeforeUnitSwitch.pivot.y+routeBeforeUnitSwitch.points[0].y)/2
+  };
+  await page.mouse.move(routeBox.x+unitSwitchMid.x,routeBox.y+unitSwitchMid.y);
+  await page.mouse.down();
+  await page.mouse.move(routeBox.x+unitSwitchMid.x-26,routeBox.y+unitSwitchMid.y-31,{steps:4});
+  await page.mouse.up();
+  assert.equal((await state()).hasRouteDraft,true);
+  assert.equal((await page.evaluate(() => window.__generalBattleTest.getRouteDraftInfo())).unitId,'A');
+  await page.locator('[data-unit="B"]').click();
+  const afterUnitSwitch = await page.evaluate(() => ({
+    selected:window.__generalBattleTest.getSelected(),
+    route:window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route,
+    draft:window.__generalBattleTest.getRouteDraftInfo(),
+    pending:window.__generalBattleTest.getGlobalMovePending(),
+    state:window.__generalBattleTest.getState()
+  }));
+  assert.equal(afterUnitSwitch.selected,'B');
+  assert.equal(afterUnitSwitch.draft,null,'unit switch must discard draft owned by prior unit');
+  assert.deepEqual(afterUnitSwitch.route.points,routeBeforeUnitSwitch.points,'unit switch must preserve prior committed route');
+  assert.ok(afterUnitSwitch.pending,'committed route should be re-reserved after draft cancellation');
+  assert.notEqual(afterUnitSwitch.pending.taskId,unitSwitchOldWorker.message.taskId);
+  assert.equal(unitSwitchOldWorker.terminated,true,'unit switch must invalidate old pending Worker');
+  await page.evaluate(() => {
+    const w=window.__fakeMoveWorkers.at(-1);
+    w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
+  });
+  assert.equal((await state()).movementPending,false);
+  record('unit switch discards prior unit draft and replans committed route only', async()=>{});
+
   // forceInvalidate is used after troop/general parameter changes: unlike a
   // normal candidate draft, a failed replacement must stop the old schedule.
   await page.evaluate(() => window.__generalBattleTest.requestGlobalMoveSchedule(null,false,true));
