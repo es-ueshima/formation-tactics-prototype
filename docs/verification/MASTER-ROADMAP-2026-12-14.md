@@ -1052,3 +1052,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 [No.380検証記録](380-draft-worker-startup-exception-and-scenario-boundary.md)：Worker constructor／postMessageの同期例外をcatchし、生成済みWorkerをterminateして参照を解除するよう修正。pending解除、draft保持、確定／取消ボタン復元、予約前の再生状態復帰を確認。失敗後のシナリオ読込／リセットでdraft／route／scheduleが残留しない回帰ケースを追加。HTML inline script／Worker／Playwrightハーネス構文PASS、ソース監査12/12。実Chromium／実Worker E2E未実施。
 
 **次工程：** No.381で既存scheduleがある状態の候補draft予約失敗・Workerエラー・draft取消を連続させ、既存route／schedule／再生状態の維持と候補状態の後始末を検証する。
+
+
+## 2026-12-16追記：No.381 既存schedule中の候補draft失敗・Workerエラー・取消
+
+[No.381検証記録](381-candidate-draft-failure-preserves-active-schedule.md)：既存A scheduleを維持したままB候補の予約検査失敗／Workerエラーを処理し、Aのroute開始時刻とrouteIdsが維持されることを回帰テスト化。B候補取消後はAだけを再予約し、成功後のscheduleもAのみ。既存製品コードで要件を満たすため製品変更なし。HTML inline script／Worker／Playwrightハーネス構文PASS、ソース監査14/14。実Chromium／実Worker E2E未実施。
+
+**次工程：** No.382で、既存scheduleがある状態の候補draft予約中に既存部隊のroute解除・敗走・到着が起きた場合の再計画とschedule完了判定を検証する。
