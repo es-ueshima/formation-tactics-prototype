@@ -1118,6 +1118,104 @@ try {
   assert.ok(rewindAudit.markers.every(v=>v===null),'scenario time rewind leaves all arrival markers cleared');
   assert.equal(rewindAudit.oldWorkerTerminated,true,'scenario load terminates the old movement worker');
   record('scenario time rewind invalidates pending worker and stale response',async()=>{});
+
+  // No.376: resizing while a movement reservation is pending must invalidate the old
+  // worker and submit the proportionally transformed world-space route to a new worker.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class {
+      constructor(url){workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+    api.reset();
+    const u=api.getState().units.find(v=>v.id==='A');
+    const route={pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+120,y:u.y+40}],index:0,finalAngle:0,settling:false};
+    api.setUnit('A',{route});
+    api.requestGlobalMoveSchedule(null,false);
+    const old=workers.at(-1),before=old.message.units.find(v=>v.id==='A').route.points[0];
+    const canvas=document.querySelector('#field'),rect=canvas.getBoundingClientRect();
+    Object.defineProperty(canvas,'getBoundingClientRect',{configurable:true,value:()=>({...rect,width:rect.width*1.25,height:rect.height*1.2,right:rect.left+rect.width*1.25,bottom:rect.top+rect.height*1.2})});
+    api.resize();
+    const latest=workers.at(-1);
+    window.__no376Resize={old,latest,before,after:latest.message.units.find(v=>v.id==='A').route.points[0],taskId:latest.message.taskId};
+  });
+  const resizeAudit=await page.evaluate(()=>({oldTerminated:window.__no376Resize.old.terminated,workers:window.__no376Resize.latest.message.units,taskId:window.__no376Resize.taskId,before:window.__no376Resize.before,after:window.__no376Resize.after,pending:window.__generalBattleTest.getGlobalMovePending()}));
+  assert.equal(resizeAudit.oldTerminated,true,'resize terminates the worker calculated from old canvas dimensions');
+  assert.ok(Math.abs(resizeAudit.after.x-resizeAudit.before.x*1.25)<1e-6,'route x coordinate is scaled with the canvas');
+  assert.ok(Math.abs(resizeAudit.after.y-resizeAudit.before.y*1.2)<1e-6,'route y coordinate is scaled with the canvas');
+  assert.equal(resizeAudit.pending.taskId,resizeAudit.taskId,'the replacement reservation is the current pending task');
+  record('canvas resize rescales route geometry and replans with a fresh worker',async()=>{});
+
+  // No.376: movement/turn speed changes invalidate pending input and replan with latest values.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class {
+      constructor(url){workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+    api.reset();
+    const u=api.getState().units.find(v=>v.id==='A');
+    api.setUnit('A',{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+140,y:u.y+30}],index:0,finalAngle:0,settling:false}});
+    api.requestGlobalMoveSchedule(null,false);
+    const first=workers.at(-1);
+    const speed=document.querySelector('#moveSpeed');
+    speed.value='100';speed.dispatchEvent(new Event('input',{bubbles:true}));speed.dispatchEvent(new Event('change',{bubbles:true}));
+    const second=workers.at(-1);
+    const turn=document.querySelector('#turnSpeed');
+    turn.value='0.6';turn.dispatchEvent(new Event('input',{bubbles:true}));turn.dispatchEvent(new Event('change',{bubbles:true}));
+    const latest=workers.at(-1);
+    window.__no376Speed={first,second,latest,workerCount:workers.length};
+  });
+  const speedAudit=await page.evaluate(()=>({firstTerminated:window.__no376Speed.first.terminated,secondTerminated:window.__no376Speed.second.terminated,count:window.__no376Speed.workerCount,units:window.__no376Speed.latest.message.units,pending:window.__generalBattleTest.getGlobalMovePending()}));
+  assert.equal(speedAudit.firstTerminated,true,'movement speed change invalidates the original worker');
+  assert.equal(speedAudit.secondTerminated,true,'turn speed change invalidates the intermediate worker');
+  assert.equal(speedAudit.count,3,'both committed speed changes create a fresh reservation');
+  assert.ok(speedAudit.units.every(u=>u.moveSpeed===100&&u.turnSpeed===0.6),'latest worker input contains both latest speed values');
+  assert.equal(speedAudit.pending.wasRunning,false,'a reservation that began while paused stays paused after replanning');
+  speedAudit.latest = null;
+  await page.evaluate(()=>{
+    const w=window.__no376Speed.latest;
+    w.reply({taskId:w.message.taskId,ok:true,order:[0],delays:[0,0,0],durations:[2,0,0],end:2,minGap:18});
+  });
+  const speedSettled=await state();
+  assert.equal(speedSettled.movementPending,false,'latest speed reservation settles without stale pending state');
+  assert.equal(speedSettled.running,false,'speed replan preserves the initially paused state');
+  record('movement and turn speed changes replan using latest values',async()=>{});
+
+  // No.376: pending reservation blocks manual resume; success restores the pre-reservation run state.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class {
+      constructor(url){workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+    api.reset();
+    api.setRunning(true);
+    const u=api.getState().units.find(v=>v.id==='A');
+    api.setUnit('A',{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+110,y:u.y+15}],index:0,finalAngle:0,settling:false}});
+    api.requestGlobalMoveSchedule(null,false);
+    window.__no376Pause={worker:workers.at(-1),pending:api.getGlobalMovePending()};
+  });
+  assert.equal((await state()).running,false,'reservation pauses simulation while planning');
+  await click('play');
+  assert.equal((await state()).running,false,'manual resume is rejected while reservation is pending');
+  await page.evaluate(()=>{
+    const w=window.__no376Pause.worker;
+    w.reply({taskId:w.message.taskId,ok:true,order:[0],delays:[0,0,0],durations:[2,0,0],end:2,minGap:18});
+  });
+  assert.equal((await state()).running,true,'successful reservation restores running state captured before planning');
+  await click('play');
+  assert.equal((await state()).running,false,'player can pause after reservation completes');
+  await click('play');
+  assert.equal((await state()).running,true,'player can resume after reservation completes');
+  record('pause/resume remains locked during planning and restores the prior run state',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
