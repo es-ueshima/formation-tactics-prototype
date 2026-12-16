@@ -2166,6 +2166,82 @@ try {
   assert.equal(routed390.pending,null);
   record('partial replan survivor rout records stable rout-specific interruption without empty Worker',async()=>{});
 
+
+  // No.391: a fresh reservation after a completed schedule must not inherit
+  // completion/interruption metadata from the previous terminal schedule.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no391AfterComplete=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();
+    const a=api.getUnitRefForTest('A');
+    api.setUnit('A',{route:{pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+110,y:a.y+20}],index:0,finalAngle:0,settling:false}});
+    api.requestGlobalMoveSchedule();const first=workers.at(-1);
+    first.reply({taskId:first.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    const firstStart=api.getGlobalMoveSchedule().startElapsed;
+    const completedAt=api.getState().elapsed;
+    api.setUnit('A',{route:null,routeCompletedAt:completedAt+1});
+    api.updateGlobalMovementSchedule();
+    const terminal=api.getGlobalMoveSchedule();
+    const b=api.getUnitRefForTest('B');
+    api.setUnit('B',{route:{pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+15,y:b.y+120}],index:0,finalAngle:Math.PI/2,settling:false},routeCompletedAt:999});
+    api.requestGlobalMoveSchedule();const second=workers.at(-1);
+    const pending=api.getGlobalMovePending();
+    second.reply({taskId:second.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,6,0],end:6,minGap:20});
+    window.__no391AfterCompleteResult={firstStart,terminal,pending,secondTerminated:second.terminated,fresh:api.getGlobalMoveSchedule(),b:api.getState().units.find(u=>u.id==='B')};
+  });
+  const afterComplete391=await page.evaluate(()=>window.__no391AfterCompleteResult);
+  assert.equal(afterComplete391.terminal.status,'complete');
+  assert.ok(Number.isFinite(afterComplete391.terminal.completedAt));
+  assert.equal(afterComplete391.pending.wasRunning,false);
+  assert.deepEqual(afterComplete391.fresh.routeIds,['B']);
+  assert.equal(afterComplete391.fresh.active,true);
+  assert.equal(afterComplete391.fresh.status,'scheduled');
+  assert.ok(afterComplete391.fresh.startElapsed>=afterComplete391.terminal.completedAt-1);
+  assert.equal(afterComplete391.fresh.completedAt,undefined);
+  assert.equal(afterComplete391.fresh.interruptedAt,undefined);
+  assert.equal(afterComplete391.fresh.reason,undefined);
+  assert.equal(afterComplete391.fresh.lastError,undefined);
+  assert.equal(afterComplete391.b.routeCompletedAt,null);
+  assert.equal(afterComplete391.secondTerminated,false);
+  record('fresh reservation after complete starts independent schedule without old terminal metadata',async()=>{});
+
+  // No.391: a fresh reservation after interruption must clear prior reason/time
+  // and must contain only the newly routed unit.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no391AfterInterrupt=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();
+    const a=api.getUnitRefForTest('A');
+    api.setUnit('A',{route:{pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+105,y:a.y+25}],index:0,finalAngle:0,settling:false}});
+    api.requestGlobalMoveSchedule();const first=workers.at(-1);
+    first.reply({taskId:first.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    api.setUnit('A',{route:null,routeCompletedAt:null});
+    api.updateGlobalMovementSchedule();
+    const terminal=api.getGlobalMoveSchedule();
+    const c=api.getUnitRefForTest('C');
+    api.setUnit('C',{route:{pivot:{x:c.x,y:c.y},anchor:{x:0,y:0},points:[{x:c.x+10,y:c.y+125}],index:0,finalAngle:Math.PI/2,settling:false},routeCompletedAt:777});
+    api.requestGlobalMoveSchedule();const second=workers.at(-1);
+    second.reply({taskId:second.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,7],end:7,minGap:20});
+    window.__no391AfterInterruptResult={terminal,fresh:api.getGlobalMoveSchedule(),c:api.getState().units.find(u=>u.id==='C'),workerCount:workers.length};
+  });
+  const afterInterrupt391=await page.evaluate(()=>window.__no391AfterInterruptResult);
+  assert.equal(afterInterrupt391.terminal.status,'interrupted');
+  assert.equal(afterInterrupt391.terminal.reason,'route-removed');
+  assert.ok(Number.isFinite(afterInterrupt391.terminal.interruptedAt));
+  assert.deepEqual(afterInterrupt391.fresh.routeIds,['C']);
+  assert.equal(afterInterrupt391.fresh.active,true);
+  assert.equal(afterInterrupt391.fresh.status,'scheduled');
+  assert.ok(afterInterrupt391.fresh.startElapsed>=afterInterrupt391.terminal.interruptedAt);
+  assert.equal(afterInterrupt391.fresh.completedAt,undefined);
+  assert.equal(afterInterrupt391.fresh.interruptedAt,undefined);
+  assert.equal(afterInterrupt391.fresh.reason,undefined);
+  assert.equal(afterInterrupt391.fresh.lastError,undefined);
+  assert.equal(afterInterrupt391.c.routeCompletedAt,null);
+  assert.equal(afterInterrupt391.workerCount,2);
+  record('fresh reservation after interruption clears old reason/time and schedules only new route',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
