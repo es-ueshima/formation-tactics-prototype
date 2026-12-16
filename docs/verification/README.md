@@ -870,3 +870,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-16追記：No.394 複数部隊の同一更新内における終端状態混在
 
 [No.394検証記録](394-mixed-terminal-routes-same-tick.md)：A自然完了＋B手動解除＋C敗走の同時混在で空Workerを起動せずinterruptedを安定保持するケースと、A自然完了＋B手動解除後にCだけを再計画するケースを追加。完了済みAのrouteCompletedAt維持、Worker入力・schedule.routeIdsからA/Bを除外することを確認。製品コード変更なし。HTML inline script／Worker／Playwrightハーネス構文PASS。実Chromium E2E未実施。
+
+
+## 2026-12-16追記：No.395 混在終端後の残存route再計画競合
+
+[No.395検証記録](395-mixed-terminal-replan-state-race.md)：A自然完了＋B手動解除後のC-only再計画中にCを解除しBへ新routeを追加するケースを追加。旧Worker successは状態差分を検出して最新B-only計画へ切替え、旧Worker error callbackは最新pending／scheduleを変更しない。最新Worker successだけがBのscheduleを確定。製品コード変更なし。HTML inline script／Worker／Playwrightハーネス構文PASS、追加assertion 18件。実Chromium E2E未実施。
