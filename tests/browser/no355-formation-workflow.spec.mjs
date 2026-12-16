@@ -2047,6 +2047,125 @@ try {
   assert.equal(allTerminal389.state.units.find(x=>x.id==='C').routed,true);
   record('mixed terminal outcomes close the schedule without reintroducing any terminal route',async()=>{});
 
+
+  // No.390: after a partial replan, the final survivor's natural completion
+  // must close the new schedule with a fresh, stable completion timestamp.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no390Natural=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();
+    for(const id of ['A','B','C']){
+      const u=api.getUnitRefForTest(id);
+      api.setUnit(id,{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+95,y:u.y+25}],index:0,finalAngle:0,settling:false}});
+    }
+    api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,5,5],end:5,minGap:20});
+    api.setUnit('A',{route:null,routeCompletedAt:api.getState().elapsed+1});
+    api.setUnit('B',{route:null,routeCompletedAt:null});
+    api.updateGlobalMovementSchedule();const partial=workers.at(-1);
+    partial.reply({taskId:partial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    const afterPartial=api.getGlobalMoveSchedule();
+    const completionElapsed=api.getState().elapsed;
+    api.setUnit('C',{route:null,routeCompletedAt:completionElapsed+1});
+    api.updateGlobalMovementSchedule();
+    const completed=api.getGlobalMoveSchedule();
+    api.updateGlobalMovementSchedule();
+    window.__no390NaturalResult={initialTerminated:initial.terminated,afterPartial,completed,afterRepeat:api.getGlobalMoveSchedule(),elapsed:completionElapsed,pending:api.getGlobalMovePending()};
+  });
+  const natural390=await page.evaluate(()=>window.__no390NaturalResult);
+  assert.equal(natural390.initialTerminated,true);
+  assert.deepEqual(natural390.afterPartial.routeIds,['C']);
+  assert.equal(natural390.afterPartial.active,true);
+  assert.equal(natural390.afterPartial.status,'scheduled');
+  assert.equal(natural390.afterPartial.completedAt,undefined);
+  assert.equal(natural390.afterPartial.interruptedAt,undefined);
+  assert.equal(natural390.completed.active,false);
+  assert.equal(natural390.completed.status,'complete');
+  assert.equal(natural390.completed.completedAt,natural390.elapsed);
+  assert.equal(natural390.completed.interruptedAt,undefined);
+  assert.equal(natural390.completed.reason,undefined);
+  assert.deepEqual(natural390.completed.routeIds,['C']);
+  assert.equal(natural390.afterRepeat.completedAt,natural390.completed.completedAt,'repeated update must not rewrite completion time');
+  assert.equal(natural390.pending,null);
+  record('partial replan survivor natural completion closes fresh schedule with stable completedAt',async()=>{});
+
+  // No.390: manual removal after a partial replan records a fresh interruption
+  // reason/time, and repeated updates must leave that terminal record untouched.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no390Removed=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();
+    for(const id of ['A','B','C']){
+      const u=api.getUnitRefForTest(id);
+      api.setUnit(id,{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+90,y:u.y+30}],index:0,finalAngle:0,settling:false}});
+    }
+    api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,5,5],end:5,minGap:20});
+    api.setUnit('A',{route:null,routeCompletedAt:api.getState().elapsed+1});
+    api.setUnit('B',{route:null,routeCompletedAt:null});
+    api.updateGlobalMovementSchedule();const partial=workers.at(-1);
+    partial.reply({taskId:partial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    const afterPartial=api.getGlobalMoveSchedule();
+    const interruptedElapsed=api.getState().elapsed;
+    api.setUnit('C',{route:null,routeCompletedAt:null});
+    api.updateGlobalMovementSchedule();
+    const interrupted=api.getGlobalMoveSchedule();
+    api.updateGlobalMovementSchedule();
+    window.__no390RemovedResult={initialTerminated:initial.terminated,afterPartial,interrupted,afterRepeat:api.getGlobalMoveSchedule(),elapsed:interruptedElapsed,pending:api.getGlobalMovePending()};
+  });
+  const removed390=await page.evaluate(()=>window.__no390RemovedResult);
+  assert.equal(removed390.initialTerminated,true);
+  assert.deepEqual(removed390.afterPartial.routeIds,['C']);
+  assert.equal(removed390.interrupted.active,false);
+  assert.equal(removed390.interrupted.status,'interrupted');
+  assert.equal(removed390.interrupted.reason,'route-removed');
+  assert.equal(removed390.interrupted.interruptedAt,removed390.elapsed);
+  assert.equal(removed390.interrupted.completedAt,undefined);
+  assert.equal(removed390.afterRepeat.interruptedAt,removed390.interrupted.interruptedAt);
+  assert.equal(removed390.afterRepeat.reason,'route-removed');
+  assert.equal(removed390.pending,null);
+  record('partial replan survivor manual removal records stable route-removed interruption',async()=>{});
+
+  // No.390: rout of the final survivor uses the rout-specific terminal reason,
+  // not route-removed, and does not create an empty replacement Worker.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no390Routed=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();
+    for(const id of ['A','B','C']){
+      const u=api.getUnitRefForTest(id);
+      api.setUnit(id,{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+85,y:u.y+30},],index:0,finalAngle:0,settling:false}});
+    }
+    api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,5,5],end:5,minGap:20});
+    api.setUnit('A',{route:null,routeCompletedAt:api.getState().elapsed+1});
+    api.setUnit('B',{route:null,routeCompletedAt:null});
+    api.updateGlobalMovementSchedule();const partial=workers.at(-1);
+    partial.reply({taskId:partial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    const afterPartial=api.getGlobalMoveSchedule();
+    const workerCount=workers.length,interruptedElapsed=api.getState().elapsed;
+    api.setUnit('C',{routed:true});
+    api.updateGlobalMovementSchedule();
+    const interrupted=api.getGlobalMoveSchedule();
+    api.updateGlobalMovementSchedule();
+    window.__no390RoutedResult={workerCount,afterPartial,interrupted,afterRepeat:api.getGlobalMoveSchedule(),elapsed:interruptedElapsed,pending:api.getGlobalMovePending()};
+  });
+  const routed390=await page.evaluate(()=>window.__no390RoutedResult);
+  assert.equal(routed390.workerCount,2,'rout must not start an empty replacement Worker');
+  assert.deepEqual(routed390.afterPartial.routeIds,['C']);
+  assert.equal(routed390.interrupted.active,false);
+  assert.equal(routed390.interrupted.status,'interrupted');
+  assert.equal(routed390.interrupted.reason,'rout-no-valid-routes');
+  assert.equal(routed390.interrupted.interruptedAt,routed390.elapsed);
+  assert.equal(routed390.interrupted.completedAt,undefined);
+  assert.equal(routed390.afterRepeat.interruptedAt,routed390.interrupted.interruptedAt);
+  assert.equal(routed390.afterRepeat.reason,'rout-no-valid-routes');
+  assert.equal(routed390.pending,null);
+  record('partial replan survivor rout records stable rout-specific interruption without empty Worker',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
