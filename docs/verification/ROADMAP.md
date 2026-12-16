@@ -4745,3 +4745,19 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 
 ### 次の検証：No.394
 複数部隊の同一tick内の自然完了・手動解除・敗走の混在と、残存routeの再計画・schedule終端判定を確認する。
+
+
+### No.394：複数部隊の同一更新内における終端状態混在（2026-12-16）
+
+- [x] A自然完了＋B手動解除＋C敗走の同時混在で空Workerを起動しない
+- [x] 混在終端時のinterrupted reason／時刻を保持し、反復updateで変化しない
+- [x] A自然完了＋B手動解除＋C残存時はCだけを再計画
+- [x] 完了済みAのrouteCompletedAtと手動解除Bのrouteなし状態を維持
+- [x] 2ケースをNo.355 browser workflow harnessへ追加
+- [x] 製品コード変更不要
+- [ ] 実Chromium E2E
+
+詳細：[No.394](394-mixed-terminal-routes-same-tick.md)。
+
+### 次の検証：No.395
+混在状態の残存route再計画中にさらに状態変化が発生した場合、旧Worker応答を無効化し、最新route集合だけを確定することを確認する。
