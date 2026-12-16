@@ -4637,3 +4637,19 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 ### 次の検証：No.385
 候補draft置換・競合失敗・Worker起動例外・リサイズ時の再生状態保持を横断確認する。
 
+
+### No.385：候補置換・競合・Worker例外・リサイズ時の再生状態（2026-12-16）
+
+- [x] 候補draft置換後も初期runningを維持
+- [x] 競合失敗後も初期runningを復元しdraftを保持
+- [x] Worker constructor例外後も初期runningを復元しdraftを保持
+- [x] 予約中リサイズで初期runningを次世代Workerへ引き継ぐ
+- [x] resize()のpendingWasRunning引継ぎ不備を修正
+- [x] 4シナリオをNo.355 browser workflow harnessへ追加
+- [ ] 実Chromium E2E
+
+詳細：[No.385](385-playback-state-replacement-resize.md)。
+
+### 次の検証：No.386
+予約中の連続リサイズ、draftなし既存経路、初期paused、Worker起動例外後の再試行を確認する。
+
