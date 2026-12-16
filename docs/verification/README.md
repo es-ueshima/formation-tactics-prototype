@@ -865,3 +865,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-16追記：No.393 最新Worker成功直後の経路終端判定
 
 [No.393検証記録](393-terminal-state-immediately-after-schedule-success.md)：最新Worker成功直後の最初のschedule updateで、Aの自然完了・手動解除・敗走をそれぞれ発生させる回帰ケースを追加。自然完了はcomplete／completedAt、手動解除はinterrupted／route-removed、敗走はinterrupted／rout-no-valid-routesとなり、敗走時は空Workerを起動しないことを確認。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース契約監査16/16。実Chromium E2E未実施。
+
+
+## 2026-12-16追記：No.394 複数部隊の同一更新内における終端状態混在
+
+[No.394検証記録](394-mixed-terminal-routes-same-tick.md)：A自然完了＋B手動解除＋C敗走の同時混在で空Workerを起動せずinterruptedを安定保持するケースと、A自然完了＋B手動解除後にCだけを再計画するケースを追加。完了済みAのrouteCompletedAt維持、Worker入力・schedule.routeIdsからA/Bを除外することを確認。製品コード変更なし。HTML inline script／Worker／Playwrightハーネス構文PASS。実Chromium E2E未実施。
