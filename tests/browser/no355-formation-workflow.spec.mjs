@@ -901,7 +901,7 @@ try {
     api.setUnit('B',{route:null,routed:false});
     api.updateGlobalMovementSchedule();
   });
-  const manualRemoval=await page.evaluate(()=>({schedule:window.__generalBattleTest.getGlobalMoveSchedule(),status:document.querySelector('#status').textContent}));
+  const manualRemoval=await page.evaluate(()=>({schedule:window.__generalBattleTest.getGlobalMoveSchedule(),status:document.querySelector('#status').textContent,marker:window.__generalBattleTest.getState().units.find(v=>v.id==='B').routeCompletedAt}));
   assert.equal(manualRemoval.marker,null,'a newly accepted route clears the previous arrival marker');
   assert.equal(manualRemoval.schedule.status,'interrupted','manual route removal cannot be mistaken for natural completion');
   assert.equal(manualRemoval.schedule.reason,'route-removed','manual route removal has a distinct interruption reason');
@@ -936,6 +936,45 @@ try {
   const resetMarker=await page.evaluate(()=>window.__generalBattleTest.getState().units.every(u=>u.routeCompletedAt===null));
   assert.equal(resetMarker,true,'reset initializes all unit arrival markers to null');
   record('new battle reset clears all prior route arrival markers',async()=>{});
+
+
+  // No.373: loading an earlier scenario invalidates an in-flight worker and rewinds elapsed time safely.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+    };
+    api.reset();
+    api.setRunning(true);
+    api.step(2);
+    api.setRunning(false);
+    api.saveScenario();
+    window.__no373Scenario=document.querySelector('#scenarioData').value;
+    window.__no373SavedElapsed=api.getState().elapsed;
+    const u=api.getState().units.find(v=>v.id==='A');
+    api.setUnit('A',{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+100,y:u.y+10}],index:0,finalAngle:0,settling:false},routeCompletedAt:api.getState().elapsed});
+    api.requestGlobalMoveSchedule(null,false);
+    window.__no373OldWorker=workers.at(-1);
+    api.setRunning(true);
+    api.step(4);
+    api.setRunning(false);
+    api.loadScenario();
+    window.__no373LoadedElapsed=api.getState().elapsed;
+    window.__no373OldWorker.reply({taskId:window.__no373OldWorker.message.taskId,ok:true,order:[0],delays:[0,0,0],durations:[1,0,0],end:1,minGap:18});
+  });
+  const rewindAudit=await page.evaluate(()=>({savedElapsed:window.__no373SavedElapsed,loadedElapsed:window.__no373LoadedElapsed,elapsed:window.__generalBattleTest.getState().elapsed,pending:window.__generalBattleTest.getGlobalMovePending(),schedule:window.__generalBattleTest.getGlobalMoveSchedule(),markers:window.__generalBattleTest.getState().units.map(u=>u.routeCompletedAt),oldWorkerTerminated:window.__no373OldWorker.terminated}));
+  assert.ok(rewindAudit.savedElapsed<4,'the saved scenario represents an earlier elapsed time');
+  assert.equal(rewindAudit.loadedElapsed,rewindAudit.savedElapsed,'scenario load restores the saved elapsed time');
+  assert.equal(rewindAudit.elapsed,rewindAudit.savedElapsed,'stale worker response cannot advance or overwrite the loaded timeline');
+  assert.equal(rewindAudit.pending,null,'scenario load clears the in-flight reservation');
+  assert.equal(rewindAudit.schedule,null,'stale worker response cannot recreate a movement schedule');
+  assert.ok(rewindAudit.markers.every(v=>v===null),'scenario time rewind leaves all arrival markers cleared');
+  assert.equal(rewindAudit.oldWorkerTerminated,true,'scenario load terminates the old movement worker');
+  record('scenario time rewind invalidates pending worker and stale response',async()=>{});
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
