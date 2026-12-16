@@ -1728,6 +1728,58 @@ try {
   assert.equal(afterCancel383.units.find(u=>u.id==='C').routed,true);
   record('sequential A/C changes, B draft edit, stale Worker ordering, and final cancellation preserve latest intent',async()=>{});
 
+
+  // No.384: playback state survives replan generations.
+  const no384Setup=async(initiallyRunning,changeKind)=>{
+    await page.evaluate(({initiallyRunning,changeKind})=>{
+      const api=window.__generalBattleTest,workers=[];window.__no384Workers=workers;
+      window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.()}};
+      api.reset();const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
+      const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),settling:false});
+      api.setUnit('A',{route:route(a,110,0)});api.setRouteDraftForTest('B',route(b,0,120));api.setRunning(initiallyRunning);api.commitRouteDraft();
+      const first=workers.at(-1);api.setUnit('A',{route:null});if(changeKind==='error')first.fail();else first.reply({taskId:first.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[4,0,0],end:4,minGap:20});
+      const latest=workers.at(-1);window.__no384Before={first,latest,pending:api.getGlobalMovePending(),running:api.getState().running,draft:api.getRouteDraftInfo()};
+      latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+      window.__no384After={running:api.getState().running,pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule()};
+    },{initiallyRunning,changeKind});
+    return page.evaluate(()=>({firstTerminated:window.__no384Before.first.terminated,pending:window.__no384Before.pending,runningBefore:window.__no384Before.running,draftBefore:window.__no384Before.draft,after:window.__no384After}));
+  };
+  const running384=await no384Setup(true,'success');
+  assert.equal(running384.firstTerminated,true);assert.equal(running384.pending.wasRunning,true);assert.equal(running384.runningBefore,false);
+  assert.equal(running384.after.running,true);assert.equal(running384.after.pending,null);assert.equal(running384.after.draft,null);assert.deepEqual(running384.after.schedule.routeIds,['B']);
+  record('initial running is restored after successive reservation generations',async()=>{});
+  const paused384=await no384Setup(false,'error');
+  assert.equal(paused384.firstTerminated,true);assert.equal(paused384.pending.wasRunning,false);assert.equal(paused384.runningBefore,false);
+  assert.equal(paused384.after.running,false);assert.equal(paused384.after.pending,null);assert.deepEqual(paused384.after.schedule.routeIds,['B']);
+  record('initial paused state survives stale Worker error and latest success',async()=>{});
+
+  // Latest Worker failure restores the original running state and preserves editable draft.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no384ErrorWorkers=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.()}};
+    api.reset();const b=api.getUnitRefForTest('B'),route={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+30,y:b.y+125}],index:0,finalAngle:Math.PI/2,settling:false};
+    api.setRouteDraftForTest('B',route);api.setRunning(true);api.commitRouteDraft();const latest=workers.at(-1);latest.fail();
+    window.__no384Error={latest,pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,buttons:{commit:document.querySelector('#commitRoute').disabled,cancel:document.querySelector('#cancelRouteDraft').disabled}};
+  });
+  const error384=await page.evaluate(()=>({terminated:window.__no384Error.latest.terminated,pending:window.__no384Error.pending,draft:window.__no384Error.draft,running:window.__no384Error.running,buttons:window.__no384Error.buttons}));
+  assert.equal(error384.terminated,true);assert.equal(error384.pending,null);assert.equal(error384.draft.unitId,'B');assert.equal(error384.running,true);assert.deepEqual(error384.buttons,{commit:false,cancel:false});
+  record('latest Worker error restores running and keeps candidate draft editable',async()=>{});
+
+  // Cancelling an initially-paused draft must not resume or allow stale responses to resurrect it.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no384CancelWorkers=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.()}};
+    api.reset();const b=api.getUnitRefForTest('B'),route={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+20,y:b.y+120}],index:0,finalAngle:Math.PI/2,settling:false};
+    api.setRouteDraftForTest('B',route);api.setRunning(false);api.commitRouteDraft();const latest=workers.at(-1);api.cancelRouteDraft();
+    const before={latest,pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule()};
+    latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});latest.fail();
+    window.__no384Cancel={before,after:{pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes()}};
+  });
+  const cancel384=await page.evaluate(()=>({terminated:window.__no384Cancel.before.latest.terminated,pending:window.__no384Cancel.before.pending,draft:window.__no384Cancel.before.draft,runningBefore:window.__no384Cancel.before.running,scheduleBefore:window.__no384Cancel.before.schedule,after:window.__no384Cancel.after}));
+  assert.equal(cancel384.terminated,true);assert.equal(cancel384.pending,null);assert.equal(cancel384.draft,null);assert.equal(cancel384.runningBefore,false);assert.equal(cancel384.scheduleBefore,null);
+  assert.equal(cancel384.after.pending,null);assert.equal(cancel384.after.draft,null);assert.equal(cancel384.after.running,false);assert.equal(cancel384.after.schedule,null);assert.equal(cancel384.after.routes.find(u=>u.id==='B').route,null);
+  record('paused draft cancellation remains paused and stale Worker responses remain inert',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
