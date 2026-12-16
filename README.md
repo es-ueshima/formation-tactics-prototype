@@ -313,3 +313,4 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.388：自然完了・手動解除・敗走と候補draft予約](docs/verification/388-existing-route-terminal-state-during-draft.md)
 - [No.389：複数既存経路の部分終了と残存経路の再計画](docs/verification/389-partial-terminal-routes-replanning.md)
+- [No.390：部分再計画後の最終経路終了とschedule終端記録](docs/verification/390-terminal-state-after-partial-replan.md)
