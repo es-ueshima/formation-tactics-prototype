@@ -13,7 +13,7 @@
 - [x] 初期paused → B draft取消 → 古いWorker成功・失敗：paused維持、経路・予約の復活なし
 
 ## 判定
-4シナリオをNo.355 browser workflow harnessへ追加。統合HTML・Worker・Playwright harnessの構文検査とソース監査を実施予定。実Chromium E2Eは未実行。
+4シナリオをNo.355 browser workflow harnessへ追加。統合HTML inline script・Worker・Playwright harnessの構文検査はすべてPASS。再生状態の継承・復元・世代無効化・取消を含むソース監査10/10 PASS。実Chromium E2Eは未実行。
 
 ## 次
 No.385：候補draft置換・競合失敗・Worker起動例外・リサイズ時の再生状態保持を横断確認する。
