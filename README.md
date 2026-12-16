@@ -312,3 +312,4 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [No.387：連続リサイズ中の旧Worker応答・draft取消](docs/verification/387-stale-worker-and-draft-cancel-after-resize.md)
 
 - [No.388：自然完了・手動解除・敗走と候補draft予約](docs/verification/388-existing-route-terminal-state-during-draft.md)
+- [No.389：複数既存経路の部分終了と残存経路の再計画](docs/verification/389-partial-terminal-routes-replanning.md)
