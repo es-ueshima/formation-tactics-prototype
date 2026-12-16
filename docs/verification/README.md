@@ -830,3 +830,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-16追記：No.378 draft owner以外の敗走・経路解除とWorkerエラー時のdraft維持
 
 [No.378検証記録](378-non-owner-rout-route-removal-draft-preservation.md)：Worker onerror時、予約時と現在の部隊状態に差があればdraftを渡さず再予約していたため、draft owner以外の部隊が敗走／経路解除されると有効draftが失われる問題を修正。onerrorもreplanLatestGlobalMove(pending)へ統一し、有効ownerのdraftを維持して最新状態で再予約する。敗走ケースと手動route解除ケースをPlaywrightハーネスへ追加。HTML inline script／Worker／ハーネス構文PASS、ソース監査7/7。実Chromium／実Worker E2E未実施。
+
+
+## 2026-12-16追記：No.379 シナリオ読込・リセットと旧draft参照の隔離
+
+[No.379検証記録](379-scenario-load-reset-stale-draft-owner-isolation.md)：シナリオ読込・リセットでは旧Workerを停止しtask IDを更新、pending／schedule／routeDraftをクリアしてからユニットを再生成する既存処理を監査。draft ownerはIDだけでなく現行units配列とのオブジェクト同一性を検証する。テストAPIに実ユニット参照取得を追加し、シナリオ読込／リセットで旧・新参照が異なること、旧Workerの遅延成功／エラーがdraftやscheduleを復活させないことをPlaywrightハーネスへ追加。HTML／Worker／ハーネス構文PASS、ソース監査10/10。実Chromium／実Worker E2E未実施。
