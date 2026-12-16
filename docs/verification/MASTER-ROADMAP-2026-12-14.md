@@ -1034,4 +1034,9 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 
 [No.377記録](377-rout-route-removal-resize-draft-owner-race.md)：pending中のdraft ownerが敗走した後のresizeで、draft routeを敗走部隊へ再付与し得る経路を修正。requestGlobalMoveSchedule入口でdraft ownerを検証し、無効draftを破棄して残存部隊だけを再予約する。敗走と手動route解除が混在する場合の中断理由も、全対象が敗走した場合だけrout、それ以外はroute-removedとなるよう修正。回帰テスト2件追加。HTML inline script／Worker／Playwrightハーネス構文PASS、ソース監査11/11。実Chromium／実Worker E2E未実施。
 
-**次工程：** No.378で、pending draft owner以外の部隊が敗走・route解除された際にdraftの維持と再予約対象が正しく分離されるか、さらに状態変化後に届くWorker失敗／onerrorが古いdraftやscheduleを復活させないかを検証する。
+**次工程：** No.379で、pending中のdraft ownerが生存していても部隊の所属変更・ユニット再生成・シナリオ読込が発生した場合に、旧オブジェクト参照を持つdraftが新しいユニットへ誤適用されないかを検証する。
+
+
+## 2026-12-16追記：No.378 draft owner以外の敗走・経路解除とWorkerエラー時のdraft維持
+
+[No.378記録](378-non-owner-rout-route-removal-draft-preservation.md)：Worker onerror時の状態差分分岐がdraftを渡さず再予約していた不整合を修正し、replanLatestGlobalMove(pending)へ統一。有効なdraft ownerのdraftを維持しつつ、敗走／経路解除された別部隊のrouteを除外して再予約する。Playwrightハーネスに2ケース追加。HTML／Worker／ハーネス構文PASS、ソース監査7/7。実Chromium／実Worker E2E未実施。
