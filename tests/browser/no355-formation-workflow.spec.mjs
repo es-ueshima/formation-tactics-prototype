@@ -1503,6 +1503,101 @@ try {
   assert.ok(postMessageFailure.afterReset.routes.every(u=>!u.route));
   record('postMessage exception terminates Worker, restores playback and leaves no state after reset',async()=>{});
 
+
+  // No.381: candidate conflict must not replace an already active schedule.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no381Workers=workers;
+    window.Worker=class {
+      constructor(){this.terminated=false;workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+      fail(){this.onerror?.()}
+    };
+    api.reset();
+    const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
+    const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),globalStartAt:0,settling:false});
+    api.setUnit('A',{route:route(a,120,0)});
+    api.requestGlobalMoveSchedule();
+    const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,0,0],end:8,minGap:20});
+    api.setRouteDraftForTest('B',route(b,0,130));
+    api.setRunning(true);
+    api.commitRouteDraft();
+    const candidate=workers.at(-1);
+    const before=api.getGlobalMoveSchedule();
+    const aStart=api.getRoutes().find(u=>u.id==='A').route.globalStartAt;
+    candidate.reply({taskId:candidate.message.taskId,ok:false,reason:'no-safe-order',conflict:{unitA:'A',unitB:'B',distance:12,time:2}});
+    window.__no381Conflict={candidate,before,after:api.getGlobalMoveSchedule(),aStart,aAfter:api.getRoutes().find(u=>u.id==='A').route.globalStartAt,draft:api.getRouteDraftInfo(),pending:api.getGlobalMovePending(),state:api.getState(),buttons:{commit:document.querySelector('#commitRoute').disabled,cancel:document.querySelector('#cancelRouteDraft').disabled}};
+    api.cancelRouteDraft();
+    window.__no381Cancel={worker:workers.at(-1),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule(),aRoute:api.getRoutes().find(u=>u.id==='A').route};
+  });
+  const conflictAudit=await page.evaluate(()=>({terminated:window.__no381Conflict.candidate.terminated,before:window.__no381Conflict.before,after:window.__no381Conflict.after,aStart:window.__no381Conflict.aStart,aAfter:window.__no381Conflict.aAfter,draft:window.__no381Conflict.draft,pending:window.__no381Conflict.pending,running:window.__no381Conflict.state.running,buttons:window.__no381Conflict.buttons,cancel:window.__no381Cancel}));
+  assert.equal(conflictAudit.terminated,true);
+  assert.equal(conflictAudit.after.status,'candidate-blocked');
+  assert.deepEqual(conflictAudit.after.routeIds,conflictAudit.before.routeIds);
+  assert.equal(conflictAudit.aAfter,conflictAudit.aStart,'existing route start must not be changed by candidate conflict');
+  assert.equal(conflictAudit.draft.unitId,'B');
+  assert.equal(conflictAudit.pending,null);
+  assert.equal(conflictAudit.running,true);
+  assert.equal(conflictAudit.buttons.commit,false);
+  assert.equal(conflictAudit.buttons.cancel,false);
+  assert.equal(conflictAudit.cancel.draft,null);
+  assert.equal(conflictAudit.cancel.pending.hasDraft,false);
+  assert.deepEqual(conflictAudit.cancel.worker.message.units.filter(u=>u.route).map(u=>u.id),['A']);
+  assert.equal(conflictAudit.cancel.schedule.status,'candidate-blocked','old schedule remains until replacement reservation resolves');
+  await page.evaluate(()=>{const w=window.__no381Cancel.worker;w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,0,0],end:8,minGap:20});});
+  assert.deepEqual((await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule())).routeIds,['A']);
+  record('candidate conflict preserves active schedule; draft cancel re-reserves only existing route',async()=>{});
+
+  // No.381: candidate Worker error preserves the active schedule and is cancellable.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no381ErrorWorkers=workers;
+    window.Worker=class {
+      constructor(){this.terminated=false;workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+      fail(){this.onerror?.()}
+    };
+    api.reset();
+    const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
+    const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),globalStartAt:0,settling:false});
+    api.setUnit('A',{route:route(a,115,0)});
+    api.requestGlobalMoveSchedule();
+    const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[7,0,0],end:7,minGap:20});
+    api.setRouteDraftForTest('B',route(b,0,125));
+    api.setRunning(true);
+    api.commitRouteDraft();
+    const candidate=workers.at(-1);
+    const before=api.getGlobalMoveSchedule();
+    const aStart=api.getRoutes().find(u=>u.id==='A').route.globalStartAt;
+    candidate.fail();
+    window.__no381Error={candidate,before,after:api.getGlobalMoveSchedule(),aStart,aAfter:api.getRoutes().find(u=>u.id==='A').route.globalStartAt,draft:api.getRouteDraftInfo(),pending:api.getGlobalMovePending(),state:api.getState(),buttons:{commit:document.querySelector('#commitRoute').disabled,cancel:document.querySelector('#cancelRouteDraft').disabled}};
+    api.cancelRouteDraft();
+    window.__no381ErrorCancel={worker:workers.at(-1),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule()};
+  });
+  const errorAudit=await page.evaluate(()=>({terminated:window.__no381Error.candidate.terminated,before:window.__no381Error.before,after:window.__no381Error.after,aStart:window.__no381Error.aStart,aAfter:window.__no381Error.aAfter,draft:window.__no381Error.draft,pending:window.__no381Error.pending,running:window.__no381Error.state.running,buttons:window.__no381Error.buttons,cancel:window.__no381ErrorCancel}));
+  assert.equal(errorAudit.terminated,true);
+  assert.deepEqual(errorAudit.after.routeIds,errorAudit.before.routeIds);
+  assert.equal(errorAudit.after.status,'scheduled');
+  assert.equal(errorAudit.aAfter,errorAudit.aStart);
+  assert.equal(errorAudit.draft.unitId,'B');
+  assert.equal(errorAudit.pending,null);
+  assert.equal(errorAudit.running,true);
+  assert.equal(errorAudit.buttons.commit,false);
+  assert.equal(errorAudit.buttons.cancel,false);
+  assert.equal(errorAudit.cancel.draft,null);
+  assert.equal(errorAudit.cancel.pending.hasDraft,false);
+  assert.deepEqual(errorAudit.cancel.worker.message.units.filter(u=>u.route).map(u=>u.id),['A']);
+  assert.equal(errorAudit.cancel.schedule.status,'scheduled');
+  await page.evaluate(()=>{const w=window.__no381ErrorCancel.worker;w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[7,0,0],end:7,minGap:20});});
+  assert.deepEqual((await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule())).routeIds,['A']);
+  record('candidate Worker error preserves active schedule; draft cancel re-reserves only existing route',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
