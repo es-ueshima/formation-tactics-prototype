@@ -1111,3 +1111,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 [No.395検証記録](395-mixed-terminal-replan-state-race.md)：A自然完了＋B手動解除後のC-only再計画pending中にC routeを解除し、B routeを追加。旧Worker successでmovement snapshot差分を検出し、最新WorkerをB-onlyで再生成すること、旧Worker error callbackが最新pending／scheduleを変更しないこと、最新success後もAの完了markerとCの解除状態が維持されることを確認。製品コード変更なし。HTML inline script／Worker／Playwrightハーネス構文PASS、追加assertion 18件。実Chromium E2E未実施。
 
 **次工程：** No.396で、混在終端状態からの再計画における最新Worker失敗時のblocked収束と、旧schedule metadata／終了routeの非復活を確認する。
+
+
+## 2026-12-17追記：No.396 混在終端状態からの最新Worker失敗
+
+[No.396検証記録](396-mixed-terminal-latest-worker-failure.md)：A自然完了＋B手動解除後のC-only再計画失敗、および再計画中のC解除・B route追加後に最新B-only Workerが失敗するケースを追加。最新失敗はcleanなblocked／worker-errorへ収束し、旧completedAt／interruptedAtを継承せず、終了済みA/C routeを復活させない。B routeは未予約状態で保持。製品コード変更なし。31 assertion、HTML／Worker／Playwright構文PASS、source audit 12/12。実Chromium E2E未実施。
