@@ -1090,3 +1090,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 [No.392検証記録](./392-stale-worker-generations-after-terminal-schedule.md)：complete後／interrupted後の新規予約pending中にさらに再予約し、先行Workerの遅延success／errorが最新pendingや終端済みscheduleを変更しないことを確認。最新Worker successだけが新route集合のscheduleを確定し、最新Worker errorは旧interruptedAt／reasonを持たないblocked／worker-errorへ遷移する。予約前のrunning状態も最新success後に復元される。製品コード変更なし。HTML inline script／Worker／Playwrightハーネス構文PASS、ソース契約監査12/12。実Chromium E2E未実施。
 
 **次工程：** No.393で、最新Worker成功直後に経路の自然完了・手動解除・敗走が発生する境界を検証し、新scheduleの初回updateが完了／中断を誤判定しないことを確認する。
+
+
+## 2026-12-16追記：No.393 最新Worker成功直後の経路終端判定
+
+[No.393検証記録](./393-terminal-state-immediately-after-schedule-success.md)：最新Worker成功直後の初回schedule updateで、自然完了・手動解除・敗走を個別に発生させる3パターンを追加。自然完了はcomplete／completedAt、手動解除はinterrupted／route-removed、敗走はinterrupted／rout-no-valid-routesとなり、敗走時に空Workerを起動しないことを確認。新scheduleのrouteCompletedAt初期化とstartElapsed比較、routedFlags先行判定で成立。製品コード変更なし。HTML inline script／Worker／Playwrightハーネス構文PASS、ソース契約監査16/16。実Chromium E2E未実施。
+
+**次工程：** No.394で、複数部隊の同一tick内の自然完了・手動解除・敗走が混在する場合のschedule終端判定と残存routeの扱いを検証する。
