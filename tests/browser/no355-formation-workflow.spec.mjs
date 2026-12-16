@@ -1234,7 +1234,7 @@ try {
     api.setUnit('A',{route:null});
     api.setUnit('B',{route:route(b.x,b.y,b.x+90,b.y+70)});
     api.setRouteDraftForTest('A',route(a.x,a.y,a.x+130,a.y+35));
-    api.requestGlobalMoveSchedule(api.getRouteDraftInfo()?{unit:a,route:{pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+130,y:a.y+35}],index:0,finalAngle:0,settling:false},simplification:null}:null,false);
+    api.commitRouteDraft();
     const old=workers.at(-1);
     api.setUnit('A',{routed:true});
     const canvas=document.querySelector('canvas'),rect=canvas.getBoundingClientRect();
@@ -1292,7 +1292,7 @@ try {
   assert.equal(removalAudit.schedule.status,'interrupted','invalidated prior schedule should be recorded as interrupted, not completed');
   assert.equal(removalAudit.schedule.reason,'route-removed','mixed manual route removal and rout should be classified as route removal');
   assert.equal(removalAudit.schedule.active,false);
-  assert.equal(removalAudit.workerTerminated,false,'response source is the active worker before it is handled');
+  assert.equal(removalAudit.workerTerminated,true,'handled stale response must invalidate and terminate its Worker');
   record('route removal plus another unit rout rejects stale plan and records interruption',async()=>{});
 
   assert.deepEqual(pageErrors, [], 'browser console page errors');
