@@ -838,3 +838,6 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 
 
 - [No.380：draft予約のWorker生成・送信例外とシナリオ境界](380-draft-worker-startup-exception-and-scenario-boundary.md)：Worker constructor／postMessageの同期例外時にpendingを解除し、生成済みWorkerをterminateするよう修正。draft・ボタン・再生状態の復帰、および失敗後のシナリオ読込／リセットによる状態クリアをPlaywright回帰ケースへ追加。HTML／Worker／ハーネス構文PASS、ソース監査12/12。実Chromium／実Worker E2E未実施。
+
+
+- [No.381：既存schedule中の候補draft失敗・Workerエラー・取消](381-candidate-draft-failure-preserves-active-schedule.md)：既存A scheduleを維持したままB候補の衝突／Workerエラーを処理し、draft取消後はAだけを再予約する回帰ケースを追加。既存製品コードで契約を満たすため製品変更なし。HTML／Worker／ハーネス構文PASS、ソース監査14/14。実Chromium／実Worker E2E未実施。
