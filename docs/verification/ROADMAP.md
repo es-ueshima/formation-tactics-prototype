@@ -4683,3 +4683,19 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 ### 次の検証：No.388
 既存経路の自然完了・手動解除・敗走が候補draftの再予約中／取消直後に発生した場合のschedule完了・中断状態を確認する。
 
+
+### No.388：自然完了・手動解除・敗走と候補draft予約（2026-12-16）
+
+- [x] 候補draft予約中の既存経路自然完了で候補だけを再計画
+- [x] 自然完了後のdraft取消でscheduleをcompleteとして保持
+- [x] 手動解除後のdraft取消でroute-removed interruptionを保持
+- [x] 敗走後のdraft取消でrout interruptionを保持
+- [x] schedule状態更新と残存経路再計画を修正
+- [x] 3シナリオをNo.355 browser workflow harnessへ追加
+- [ ] 実Chromium E2E
+
+詳細：[No.388](388-existing-route-terminal-state-during-draft.md)。
+
+### 次の検証：No.389
+複数既存経路の一部完了・解除・敗走後に残存経路を再計画し、完了済み部隊を再混入させないことを確認する。
+
