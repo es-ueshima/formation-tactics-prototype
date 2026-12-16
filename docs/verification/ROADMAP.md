@@ -4711,3 +4711,20 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 ### 次の検証：No.390
 部分再計画後の残存経路がさらに自然完了・手動解除・敗走する連続遷移と、scheduleの完了／中断理由・時刻の一貫性を確認する。
 
+
+
+### No.392：終端済みschedule後の旧Worker世代競合（2026-12-16）
+
+- [x] complete後の新規予約pending中に再予約し、旧Worker success／errorを無効化
+- [x] interrupted後の新規予約pending中に再予約し、旧Worker success／errorを無効化
+- [x] 最新Worker successだけが新route集合・新startElapsedを確定
+- [x] 最新Worker errorは旧terminal metadataを継承せずblocked／worker-errorへ遷移
+- [x] 最新successだけが予約前のrunning状態を復元
+- [x] 2シナリオをNo.355 browser workflow harnessへ追加
+- [x] 製品コード変更不要（task generationとcallback guardで成立）
+- [ ] 実Chromium E2E
+
+詳細：[No.392](392-stale-worker-generations-after-terminal-schedule.md)。
+
+### 次の検証：No.393
+最新Worker成功直後の自然完了・手動解除・敗走と、schedule初回updateの競合を確認する。
