@@ -841,3 +841,6 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 
 
 - [No.381：既存schedule中の候補draft失敗・Workerエラー・取消](381-candidate-draft-failure-preserves-active-schedule.md)：既存A scheduleを維持したままB候補の衝突／Workerエラーを処理し、draft取消後はAだけを再予約する回帰ケースを追加。既存製品コードで契約を満たすため製品変更なし。HTML／Worker／ハーネス構文PASS、ソース監査14/14。実Chromium／実Worker E2E未実施。
+
+
+- [No.382：既存schedule中の候補draft予約と既存部隊の状態変化](382-existing-schedule-candidate-draft-state-change.md)：候補Bの予約pending中に既存Aのroute解除・敗走・自然到着が起きた場合を検証。古いWorker応答を破棄し、有効なB draftだけで再計画・確定すること、pending中にA-only scheduleを誤ってcompleteにしないことを回帰ケース3件で確認。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース監査14/14。実Chromium／実Worker E2E未実施。
