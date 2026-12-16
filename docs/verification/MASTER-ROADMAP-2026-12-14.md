@@ -1064,4 +1064,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 
 [No.382検証記録](./382-existing-schedule-candidate-draft-state-change.md)：Aの既存schedule中にB候補draftを予約し、Aの手動route解除・敗走・自然到着が重なる3ケースを追加。古いWorker成功／エラー応答は状態差分で無効化され、有効なB draftを維持してBのみを再計画・確定する。自然到着ケースではpending中に旧A-only scheduleをcompleteへ誤遷移させないことも確認。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース監査14/14。実Chromium／実Worker E2E未実施。
 
-**次工程：** No.383で、既存schedule中の候補draft再計画が連続して発生する場合（A状態変化→B状態変化→候補経路編集／取消）を検証し、draft所有権・scheduleの世代・Worker応答順が交差しても最新の意図だけが確定することを確認する。
+
+
+## 2026-12-16追記：No.383 連続再計画・候補経路編集・取消とWorker応答順
+
+[No.383検証記録](./383-sequential-replan-draft-edit-cancel-worker-order.md)：A/Cのroute状態変化が連続した後にB draftを編集確定し、先行Workerの遅延成功／エラー応答を順不同で返すケースを追加。最新taskと編集後routeだけが有効であること、pending中の取消で最新Workerが停止し、取消後の遅延応答でもB route／scheduleが復活しないことを確認。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース監査14/14。実Chromium／実Worker E2E未実施。
+
+**次工程：** No.384で、連続再計画中の再生状態（予約開始前のrunning／paused）とWorker成功・失敗・取消の組合せを監査し、複数世代の予約が重なっても再生状態が古いWorkerにより誤復元されないことを確認する。
