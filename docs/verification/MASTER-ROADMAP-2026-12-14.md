@@ -1013,4 +1013,11 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 
 [No.374記録](374-route-edit-during-pending-reservation.md)：pending中のCanvas経路編集を一律拒否していたpointerdownガードを除去し、既存経路を編集できるよう修正。routeDraft確定時はpendingの旧Workerをterminateしてtask IDを更新し、新経路で再予約する。到着マーカーは編集プレビュー中は保持し、確定時点でnullへ戻す。Playwrightハーネスに実Canvas編集、旧Workerの遅延成功／失敗、最新Workerによるroute確定、編集取消後の旧経路再予約を追加。HTML inline script／Worker／Playwrightハーネス構文PASS。実Chromium／実Worker E2E未実施。
 
-**次工程：** No.375で、経路編集のpointercancel・部隊切替・経路取消がpending予約と混在した場合のdraft所有者／予約所有者を監査する。
+**次工程：** No.376で、pending中の経路編集に対する画面リサイズ・速度変更・一時停止／再開の競合を監査し、route座標と予約Worker入力が同じ最新状態を参照するか確認する。
+
+
+## 2026-12-16追記：No.375 経路編集取消・部隊切替と予約状態の整合性
+
+[No.375記録](375-route-edit-cancel-and-unit-switch.md)：予約中の経路編集でpointercancelが発生した場合、編集途中のdraftだけを破棄し、確定済みrouteと有効なWorker予約を維持することを実Canvasテストへ追加。Aの経路編集draft確定後にBへ部隊切替した場合は、Aのdraftを破棄し、旧Workerを無効化してAの確定済みrouteだけを新task IDで再予約するケースを追加。現行製品コードで契約を満たすため製品変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース監査PASS。実Chromium／実Worker E2E未実施。
+
+**次工程：** No.376で、pending中の経路編集に対する画面リサイズ・速度変更・一時停止／再開の競合を監査し、route座標と予約Worker入力が同じ最新状態を参照するか確認する。
