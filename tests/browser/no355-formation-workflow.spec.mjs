@@ -292,6 +292,7 @@ try {
   assert.ok(existingRoute && existingRoute.points.length);
   await page.evaluate(() => window.__generalBattleTest.requestGlobalMoveSchedule(null,false));
   const supersededRouteWorker = await page.evaluate(() => window.__fakeMoveWorkers.at(-1));
+  await page.evaluate(() => window.__generalBattleTest.setUnit('A',{routeCompletedAt:999}));
   const routeMid = {
     x: (existingRoute.pivot.x + existingRoute.points[0].x) / 2,
     y: (existingRoute.pivot.y + existingRoute.points[0].y) / 2
@@ -303,6 +304,7 @@ try {
   await page.mouse.up();
   assert.equal((await state()).hasRouteDraft,true,'route edit should produce a draft while reservation is pending');
   assert.equal((await state()).movementPending,true,'editing alone must not silently replace the pending reservation');
+  assert.equal((await unitA()).routeCompletedAt,999,'an uncommitted edit must not clear the old marker');
   await click('commitRoute');
   const replacementPending = await page.evaluate(() => window.__generalBattleTest.getGlobalMovePending());
   assert.ok(replacementPending && replacementPending.taskId);
