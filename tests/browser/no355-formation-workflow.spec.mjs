@@ -1295,6 +1295,82 @@ try {
   assert.equal(removalAudit.workerTerminated,true,'handled stale response must invalidate and terminate its Worker');
   record('route removal plus another unit rout rejects stale plan and records interruption',async()=>{});
 
+
+  // No.378: a non-owner rout must preserve a still-valid draft when the old Worker errors.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){this.url=url;this.terminated=false;workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+      fail(){this.onerror?.()}
+    };
+    api.reset();
+    const route=(x,y,ex,ey)=>({pivot:{x,y},anchor:{x:0,y:0},points:[{x:ex,y:ey}],index:0,finalAngle:Math.atan2(ey-y,ex-x),settling:false});
+    const a=api.getState().units.find(u=>u.id==='A'),b=api.getState().units.find(u=>u.id==='B');
+    api.setUnit('B',{route:route(b.x,b.y,b.x+30,b.y+120)});
+    api.setRouteDraftForTest('A',route(a.x,a.y,a.x+120,a.y+10));
+    api.commitRouteDraft();
+    const stale=workers.at(-1);
+    api.setUnit('B',{routed:true});
+    stale.fail();
+    window.__no378Rout={stale,latest:workers.at(-1),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo()};
+  });
+  const routDraftAudit=await page.evaluate(()=>({terminated:window.__no378Rout.stale.terminated,pending:window.__no378Rout.pending,draft:window.__no378Rout.draft,latestMessage:window.__no378Rout.latest?.message||null}));
+  assert.equal(routDraftAudit.terminated,true,'stale Worker with changed movement state must be invalidated');
+  assert.equal(routDraftAudit.pending.hasDraft,true,'valid draft must be retained when a different unit routs');
+  assert.equal(routDraftAudit.draft.unitId,'A','draft ownership must remain with surviving A');
+  assert.ok(routDraftAudit.latestMessage.units.some(u=>u.id==='A'&&u.route),'replacement Worker must include A draft route');
+  assert.ok(!routDraftAudit.latestMessage.units.some(u=>u.id==='B'&&u.route),'routed B route must not enter replacement Worker');
+  await page.evaluate(()=>{
+    const w=window.__no378Rout.latest;
+    w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+  });
+  const routDraftCommit=await page.evaluate(()=>({a:window.__generalBattleTest.getRoutes().find(u=>u.id==='A').route,s:window.__generalBattleTest.getGlobalMoveSchedule(),draft:window.__generalBattleTest.getRouteDraftInfo()}));
+  assert.ok(routDraftCommit.a,'surviving draft owner A route should commit after replacement Worker succeeds');
+  assert.deepEqual(routDraftCommit.s.routeIds,['A']);
+  assert.equal(routDraftCommit.draft,null);
+  record('non-owner rout preserves valid draft through stale Worker error and replanning',async()=>{});
+
+  // No.378: a non-owner manual route removal must also preserve the draft on Worker error.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){this.url=url;this.terminated=false;workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+      fail(){this.onerror?.()}
+    };
+    api.reset();
+    const route=(x,y,ex,ey)=>({pivot:{x,y},anchor:{x:0,y:0},points:[{x:ex,y:ey}],index:0,finalAngle:Math.atan2(ey-y,ex-x),settling:false});
+    const a=api.getState().units.find(u=>u.id==='A'),b=api.getState().units.find(u=>u.id==='B');
+    api.setUnit('B',{route:route(b.x,b.y,b.x+30,b.y+120)});
+    api.setRouteDraftForTest('A',route(a.x,a.y,a.x+120,a.y+10));
+    api.commitRouteDraft();
+    const stale=workers.at(-1);
+    api.setUnit('B',{route:null});
+    stale.fail();
+    window.__no378Removal={stale,latest:workers.at(-1),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo()};
+  });
+  const removalDraftAudit=await page.evaluate(()=>({terminated:window.__no378Removal.stale.terminated,pending:window.__no378Removal.pending,draft:window.__no378Removal.draft,latestMessage:window.__no378Removal.latest?.message||null}));
+  assert.equal(removalDraftAudit.terminated,true);
+  assert.equal(removalDraftAudit.pending.hasDraft,true,'valid draft must survive another unit route removal');
+  assert.equal(removalDraftAudit.draft.unitId,'A');
+  assert.ok(removalDraftAudit.latestMessage.units.some(u=>u.id==='A'&&u.route));
+  assert.ok(!removalDraftAudit.latestMessage.units.some(u=>u.id==='B'&&u.route));
+  await page.evaluate(()=>{
+    const w=window.__no378Removal.latest;
+    w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+  });
+  const removalDraftCommit=await page.evaluate(()=>({a:window.__generalBattleTest.getRoutes().find(u=>u.id==='A').route,s:window.__generalBattleTest.getGlobalMoveSchedule()}));
+  assert.ok(removalDraftCommit.a);
+  assert.deepEqual(removalDraftCommit.s.routeIds,['A']);
+  record('non-owner route removal preserves valid draft through stale Worker error and replanning',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
