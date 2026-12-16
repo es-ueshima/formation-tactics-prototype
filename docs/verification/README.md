@@ -847,3 +847,7 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 
 
 - [No.383：連続再計画・候補経路編集・取消とWorker応答順](383-sequential-replan-draft-edit-cancel-worker-order.md)：A/Cの状態変化2回→B draft編集→先行Workerの遅延成功／エラー→B draft取消を連続させ、最新のtask／draftだけが有効で取消後にroute／scheduleが復活しない回帰ケースを追加。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース監査14/14。実Chromium／実Worker E2E未実施。
+
+## 2026-12-16追記：No.390 部分再計画後の最終経路終了とschedule終端記録
+
+[No.390検証記録](390-terminal-state-after-partial-replan.md)：A自然完了＋B手動解除後にCだけを再計画し、Cの自然完了／手動解除／敗走を連続させる3ケースを追加。complete／interruptedの状態、理由、completedAt／interruptedAtの一致と終端後の不変性、敗走時に空Workerを起動しないことを確認。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース契約監査13/13。実Chromium E2E未実施。
