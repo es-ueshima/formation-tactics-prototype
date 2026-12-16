@@ -1077,3 +1077,9 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 [No.390検証記録](./390-terminal-state-after-partial-replan.md)：No.389でCだけに部分再計画した後、Cの自然完了・手動解除・敗走を連続検証。自然完了はcomplete／completedAt、手動解除はinterrupted／route-removed、敗走はinterrupted／rout-no-valid-routesとなり、終端時刻・理由が後続updateで不変であることを確認。敗走時は空Workerを起動しない。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース監査13/13。実Chromium E2E未実施。
 
 **次工程：** No.391で、終端済みscheduleの後に新しいrouteを追加・再予約した場合、前回の終端時刻・理由が新scheduleへ持ち越されないことを確認する。
+
+## 2026-12-16追記：No.391 終端済みschedule後の新規予約分離
+
+[No.391検証記録](./391-fresh-schedule-after-terminal-state.md)：complete後のB route再予約と、interrupted／route-removed後のC route再予約を検証。Worker成功時に新scheduleがrouteIds・order・delays・durations・startElapsed・routedFlagsから再構築され、旧completedAt／interruptedAt／reason／lastErrorを継承しない。新routeのrouteCompletedAtもnullへ初期化される。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース監査15/15。実Chromium E2E未実施。
+
+**次工程：** No.392で、新規schedule予約中の状態変化・再予約・旧Worker応答の競合を検証し、最新Worker世代だけが新scheduleを確定することを確認する。
