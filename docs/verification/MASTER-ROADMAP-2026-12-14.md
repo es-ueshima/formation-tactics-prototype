@@ -986,3 +986,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 [No.370記録](370-partial-rout-survivor-replanning.md)：A/Bの複数部隊予約中にAだけが敗走した場合、routedFlags差分から再予約へ進み、Worker入力には残存Bのrouteだけが有効に渡されることをPlaywright回帰ケースへ追加。新Worker成功後はrouteIds／order／delays／durations／endを再構築し、Aの部分敗走ではscheduleを中断扱いにせず、Bの自然到着でcompleteとする。現行製品コードの追加修正は不要と判断。HTML inline script／Worker／Playwrightハーネス構文PASS。実Chromium／実Worker E2E未実施。
 
 **次工程：** No.371で部分敗走の再予約中に残存部隊も敗走する、または残存部隊の経路が手動解除されるケースを検査し、古いWorker応答を含めて中断・解除・正常完了の状態が混線しないことを確認する。
+
+
+## 2026-12-16追記：No.371 部分敗走後の再予約競合と経路手動解除
+
+[No.371記録](371-partial-rout-stale-replan-and-manual-route-removal.md)：A敗走後のB再予約pending中にBも敗走するケースを追加し、古いWorker応答が採用されず、全対象敗走で中断となることを検査。さらに、route=nullだけで正常完了としていた判定を修正。moveBlue()が実際に最終旋回を終えた場合だけrouteCompletedAtを記録し、新予約時にマーカーをリセット。手動route解除はroute-removedとして中断表示し、敗走中断と理由を区別する。HTML／Worker／Playwright構文PASS、ソース監査8項目PASS。実Chromium／実Worker E2E未実施。
+
+**次工程：** No.372でrouteCompletedAtの保存・シナリオ読込・リセット・新規指示時初期化を監査し、過去の到着マーカーが別試合や新経路に漏れないことを確認。
