@@ -1000,3 +1000,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 [No.372記録](372-route-completion-marker-lifecycle.md)：`routeCompletedAt` をシナリオ保存対象から除外し、読込・リセット時に `null` へ初期化。新規予約成功時のマーカークリア、過去マーカーを持つ部隊の新規経路手動解除、保存JSONへの非混入、読込後の初期化、リセット後の全ユニット初期化を回帰テストへ追加。HTML inline script／3 Worker／Playwrightハーネス構文PASS、ソース監査8/8。実Chromium／実Worker E2E未実施。
 
 **次工程：** No.373で自然到着直後の即時再予約、同一elapsed内の複数予約、読込後の時間巻き戻しに対し、古い `routeCompletedAt` が新scheduleの完了条件を満たさないことを検証する。
+
+
+## 2026-12-16追記：No.373 同一時刻の再予約・シナリオ時間巻き戻し監査
+
+[No.373記録](373-same-tick-reservation-and-scenario-time-rewind.md)：同一elapsed時刻での再予約時に旧到着マーカーがクリアされ、手動経路解除が正常完了にならないことを回帰テスト化。さらにシナリオ読込による時間巻き戻し時、pending Workerを停止・無効化し、古い成功応答でscheduleが復活しないことを追加検査。製品コード変更なし。HTML／3 Worker／Playwrightハーネス構文PASS、ソース監査8/8。実Chromium／実Worker E2E未実施。
+
+**次工程：** No.374で予約中の経路再編集・置換に対し、旧経路の到着マーカーや旧Worker応答が新経路へ漏れないことを監査する。
