@@ -658,7 +658,7 @@ try {
     api.setUnit('A',{route:null,routed:true});
     api.updateGlobalMovementSchedule();
   });
-  const routedRouteLoss=await page.evaluate(()=>({schedule:window.__generalBattleTest.getGlobalMoveSchedule(),status:document.querySelector('#status').textContent}));
+  const routedRouteLoss=await page.evaluate(()=>({schedule:window.__generalBattleTest.getGlobalMoveSchedule(),status:document.querySelector('#status').textContent,marker:window.__generalBattleTest.getState().units.find(v=>v.id==='B').routeCompletedAt}));
   assert.equal(routedRouteLoss.schedule,null,'routed route loss must clear/replan, not retain a completed schedule');
   assert.notEqual(routedRouteLoss.status,'移動完了','routed unit must never be announced as arrived');
 
@@ -902,7 +902,7 @@ try {
     api.updateGlobalMovementSchedule();
   });
   const manualRemoval=await page.evaluate(()=>({schedule:window.__generalBattleTest.getGlobalMoveSchedule(),status:document.querySelector('#status').textContent}));
-  assert.equal(window.__no372MarkerAfterNewRoute,null,'a newly accepted route clears the previous arrival marker');
+  assert.equal(manualRemoval.marker,null,'a newly accepted route clears the previous arrival marker');
   assert.equal(manualRemoval.schedule.status,'interrupted','manual route removal cannot be mistaken for natural completion');
   assert.equal(manualRemoval.schedule.reason,'route-removed','manual route removal has a distinct interruption reason');
   assert.ok(Number.isFinite(manualRemoval.schedule.interruptedAt),'manual route removal records interruption time');
