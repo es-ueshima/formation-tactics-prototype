@@ -1987,6 +1987,66 @@ try {
   assert.equal(interruptions388.removed.schedule.reason,'route-removed');assert.equal(interruptions388.routed.schedule.reason,'rout-no-valid-routes');
   record('manual removal and rout after candidate cancellation are recorded as interruptions',async()=>{});
 
+
+  // No.389: natural completion + manual removal must leave only the live survivor.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no389MixedRemoval=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();for(const id of ['A','B','C']){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+100,y:u.y+25}],index:0,finalAngle:0,settling:false}})}
+    api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,5,5],end:5,minGap:20});
+    const completedAt=api.getState().elapsed+1;api.setUnit('A',{route:null,routeCompletedAt:completedAt});api.setUnit('B',{route:null,routeCompletedAt:null});
+    api.updateGlobalMovementSchedule();const latest=workers.at(-1),input=latest.message.units.map(u=>u.id);
+    latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    window.__no389MixedRemovalResult={initialTerminated:initial.terminated,input,after:{schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes(),state:api.getState()}};
+  });
+  const mixedRemoval389=await page.evaluate(()=>window.__no389MixedRemovalResult);
+  assert.equal(mixedRemoval389.initialTerminated,true);assert.deepEqual(mixedRemoval389.input,['C']);
+  assert.deepEqual(mixedRemoval389.after.schedule.routeIds,['C']);
+  assert.equal(mixedRemoval389.after.routes.find(x=>x.id==='A').route,null);assert.equal(mixedRemoval389.after.routes.find(x=>x.id==='B').route,null);
+  assert.ok(mixedRemoval389.after.routes.find(x=>x.id==='C').route);
+  assert.ok(Number.isFinite(mixedRemoval389.after.state.units.find(x=>x.id==='A').routeCompletedAt));
+  record('natural completion plus manual removal replans only the remaining C route',async()=>{});
+
+  // No.389: natural completion + rout must likewise exclude both terminal units.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no389MixedRout=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();for(const id of ['A','B','C']){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+90,y:u.y+30}],index:0,finalAngle:0,settling:false}})}
+    api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,5,5],end:5,minGap:20});
+    const completedAt=api.getState().elapsed+1;api.setUnit('A',{route:null,routeCompletedAt:completedAt});api.setUnit('B',{routed:true});
+    api.updateGlobalMovementSchedule();const latest=workers.at(-1),input=latest.message.units.map(u=>u.id);
+    latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    window.__no389MixedRoutResult={initialTerminated:initial.terminated,input,after:{schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes(),state:api.getState()}};
+  });
+  const mixedRout389=await page.evaluate(()=>window.__no389MixedRoutResult);
+  assert.equal(mixedRout389.initialTerminated,true);assert.deepEqual(mixedRout389.input,['C']);
+  assert.deepEqual(mixedRout389.after.schedule.routeIds,['C']);
+  assert.equal(mixedRout389.after.routes.find(x=>x.id==='A').route,null);
+  assert.equal(mixedRout389.after.state.units.find(x=>x.id==='B').routed,true);
+  assert.ok(mixedRout389.after.routes.find(x=>x.id==='C').route);
+  assert.ok(Number.isFinite(mixedRout389.after.state.units.find(x=>x.id==='A').routeCompletedAt));
+  record('natural completion plus rout replans only the remaining C route',async()=>{});
+
+  // No.389: when all scheduled routes are terminal, no completed or routed unit is reintroduced.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no389AllTerminal=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();for(const id of ['A','B','C']){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+90,y:u.y+30}],index:0,finalAngle:0,settling:false}})}
+    api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,5,5],end:5,minGap:20});
+    api.setUnit('A',{route:null,routeCompletedAt:api.getState().elapsed+1});api.setUnit('B',{route:null,routeCompletedAt:null});api.setUnit('C',{routed:true});
+    api.updateGlobalMovementSchedule();
+    window.__no389AllTerminalResult={workers:workers.length,pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes(),state:api.getState()};
+  });
+  const allTerminal389=await page.evaluate(()=>window.__no389AllTerminalResult);
+  assert.equal(allTerminal389.workers,1,'no empty replacement Worker should be started');
+  assert.equal(allTerminal389.pending,null);assert.equal(allTerminal389.schedule.active,false);assert.equal(allTerminal389.schedule.status,'interrupted');
+  assert.equal(allTerminal389.routes.find(x=>x.id==='A').route,null);assert.equal(allTerminal389.routes.find(x=>x.id==='B').route,null);
+  assert.equal(allTerminal389.state.units.find(x=>x.id==='C').routed,true);
+  record('mixed terminal outcomes close the schedule without reintroducing any terminal route',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
