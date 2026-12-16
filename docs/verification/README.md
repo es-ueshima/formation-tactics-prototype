@@ -815,3 +815,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-16追記：No.373 同一時刻の再予約・シナリオ時間巻き戻し監査
 
 [No.373検証記録](373-same-tick-reservation-and-scenario-time-rewind.md)：旧到着マーカーと同一elapsedで新規予約した場合のマーカー初期化・手動解除中断を確認。さらに、移動Worker pending中に保存済みシナリオへ戻して時間を巻き戻し、旧Workerの遅延成功応答がscheduleを復活させないケースをPlaywrightハーネスへ追加。製品ロジック変更なし。HTML／3 Worker／ハーネス構文PASS、ソース監査8/8。実Chromium／実Worker E2E未実施。
+
+
+## 2026-12-16追記：No.376 リサイズ・速度変更・一時停止と移動予約Workerの競合
+
+[No.376検証記録](376-resize-speed-pause-pending-reservation.md)：Canvasリサイズでは部隊／経路座標を同比率変換し、旧Workerを無効化して最新座標で再予約する。移動速度／旋回速度の変更確定も旧Workerを無効化し、最新値をWorker入力へ反映する。一時停止／再開はpending中にロックし、予約前の再生状態をWorker完了後に復元する。テストAPIへresizeを公開し、Playwrightハーネスに3ケースを追加。HTML／Worker／ハーネス構文PASS。実Chromium／実Worker E2E未実施。
