@@ -1371,6 +1371,82 @@ try {
   assert.deepEqual(removalDraftCommit.s.routeIds,['A']);
   record('non-owner route removal preserves valid draft through stale Worker error and replanning',async()=>{});
 
+
+  // No.379: scenario loading replaces unit objects; a pending draft must not attach to the new A.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__fakeMoveWorkers=workers;
+    window.Worker=class {
+      constructor(url){this.url=url;this.terminated=false;workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+      fail(){this.onerror?.()}
+    };
+    api.reset();
+    const route=(x,y,ex,ey)=>({pivot:{x,y},anchor:{x:0,y:0},anchorSection:2,points:[{x:ex,y:ey}],index:0,finalAngle:Math.atan2(ey-y,ex-x),globalStartAt:0,settling:false});
+    const a=api.getState().units.find(u=>u.id==='A'),b=api.getState().units.find(u=>u.id==='B');
+    api.setUnit('B',{route:route(b.x,b.y,b.x+30,b.y+120)});
+    api.setRouteDraftForTest('A',route(a.x,a.y,a.x+120,a.y+10));
+    api.commitRouteDraft();
+    const oldWorker=workers.at(-1),oldA=a;
+    api.saveScenario();
+    api.loadScenario();
+    const loadedA=api.getState().units.find(u=>u.id==='A');
+    window.__no379Load={oldWorker,oldA,loadedA,latest:workers.at(-1),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),routes:api.getRoutes()};
+  });
+  const loadDraftAudit=await page.evaluate(()=>({oldTerminated:window.__no379Load.oldWorker.terminated,oldRefReplaced:window.__no379Load.oldA!==window.__no379Load.loadedA,pending:window.__no379Load.pending,draft:window.__no379Load.draft,latestMessage:window.__no379Load.latest?.message||null,routes:window.__no379Load.routes.map(u=>({id:u.id,route:!!u.route}))}));
+  assert.equal(loadDraftAudit.oldTerminated,true,'scenario load must terminate pending Worker');
+  assert.equal(loadDraftAudit.oldRefReplaced,true,'scenario load must replace unit object references');
+  assert.equal(loadDraftAudit.draft,null,'scenario load must discard old route draft');
+  assert.equal(loadDraftAudit.pending.hasDraft,false);
+  assert.ok(!loadDraftAudit.latestMessage.units.some(u=>u.id==='A'&&u.route),'old A draft must not attach to newly loaded A');
+  assert.ok(loadDraftAudit.latestMessage.units.some(u=>u.id==='B'&&u.route),'saved committed B route must be restored');
+  await page.evaluate(()=>{
+    const old=window.__no379Load.oldWorker,latest=window.__no379Load.latest,api=window.__generalBattleTest;
+    old.reply({taskId:old.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    old.fail();
+    window.__no379Load.afterStale={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),routes:api.getRoutes().map(u=>({id:u.id,route:!!u.route}))};
+    latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+  });
+  const loadAfterStale=await page.evaluate(()=>({pending:window.__no379Load.afterStale.pending,draft:window.__no379Load.afterStale.draft,routes:window.__no379Load.afterStale.routes,schedule:window.__generalBattleTest.getGlobalMoveSchedule()}));
+  assert.equal(loadAfterStale.pending.hasDraft,false,'stale success/error must not recreate old draft');
+  assert.equal(loadAfterStale.draft,null);
+  assert.ok(!loadAfterStale.routes.find(u=>u.id==='A').route,'old draft route must remain absent after stale responses');
+  assert.deepEqual(loadAfterStale.schedule.routeIds,['B'],'only saved committed B route should be scheduled');
+  record('scenario load replaces unit objects and stale Worker responses cannot restore old draft',async()=>{});
+
+  // No.379: reset regenerates units and clears any pending draft ownership.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class {
+      constructor(url){this.terminated=false;workers.push(this)}
+      postMessage(message){this.message=message}
+      terminate(){this.terminated=true}
+      reply(data){this.onmessage?.({data})}
+      fail(){this.onerror?.()}
+    };
+    api.reset();
+    const a=api.getState().units.find(u=>u.id==='A');
+    const route={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+80,y:a.y}],index:0,finalAngle:0,settling:false};
+    api.setRouteDraftForTest('A',route);
+    api.commitRouteDraft();
+    const oldWorker=workers.at(-1),oldA=a;
+    api.reset();
+    const newA=api.getState().units.find(u=>u.id==='A');
+    oldWorker.reply({taskId:oldWorker.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    oldWorker.fail();
+    window.__no379Reset={oldWorker,oldA,newA,pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),routes:api.getRoutes(),schedule:api.getGlobalMoveSchedule()};
+  });
+  const resetDraftAudit=await page.evaluate(()=>({terminated:window.__no379Reset.oldWorker.terminated,oldRefReplaced:window.__no379Reset.oldA!==window.__no379Reset.newA,pending:window.__no379Reset.pending,draft:window.__no379Reset.draft,routes:window.__no379Reset.routes.map(u=>({id:u.id,route:!!u.route})),schedule:window.__no379Reset.schedule}));
+  assert.equal(resetDraftAudit.terminated,true);
+  assert.equal(resetDraftAudit.oldRefReplaced,true);
+  assert.equal(resetDraftAudit.pending,null);
+  assert.equal(resetDraftAudit.draft,null);
+  assert.ok(resetDraftAudit.routes.every(u=>!u.route),'reset units must not inherit old draft or routes');
+  assert.equal(resetDraftAudit.schedule,null);
+  record('reset regenerates units and stale Worker success/error cannot restore prior draft or schedule',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
