@@ -860,3 +860,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-16追記：No.392 終端済みschedule後の旧Worker世代競合
 
 [No.392検証記録](392-stale-worker-generations-after-terminal-schedule.md)：complete後／interrupted後の新規予約pending中に再予約し、先行Workerの遅延success／errorを送る2ケースを追加。旧応答では最新pending・terminal schedule・再生状態が変化せず、最新Worker successだけが新scheduleを確定すること、最新Worker errorは旧interrupted metadataを継承しないcleanなblocked状態になることを確認。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース契約監査12/12。実Chromium E2E未実施。
+
+
+## 2026-12-16追記：No.393 最新Worker成功直後の経路終端判定
+
+[No.393検証記録](393-terminal-state-immediately-after-schedule-success.md)：最新Worker成功直後の最初のschedule updateで、Aの自然完了・手動解除・敗走をそれぞれ発生させる回帰ケースを追加。自然完了はcomplete／completedAt、手動解除はinterrupted／route-removed、敗走はinterrupted／rout-no-valid-routesとなり、敗走時は空Workerを起動しないことを確認。製品コード変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース契約監査16/16。実Chromium E2E未実施。
