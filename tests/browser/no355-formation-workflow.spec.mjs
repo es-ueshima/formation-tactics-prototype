@@ -893,14 +893,16 @@ try {
     };
     api.reset();
     const u=api.getState().units.find(v=>v.id==='B');
-    api.setUnit('B',{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+90,y:u.y}],index:0,finalAngle:0,settling:false},routeCompletedAt:null});
+    api.setUnit('B',{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+90,y:u.y}],index:0,finalAngle:0,settling:false},routeCompletedAt:api.getState().elapsed});
     api.requestGlobalMoveSchedule(null,false);
     const w=workers.at(-1);
     w.reply({taskId:w.message.taskId,ok:true,order:[1],delays:[0,0,0],durations:[0,3,0],end:3,minGap:18});
+    window.__no372MarkerAfterNewRoute=api.getState().units.find(v=>v.id==='B').routeCompletedAt;
     api.setUnit('B',{route:null,routed:false});
     api.updateGlobalMovementSchedule();
   });
   const manualRemoval=await page.evaluate(()=>({schedule:window.__generalBattleTest.getGlobalMoveSchedule(),status:document.querySelector('#status').textContent}));
+  assert.equal(window.__no372MarkerAfterNewRoute,null,'a newly accepted route clears the previous arrival marker');
   assert.equal(manualRemoval.schedule.status,'interrupted','manual route removal cannot be mistaken for natural completion');
   assert.equal(manualRemoval.schedule.reason,'route-removed','manual route removal has a distinct interruption reason');
   assert.ok(Number.isFinite(manualRemoval.schedule.interruptedAt),'manual route removal records interruption time');
@@ -908,6 +910,32 @@ try {
   record('manual route removal is distinguished from natural arrival',async()=>{});
 
 
+
+
+  // No.372: arrival markers are transient, never serialized into a scenario.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest;
+    api.reset();
+    api.setUnit('A',{route:null,routeCompletedAt:api.getState().elapsed});
+    api.saveScenario();
+    window.__no372SavedScenario=JSON.parse(document.querySelector('#scenarioData').value);
+    api.reset();
+    api.setUnit('A',{routeCompletedAt:12345});
+    api.loadScenario();
+  });
+  const scenarioMarkerAudit=await page.evaluate(()=>({savedHasMarker:Object.prototype.hasOwnProperty.call(window.__no372SavedScenario.units.find(u=>u.id==='A'),'routeCompletedAt'),loaded:window.__generalBattleTest.getState().units.find(u=>u.id==='A').routeCompletedAt}));
+  assert.equal(scenarioMarkerAudit.savedHasMarker,false,'scenario JSON omits transient routeCompletedAt');
+  assert.equal(scenarioMarkerAudit.loaded,null,'scenario load resets arrival marker instead of restoring old match state');
+  record('route arrival marker is omitted from saves and cleared on scenario load',async()=>{});
+
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest;
+    api.setUnit('A',{routeCompletedAt:9876});
+    api.reset();
+  });
+  const resetMarker=await page.evaluate(()=>window.__generalBattleTest.getState().units.every(u=>u.routeCompletedAt===null));
+  assert.equal(resetMarker,true,'reset initializes all unit arrival markers to null');
+  record('new battle reset clears all prior route arrival markers',async()=>{});
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
