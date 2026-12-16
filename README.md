@@ -310,3 +310,5 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [No.386：連続リサイズ・既存経路・paused・Worker再試行](docs/verification/386-resize-retry-playback-state.md)
 
 - [No.387：連続リサイズ中の旧Worker応答・draft取消](docs/verification/387-stale-worker-and-draft-cancel-after-resize.md)
+
+- [No.388：自然完了・手動解除・敗走と候補draft予約](docs/verification/388-existing-route-terminal-state-during-draft.md)
