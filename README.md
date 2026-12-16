@@ -301,3 +301,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 - [No.339：統合シミュレーターのJavaScript構文エラー修正](docs/verification/339-integrated-simulator-syntax-fix.md)
 - [No.339 構文回帰テスト](tests/no339-integrated-simulator-syntax.test.mjs)
+
+- [No.384：連続再計画中の再生状態保持](docs/verification/384-playback-state-across-replans.md)
+- [No.384 回帰テスト（No.355 browser workflow harness）](tests/browser/no355-formation-workflow.spec.mjs)
