@@ -17,7 +17,7 @@
 - 製品コードを更新。
 
 ## 検査
-HTML inline script・Worker・Playwright harness構文検査とソース監査を実施。実Chromium E2Eは未実行。
+HTML inline script・Worker・Playwright harness構文検査はすべてPASS。自然完了マーカー・部分完了時の残存経路再計画・手動解除／敗走の中断判定・取消後の旧Worker無効化などソース監査11/11 PASS。実Chromium E2Eは未実行。
 
 ## 次
 No.389：複数既存経路のうち一部だけが自然完了・手動解除・敗走した場合の残存schedule再計画と、完了済み部隊の再混入防止を検証する。
