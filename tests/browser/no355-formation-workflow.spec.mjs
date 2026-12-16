@@ -1598,6 +1598,79 @@ try {
   assert.deepEqual((await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule())).routeIds,['A']);
   record('candidate Worker error preserves active schedule; draft cancel re-reserves only existing route',async()=>{});
 
+
+  // No.382: while candidate B is pending, removal of existing A must replan B only.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no382RemoveWorkers=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.()}};
+    api.reset();
+    const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),globalStartAt:0,settling:false});
+    const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
+    api.setUnit('A',{route:route(a,115,0)});api.requestGlobalMoveSchedule();
+    const initial=workers.at(-1);initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[7,0,0],end:7,minGap:20});
+    api.setRouteDraftForTest('B',route(b,0,125));api.commitRouteDraft();
+    const candidate=workers.at(-1),before=api.getGlobalMoveSchedule();
+    api.setUnit('A',{route:null});candidate.reply({taskId:candidate.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    window.__no382Remove={candidate,latest:workers.at(-1),before,pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes()};
+  });
+  const remove382=await page.evaluate(()=>({terminated:window.__no382Remove.candidate.terminated,latest:window.__no382Remove.latest?.message,pending:window.__no382Remove.pending,draft:window.__no382Remove.draft,before:window.__no382Remove.before,schedule:window.__no382Remove.schedule,routes:window.__no382Remove.routes}));
+  assert.equal(remove382.terminated,true,'stale candidate Worker must be terminated after A route removal');
+  assert.equal(remove382.pending.hasDraft,true);assert.equal(remove382.draft.unitId,'B');
+  assert.deepEqual(remove382.latest.units.filter(u=>u.route).map(u=>u.id),['B'],'replacement plan must contain B draft only');
+  assert.equal(remove382.schedule.status,'scheduled');assert.deepEqual(remove382.schedule.routeIds,['A'],'old A schedule is retained only while replacement is pending');
+  await page.evaluate(()=>{const w=window.__no382Remove.latest;w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});});
+  const removeCommit=await page.evaluate(()=>({schedule:window.__generalBattleTest.getGlobalMoveSchedule(),routes:window.__generalBattleTest.getRoutes(),draft:window.__generalBattleTest.getRouteDraftInfo()}));
+  assert.deepEqual(removeCommit.schedule.routeIds,['B']);assert.equal(removeCommit.routes.find(u=>u.id==='A').route,null);assert.ok(removeCommit.routes.find(u=>u.id==='B').route);assert.equal(removeCommit.draft,null);
+  record('existing A route removal during B candidate pending replans and commits B only',async()=>{});
+
+  // No.382: A rout during B candidate pending must not be confused with B draft ownership.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no382RoutWorkers=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.()}};
+    api.reset();
+    const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),globalStartAt:0,settling:false});
+    const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
+    api.setUnit('A',{route:route(a,115,0)});api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[7,0,0],end:7,minGap:20});
+    api.setRouteDraftForTest('B',route(b,0,125));api.commitRouteDraft();
+    const candidate=workers.at(-1);api.setUnit('A',{routed:true,route:null});candidate.fail();
+    window.__no382Rout={candidate,latest:workers.at(-1),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes()};
+  });
+  const rout382=await page.evaluate(()=>({terminated:window.__no382Rout.candidate.terminated,latest:window.__no382Rout.latest?.message,pending:window.__no382Rout.pending,draft:window.__no382Rout.draft,schedule:window.__no382Rout.schedule,routes:window.__no382Rout.routes}));
+  assert.equal(rout382.terminated,true);assert.equal(rout382.pending.hasDraft,true);assert.equal(rout382.draft.unitId,'B');
+  assert.deepEqual(rout382.latest.units.filter(u=>u.route).map(u=>u.id),['B'],'routed A must be excluded while B draft survives');
+  assert.deepEqual(rout382.schedule.routeIds,['A'],'old schedule is not marked complete while B replacement is pending');
+  await page.evaluate(()=>{const w=window.__no382Rout.latest;w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});});
+  const routCommit=await page.evaluate(()=>({schedule:window.__generalBattleTest.getGlobalMoveSchedule(),routes:window.__generalBattleTest.getRoutes(),draft:window.__generalBattleTest.getRouteDraftInfo(),units:window.__generalBattleTest.getState().units}));
+  assert.deepEqual(routCommit.schedule.routeIds,['B']);assert.equal(routCommit.schedule.status,'scheduled');assert.equal(routCommit.routes.find(u=>u.id==='A').route,null);assert.equal(routCommit.draft,null);assert.equal(routCommit.units.find(u=>u.id==='A').routed,true);
+  record('existing A rout during B candidate Worker error preserves and replans B draft',async()=>{});
+
+  // No.382: natural A arrival while candidate B is pending must not complete the old A-only schedule.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no382ArrivalWorkers=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.()}};
+    api.reset();
+    const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),globalStartAt:0,settling:false});
+    const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
+    api.setUnit('A',{route:route(a,115,0)});api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[7,0,0],end:7,minGap:20});
+    api.setRouteDraftForTest('B',route(b,0,125));api.commitRouteDraft();
+    const candidate=workers.at(-1),arrivalTime=api.getState().elapsed;
+    api.setUnit('A',{route:null,routeCompletedAt:arrivalTime});api.updateGlobalMovementSchedule();
+    window.__no382Arrival={candidate,latest:workers.at(-1),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule(),arrivalTime,units:api.getState().units};
+  });
+  const arrival382=await page.evaluate(()=>({terminated:window.__no382Arrival.candidate.terminated,latest:window.__no382Arrival.latest?.message,pending:window.__no382Arrival.pending,draft:window.__no382Arrival.draft,schedule:window.__no382Arrival.schedule,arrivalTime:window.__no382Arrival.arrivalTime,units:window.__no382Arrival.units}));
+  assert.equal(arrival382.terminated,true,'arrival state change must invalidate the old candidate Worker');
+  assert.equal(arrival382.pending.hasDraft,true);assert.equal(arrival382.draft.unitId,'B');
+  assert.deepEqual(arrival382.latest.units.filter(u=>u.route).map(u=>u.id),['B']);
+  assert.equal(arrival382.schedule.status,'scheduled');assert.deepEqual(arrival382.schedule.routeIds,['A']);
+  assert.equal(arrival382.schedule.completedAt,undefined,'old A-only schedule must not be marked complete while B draft is pending');
+  assert.equal(arrival382.units.find(u=>u.id==='A').routeCompletedAt,arrival382.arrivalTime);
+  await page.evaluate(()=>{const w=window.__no382Arrival.latest;w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});});
+  const arrivalCommit=await page.evaluate(()=>({schedule:window.__generalBattleTest.getGlobalMoveSchedule(),routes:window.__generalBattleTest.getRoutes(),draft:window.__generalBattleTest.getRouteDraftInfo(),units:window.__generalBattleTest.getState().units}));
+  assert.deepEqual(arrivalCommit.schedule.routeIds,['B']);assert.equal(arrivalCommit.schedule.status,'scheduled');assert.equal(arrivalCommit.schedule.completedAt,undefined);assert.equal(arrivalCommit.routes.find(u=>u.id==='A').route,null);assert.ok(arrivalCommit.routes.find(u=>u.id==='B').route);assert.equal(arrivalCommit.draft,null);
+  record('natural A arrival during B candidate pending never completes old schedule and B is independently scheduled',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
