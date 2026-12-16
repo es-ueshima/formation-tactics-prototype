@@ -306,3 +306,5 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [No.384 回帰テスト（No.355 browser workflow harness）](tests/browser/no355-formation-workflow.spec.mjs)
 
 - [No.385：候補置換・競合・Worker例外・リサイズ時の再生状態](docs/verification/385-playback-state-replacement-resize.md)
+
+- [No.386：連続リサイズ・既存経路・paused・Worker再試行](docs/verification/386-resize-retry-playback-state.md)
