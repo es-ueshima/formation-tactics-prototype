@@ -1021,3 +1021,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 [No.375記録](375-route-edit-cancel-and-unit-switch.md)：予約中の経路編集でpointercancelが発生した場合、編集途中のdraftだけを破棄し、確定済みrouteと有効なWorker予約を維持することを実Canvasテストへ追加。Aの経路編集draft確定後にBへ部隊切替した場合は、Aのdraftを破棄し、旧Workerを無効化してAの確定済みrouteだけを新task IDで再予約するケースを追加。現行製品コードで契約を満たすため製品変更なし。HTML／Worker／Playwrightハーネス構文PASS、ソース監査PASS。実Chromium／実Worker E2E未実施。
 
 **次工程：** No.376で、pending中の経路編集に対する画面リサイズ・速度変更・一時停止／再開の競合を監査し、route座標と予約Worker入力が同じ最新状態を参照するか確認する。
+
+
+## 2026-12-16追記：No.376 リサイズ・速度変更・一時停止と移動予約Workerの競合
+
+[No.376記録](376-resize-speed-pause-pending-reservation.md)：Canvasリサイズ時の座標同比率変換、旧Worker停止、変換後routeでの再予約を確認。移動速度／旋回速度の変更確定では旧Workerを無効化し、最新値で再予約する。pending中は手動再開を拒否し、予約開始前のrunning状態をWorker完了後に復元する。Playwrightハーネスへリサイズ／連続速度変更／pause-resumeの3ケースを追加。HTML inline script／Worker／ハーネス構文PASS。実Chromium／実Worker E2E未実施。
+
+**次工程：** No.377で、pending中の敗走・route消失とリサイズ／速度変更が重なった場合の再予約優先順位、draft所有者の維持、旧Worker応答の破棄を統合監査する。
