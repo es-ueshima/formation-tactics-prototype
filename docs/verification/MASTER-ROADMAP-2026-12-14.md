@@ -1045,3 +1045,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-16追記：No.379 シナリオ読込・リセットと旧draft参照の隔離
 
 [No.379記録](379-scenario-load-reset-stale-draft-owner-isolation.md)：シナリオ読込とリセットによるユニットオブジェクト再生成時、旧Worker停止・task ID更新・pending／schedule／routeDraftクリアが先行することを確認。draftの所有者は現行units配列内の同一オブジェクトであることを要求。実参照を使う回帰テスト2件を追加し、読込／リセット後の旧Worker成功・エラーでdraft／route／scheduleが復活しないことを検査。HTML／Worker／ハーネス構文PASS、ソース監査10/10。実Chromium／実Worker E2E未実施。
+
+
+## 2026-12-16追記：No.380 draft予約のWorker生成・送信例外とシナリオ境界
+
+[No.380検証記録](380-draft-worker-startup-exception-and-scenario-boundary.md)：Worker constructor／postMessageの同期例外をcatchし、生成済みWorkerをterminateして参照を解除するよう修正。pending解除、draft保持、確定／取消ボタン復元、予約前の再生状態復帰を確認。失敗後のシナリオ読込／リセットでdraft／route／scheduleが残留しない回帰ケースを追加。HTML inline script／Worker／Playwrightハーネス構文PASS、ソース監査12/12。実Chromium／実Worker E2E未実施。
+
+**次工程：** No.381で既存scheduleがある状態の候補draft予約失敗・Workerエラー・draft取消を連続させ、既存route／schedule／再生状態の維持と候補状態の後始末を検証する。
