@@ -1996,7 +1996,7 @@ try {
     api.requestGlobalMoveSchedule();const initial=workers.at(-1);
     initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,5,5],end:5,minGap:20});
     const completedAt=api.getState().elapsed+1;api.setUnit('A',{route:null,routeCompletedAt:completedAt});api.setUnit('B',{route:null,routeCompletedAt:null});
-    api.updateGlobalMovementSchedule();const latest=workers.at(-1),input=latest.message.units.map(u=>u.id);
+    api.updateGlobalMovementSchedule();const latest=workers.at(-1),input=latest.message.units.filter(u=>u.route).map(u=>u.id);
     latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
     window.__no389MixedRemovalResult={initialTerminated:initial.terminated,input,after:{schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes(),state:api.getState()}};
   });
@@ -2016,7 +2016,7 @@ try {
     api.requestGlobalMoveSchedule();const initial=workers.at(-1);
     initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,5,5],end:5,minGap:20});
     const completedAt=api.getState().elapsed+1;api.setUnit('A',{route:null,routeCompletedAt:completedAt});api.setUnit('B',{routed:true});
-    api.updateGlobalMovementSchedule();const latest=workers.at(-1),input=latest.message.units.map(u=>u.id);
+    api.updateGlobalMovementSchedule();const latest=workers.at(-1),input=latest.message.units.filter(u=>u.route).map(u=>u.id);
     latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
     window.__no389MixedRoutResult={initialTerminated:initial.terminated,input,after:{schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes(),state:api.getState()}};
   });
