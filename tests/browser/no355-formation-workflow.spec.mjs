@@ -1780,6 +1780,62 @@ try {
   assert.equal(cancel384.after.pending,null);assert.equal(cancel384.after.draft,null);assert.equal(cancel384.after.running,false);assert.equal(cancel384.after.schedule,null);assert.equal(cancel384.after.routes.find(u=>u.id==='B').route,null);
   record('paused draft cancellation remains paused and stale Worker responses remain inert',async()=>{});
 
+
+  // No.385: replacing a candidate draft keeps the original playback state.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no385ReplaceWorkers=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.()}};
+    api.reset();const b=api.getUnitRefForTest('B'),c=api.getUnitRefForTest('C');
+    const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),settling:false});
+    api.setRouteDraftForTest('B',route(b,0,100));api.setRunning(true);api.commitRouteDraft();const first=workers.at(-1);
+    api.setRouteDraftForTest('C',route(c,0,130));api.commitRouteDraft();const latest=workers.at(-1);
+    window.__no385ReplaceBefore={first,latest,pending:api.getGlobalMovePending(),running:api.getState().running,draft:api.getRouteDraftInfo()};
+    latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    window.__no385ReplaceAfter={running:api.getState().running,pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule()};
+  });
+  const replace385=await page.evaluate(()=>({firstTerminated:window.__no385ReplaceBefore.first.terminated,pending:window.__no385ReplaceBefore.pending,runningBefore:window.__no385ReplaceBefore.running,draftBefore:window.__no385ReplaceBefore.draft,after:window.__no385ReplaceAfter}));
+  assert.equal(replace385.firstTerminated,true);assert.equal(replace385.pending.wasRunning,true);assert.equal(replace385.runningBefore,false);assert.equal(replace385.draftBefore.unitId,'C');
+  assert.equal(replace385.after.running,true);assert.equal(replace385.after.pending,null);assert.equal(replace385.after.draft,null);assert.deepEqual(replace385.after.schedule.routeIds,['C']);
+  record('candidate draft replacement retains original running state',async()=>{});
+
+  // No.385: conflict failure restores playback and leaves the candidate editable.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.Worker=class{constructor(){workers.push(this)}postMessage(m){this.message=m}terminate(){}reply(d){this.onmessage?.({data:d})}};
+    api.reset();const b=api.getUnitRefForTest('B'),route={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+15,y:b.y+130}],index:0,finalAngle:Math.PI/2,settling:false};
+    api.setRouteDraftForTest('B',route);api.setRunning(true);api.commitRouteDraft();const latest=workers.at(-1);
+    latest.reply({taskId:latest.message.taskId,ok:false,reason:'no-safe-order',conflict:{unitA:'A',unitB:'B',distance:3,time:2}});
+    window.__no385Conflict={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,buttons:{commit:document.querySelector('#commitRoute').disabled,cancel:document.querySelector('#cancelRouteDraft').disabled}};
+  });
+  const conflict385=await page.evaluate(()=>window.__no385Conflict);
+  assert.equal(conflict385.pending,null);assert.equal(conflict385.draft.unitId,'B');assert.equal(conflict385.running,true);assert.deepEqual(conflict385.buttons,{commit:false,cancel:false});
+  record('candidate conflict restores initially-running playback and preserves editable draft',async()=>{});
+
+  // No.385: Worker startup exception restores running and keeps the draft.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest;api.reset();const b=api.getUnitRefForTest('B'),route={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+20,y:b.y+125}],index:0,finalAngle:Math.PI/2,settling:false};
+    api.setRouteDraftForTest('B',route);api.setRunning(true);window.Worker=class{constructor(){throw new Error('simulated Worker constructor failure')}};
+    api.commitRouteDraft();window.__no385Startup={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,buttons:{commit:document.querySelector('#commitRoute').disabled,cancel:document.querySelector('#cancelRouteDraft').disabled}};
+  });
+  const startup385=await page.evaluate(()=>window.__no385Startup);
+  assert.equal(startup385.pending,null);assert.equal(startup385.draft.unitId,'B');assert.equal(startup385.running,true);assert.deepEqual(startup385.buttons,{commit:false,cancel:false});
+  record('Worker constructor exception restores initial running state and keeps draft editable',async()=>{});
+
+  // No.385: resize during a pending reservation carries wasRunning into the replacement Worker.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];window.__no385ResizeWorkers=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();const b=api.getUnitRefForTest('B'),route={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+10,y:b.y+120}],index:0,finalAngle:Math.PI/2,settling:false};
+    api.setRouteDraftForTest('B',route);api.setRunning(true);api.commitRouteDraft();const first=workers.at(-1);
+    api.resize();const latest=workers.at(-1);
+    window.__no385ResizeBefore={first,latest,pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,route:api.getRoutes().find(u=>u.id==='B').route};
+    latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
+    window.__no385ResizeAfter={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule()};
+  });
+  const resize385=await page.evaluate(()=>({firstTerminated:window.__no385ResizeBefore.first.terminated,pending:window.__no385ResizeBefore.pending,draft:window.__no385ResizeBefore.draft,runningBefore:window.__no385ResizeBefore.running,route:window.__no385ResizeBefore.route,after:window.__no385ResizeAfter}));
+  assert.equal(resize385.firstTerminated,true);assert.equal(resize385.pending.wasRunning,true);assert.equal(resize385.runningBefore,false);assert.equal(resize385.draft.unitId,'B');assert.ok(resize385.route.points.length>0);
+  assert.equal(resize385.after.running,true);assert.equal(resize385.after.pending,null);assert.equal(resize385.after.draft,null);assert.deepEqual(resize385.after.schedule.routeIds,['B']);
+  record('resize replacement Worker preserves initial running state and transformed draft',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
