@@ -808,3 +808,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-16追記：No.372 到着マーカーの試合境界・シナリオ保存監査
 
 [No.372検証記録](372-route-completion-marker-lifecycle.md)：`routeCompletedAt` は試合中だけの一時状態として扱い、シナリオ保存対象から除外。シナリオ読込・新規試合リセット時に `null` へ初期化し、新規予約成功時の再初期化も確認。新規経路予約後の手動解除、保存JSONへの非混入、読込時のクリア、リセット時の全ユニット初期化をPlaywrightハーネスへ追加。HTML／3 Worker／ハーネス構文PASS、ソース監査8/8。実Chromium／実Worker E2E未実施。
+
+
+## 2026-12-16追記：No.373 同一時刻の再予約・シナリオ時間巻き戻し監査
+
+[No.373検証記録](373-same-tick-reservation-and-scenario-time-rewind.md)：旧到着マーカーと同一elapsedで新規予約した場合のマーカー初期化・手動解除中断を確認。さらに、移動Worker pending中に保存済みシナリオへ戻して時間を巻き戻し、旧Workerの遅延成功応答がscheduleを復活させないケースをPlaywrightハーネスへ追加。製品ロジック変更なし。HTML／3 Worker／ハーネス構文PASS、ソース監査8/8。実Chromium／実Worker E2E未実施。
