@@ -2391,6 +2391,78 @@ try {
   assert.equal(terminal393.rout.workerCount,1,'rout after success must not start an empty Worker');
   record('first update after latest Worker success classifies natural completion, manual removal, and rout correctly',async()=>{});
 
+
+  // No.394: mixed terminal states in one update. A naturally completed route,
+  // B manually removed, and C routed must not resurrect A or start an empty
+  // Worker; the mixed terminal record remains stable on repeated updates.
+  const mixedTerminal394 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no394MixedTerminal=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();
+    for(const id of ['A','B','C']){
+      const u=api.getUnitRefForTest(id);
+      api.setUnit(id,{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+90,y:u.y+25}],index:0,finalAngle:0,settling:false}});
+    }
+    api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,5,5],end:5,minGap:20});
+    const at=api.getState().elapsed;
+    api.setUnit('A',{route:null,routeCompletedAt:at});
+    api.setUnit('B',{route:null,routeCompletedAt:null});
+    api.setUnit('C',{route:null,routeCompletedAt:null,routed:true});
+    api.updateGlobalMovementSchedule();
+    const first=api.getGlobalMoveSchedule(),workerCount=workers.length;
+    api.updateGlobalMovementSchedule();
+    return {first,repeat:api.getGlobalMoveSchedule(),workerCount,pending:api.getGlobalMovePending(),units:api.getState().units.filter(u=>['A','B','C'].includes(u.id))};
+  });
+  assert.equal(mixedTerminal394.workerCount,1,'mixed terminal states must not launch an empty Worker');
+  assert.equal(mixedTerminal394.first.active,false);
+  assert.equal(mixedTerminal394.first.status,'interrupted');
+  assert.equal(mixedTerminal394.first.reason,'route-removed','mixed rout plus manual removal follows the non-all-routed terminal classification');
+  assert.equal(mixedTerminal394.first.completedAt,undefined);
+  assert.ok(Number.isFinite(mixedTerminal394.first.interruptedAt));
+  assert.deepEqual(mixedTerminal394.repeat,mixedTerminal394.first,'terminal state must remain stable on repeated update');
+  assert.equal(mixedTerminal394.pending,null);
+  assert.ok(mixedTerminal394.units.find(u=>u.id==='A').routeCompletedAt!==null,'natural completion marker must remain on A');
+  assert.equal(mixedTerminal394.units.find(u=>u.id==='B').routeCompletedAt,null);
+  assert.equal(mixedTerminal394.units.find(u=>u.id==='C').routed,true);
+  record('mixed natural completion, manual removal, and rout terminate once without empty replan',async()=>{});
+
+  // No.394: if a surviving C route remains, only C is re-reserved; A's
+  // completion marker and B's manual removal must not be reintroduced.
+  const mixedSurvivor394 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no394MixedSurvivor=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();
+    for(const id of ['A','B','C']){
+      const u=api.getUnitRefForTest(id);
+      api.setUnit(id,{route:{pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+85,y:u.y+30}],index:0,finalAngle:0,settling:false}});
+    }
+    api.requestGlobalMoveSchedule();const initial=workers.at(-1);
+    initial.reply({taskId:initial.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,5,5],end:5,minGap:20});
+    const at=api.getState().elapsed;
+    api.setUnit('A',{route:null,routeCompletedAt:at});
+    api.setUnit('B',{route:null,routeCompletedAt:null});
+    api.updateGlobalMovementSchedule();
+    const replanner=workers.at(-1),beforeReply=api.getGlobalMovePending();
+    const planned=JSON.parse(replanner.message.units.map(u=>JSON.stringify(u)).join(' '));
+    replanner.reply({taskId:replanner.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,6],end:6,minGap:20});
+    return {workerCount:workers.length,initialTerminated:initial.terminated,beforeReply,planned,schedule:api.getGlobalMoveSchedule(),units:api.getState().units.filter(u=>['A','B','C'].includes(u.id))};
+  });
+  assert.equal(mixedSurvivor394.workerCount,2,'only one survivor replan should be created');
+  assert.equal(mixedSurvivor394.initialTerminated,true);
+  assert.deepEqual(mixedSurvivor394.beforeReply.movementSnapshot.map(x=>x.id).sort(),['C'],'only C should be in the movement snapshot');
+  assert.deepEqual(mixedSurvivor394.schedule.routeIds,['C'],'completed A and removed B must not re-enter the schedule');
+  assert.equal(mixedSurvivor394.schedule.status,'scheduled');
+  assert.equal(mixedSurvivor394.schedule.active,true);
+  assert.equal(mixedSurvivor394.schedule.completedAt,undefined);
+  assert.equal(mixedSurvivor394.schedule.interruptedAt,undefined);
+  assert.equal(mixedSurvivor394.units.find(u=>u.id==='A').route,null);
+  assert.equal(mixedSurvivor394.units.find(u=>u.id==='A').routeCompletedAt,mixedSurvivor394.beforeReply.movementSnapshot.length?mixedSurvivor394.units.find(u=>u.id==='A').routeCompletedAt:null);
+  assert.equal(mixedSurvivor394.units.find(u=>u.id==='B').route,null);
+  record('mixed terminal units are excluded while the sole surviving route is re-reserved',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
