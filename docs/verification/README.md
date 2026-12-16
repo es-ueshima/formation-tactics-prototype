@@ -820,3 +820,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-16追記：No.376 リサイズ・速度変更・一時停止と移動予約Workerの競合
 
 [No.376検証記録](376-resize-speed-pause-pending-reservation.md)：Canvasリサイズでは部隊／経路座標を同比率変換し、旧Workerを無効化して最新座標で再予約する。移動速度／旋回速度の変更確定も旧Workerを無効化し、最新値をWorker入力へ反映する。一時停止／再開はpending中にロックし、予約前の再生状態をWorker完了後に復元する。テストAPIへresizeを公開し、Playwrightハーネスに3ケースを追加。HTML／Worker／ハーネス構文PASS。実Chromium／実Worker E2E未実施。
+
+
+## 2026-12-16追記：No.377 敗走・経路消失と再予約／リサイズの競合
+
+[No.377検証記録](377-rout-route-removal-resize-draft-owner-race.md)：pending中のdraft ownerが敗走した後にresizeが入ると、敗走部隊へdraft routeを再付与する経路を発見。requestGlobalMoveSchedule入口でdraft ownerの所属・陣営・敗走状態を検証し、無効draftを破棄するよう修正。さらに敗走と手動route解除が混在した全経路無効化を、全対象が敗走した場合と区別するためsome判定をeveryへ修正。回帰テスト2件追加。HTML／Worker／ハーネス構文PASS、ソース監査11/11。実Chromium／実Worker E2E未実施。
