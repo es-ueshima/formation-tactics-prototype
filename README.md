@@ -323,3 +323,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 
 - [No.394：複数部隊の同一更新内における終端状態混在](docs/verification/394-mixed-terminal-routes-same-tick.md)
+
+
+- [No.395：混在終端後の残存route再計画中に発生する状態変化](docs/verification/395-mixed-terminal-replan-state-race.md)
