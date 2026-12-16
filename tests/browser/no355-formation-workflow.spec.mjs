@@ -285,6 +285,82 @@ try {
   assert.equal((await state()).movementPending,false);
   record('stale Worker onerror cannot clear newer reservation', async()=>{});
 
+  // Route replacement while a reservation is pending: the canvas remains
+  // editable, committing supersedes the old Worker, and late success/error
+  // from that Worker cannot alter the new route reservation.
+  const existingRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route);
+  assert.ok(existingRoute && existingRoute.points.length);
+  await page.evaluate(() => window.__generalBattleTest.requestGlobalMoveSchedule(null,false));
+  const supersededRouteWorker = await page.evaluate(() => window.__fakeMoveWorkers.at(-1));
+  const routeMid = {
+    x: (existingRoute.pivot.x + existingRoute.points[0].x) / 2,
+    y: (existingRoute.pivot.y + existingRoute.points[0].y) / 2
+  };
+  const routeBox = await page.locator('canvas').boundingBox();
+  await page.mouse.move(routeBox.x+routeMid.x,routeBox.y+routeMid.y);
+  await page.mouse.down();
+  await page.mouse.move(routeBox.x+routeMid.x+35,routeBox.y+routeMid.y+45,{steps:5});
+  await page.mouse.up();
+  assert.equal((await state()).hasRouteDraft,true,'route edit should produce a draft while reservation is pending');
+  assert.equal((await state()).movementPending,true,'editing alone must not silently replace the pending reservation');
+  const committedMarkerBefore = (await unitA()).routeCompletedAt;
+  await click('commitRoute');
+  const replacementPending = await page.evaluate(() => window.__generalBattleTest.getGlobalMovePending());
+  const replacementWorker = await page.evaluate(() => window.__fakeMoveWorkers.at(-1));
+  assert.ok(replacementPending && replacementPending.taskId);
+  assert.notEqual(replacementPending.taskId, supersededRouteWorker.message.taskId);
+  assert.equal(supersededRouteWorker.terminated,true,'committing edited route must terminate old Worker');
+  assert.equal((await state()).hasRouteDraft,false,'committed draft should be owned by the new pending reservation');
+  assert.equal((await unitA()).routeCompletedAt,null,'committing a replacement route must clear the old arrival marker immediately');
+  await page.evaluate(() => {
+    const old=window.__fakeMoveWorkers.at(-2),id=old.message.taskId;
+    old.reply({taskId:id,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
+    old.fail();
+  });
+  assert.equal((await page.evaluate(() => window.__generalBattleTest.getGlobalMovePending())).taskId,replacementPending.taskId,'late old success/error must not clear replacement pending');
+  assert.equal((await page.evaluate(() => window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route.points[0].x)),existingRoute.points[0].x,'old Worker must not apply its route');
+  await page.evaluate(() => {
+    const w=window.__fakeMoveWorkers.at(-1);
+    w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
+  });
+  assert.equal((await state()).movementPending,false);
+  assert.equal((await state()).globalMovement.status,'scheduled');
+  const editedRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route);
+  assert.notEqual(editedRoute.points[0].x,existingRoute.points[0].x,'latest Worker should commit edited route');
+  record('route edit committed during pending reservation supersedes stale Worker success/error', async()=>{});
+
+  // Cancelling a route-edit draft while the previous reservation is pending
+  // must retain the old route and re-reserve it rather than committing draft.
+  const stableRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route);
+  await page.evaluate(() => window.__generalBattleTest.requestGlobalMoveSchedule(null,false));
+  const pendingBeforeCancel = await page.evaluate(() => window.__generalBattleTest.getGlobalMovePending());
+  const cancelMid = {
+    x:(stableRoute.pivot.x+stableRoute.points[0].x)/2,
+    y:(stableRoute.pivot.y+stableRoute.points[0].y)/2
+  };
+  await page.mouse.move(routeBox.x+cancelMid.x,routeBox.y+cancelMid.y);
+  await page.mouse.down();
+  await page.mouse.move(routeBox.x+cancelMid.x-30,routeBox.y+cancelMid.y+38,{steps:5});
+  await page.mouse.up();
+  assert.equal((await state()).hasRouteDraft,true);
+  await click('cancelRouteDraft');
+  const afterEditCancel = await page.evaluate(() => ({
+    route:window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route,
+    pending:window.__generalBattleTest.getGlobalMovePending(),
+    workers:window.__fakeMoveWorkers.slice(-2).map(w=>({terminated:w.terminated,message:w.message}))
+  }));
+  assert.deepEqual(afterEditCancel.route.points,stableRoute.points,'cancelling edit must preserve the committed route');
+  assert.ok(afterEditCancel.pending,'cancelling edit should re-reserve the preserved route');
+  assert.notEqual(afterEditCancel.pending.taskId,pendingBeforeCancel.taskId);
+  assert.equal(afterEditCancel.workers[0].terminated,true,'cancel should terminate pending reservation based on old route');
+  const cancelReplacementWorker = await page.evaluate(() => window.__fakeMoveWorkers.at(-1));
+  await page.evaluate(() => {
+    const w=window.__fakeMoveWorkers.at(-1);
+    w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
+  });
+  assert.equal((await state()).movementPending,false);
+  record('cancelling route edit preserves prior route and re-reserves it', async()=>{});
+
   // forceInvalidate is used after troop/general parameter changes: unlike a
   // normal candidate draft, a failed replacement must stop the old schedule.
   await page.evaluate(() => window.__generalBattleTest.requestGlobalMoveSchedule(null,false,true));
