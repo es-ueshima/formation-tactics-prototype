@@ -318,3 +318,5 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 
 - [No.392：終端済みschedule後の旧Worker世代競合](docs/verification/392-stale-worker-generations-after-terminal-schedule.md)
+
+- [No.393：最新Worker成功直後の経路終端判定](docs/verification/393-terminal-state-immediately-after-schedule-success.md)
