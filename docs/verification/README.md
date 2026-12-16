@@ -835,3 +835,6 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-16追記：No.379 シナリオ読込・リセットと旧draft参照の隔離
 
 [No.379検証記録](379-scenario-load-reset-stale-draft-owner-isolation.md)：シナリオ読込・リセットでは旧Workerを停止しtask IDを更新、pending／schedule／routeDraftをクリアしてからユニットを再生成する既存処理を監査。draft ownerはIDだけでなく現行units配列とのオブジェクト同一性を検証する。テストAPIに実ユニット参照取得を追加し、シナリオ読込／リセットで旧・新参照が異なること、旧Workerの遅延成功／エラーがdraftやscheduleを復活させないことをPlaywrightハーネスへ追加。HTML／Worker／ハーネス構文PASS、ソース監査10/10。実Chromium／実Worker E2E未実施。
+
+
+- [No.380：draft予約のWorker生成・送信例外とシナリオ境界](380-draft-worker-startup-exception-and-scenario-boundary.md)：Worker constructor／postMessageの同期例外時にpendingを解除し、生成済みWorkerをterminateするよう修正。draft・ボタン・再生状態の復帰、および失敗後のシナリオ読込／リセットによる状態クリアをPlaywright回帰ケースへ追加。HTML／Worker／ハーネス構文PASS、ソース監査12/12。実Chromium／実Worker E2E未実施。
