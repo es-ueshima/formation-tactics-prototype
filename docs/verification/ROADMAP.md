@@ -4876,3 +4876,21 @@ draft取消・部隊切替後に再予約された既存routeがさらに失敗�
 
 ### 次の検証：No.401
 blocked状態から、未確定draftなしで既存routeを再予約する経路と、routeがすべて解除済みの場合のschedule解除を確認する。空のWorker予約や旧blocked状態の誤保持がないことを検証する。
+
+
+### No.401：blocked状態からのdraftなし再予約と全route解除（2026-12-17）
+
+- [x] blocked／worker-error後、draftなしで既存B routeを再予約
+- [x] B-onlyのfresh scheduled stateへ復帰
+- [x] B routeのglobalStartAtが有限値かつ新schedule開始以降
+- [x] 全route解除後は空Workerを生成しない
+- [x] 全route解除後にpending／draft／scheduleをnullへ整理
+- [x] No.355 browser workflow harnessへ2ケース・24 assertion追加
+- [x] 製品コード変更不要
+- [x] HTML／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E
+
+詳細：[No.401](401-blocked-schedule-retry-without-draft.md)。
+
+### 次の検証：No.402
+blocked状態でrouteが残る一方、全routeが敗走またはroute解除により無効になったケースを分け、scheduleが誤って自然完了扱いにならないこと、routeCompletedAtとrouted状態の整合を確認する。
