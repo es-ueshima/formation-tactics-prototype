@@ -1126,3 +1126,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-17追記：No.398 blocked後のroute確定失敗とdraft再試行
 
 [No.398検証記録](./398-blocked-route-failure-draft-retry.md)：no-safe-orderとWorker constructor例外の2ケースを追加。失敗後もpendingは解除され、candidate draftは編集可能な状態で保持。constructor例外時は既存blocked metadataを維持し、再試行successでB-only新scheduleへ復帰。製品コード変更なし。31 assertion、HTML／Worker／Playwright構文PASS、source contract確認PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.399 blocked再試行中の取消・部隊切替・reset
+
+[No.399検証記録](./399-blocked-retry-cancel-switch-reset.md)：draft取消・部隊切替ではcandidate Workerを無効化し、既存B routeのB-only再予約へ移行。旧candidate successは新pendingを変更しない。resetではdraft／pending／scheduleを全消去し、部隊オブジェクトを再生成。製品コード変更なし。39 assertion、HTML／Worker／Playwright構文PASS、source contract確認PASS。実Chromium E2E未実施。
