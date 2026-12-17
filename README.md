@@ -330,3 +330,5 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [No.396：混在終端状態からの最新Worker失敗とblocked収束](docs/verification/396-mixed-terminal-latest-worker-failure.md)
 
 - [No.397：blocked状態からの新規route確定による復帰](docs/verification/397-recovery-from-blocked-movement-schedule.md)
+
+- [No.398：blocked後のroute確定失敗とdraft再試行](docs/verification/398-blocked-route-failure-draft-retry.md)
