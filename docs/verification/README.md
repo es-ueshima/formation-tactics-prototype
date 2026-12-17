@@ -961,3 +961,15 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 - [x] 1ケース・52 assertion追加／製品コード変更なし
 - [ ] 実Chromium E2E
 詳細：[No.411](411-redraw-route-after-failed-draft-cancel.md)。
+
+
+### No.412：移動中routeの再編集と最新経路への切替
+- [x] Cのrouteを実移動させ、自然完了前に新routeを編集・確定
+- [x] 再予約pending中の旧route保持とrunning一時停止を確認
+- [x] 旧Workerの遅延successが最新pending／draft／scheduleを変更しないことを確認
+- [x] 最新Worker successで新routeだけを確定し、runningを復元
+- [x] Cが最新route終点へ実移動し、自然完了する回帰ケースを追加
+- [x] 1ケース・42 assertion追加／製品コード変更なし
+- [x] HTML inline script／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E（42 assertionの実行確認は未実施）
+詳細：[No.412](412-edit-route-before-natural-completion.md)。
