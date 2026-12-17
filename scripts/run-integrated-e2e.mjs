@@ -53,11 +53,13 @@ async function main() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
   let browser;
+  let browserVersion = null;
   let context;
   let page;
   try {
     const executable = process.env.CHROMIUM_PATH || undefined;
     browser = await chromium.launch({ headless: true, ...(executable ? { executablePath: executable } : {}), args: ['--no-sandbox'] });
+    browserVersion = browser.version();
     context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     await context.tracing.start({ screenshots: true, snapshots: true, sources: true });
     page = await context.newPage();
@@ -214,12 +216,13 @@ async function main() {
     addCheck(errors.length === 0, 'No uncaught browser or console errors', errors.slice(0, 20).join(' | '));
     addCheck(failedRequests.length === 0, 'No failed network/Worker requests', failedRequests.slice(0, 20).join(' | '));
     await page.screenshot({ path: path.join(ARTIFACTS, 'integrated-simulator-final.png'), fullPage: true });
+    await context.tracing.stop();
   } catch (error) {
     addCheck(false, 'Chromium E2E environment started', `${error?.name || 'Error'}: ${error?.message || error}`);
     if (page) await page.screenshot({ path: path.join(ARTIFACTS, 'integrated-e2e-failure.png'), fullPage: true }).catch(() => {});
     if (context) await context.tracing.stop({ path: path.join(ARTIFACTS, 'integrated-e2e-failure-trace.zip') }).catch(() => {});
   } finally {
-    if (context && !context.pages().length) await context.close().catch(() => {});
+    if (context) await context.close().catch(() => {});
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));
   }
@@ -230,7 +233,7 @@ async function main() {
     generated_at: new Date().toISOString(),
     browser: 'Chromium via Playwright (Node.js)',
     node_version: process.versions.node,
-    browser_version: browser?.version?.() || null,
+    browser_version: browserVersion,
     passed: results.filter(item => item.status === 'PASS').length,
     failed: results.filter(item => item.status === 'FAIL').length,
     results,
