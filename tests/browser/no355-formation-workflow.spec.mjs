@@ -3325,6 +3325,92 @@ try {
   assert.equal(recoverAfterNoSafeOrder406.b.route,null);
   record('no-safe-order blocked state recovers to fresh C-only schedule; stale generation-2 error is ignored',async()=>{});
 
+
+  // No.407A: recovered C-only route advances only after resume, then completes naturally.
+  const recoveredPaused407 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic worker failure'})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    for(const [id,x,y] of [['A',12,0],['B',18,0],['C',30,0]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
+    api.requestGlobalMoveSchedule();
+    workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
+    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('B',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    workers[2].fail();
+    const blocked=api.getGlobalMoveSchedule();
+    const accepted=api.requestGlobalMoveSchedule(),retry=workers[3];
+    retry.reply({taskId:retry.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,1],end:1,minGap:24});
+    const recovered={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    for(let i=0;i<10;i++)api.step(1/60);
+    const pausedStep={elapsed:api.getState().elapsed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt,active:api.getGlobalMoveSchedule().active};
+    api.setRunning(true);
+    for(let i=0;i<120;i++)api.step(1/60);
+    const completed={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    return {workerCount:workers.length,accepted,blocked,recovered,pausedStep,completed};
+  });
+  assert.equal(recoveredPaused407.workerCount,4);
+  assert.equal(recoveredPaused407.blocked.status,'blocked');
+  assert.equal(recoveredPaused407.accepted,true);
+  assert.equal(recoveredPaused407.recovered.schedule.status,'scheduled');
+  assert.deepEqual(recoveredPaused407.recovered.schedule.routeIds,['C']);
+  assert.equal(recoveredPaused407.recovered.state.running,false,'paused state is preserved after recovery');
+  assert.equal(recoveredPaused407.recovered.c.routeCompletedAt,null);
+  assert.ok(recoveredPaused407.recovered.c.route);
+  assert.equal(recoveredPaused407.pausedStep.elapsed,recoveredPaused407.recovered.state.elapsed,'paused simulation time does not advance');
+  assert.equal(recoveredPaused407.pausedStep.routeCompletedAt,null);
+  assert.equal(recoveredPaused407.pausedStep.active,true);
+  assert.equal(recoveredPaused407.completed.schedule.active,false);
+  assert.equal(recoveredPaused407.completed.schedule.status,'complete');
+  assert.ok(Number.isFinite(recoveredPaused407.completed.schedule.completedAt));
+  assert.equal(recoveredPaused407.completed.c.route,null);
+  assert.equal(recoveredPaused407.completed.c.routed,false);
+  assert.ok(Number.isFinite(recoveredPaused407.completed.c.routeCompletedAt));
+  assert.ok(recoveredPaused407.completed.c.routeCompletedAt>=recoveredPaused407.completed.schedule.startElapsed);
+  assert.ok(recoveredPaused407.completed.c.x>recoveredPaused407.recovered.c.x,'C physically advances along the committed route');
+  record('paused C-only recovery waits, then physically moves and completes naturally with consistent arrival markers',async()=>{});
+
+  // No.407B: retry from no-safe-order while running restores playback and reaches natural completion.
+  const recoveredRunning407 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic worker failure'})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    for(const [id,x,y] of [['A',12,0],['B',18,0],['C',30,0]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
+    api.requestGlobalMoveSchedule();
+    workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
+    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();
+    workers[2].reply({taskId:workers[2].message.taskId,ok:false,reason:'no-safe-order'});
+    const blocked=api.getGlobalMoveSchedule();
+    api.setRunning(true);
+    const accepted=api.requestGlobalMoveSchedule(),retry=workers[3];
+    retry.reply({taskId:retry.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,1],end:1,minGap:24});
+    const recovered={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    for(let i=0;i<120;i++)api.step(1/60);
+    const completed={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    return {workerCount:workers.length,accepted,blocked,recovered,completed};
+  });
+  assert.equal(recoveredRunning407.workerCount,4);
+  assert.equal(recoveredRunning407.blocked.status,'blocked');
+  assert.equal(recoveredRunning407.blocked.reason,'no-safe-order');
+  assert.equal(recoveredRunning407.accepted,true);
+  assert.equal(recoveredRunning407.recovered.schedule.status,'scheduled');
+  assert.deepEqual(recoveredRunning407.recovered.schedule.routeIds,['C']);
+  assert.equal(recoveredRunning407.recovered.state.running,true,'running state is restored after retry success');
+  assert.equal(recoveredRunning407.recovered.c.routeCompletedAt,null);
+  assert.ok(recoveredRunning407.recovered.c.route);
+  assert.ok(recoveredRunning407.completed.state.elapsed>recoveredRunning407.recovered.state.elapsed);
+  assert.equal(recoveredRunning407.completed.schedule.active,false);
+  assert.equal(recoveredRunning407.completed.schedule.status,'complete');
+  assert.ok(Number.isFinite(recoveredRunning407.completed.schedule.completedAt));
+  assert.equal(recoveredRunning407.completed.c.route,null);
+  assert.equal(recoveredRunning407.completed.c.routed,false);
+  assert.ok(Number.isFinite(recoveredRunning407.completed.c.routeCompletedAt));
+  assert.ok(recoveredRunning407.completed.c.routeCompletedAt>=recoveredRunning407.completed.schedule.startElapsed);
+  assert.ok(recoveredRunning407.completed.c.x>recoveredRunning407.recovered.c.x,'C physically advances along the committed route');
+  record('running C-only recovery resumes immediately and naturally completes with consistent arrival markers',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
