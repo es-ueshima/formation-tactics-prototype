@@ -701,7 +701,7 @@ No.334修正の影響範囲を確認。通常applySectionDamage()はpreferred前
 
 ## 43. 2026-12-15追記：Chromium branch-level harness再実行
 
-Playwright 1.57.0 + Chromium 144.0.7559.96でbranch-level harness 16 suite／342 assertionをpage.set_content実行。全suite PASS、pageerror 0件。No.321 Worker error／constructor failure専用ページは7/7 PASS。これは固定条件・関数分岐のChromium実行であり、integrated-simulator.html全体の実canvas／実Worker統合E2Eではない。M1統合E2Eは引き続き未完了。
+Playwright 1.57.0 + Chromium 144.0.7559.96でbranch-level harness 16 suite／343 assertionをpage.set_content実行。全suite PASS、pageerror 0件。No.321 Worker error／constructor failure専用ページは7/7 PASS。これは固定条件・関数分岐のChromium実行であり、integrated-simulator.html全体の実canvas／実Worker統合E2Eではない。M1統合E2Eは引き続き未完了。
 
 **次工程：** 実HTMLをChromiumへ渡せる方法を整え、実canvas pointer event＋実Worker通信の統合E2Eを再試行する。
 
@@ -1199,4 +1199,4 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 
 ## 2026-12-17追記：No.412 移動中routeの再編集と最新経路への切替
 
-[No.412検証記録](./412-edit-route-before-natural-completion.md)：Cの移動中にrouteを再編集して確定し、旧Workerの遅延successを無効化したうえで、最新routeだけを再予約・実移動・自然完了する回帰ケースを追加。1ケース・42 assertion。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+[No.412検証記録](./412-edit-route-before-natural-completion.md)：Cの移動中にrouteを再編集して確定し、旧Workerの遅延successを無効化したうえで、最新routeだけを再予約・実移動・自然完了する回帰ケースを追加。1ケース・43 assertion。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
