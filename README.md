@@ -348,3 +348,5 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [No.405：最新残存route Worker失敗後のclean blocked収束](docs/verification/405-latest-survivor-worker-failure-clean-blocked.md)
 
 - [No.406：最新Worker失敗後のblocked状態からの再予約復帰](docs/verification/406-recovery-from-latest-worker-blocked-state.md)
+
+- [No.407：blocked復帰後のC-only route時間進行・自然完了](docs/verification/407-recovered-c-only-route-natural-completion.md)
