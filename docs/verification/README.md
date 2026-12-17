@@ -900,3 +900,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-17追記：No.400 blocked再試行の取消・部隊切替後における再予約失敗
 
 [No.400検証記録](400-blocked-retry-replacement-failure.md)：No.399で確認したdraft取消・部隊切替後のreplacement Workerが失敗する2ケースを追加。pending解除後はblocked／worker-errorへ収束し、既存B routeを同一オブジェクトのままglobalStartAt=Infinityで保持。candidate Workerの遅延successは最新状態へ干渉せず、部隊切替ケースでは選択Cを維持。製品コード変更なし。37 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.401 blocked状態からのdraftなし再予約と全route解除
+
+[No.401検証記録](401-blocked-schedule-retry-without-draft.md)：blocked／worker-error後、draftなしで既存B routeを再予約し、B-onlyのfresh scheduled stateへ復帰するケースと、全route解除後に空Workerを作らずscheduleをnullへ整理するケースを追加。製品コード変更なし。2ケース・24 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
