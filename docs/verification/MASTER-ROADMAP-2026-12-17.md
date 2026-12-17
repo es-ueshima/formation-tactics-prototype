@@ -290,3 +290,20 @@ No.355後半の操作経路を監査したところ、Ctrl＋クリックで選�
 No.355へ回帰ケースを追加。Bを選択した状態でAの兵士をCtrlクリックし、内部選択=A、Aボタンactive、Bボタン非active、draft所有者=Aになることを確認する。別部隊へ切り替えて未確定折れ線が破棄されることも確認し、後続テストの初期状態へ戻す（commit `fa4ae3e16b2eb84f2f9e44d5136036a3a8139377`）。
 
 **未確認:** このUI不一致修正を含むNo.355のChromium再実行。現時点ではソース変更とテスト追加まで。引き続き経路編集・予約中キャンセル・部隊切替の状態遷移を監査する。
+
+
+### 2026-12-17 第9回：候補経路Workerエラー時に既存予約を誤って停止する不具合を修正
+
+No.355の「既存の有効な移動予約がある状態で、新しい経路候補のWorkerがエラーになった場合」の期待値と本番実装に不一致を発見。no-safe-order応答では既存予約を `candidate-blocked` として維持する一方、Workerの `onerror` だけは無条件に全経路の開始時刻を無効化し、既存予約を `blocked` にしていた。通信／実行エラーだけで、未確定の候補を試したプレイヤーの既存命令が消える危険があった。
+
+修正後の挙動：
+- 候補draftあり、既存scheduleがactive、forceInvalidate=false：既存schedule・既存route.globalStartAtを保持し、scheduleを `candidate-blocked`、lastErrorを `worker-error` にする。候補draftは編集・再試行・取消可能。
+- forceInvalidate=true、または既存有効予約がない場合：従来どおり安全側に倒して全経路を停止し、scheduleを `blocked` にする。
+
+No.355の候補Workerエラー回帰を強化し、既存scheduleのactive/status/lastErrorとroute.globalStartAt保持まで検査するよう変更。GitHubから取得した現行本番 `requestGlobalMoveSchedule` 関数をこちら側V8で実行し、候補エラー条件とforceInvalidate条件の両方を確認した。候補エラー側は既存route.globalStartAt=123を維持し、`candidate-blocked`・draft維持・確定/取消ボタン有効。forceInvalidate側は既存経路を停止し `blocked`。両分岐の確認PASS。これは本番関数のソース実行であり、統合HTMLのChromium E2Eではない。
+
+変更:
+- `integrated-simulator.html` のWorker onerror処理を候補エラー／強制無効化で分岐（commit `3e9e7d09a96fa000af1c1d9a5fa2abd46d25886a`）
+- `tests/browser/no355-formation-workflow.spec.mjs` の候補Workerエラー期待値を強化（commit `de10a0b86aa28d62fc4e90211b6689983034ff19`）
+
+**未確認:** No.355全体のChromium再実行。次は経路再予約中に速度・将軍・兵種以外の状態が変化した場合のWorker入力スナップショットと、経路の完了／敗走時の予約終了条件を引き続き監査する。
