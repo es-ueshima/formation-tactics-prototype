@@ -78,7 +78,7 @@ async function main() {
     addCheck(initialPlayMode && devMode && restoredPlayMode && await canvas.count() === 1, 'play/developer UI mode round trip');
 
     const embeddedTests = [
-      ['runFriendlyFireSlotTests', 12, 'Integrated friendly-fire slot regression'],
+      ['runFriendlyFireSlotTests', 21, 'Integrated friendly-fire slot regression'],
       ['runBreakthroughCorridorTests', 10, 'Integrated breakthrough corridor regression'],
       ['runEnemyBreachTraversalTests', 5, 'Integrated enemy breach traversal regression'],
       ['runEnemyBreachUpdateLoopTests', 4, 'Actual update(dt) enemy breach movement regression'],
