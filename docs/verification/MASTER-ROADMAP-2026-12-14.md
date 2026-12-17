@@ -1188,3 +1188,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 - retry pending中resetでpending／draft／schedule／route／markerを初期化
 - 2ケース・54 assertion追加。製品コード変更なし。実Chromium E2E未実施。
 詳細：[No.410](410-cancel-failed-draft-and-reset-pending-retry.md)。
+
+
+### No.411：失敗draft取消後の同一部隊route再描画
+- 同じC部隊に新routeを描き直し、旧Worker応答を無効化
+- 新C-only scheduleを確定し、実移動・自然完了を確認するテストを追加
+- 1ケース・52 assertion。製品コード変更なし。実Chromium E2E未実施。
+詳細：[No.411](411-redraw-route-after-failed-draft-cancel.md)。
