@@ -2638,7 +2638,8 @@ try {
   assert.equal(blockedRecovery397.finalSchedule.reason,undefined);
   assert.equal(blockedRecovery397.finalSchedule.completedAt,undefined);
   assert.equal(blockedRecovery397.finalSchedule.interruptedAt,undefined);
-  assert.equal(blockedRecovery397.finalSchedule.startElapsed,blockedRecovery397.finalSchedule.startElapsed);
+  assert.ok(Number.isFinite(blockedRecovery397.finalSchedule.startElapsed),'fresh schedule must establish a new startElapsed');
+  assert.ok(blockedRecovery397.finalRoute.globalStartAt>=blockedRecovery397.finalSchedule.startElapsed,'fresh route start must be based on the new schedule');
   assert.ok(Number.isFinite(blockedRecovery397.finalRoute.globalStartAt),'successful fresh reservation must replace Infinity with finite start');
   assert.equal(blockedRecovery397.routeDraft,null,'successful commit must consume the draft');
   assert.equal(blockedRecovery397.workerCount,2);
