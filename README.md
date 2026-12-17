@@ -342,3 +342,5 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [No.402：敗走・手動解除を自然完了と誤判定しない](docs/verification/402-rout-and-manual-removal-not-natural-completion.md)
 
 - [No.403：一部route無効化後の残存route再予約](docs/verification/403-surviving-routes-after-partial-invalidation.md)
+
+- [No.404：複数世代の残存route再予約競合](docs/verification/404-multi-generation-survivor-replan-race.md)
