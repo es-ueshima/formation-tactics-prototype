@@ -5098,10 +5098,10 @@ No.405のclean blocked状態から、最後に残ったC routeを再予約して
 - [x] 旧Workerの遅延successを無効化し、B routeを復活させない
 - [x] C敗走時は編集draftを破棄し、routeなし・interrupted／rout-no-valid-routesへ収束
 - [x] completedAtを作らず、遅延success後も敗走・draft破棄状態を維持
-- [x] No.355 browser workflow harnessへ2ケース・46 assertion追加
+- [x] No.355 browser workflow harnessへ2ケース・49 assertion追加
 - [x] 製品コード変更なし
 - [x] HTML inline script／Worker／Playwright構文PASS
-- [ ] 実Chromium E2E（46 assertionの実行確認は未実施）
+- [ ] 実Chromium E2E（49 assertionの実行確認は未実施）
 
 詳細：[No.414](414-pending-route-edit-state-invalidation.md)。
 
