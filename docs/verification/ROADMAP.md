@@ -5014,5 +5014,22 @@ No.405のclean blocked状態から、最後に残ったC routeを再予約して
 
 詳細：[No.408](408-fresh-route-after-natural-completion.md)。
 
-### 次の検証：No.409
-自然完了後の新route予約がWorker onerrorまたはno-safe-orderで失敗した場合、前scheduleの完了情報を復活させず、draft保持・再試行・最終的な新schedule成功まで状態が一貫するかを確認する。
+### No.409：自然完了後の新route失敗・draft保持・再試行（2026-12-17）
+
+- [x] C-only schedule自然完了後に新route draftを確定
+- [x] Worker onerrorで旧complete scheduleが残る問題を修正
+- [x] Worker onerror後はblocked／worker-error／routeIds=[]へ収束
+- [x] no-safe-order後もblocked／no-safe-order／routeIds=[]へ収束
+- [x] 両ケースでcompletedAt／interruptedAtを引き継がず、draftとrouteCompletedAt=nullを保持
+- [x] 同じdraftの再確定で新しいC-only／scheduled scheduleへ復帰
+- [x] 旧Worker遅延successがretry後のscheduleを上書きしない
+- [x] retry後にCが2本目のrouteを実移動し、自然完了
+- [x] No.355 browser workflow harnessへ2ケース・76 assertion追加
+- [x] Worker onerrorの製品コードを修正
+- [x] HTML inline script／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E（76 assertionの実行確認は未実施）
+
+詳細：[No.409](409-fresh-route-failure-draft-retry.md)。
+
+### 次の検証：No.410
+自然完了後の新route失敗で保持されたdraftを取消またはresetした場合に、blocked schedule・pending Worker・旧完了markerが整合し、旧Worker応答で状態が復活しないことを確認する。
