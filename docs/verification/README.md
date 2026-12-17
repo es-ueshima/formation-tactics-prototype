@@ -1,3 +1,5 @@
+> **現行の実行計画：** [α版完成ロードマップ v3（2026-12-17）](MASTER-ROADMAP-2026-12-17.md)。この一覧は過去の検証履歴です。No.番号を増やすことを目的にせず、今後はロードマップのフェーズと完了条件に従って進めます。
+
 | 375 | 経路編集取消・部隊切替と予約状態の整合性 | pending中のpointercancelでは確定済みrouteとWorker予約を維持。編集draft確定後の部隊切替ではdraftを破棄し、旧Workerを無効化して確定済みrouteだけを再予約する実Canvasケースを追加。製品コード変更なし。構文・ソース監査PASS。実Chromium E2E未実施 | [375-経路編集取消と部隊切替](375-route-edit-cancel-and-unit-switch.md) |
 | 374 | 移動予約中の経路再編集・置換 | pending中のCanvas経路編集を許可し、確定時に旧Workerを無効化して最新経路を再予約。到着マーカーの確定時初期化、旧成功／失敗応答の破棄、編集取消後の旧経路再予約を検査。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施 | [374-予約中の経路再編集](374-route-edit-during-pending-reservation.md) |
 | 371 | 部分敗走後の再予約競合と経路手動解除 | 残存部隊も再予約中に敗走する競合、古いWorker応答、手動経路解除を検査。自然到着だけにrouteCompletedAtを付与し、手動解除はroute-removedで中断とする製品修正を実施。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施 | [371-部分敗走と手動経路解除](371-partial-rout-stale-replan-and-manual-route-removal.md) |
