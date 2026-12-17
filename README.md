@@ -336,3 +336,5 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [No.399：blockedからの再試行中における取消・部隊切替・reset](docs/verification/399-blocked-retry-cancel-switch-reset.md)
 
 - [No.400：blocked再試行の取消・部隊切替後における再予約失敗](docs/verification/400-blocked-retry-replacement-failure.md)
+
+- [No.401：blocked状態からのdraftなし再予約と全route解除](docs/verification/401-blocked-schedule-retry-without-draft.md)
