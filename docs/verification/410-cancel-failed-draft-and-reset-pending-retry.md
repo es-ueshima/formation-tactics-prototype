@@ -14,7 +14,7 @@ No.409で自然完了後の新route予約が失敗した際に保持されるdra
   - terminate済みWorkerから遅延successを返してもreset後の初期状態を維持することを確認。
 
 ## 結果
-- No.355 browser workflow harnessへ2ケース・**44 assertion**追加。
+- No.355 browser workflow harnessへ2ケース・**54 assertion**追加。
 - 製品コード変更なし。既存のcancel generation guardとreset cleanupで成立することを確認。
 - HTML inline script／Worker／Playwright harnessの構文チェックを実施。
 - 実Chromium E2Eは未実施。追加assertionはブラウザ上で未実行。
