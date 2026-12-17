@@ -1151,3 +1151,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-17追記：No.403 一部route無効化後の残存route再予約
 
 [No.403検証記録](./403-surviving-routes-after-partial-invalidation.md)：複数routeのうちAだけが敗走または手動解除された場合、旧Workerを無効化し、残存Bだけを再予約する2ケースを追加。最終scheduleはB-only／active／scheduledで、無効routeは復活しない。製品コード変更なし。2ケース・30 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.404 複数世代の残存route再予約競合
+
+[No.404検証記録](./404-multi-generation-survivor-replan-race.md)：Aの敗走後、Bも手動解除または敗走する連続無効化を検証。第2世代Workerの遅延success／errorが第3世代を上書きせず、最後に残るCだけがscheduleへ確定することを確認。製品コード変更なし。2ケース・37 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
