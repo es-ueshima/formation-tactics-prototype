@@ -310,14 +310,25 @@ try {
   record('failed draft reservation preserves prior valid schedule', async()=>{});
 
   // Worker errors on a candidate draft likewise preserve the prior schedule.
+  const scheduleBeforeCandidateError = await page.evaluate(() => ({
+    schedule:window.__generalBattleTest.getGlobalMoveSchedule(),
+    route:window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route
+  }));
   await click('commitRoute');
   const erroredDraftWorker = await page.evaluate(() => {
     const w=window.__fakeMoveWorkers.at(-1);
     w.fail();
-    return {pending:window.__generalBattleTest.getGlobalMovePending(),schedule:window.__generalBattleTest.getGlobalMoveSchedule()};
+    return {
+      pending:window.__generalBattleTest.getGlobalMovePending(),
+      schedule:window.__generalBattleTest.getGlobalMoveSchedule(),
+      route:window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route
+    };
   });
   assert.equal(erroredDraftWorker.pending,null);
   assert.equal(erroredDraftWorker.schedule.active,true,'candidate Worker error should not destroy prior schedule');
+  assert.equal(erroredDraftWorker.schedule.status,'candidate-blocked');
+  assert.equal(erroredDraftWorker.schedule.lastError,'worker-error');
+  assert.equal(erroredDraftWorker.route.globalStartAt,scheduleBeforeCandidateError.route.globalStartAt,'candidate Worker error must preserve the previous route start');
   assert.equal((await state()).hasRouteDraft,true,'candidate draft should remain available after Worker error');
   record('candidate Worker error preserves prior schedule and editable draft', async()=>{});
   await click('cancelRouteDraft');
