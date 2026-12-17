@@ -82,3 +82,15 @@ Actionsは使わない。実行対象はcheckoutしたローカルmainのファ�
 - mainブランチの存在ブランチは `main` のみで、別の実行用ブランチはないことを確認した。ActionsおよびPagesのAPI情報はこの連携経由では取得できず、実行経路が増えたとは判定しない。
 
 **注意：** この更新はスクリプトのソース改善であり、Windows PowerShell上での実行確認ではない。統合Chromium E2Eは引き続き未実施。
+
+## 実行結果をこちらへ戻す場合
+
+一括スクリプト実行後、まず次のファイルを共有すれば判定できる。全部のログをまとめて送る必要はない。
+
+1. `artifacts/phase1/summary.txt` — 各工程の開始・成否・全体結果
+2. `artifacts/phase1/no355.log` — No.355移動・陣形操作ハーネスの詳細
+3. `artifacts/phase1/integrated-e2e.log` — 統合Chromium E2Eの標準出力
+4. `artifacts/browser-e2e/latest-report.json` — 統合E2Eの個別PASS/FAIL、commit SHA、console/pageerror、Worker URL
+5. `artifacts/browser-e2e/integrated-simulator-final.png` — 最終画面の証跡（生成された場合）
+
+`summary.txt` が途中で終わっている場合は、失敗した工程に対応する `node-install.log` / `node-browser.log` / `python-install.log` / `python-browser.log` も必要になる。実行時のGit commit SHAが現在のmainと一致しているかを最初に照合し、一致しなければその結果を現行mainのPASSとして扱わない。
