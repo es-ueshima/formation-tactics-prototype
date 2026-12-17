@@ -930,3 +930,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-17追記：No.406 最新Worker失敗後のblocked状態からの再予約復帰
 
 [No.406検証記録](406-recovery-from-latest-worker-blocked-state.md)：No.405のworker-error／no-safe-order blocked状態から、最後のC routeだけを再予約する2ケースを追加。新しいC-only scheduleがscheduled状態へ復帰し、旧失敗理由・完了／中断情報を引き継がず、旧世代の遅延success／errorにも上書きされないことを確認。製品コード変更なし。2ケース・50 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.407 blocked復帰後のC-only route時間進行・自然完了
+
+[No.407検証記録](407-recovered-c-only-route-natural-completion.md)：worker-errorからpausedで復帰するケースと、no-safe-orderからrunningで復帰するケースを追加。paused中に時間が進まないこと、running復帰後にCが実移動し、routeCompletedAtとschedule.completedAtが整合して自然完了することを検査する37 assertion。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施（assertion実行PASSではない）。
