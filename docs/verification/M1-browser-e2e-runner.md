@@ -6,7 +6,8 @@
 
 ## 今回追加したもの
 
-- scripts/run-integrated-e2e.py
+- scripts/run-integrated-e2e.py（旧Python版。現在はNode.js版へ移行済み。履歴・比較用に残置）
+- scripts/run-integrated-e2e.mjs（現行Node.js版）
   - リポジトリrootをlocalhostで配信し、Workerを同一originで読み込む。
   - ChromiumをPlaywrightから起動する。
   - 統合HTMLの読み込み、Canvas寸法、プレイ／開発UI切替を確認する。
@@ -100,7 +101,7 @@ Actionsは使わない。実行対象はcheckoutしたローカルmainのファ�
 4. `artifacts/browser-e2e/latest-report.json` — 統合E2Eの個別PASS/FAIL、commit SHA、console/pageerror、Worker URL
 5. `artifacts/browser-e2e/integrated-simulator-final.png` — 最終画面の証跡（生成された場合）
 
-`summary.txt` が途中で終わっている場合は、失敗した工程に対応する `node-install.log` / `node-browser.log` / `python-install.log` / `python-browser.log` も必要になる。実行時のGit commit SHAが現在のmainと一致しているかを最初に照合し、一致しなければその結果を現行mainのPASSとして扱わない。
+`summary.txt` が途中で終わっている場合は、失敗した工程に対応する `node-install.log` / `browser-install.log` も必要になる。実行時のGit commit SHAが現在のmainと一致しているかを最初に照合し、一致しなければその結果を現行mainのPASSとして扱わない。
 
 
 ## 2026-12-17：Node.jsのみの実行経路へ統一
