@@ -993,9 +993,9 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 - [x] 旧Workerの遅延successが最新pending／scheduleへ干渉しない
 - [x] C敗走時に編集draftを破棄し、routeなし・interrupted／rout-no-valid-routesへ収束
 - [x] 解除済みroute・敗走部隊route・無効draftを復活させない
-- [x] No.355 browser workflow harnessへ2ケース・46 assertion追加
+- [x] No.355 browser workflow harnessへ2ケース・49 assertion追加
 - [x] 製品コード変更なし
 - [x] HTML inline script／Worker／Playwright構文PASS
-- [ ] 実Chromium E2E（46 assertionの実行確認は未実施）
+- [ ] 実Chromium E2E（49 assertionの実行確認は未実施）
 
 詳細：[No.414](414-pending-route-edit-state-invalidation.md)。
