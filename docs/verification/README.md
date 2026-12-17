@@ -940,3 +940,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-17追記：No.408 自然完了後に確定した新routeの独立性
 
 [No.408検証記録](408-fresh-route-after-natural-completion.md)：C-only schedule自然完了後に新しいC routeを確定する1ケースを追加。旧routeCompletedAtをcommit時に消去し、新scheduleが新しいelapsedをstartElapsedとしてC-only／scheduledで開始、旧completedAt／interruptedAt／reasonを持たないことを検査。旧Worker応答を無視し、2本目のrouteも実移動・自然完了する34 assertion。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施（assertion実行PASSではない）。
+
+
+## 2026-12-17追記：No.409 自然完了後の新route失敗・draft保持・再試行
+
+[No.409検証記録](409-fresh-route-failure-draft-retry.md)：自然完了後の新C route予約がWorker onerrorまたはno-safe-orderで失敗する2ケースを追加。onerror時に旧complete scheduleが残る問題を修正し、どちらの失敗もclean blockedへ収束、draft保持、再試行success、旧Worker応答無効化、2本目routeの実移動・自然完了まで検査する76 assertion。HTML inline script／Worker／Playwright構文PASS。実Chromium E2E未実施。
