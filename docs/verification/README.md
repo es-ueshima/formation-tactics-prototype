@@ -969,7 +969,7 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 - [x] 旧Workerの遅延successが最新pending／draft／scheduleを変更しないことを確認
 - [x] 最新Worker successで新routeだけを確定し、runningを復元
 - [x] Cが最新route終点へ実移動し、自然完了する回帰ケースを追加
-- [x] 1ケース・42 assertion追加／製品コード変更なし
+- [x] 1ケース・43 assertion追加／製品コード変更なし
 - [x] HTML inline script／Worker／Playwright構文PASS
-- [ ] 実Chromium E2E（42 assertionの実行確認は未実施）
+- [ ] 実Chromium E2E（43 assertionの実行確認は未実施）
 詳細：[No.412](412-edit-route-before-natural-completion.md)。
