@@ -5047,5 +5047,20 @@ No.405のclean blocked状態から、最後に残ったC routeを再予約して
 
 詳細：[No.410](410-cancel-failed-draft-and-reset-pending-retry.md)。
 
-### 次の検証：No.411
-取消後に同じ部隊へ新しいrouteを描き直した場合、取消前のblocked metadata・到着marker・旧Worker世代を引き継がず、新規scheduleとして確定・自然完了できることを確認する。
+### No.411：失敗draft取消後の同一部隊route再描画（2026-12-17）
+
+- [x] C-only routeの自然完了後に新route予約をWorker errorで失敗
+- [x] draft取消後にblocked情報・旧完了marker・routeを残さない
+- [x] 同じC部隊に別routeを再描画してcommit
+- [x] 新Worker pending中の旧Worker successを無効化
+- [x] 新scheduleがC-only／scheduledで旧terminal metadataを持たない
+- [x] Cが新routeを実移動し自然完了
+- [x] No.355 browser workflow harnessへ1ケース・52 assertion追加
+- [x] 製品コード変更なし
+- [x] HTML inline script／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E
+
+詳細：[No.411](411-redraw-route-after-failed-draft-cancel.md)。
+
+### 次の検証：No.412
+新route確定後、自然完了前にユーザーがrouteを再編集した場合、進行中scheduleの旧経路情報が無効化され、最新routeのみで再予約・完了することを確認する。
