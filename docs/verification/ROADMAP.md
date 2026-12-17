@@ -5076,5 +5076,21 @@ No.405のclean blocked状態から、最後に残ったC routeを再予約して
 
 詳細：[No.412](412-edit-route-before-natural-completion.md)。
 
-### 次の検証：No.413
-移動中routeの再編集予約がWorker errorまたはno-safe-orderで失敗した場合、旧routeの扱い、編集draftの保持・取消・再試行を検証する。
+### No.413：移動中route再編集の予約失敗・draft保持・再試行（2026-12-17）
+
+- [x] 移動中routeの編集予約がWorker errorで失敗した場合、blocked／worker-errorへ収束
+- [x] Worker error後は旧routeをglobalStartAt=Infinityで停止し、編集draftを保持
+- [x] draft取消後に旧routeだけを再予約し、成功後に新draftを作成・確定
+- [x] 最新routeだけがscheduledとなり、実移動・自然完了することを確認
+- [x] no-safe-order時は既存scheduleをcandidate-blockedとして維持
+- [x] no-safe-order時に旧routeのgeometry／開始時刻を保持し、移動を継続
+- [x] draft再編集・再確定で最新routeへ置換し、自然完了
+- [x] No.355 browser workflow harnessへ2ケース・81 assertion追加
+- [x] 製品コード変更なし
+- [x] HTML inline script／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E（81 assertionの実行確認は未実施）
+
+詳細：[No.413](413-moving-route-edit-failure-and-retry.md)。
+
+### 次の検証：No.414
+移動中routeの再編集pending中に部隊の敗走・route解除・状態変化が発生した場合、Worker snapshot検知後の再計画で無効routeや旧draftが復活しないことを確認する。
