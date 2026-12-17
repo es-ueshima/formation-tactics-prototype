@@ -11,6 +11,11 @@
 
 GitHub Actions の workflow は使用しません。main ブランチへのコミットが公開内容に反映されます。
 
+## 開発ロードマップ
+
+- **[α版完成ロードマップ v3（2026-12-17）](docs/verification/MASTER-ROADMAP-2026-12-17.md)**：今後の実行計画の正本。フェーズ0〜5の順に進めます。
+- [検証記録一覧](docs/verification/README.md)
+
 ## 検証ページ
 
 - [簡易3対3検証ページ（v0.4）](https://es-ueshima.github.io/formation-tactics-prototype/)
@@ -51,7 +56,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [将軍別敵AI 3対3バトルテスト](general-ai-battle-test.html)
 - [戦闘中陣形変更テスト](combat-reform-ui-test.html)
 - [3対3試合シミュレータ](no205-3vs3-match-flow-test.html)
-- [今後の検証計画・優先順位](docs/verification/ROADMAP.md)
+- [過去の検証計画・履歴](docs/verification/ROADMAP.md)
 - [検証001：v0.4 基本戦闘ロジック](docs/verification/001-v0.4-basic-battle.md)
 - [検証002：正面拘束＋側面迂回＋予備部隊](docs/verification/002-front-fix-flank-reserve.md)
 - [検証003：迂回経路・接触中の移動・経路編集](docs/verification/003-flank-route-movement.md)
@@ -67,7 +72,7 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [検証013：地形](docs/verification/013-terrain.md)
 - [検証014：先端指定による陣形移動・旋回時の変形](docs/verification/014-leading-tip-formation-turning.md)
 
-検証ページの実装・操作説明はこのREADMEに記載し、実施した検証の詳細は `docs/verification/` に時系列で蓄積します。検証を追加するときは既存レポートを上書きせず、次の番号のレポートを追加してください。
+検証ページの実装・操作説明はこのREADMEに記載し、実施した検証の詳細は `docs/verification/` に時系列で蓄積します。過去のNo.番号は履歴参照用です。今後の作業順はα版完成ロードマップ v3に従い、必要性と完了条件を定義してから記録します。
 
 ## 操作（v0.4）
 
