@@ -3144,6 +3144,94 @@ try {
   assert.equal(multiGenerationRout404.c.route.globalStartAt,multiGenerationRout404.schedule.startElapsed);
   record('second rout during survivor replan advances generation; stale error cannot block latest C-only plan',async()=>{});
 
+
+  // No.405A: latest C-only Worker fails after A and B rout; stale generation-2 success must not recover it.
+  const latestWorkerFailure405 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic latest worker failure'})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
+    api.requestGlobalMoveSchedule();
+    workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
+    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    const worker2=workers[1],generation2=api.getGlobalMovePending();
+    api.setUnit('B',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    const worker3=workers[2],generation3=api.getGlobalMovePending();
+    worker3.fail();
+    const failed={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),c:{route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    worker2.reply({taskId:worker2.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,7,7],end:7,minGap:23});
+    const afterStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),c:api.getUnitRefForTest('C').route};
+    return {workerCount:workers.length,generation2,generation3,worker2Terminated:worker2.terminated,worker3Terminated:worker3.terminated,failed,afterStale,a:{routed:api.getUnitRefForTest('A').routed,routeCompletedAt:api.getUnitRefForTest('A').routeCompletedAt},b:{routed:api.getUnitRefForTest('B').routed,routeCompletedAt:api.getUnitRefForTest('B').routeCompletedAt}};
+  });
+  assert.equal(latestWorkerFailure405.workerCount,3);
+  assert.equal(latestWorkerFailure405.worker2Terminated,true);
+  assert.ok(latestWorkerFailure405.generation2.taskId);
+  assert.ok(latestWorkerFailure405.generation3.taskId);
+  assert.equal(latestWorkerFailure405.failed.pending,null);
+  assert.equal(latestWorkerFailure405.failed.schedule.active,false);
+  assert.equal(latestWorkerFailure405.failed.schedule.status,'blocked');
+  assert.equal(latestWorkerFailure405.failed.schedule.reason,'worker-error');
+  assert.deepEqual(latestWorkerFailure405.failed.schedule.routeIds,[]);
+  assert.equal(latestWorkerFailure405.failed.schedule.completedAt,undefined);
+  assert.equal(latestWorkerFailure405.failed.schedule.interruptedAt,undefined);
+  assert.equal(latestWorkerFailure405.failed.c.route.globalStartAt,Infinity);
+  assert.equal(latestWorkerFailure405.failed.c.routeCompletedAt,null);
+  assert.equal(latestWorkerFailure405.failed.c.routed,false);
+  assert.equal(latestWorkerFailure405.afterStale.pending,null);
+  assert.equal(latestWorkerFailure405.afterStale.schedule.status,'blocked');
+  assert.equal(latestWorkerFailure405.afterStale.schedule.reason,'worker-error');
+  assert.deepEqual(latestWorkerFailure405.afterStale.schedule.routeIds,[]);
+  assert.equal(latestWorkerFailure405.afterStale.c.globalStartAt,Infinity);
+  assert.equal(latestWorkerFailure405.a.routed,true);
+  assert.equal(latestWorkerFailure405.a.routeCompletedAt,null);
+  assert.equal(latestWorkerFailure405.b.routed,true);
+  assert.equal(latestWorkerFailure405.b.routeCompletedAt,null);
+  record('latest C-only Worker error leaves clean blocked state; stale generation-2 success cannot resurrect routes',async()=>{});
+
+  // No.405B: latest C-only Worker returns no-safe-order; stale generation-2 error must not alter blocked reason.
+  const latestNoSafeOrder405 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic stale worker failure'})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
+    api.requestGlobalMoveSchedule();
+    workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
+    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    const worker2=workers[1];
+    api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();
+    const worker3=workers[2];
+    worker3.reply({taskId:worker3.message.taskId,ok:false,reason:'no-safe-order'});
+    const failed={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),c:{route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    worker2.fail();
+    const afterStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),c:api.getUnitRefForTest('C').route};
+    return {workerCount:workers.length,worker2Terminated:worker2.terminated,failed,afterStale,a:{routed:api.getUnitRefForTest('A').routed,routeCompletedAt:api.getUnitRefForTest('A').routeCompletedAt},b:{route:api.getUnitRefForTest('B').route,routed:api.getUnitRefForTest('B').routed,routeCompletedAt:api.getUnitRefForTest('B').routeCompletedAt}};
+  });
+  assert.equal(latestNoSafeOrder405.workerCount,3);
+  assert.equal(latestNoSafeOrder405.worker2Terminated,true);
+  assert.equal(latestNoSafeOrder405.failed.pending,null);
+  assert.equal(latestNoSafeOrder405.failed.schedule.active,false);
+  assert.equal(latestNoSafeOrder405.failed.schedule.status,'blocked');
+  assert.equal(latestNoSafeOrder405.failed.schedule.reason,'no-safe-order');
+  assert.deepEqual(latestNoSafeOrder405.failed.schedule.routeIds,[]);
+  assert.equal(latestNoSafeOrder405.failed.schedule.completedAt,undefined);
+  assert.equal(latestNoSafeOrder405.failed.schedule.interruptedAt,undefined);
+  assert.equal(latestNoSafeOrder405.failed.c.route.globalStartAt,Infinity);
+  assert.equal(latestNoSafeOrder405.failed.c.routeCompletedAt,null);
+  assert.equal(latestNoSafeOrder405.failed.c.routed,false);
+  assert.equal(latestNoSafeOrder405.afterStale.pending,null);
+  assert.equal(latestNoSafeOrder405.afterStale.schedule.status,'blocked');
+  assert.equal(latestNoSafeOrder405.afterStale.schedule.reason,'no-safe-order');
+  assert.deepEqual(latestNoSafeOrder405.afterStale.schedule.routeIds,[]);
+  assert.equal(latestNoSafeOrder405.afterStale.c.globalStartAt,Infinity);
+  assert.equal(latestNoSafeOrder405.a.routed,true);
+  assert.equal(latestNoSafeOrder405.a.routeCompletedAt,null);
+  assert.equal(latestNoSafeOrder405.b.route,null);
+  assert.equal(latestNoSafeOrder405.b.routed,false);
+  assert.equal(latestNoSafeOrder405.b.routeCompletedAt,null);
+  record('latest C-only no-safe-order stays blocked with its own reason; stale generation-2 error cannot overwrite it',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
