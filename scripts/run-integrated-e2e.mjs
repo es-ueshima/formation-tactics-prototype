@@ -53,10 +53,14 @@ async function main() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
   let browser;
+  let context;
+  let page;
   try {
     const executable = process.env.CHROMIUM_PATH || undefined;
     browser = await chromium.launch({ headless: true, ...(executable ? { executablePath: executable } : {}), args: ['--no-sandbox'] });
-    const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    await context.tracing.start({ screenshots: true, snapshots: true, sources: true });
+    page = await context.newPage();
     page.on('pageerror', error => errors.push(`pageerror: ${error}`));
     page.on('console', message => { if (message.type() === 'error') errors.push(`console.error: ${message.text()}`); });
     page.on('requestfailed', request => failedRequests.push(`${request.url()}: ${request.failure()?.errorText || 'unknown'}`));
@@ -212,7 +216,10 @@ async function main() {
     await page.screenshot({ path: path.join(ARTIFACTS, 'integrated-simulator-final.png'), fullPage: true });
   } catch (error) {
     addCheck(false, 'Chromium E2E environment started', `${error?.name || 'Error'}: ${error?.message || error}`);
+    if (page) await page.screenshot({ path: path.join(ARTIFACTS, 'integrated-e2e-failure.png'), fullPage: true }).catch(() => {});
+    if (context) await context.tracing.stop({ path: path.join(ARTIFACTS, 'integrated-e2e-failure-trace.zip') }).catch(() => {});
   } finally {
+    if (context && !context.pages().length) await context.close().catch(() => {});
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));
   }
