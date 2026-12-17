@@ -4911,3 +4911,21 @@ blocked状態でrouteが残る一方、全routeが敗走またはroute解除に�
 
 ### 次の検証：No.403
 複数routeのうち一部が敗走または手動解除され、他のrouteが残る混在状態を検証する。残存routeだけが再予約され、無効routeがscheduleへ残らず、最終的な完了／中断判定が正しく行われることを確認する。
+
+
+### No.403：一部route無効化後の残存route再予約（2026-12-17）
+
+- [x] A敗走後に残存Bだけを再予約
+- [x] Aの手動route解除後に残存Bだけを再予約
+- [x] 旧Workerをterminateし、古いscheduleを再利用しない
+- [x] 最終scheduleがB-only／active／scheduled
+- [x] 無効化routeがscheduleへ復活しない
+- [x] No.355 browser workflow harnessへ2ケース・30 assertion追加
+- [x] 製品コード変更不要
+- [x] HTML／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E
+
+詳細：[No.403](403-surviving-routes-after-partial-invalidation.md)。
+
+### 次の検証：No.404
+残存routeの再予約中に、さらに別のrouteが敗走または手動解除された場合を検証する。複数世代のWorker応答が逆順で返っても、最新状態だけを反映し、最後に残ったrouteだけがscheduleへ確定することを確認する。
