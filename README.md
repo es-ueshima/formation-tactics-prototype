@@ -362,4 +362,4 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - No.411：失敗draft取消後の同一部隊route再描画を追加（1ケース・52 assertion）。実Chromium E2Eは未実施。詳細は [検証記録](docs/verification/411-redraw-route-after-failed-draft-cancel.md)。
 
 
-- No.412：移動中routeの再編集後、最新routeだけを再予約・自然完了する回帰ケースを追加（1ケース・42 assertion）。HTML／Worker／Playwright構文PASS、実Chromium E2E未実施。詳細は [検証記録](docs/verification/412-edit-route-before-natural-completion.md)。
+- No.412：移動中routeの再編集後、最新routeだけを再予約・自然完了する回帰ケースを追加（1ケース・43 assertion）。HTML／Worker／Playwright構文PASS、実Chromium E2E未実施。詳細は [検証記録](docs/verification/412-edit-route-before-natural-completion.md)。
