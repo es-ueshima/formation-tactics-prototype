@@ -146,3 +146,30 @@ Python Playwright 1.57.0が管理する既定Chromiumは143.0.7499.4であり、
 5. α版完了は一試合E2Eで勝利・敗北まで確認するまで宣言しない。
 
 **今回の監査ではゲーム本体のPASS判定を一切増やしていない。** ソース確認と環境実測は、実Chromium E2Eの実行結果ではない。
+
+
+## 7. 監査後に反映した実行基盤の修正
+
+監査で特定したうち、コードだけで安全に直せるテスト基盤の不備を先に修正した。
+
+- `scripts/run-phase1-e2e.mjs`
+  - Playwrightを `1.66.0` に固定。
+  - Node.jsの最低要件を20から22へ修正。Node 20を許容して最新Playwrightの起動で失敗する矛盾を除去。
+  - 先行するNode単体テストの一方が失敗しても、もう一方を実行する。
+  - 依存導入が成功した場合、No.355と統合E2Eを独立して両方実行し、片方の失敗で他方の結果を隠さない。
+- `tests/browser/no355-formation-workflow.spec.mjs`
+  - 統合E2Eと同様に `CHROMIUM_PATH` を受け付ける。
+  - Node/Linuxでのブラウザ起動引数を明示。
+  - console.error、失敗リクエストを記録し、失敗時にスクリーンショットとPlaywright traceを保存。
+  - NodeとChromiumのバージョンを結果に記録。
+- `scripts/run-integrated-e2e.mjs`
+  - NodeとChromiumのバージョンをJSONレポートに記録。
+- 上記3ファイルは取得した最新ソースをV8で構文コンパイル確認した（importとimport.metaを外した構文確認）。実Node.js上の `node --check` と実Chromium実行はまだ行っていない。
+
+反映コミット：
+- `0e0cdd75603a56c28609ef0d462d7afc92b8ad79`（ランナー）
+- `dd426f28ce1407ba675c1d210f0aa7cfed46c69a`（No.355診断）
+- `0a75855ab2aa67955e91c800d5fb40fa229546f8`（統合レポートの環境情報）
+- `6d253d73b2c01552c08c704a2e15726f66646007`（No.355要件表記）
+
+**重要：この修正は実行基盤の整備であり、E2EのPASSを意味しない。** 最新HEADでのNo.355・統合E2Eは、まだ実Chromiumで実行していない。
