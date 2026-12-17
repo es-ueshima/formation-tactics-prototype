@@ -3232,6 +3232,99 @@ try {
   assert.equal(latestNoSafeOrder405.b.routeCompletedAt,null);
   record('latest C-only no-safe-order stays blocked with its own reason; stale generation-2 error cannot overwrite it',async()=>{});
 
+
+  // No.406A: recover the final C route from No.405 worker-error blocked state.
+  const recoverAfterWorkerError406 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic worker failure'})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
+    api.requestGlobalMoveSchedule();workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
+    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();const old=workers[1];
+    api.setUnit('B',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();const latest=workers[2];latest.fail();
+    const blocked=api.getGlobalMoveSchedule();
+    const accepted=api.requestGlobalMoveSchedule(),pending=api.getGlobalMovePending(),retry=workers[3];
+    const retryMessage=retry.message;
+    retry.reply({taskId:retry.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,6],end:6,minGap:24});
+    const recovered={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),c:{route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    old.reply({taskId:old.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,7,7],end:7,minGap:23});
+    const afterStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),c:api.getUnitRefForTest('C').route};
+    return {workerCount:workers.length,blocked,accepted,pending,retryMessage,recovered,afterStale,a:{routed:api.getUnitRefForTest('A').routed,route:api.getUnitRefForTest('A').route},b:{routed:api.getUnitRefForTest('B').routed,route:api.getUnitRefForTest('B').route}};
+  });
+  assert.equal(recoverAfterWorkerError406.workerCount,4);
+  assert.equal(recoverAfterWorkerError406.blocked.status,'blocked');
+  assert.equal(recoverAfterWorkerError406.blocked.reason,'worker-error');
+  assert.equal(recoverAfterWorkerError406.accepted,true);
+  assert.ok(recoverAfterWorkerError406.pending.taskId);
+  assert.equal(recoverAfterWorkerError406.pending.hasDraft,false);
+  assert.deepEqual(recoverAfterWorkerError406.retryMessage.units.filter(u=>u.route).map(u=>u.id),['C']);
+  assert.equal(recoverAfterWorkerError406.recovered.pending,null);
+  assert.equal(recoverAfterWorkerError406.recovered.schedule.active,true);
+  assert.equal(recoverAfterWorkerError406.recovered.schedule.status,'scheduled');
+  assert.deepEqual(recoverAfterWorkerError406.recovered.schedule.routeIds,['C']);
+  assert.equal(recoverAfterWorkerError406.recovered.schedule.reason,undefined);
+  assert.equal(recoverAfterWorkerError406.recovered.schedule.completedAt,undefined);
+  assert.equal(recoverAfterWorkerError406.recovered.schedule.interruptedAt,undefined);
+  assert.ok(Number.isFinite(recoverAfterWorkerError406.recovered.c.route.globalStartAt));
+  assert.ok(recoverAfterWorkerError406.recovered.c.route.globalStartAt>=recoverAfterWorkerError406.recovered.schedule.startElapsed);
+  assert.equal(recoverAfterWorkerError406.recovered.c.routeCompletedAt,null);
+  assert.equal(recoverAfterWorkerError406.recovered.c.routed,false);
+  assert.equal(recoverAfterWorkerError406.afterStale.schedule.status,'scheduled');
+  assert.deepEqual(recoverAfterWorkerError406.afterStale.schedule.routeIds,['C']);
+  assert.equal(recoverAfterWorkerError406.afterStale.c.globalStartAt,recoverAfterWorkerError406.recovered.c.route.globalStartAt);
+  assert.equal(recoverAfterWorkerError406.a.routed,true);
+  assert.equal(recoverAfterWorkerError406.a.route,null);
+  assert.equal(recoverAfterWorkerError406.b.routed,true);
+  assert.equal(recoverAfterWorkerError406.b.route,null);
+  record('worker-error blocked state recovers to fresh C-only schedule; stale generation-2 success is ignored',async()=>{});
+
+  // No.406B: recover after no-safe-order while B was manually removed; stale generation-2 error cannot disturb it.
+  const recoverAfterNoSafeOrder406 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic stale failure'})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
+    api.requestGlobalMoveSchedule();workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
+    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();const old=workers[1];
+    api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();const latest=workers[2];
+    latest.reply({taskId:latest.message.taskId,ok:false,reason:'no-safe-order'});
+    const blocked=api.getGlobalMoveSchedule();
+    const accepted=api.requestGlobalMoveSchedule(),pending=api.getGlobalMovePending(),retry=workers[3],retryMessage=retry.message;
+    retry.reply({taskId:retry.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,5],end:5,minGap:26});
+    const recovered={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),c:{route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    old.fail();
+    const afterStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),c:api.getUnitRefForTest('C').route};
+    return {workerCount:workers.length,blocked,accepted,pending,retryMessage,recovered,afterStale,a:{routed:api.getUnitRefForTest('A').routed,route:api.getUnitRefForTest('A').route},b:{routed:api.getUnitRefForTest('B').routed,route:api.getUnitRefForTest('B').route}};
+  });
+  assert.equal(recoverAfterNoSafeOrder406.workerCount,4);
+  assert.equal(recoverAfterNoSafeOrder406.blocked.status,'blocked');
+  assert.equal(recoverAfterNoSafeOrder406.blocked.reason,'no-safe-order');
+  assert.equal(recoverAfterNoSafeOrder406.accepted,true);
+  assert.ok(recoverAfterNoSafeOrder406.pending.taskId);
+  assert.equal(recoverAfterNoSafeOrder406.pending.hasDraft,false);
+  assert.deepEqual(recoverAfterNoSafeOrder406.retryMessage.units.filter(u=>u.route).map(u=>u.id),['C']);
+  assert.equal(recoverAfterNoSafeOrder406.recovered.pending,null);
+  assert.equal(recoverAfterNoSafeOrder406.recovered.schedule.active,true);
+  assert.equal(recoverAfterNoSafeOrder406.recovered.schedule.status,'scheduled');
+  assert.deepEqual(recoverAfterNoSafeOrder406.recovered.schedule.routeIds,['C']);
+  assert.equal(recoverAfterNoSafeOrder406.recovered.schedule.reason,undefined);
+  assert.equal(recoverAfterNoSafeOrder406.recovered.schedule.completedAt,undefined);
+  assert.equal(recoverAfterNoSafeOrder406.recovered.schedule.interruptedAt,undefined);
+  assert.ok(Number.isFinite(recoverAfterNoSafeOrder406.recovered.c.route.globalStartAt));
+  assert.ok(recoverAfterNoSafeOrder406.recovered.c.route.globalStartAt>=recoverAfterNoSafeOrder406.recovered.schedule.startElapsed);
+  assert.equal(recoverAfterNoSafeOrder406.recovered.c.routeCompletedAt,null);
+  assert.equal(recoverAfterNoSafeOrder406.recovered.c.routed,false);
+  assert.equal(recoverAfterNoSafeOrder406.afterStale.schedule.status,'scheduled');
+  assert.deepEqual(recoverAfterNoSafeOrder406.afterStale.schedule.routeIds,['C']);
+  assert.equal(recoverAfterNoSafeOrder406.afterStale.c.globalStartAt,recoverAfterNoSafeOrder406.recovered.c.route.globalStartAt);
+  assert.equal(recoverAfterNoSafeOrder406.a.routed,true);
+  assert.equal(recoverAfterNoSafeOrder406.a.route,null);
+  assert.equal(recoverAfterNoSafeOrder406.b.routed,false);
+  assert.equal(recoverAfterNoSafeOrder406.b.route,null);
+  record('no-safe-order blocked state recovers to fresh C-only schedule; stale generation-2 error is ignored',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
