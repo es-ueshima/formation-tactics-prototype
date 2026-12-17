@@ -950,6 +950,6 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ### No.410：失敗draft取消・再予約中reset後の状態整合性
 - [x] draft取消後のblocked schedule維持と旧Worker応答の無効化
 - [x] retry pending中reset後の全状態初期化と旧Worker応答の無効化
-- [x] 2ケース・44 assertion追加／製品コード変更なし
+- [x] 2ケース・54 assertion追加／製品コード変更なし
 - [ ] 実Chromium E2E
 詳細：[No.410](410-cancel-failed-draft-and-reset-pending-retry.md)。
