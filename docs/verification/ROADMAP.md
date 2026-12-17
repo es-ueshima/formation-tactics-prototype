@@ -4894,3 +4894,20 @@ blocked状態から、未確定draftなしで既存routeを再予約する経路
 
 ### 次の検証：No.402
 blocked状態でrouteが残る一方、全routeが敗走またはroute解除により無効になったケースを分け、scheduleが誤って自然完了扱いにならないこと、routeCompletedAtとrouted状態の整合を確認する。
+
+
+### No.402：敗走・手動解除を自然完了と誤判定しない（2026-12-17）
+
+- [x] 最終route部隊の敗走をinterrupted／rout-no-valid-routesへ分類
+- [x] 最終routeの手動解除をinterrupted／route-removedへ分類
+- [x] 両ケースでcompletedAtを設定しない
+- [x] interruptedAt有限値、pendingなし、空Workerなし
+- [x] No.355 browser workflow harnessへ2ケース・22 assertion追加
+- [x] 製品コード変更不要
+- [x] HTML／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E
+
+詳細：[No.402](402-rout-and-manual-removal-not-natural-completion.md)。
+
+### 次の検証：No.403
+複数routeのうち一部が敗走または手動解除され、他のrouteが残る混在状態を検証する。残存routeだけが再予約され、無効routeがscheduleへ残らず、最終的な完了／中断判定が正しく行われることを確認する。
