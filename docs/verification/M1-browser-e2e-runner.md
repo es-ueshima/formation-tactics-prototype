@@ -20,6 +20,12 @@
 
 リポジトリをcloneした環境で、rootディレクトリから実行する。
 
+Windowsでは、Node.js/npmとPython 3を用意したうえで、次の1コマンドで両方のPlaywright環境構築とテスト実行を行える。
+
+    powershell -ExecutionPolicy Bypass -File scripts/run-phase1-e2e.ps1
+
+このスクリプトはNo.355 NodeハーネスとPython統合E2Eランナーを順に実行し、ログを `artifacts/phase1/` に保存する。統合ランナーの詳細JSON・スクリーンショットは従来どおり `artifacts/browser-e2e/` に出力する。どちらかの準備または実行が失敗した場合は終了コード1となる。スクリプト自体はまだこの作業環境で実行できていないため、Windows上での実行確認は未完了。
+
 pip install playwright の後、ChromiumがPlaywright管理下にない場合は playwright install chromium を実行する。
 
     python scripts/run-integrated-e2e.py
