@@ -20,19 +20,26 @@
 
 リポジトリをcloneした環境で、rootディレクトリから実行する。
 
-Windowsでは、Node.js/npmとPython 3を用意したうえで、次の1コマンドで両方のPlaywright環境構築とテスト実行を行える。
+## 実行方法（Node.jsに一本化）
+
+ゲーム本体の実行にNode.jsやPythonは不要。ここで必要なのは、開発者が実Chromiumの自動テストを動かす場合のテスト用ランタイムだけである。Python版ランナーはNode.js版へ移植し、通常の実行経路から外した。
+
+必要環境：
+- Node.js 20以上
+- npm
+- PlaywrightがChromiumを取得するための初回インターネット接続
+
+Git Bashまたはターミナルでリポジトリrootから次の1コマンドを実行する。
+
+    node scripts/run-phase1-e2e.mjs
+
+このランナーはPlaywrightの導入、Chromiumの導入、No.355 Nodeハーネス、統合Chromium E2Eを順に実行する。PythonとPowerShellは不要。各工程のログは `artifacts/phase1/`、統合ランナーのJSON・スクリーンショットは `artifacts/browser-e2e/` に出力する。
+
+PowerShellから実行したい場合は、互換用ラッパーも利用できる。
 
     powershell -ExecutionPolicy Bypass -File scripts/run-phase1-e2e.ps1
 
-このスクリプトはNo.355 NodeハーネスとPython統合E2Eランナーを順に実行し、ログを `artifacts/phase1/` に保存する。統合ランナーの詳細JSON・スクリーンショットは従来どおり `artifacts/browser-e2e/` に出力する。どちらかの準備または実行が失敗した場合は終了コード1となる。スクリプト自体はまだこの作業環境で実行できていないため、Windows上での実行確認は未完了。
-
-pip install playwright の後、ChromiumがPlaywright管理下にない場合は playwright install chromium を実行する。
-
-    python scripts/run-integrated-e2e.py
-
-システムChromiumを使う場合：
-
-    CHROMIUM_PATH=/usr/bin/chromium python scripts/run-integrated-e2e.py
+統合E2EのNode.js版は `scripts/run-integrated-e2e.mjs`。旧Python版 `scripts/run-integrated-e2e.py` は移行期間中の旧実装として残しているが、通常の手順では使用しない。
 
 Actionsは使わない。実行対象はcheckoutしたローカルmainのファイルであり、HTMLとWorkerの相対URLをlocalhostで配信する。
 
@@ -94,3 +101,15 @@ Actionsは使わない。実行対象はcheckoutしたローカルmainのファ�
 5. `artifacts/browser-e2e/integrated-simulator-final.png` — 最終画面の証跡（生成された場合）
 
 `summary.txt` が途中で終わっている場合は、失敗した工程に対応する `node-install.log` / `node-browser.log` / `python-install.log` / `python-browser.log` も必要になる。実行時のGit commit SHAが現在のmainと一致しているかを最初に照合し、一致しなければその結果を現行mainのPASSとして扱わない。
+
+
+## 2026-12-17：Node.jsのみの実行経路へ統一
+
+Windows実行時にNode.js 16とMicrosoft StoreのPython実行エイリアスが原因で、テスト開始前に失敗した。ゲーム本体にはどちらも不要であり、テストランナーの都合で二重のランタイムを要求していた構成を改めた。
+
+- `scripts/run-integrated-e2e.mjs` を追加し、旧Pythonランナーのブラウザ検査をNode.js Playwrightへ移植。
+- `scripts/run-phase1-e2e.mjs` を追加。Node.jsのバージョン確認、Playwright/Chromium導入、No.355ハーネス、統合E2Eを一つのコマンドで実行する。
+- `scripts/run-phase1-e2e.ps1` はNode.jsランナーを呼び出すだけの互換ラッパーに変更。Pythonの探索・インストールを廃止。
+- 実行ログは従来どおり `artifacts/phase1/` と `artifacts/browser-e2e/` に保存する。
+
+**必要なのは自動ブラウザ検証用のNode.js 20以上のみ。** ゲーム本体とプレイヤー環境にNode.js/Pythonを要求する変更ではない。なお、新しいNode.js統合ランナーは追加した段階であり、実Chromiumでの実行成功はまだ確認していない。
