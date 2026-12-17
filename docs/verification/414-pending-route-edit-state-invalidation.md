@@ -27,7 +27,7 @@
 ## 結果
 
 - 2ケースをNo.355 browser workflow harnessへ追加。
-- 追加assertion：**46件**。
+- 追加assertion：**49件**。
 - 製品コード変更：なし。既存のsnapshot比較、draft有効性判定、Worker世代管理で成立。
 - HTML inline script／Worker／Playwright harnessの構文チェックを実施。
 - 実Chromium E2E：未実施（追加assertionの実行確認は未実施）。
