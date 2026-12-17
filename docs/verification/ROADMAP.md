@@ -4818,3 +4818,23 @@ blocked後にrouteを編集・再確定した場合、古いblocked metadataやI
 
 ### 次の検証：No.398
 blocked後の新規route確定がno-safe-orderまたはWorker起動例外になった場合、draftの編集可能性・blocked状態・再試行可能性が維持されることを確認する。
+
+
+### No.398：blocked後のroute確定失敗とdraft再試行（2026-12-17）
+
+- [x] blocked後のcandidate routeがno-safe-orderで拒否されるケースを追加
+- [x] 拒否時にpending解除・blocked／no-safe-order・空routeIdsを確認
+- [x] live routeへ反映せず、draftが編集可能なまま保持されることを確認
+- [x] draftを編集して再確定し、B-only新scheduleへ復帰
+- [x] 既存blocked状態からの再確定でWorker constructor例外を発生
+- [x] 例外時にpendingを残さず、既存blocked metadataとdraftを保持
+- [x] Worker復旧後の再試行successでB-only新scheduleへ復帰
+- [x] No.355 browser workflow harnessへ2ケース・31 assertion追加
+- [x] 製品コード変更不要
+- [x] HTML／Worker／Playwright構文PASS、source contract確認PASS
+- [ ] 実Chromium E2E
+
+詳細：[No.398](398-blocked-route-failure-draft-retry.md)。
+
+### 次の検証：No.399
+blockedからの再試行中にdraft取消・部隊切替・resetが行われた場合、pending／Worker世代／既存scheduleが整合することを確認する。
