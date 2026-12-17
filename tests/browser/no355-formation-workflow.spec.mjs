@@ -24,14 +24,29 @@ const server = http.createServer((req,res) => {
 });
 
 let browser;
+let context;
+let page;
+const pageErrors = [];
+const consoleErrors = [];
+const failedRequests = [];
 const results = [];
+const artifactsDir = path.join(root, 'artifacts', 'browser-e2e');
+fs.mkdirSync(artifactsDir, { recursive: true });
 const record = (name, fn) => results.push({name, fn});
 try {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  browser = await chromium.launch({headless:true});
-  const page = await browser.newPage({viewport:{width:1440,height:900}});
-  const pageErrors = [];
+  const executable = process.env.CHROMIUM_PATH || undefined;
+  browser = await chromium.launch({
+    headless:true,
+    ...(executable ? {executablePath:executable} : {}),
+    args: process.platform === 'linux' ? ['--no-sandbox'] : []
+  });
+  context = await browser.newContext({viewport:{width:1440,height:900}});
+  await context.tracing.start({screenshots:true,snapshots:true,sources:true});
+  page = await context.newPage();
   page.on('pageerror', e => pageErrors.push(e.message));
+  page.on('console', message => { if(message.type()==='error') consoleErrors.push(message.text()); });
+  page.on('requestfailed', request => failedRequests.push(`${request.url()}: ${request.failure()?.errorText || 'unknown'}`));
   await page.goto(`http://127.0.0.1:${server.address().port}/integrated-simulator.html`);
   await page.waitForFunction(() => !!window.__generalBattleTest);
   await page.evaluate(() => { window.__NativeMoveWorker = window.Worker; });
@@ -4224,10 +4239,33 @@ try {
   assert.equal(pendingEditedUnitRout414.afterStale.state.running,true);
   record('edited unit rout during pending invalidates the draft, clears its route, and ignores stale Worker success',async()=>{});
 
-  assert.deepEqual(pageErrors, [], 'browser console page errors');
-  console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
+  assert.deepEqual(pageErrors, [], 'browser page errors');
+  assert.deepEqual(consoleErrors, [], 'browser console errors');
+  assert.deepEqual(failedRequests, [], 'failed browser/Worker requests');
+  await context.tracing.stop();
+  console.log(JSON.stringify({
+    status:'PASS',
+    node:process.versions.node,
+    browser:browser.version(),
+    checks:results.map(x=>x.name),
+    pageErrors,
+    consoleErrors,
+    failedRequests
+  },null,2));
 } catch (error) {
-  console.error(JSON.stringify({status:'FAIL',message:String(error),stack:error?.stack||null,completed:results.map(x=>x.name)},null,2));
+  if(page) await page.screenshot({path:path.join(artifactsDir,'no355-failure.png'),fullPage:true}).catch(()=>{});
+  if(context) await context.tracing.stop({path:path.join(artifactsDir,'no355-failure-trace.zip')}).catch(()=>{});
+  console.error(JSON.stringify({
+    status:'FAIL',
+    node:process.versions.node,
+    browser:browser?.version?.() || null,
+    message:String(error),
+    stack:error?.stack||null,
+    completed:results.map(x=>x.name),
+    pageErrors,
+    consoleErrors,
+    failedRequests
+  },null,2));
   process.exitCode = 1;
 } finally {
   if (browser) await browser.close();
