@@ -2595,6 +2595,55 @@ try {
   assert.equal(changedRouteSetFailure396.routes.find(u=>u.id==='C').route,null);
   record('latest B-only Worker error after stale C-only response preserves terminal A/C and blocks B',async()=>{});
 
+
+  // No.397: a new editable route must recover cleanly from a blocked Worker schedule.
+  const blockedRecovery397 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no397Workers=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic worker failure'})}};
+    const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),settling:false});
+    api.reset();
+    const b=api.getUnitRefForTest('B');
+    api.setUnit('A',{route:null});api.setUnit('C',{route:null});
+    api.setUnit('B',{route:route(b,90,25)});
+    api.requestGlobalMoveSchedule();
+    const failed=workers.at(-1);
+    failed.fail();
+    const blocked={schedule:api.getGlobalMoveSchedule(),pending:api.getGlobalMovePending(),start:api.getUnitRefForTest('B').route.globalStartAt};
+    const oldTask=failed.message.taskId;
+    const currentB=api.getUnitRefForTest('B');
+    api.setRouteDraftForTest('B',route(currentB,35,115));
+    api.commitRouteDraft();
+    const latest=workers.at(-1),pending=api.getGlobalMovePending(),inputRoutes=latest.message.units.filter(u=>u.route).map(u=>u.id);
+    failed.reply({taskId:oldTask,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,5,5],end:5,minGap:20});
+    const afterStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),latestTerminated:latest.terminated};
+    latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[7,7,7],end:7,minGap:24});
+    return {blocked,pending,inputRoutes,afterStale,latestTerminated:latest.terminated,finalPending:api.getGlobalMovePending(),finalSchedule:api.getGlobalMoveSchedule(),finalRoute:api.getUnitRefForTest('B').route,routeDraft:api.getRouteDraftInfo(),workerCount:workers.length,oldTerminated:failed.terminated};
+  });
+  assert.equal(blockedRecovery397.blocked.schedule.status,'blocked');
+  assert.equal(blockedRecovery397.blocked.schedule.reason,'worker-error');
+  assert.equal(blockedRecovery397.blocked.pending,null);
+  assert.equal(blockedRecovery397.blocked.start,Infinity,'blocked route must be marked unscheduled');
+  assert.deepEqual(blockedRecovery397.inputRoutes,['B'],'new draft must submit only the selected B route');
+  assert.ok(blockedRecovery397.pending.taskId);
+  assert.equal(blockedRecovery397.pending.hasDraft,true);
+  assert.equal(blockedRecovery397.oldTerminated,true,'new reservation must invalidate prior failed Worker generation');
+  assert.ok(blockedRecovery397.afterStale.pending,'stale success must not clear the latest pending draft');
+  assert.equal(blockedRecovery397.afterStale.pending.taskId,blockedRecovery397.pending.taskId);
+  assert.equal(blockedRecovery397.afterStale.schedule.status,'blocked','stale success must not revive blocked schedule');
+  assert.equal(blockedRecovery397.finalPending,null);
+  assert.equal(blockedRecovery397.finalSchedule.active,true);
+  assert.equal(blockedRecovery397.finalSchedule.status,'scheduled');
+  assert.deepEqual(blockedRecovery397.finalSchedule.routeIds,['B']);
+  assert.equal(blockedRecovery397.finalSchedule.reason,undefined);
+  assert.equal(blockedRecovery397.finalSchedule.completedAt,undefined);
+  assert.equal(blockedRecovery397.finalSchedule.interruptedAt,undefined);
+  assert.equal(blockedRecovery397.finalSchedule.startElapsed,blockedRecovery397.finalSchedule.startElapsed);
+  assert.ok(Number.isFinite(blockedRecovery397.finalRoute.globalStartAt),'successful fresh reservation must replace Infinity with finite start');
+  assert.equal(blockedRecovery397.routeDraft,null,'successful commit must consume the draft');
+  assert.equal(blockedRecovery397.workerCount,2);
+  record('blocked Worker schedule recovers through a fresh B-only route draft; stale generation ignored',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
