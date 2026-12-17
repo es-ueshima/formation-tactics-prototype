@@ -2692,10 +2692,16 @@ try {
     api.reset();
     const b=api.getUnitRefForTest('B');
     const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),settling:false});
-    api.setRouteDraftForTest('B',route(b,40,100));
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}fail(){this.onerror?.({message:'synthetic failure'})}reply(d){this.onmessage?.({data:d})}};
+    api.setUnit('A',{route:null});api.setUnit('B',{route:route(b,45,95)});api.setUnit('C',{route:null});
+    api.requestGlobalMoveSchedule();
+    workers.at(-1).fail();
+    const priorBlocked=api.getGlobalMoveSchedule();
+    const currentB=api.getUnitRefForTest('B');
+    api.setRouteDraftForTest('B',route(currentB,40,100));
     window.Worker=class{constructor(){throw new Error('synthetic worker startup failure')}};
     api.commitRouteDraft();
-    const failed={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),draft:api.getRouteDraftInfo(),route:api.getUnitRefForTest('B').route};
+    const failed={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),draft:api.getRouteDraftInfo(),route:api.getUnitRefForTest('B').route,priorBlocked};
     window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
     const edited=api.getUnitRefForTest('B');
     api.setRouteDraftForTest('B',route(edited,140,35));
@@ -2706,7 +2712,8 @@ try {
   });
   assert.equal(startupRetry398.failed.pending,null);
   assert.equal(startupRetry398.failed.schedule.status,'blocked');
-  assert.equal(startupRetry398.failed.schedule.reason,'worker-unavailable');
+  assert.equal(startupRetry398.failed.schedule.reason,'worker-error','startup failure must not corrupt the existing blocked schedule');
+  assert.equal(startupRetry398.failed.schedule.status,startupRetry398.failed.priorBlocked.status);
   assert.equal(startupRetry398.failed.schedule.active,false);
   assert.equal(startupRetry398.failed.route,null);
   assert.equal(startupRetry398.failed.draft.unitId,'B','startup failure must preserve the uncommitted draft');
