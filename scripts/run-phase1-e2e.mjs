@@ -55,6 +55,7 @@ if (nodeMajor < 20) {
 writeSummary();
 
 let ok = run('Formation layout regression (Node only)', 'node', ['tests/unit/formation-layout-regression.test.mjs'], 'formation-layout.log');
+if (ok) ok = run('Route polyline regression (Node only)', 'node', ['tests/unit/route-polyline-regression.test.mjs'], 'route-polyline.log');
 if (ok) ok = run('Node Playwright install', 'npm', ['install', '--no-save', '--package-lock=false', 'playwright'], 'node-install.log');
 if (ok) ok = run('Chromium install', 'npx', ['playwright', 'install', 'chromium'], 'browser-install.log');
 if (ok) {
