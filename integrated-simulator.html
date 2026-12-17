@@ -149,6 +149,9 @@ function generalMods(side,target=null){
  if(side==='blue')return base;const diff=$('enemyDifficulty').value,scale=diff==='easy'?{attack:.90,incoming:1.10,move:.90,turn:.90}:diff==='hard'?{attack:1.05,incoming:.95,move:1.05,turn:1.05}:{attack:1,incoming:1,move:1,turn:1};return{attack:base.attack*scale.attack,incoming:base.incoming*scale.incoming,move:base.move*scale.move,turn:base.turn*scale.turn};
 }
 function applyFrontlinePush(target,attacks,pressure,dt){
+ // Test fixtures and transient combat snapshots may omit slot-health arrays.
+ // Such units cannot receive formation deformation, but must not crash the tick.
+ if(!target||!Array.isArray(target.hp)||!Array.isArray(target.formationSlots))return false;
  const pushes=new Map();
  for(const attack of attacks){
   const troop=troopMods(attack.attacker);
@@ -166,12 +169,12 @@ function applyFrontlinePush(target,attacks,pressure,dt){
  let deformed=false;
  for(const[id,v]of ordered){
   const slot=slotById.get(id);
-  if(!slot||slot.alive===false||(slot.hp!==undefined&&slot.hp<=0)||target.hp[slot.section]<=0)continue;
+  if(!slot||!Number.isInteger(slot.section)||slot.section<0||slot.section>=target.hp.length||slot.alive===false||(slot.hp!==undefined&&slot.hp<=0)||target.hp[slot.section]<=0)continue;
   const len=Math.hypot(v.x,v.y),force=pressure[slot.section];
   if(len<.001||force<=0)continue;
   let amount=Math.min(.8,force*.42*dt*(v.weight/Math.max(1,v.count))/troopMods(target).weight);
   if(slot.row===0){
-   const rear=target.formationSlots.filter(p=>p.section===slot.section&&p.row>0&&p.alive!==false&&(p.hp===undefined||p.hp>0)&&target.hp[p.section]>0);
+   const rear=target.formationSlots.filter(p=>p.section===slot.section&&Number.isInteger(p.section)&&p.section>=0&&p.section<target.hp.length&&p.row>0&&p.alive!==false&&(p.hp===undefined||p.hp>0)&&target.hp[p.section]>0);
    if(rear.length){
     const cx=rear.reduce((n,p)=>n+p.x,0)/rear.length,cy=rear.reduce((n,p)=>n+p.y,0)/rear.length,fx=slot.x-cx,fy=slot.y-cy,fl=Math.hypot(fx,fy)||1,backward=(v.x/len)*(fx/fl)+(v.y/len)*(fy/fl);
     if(backward<0)amount=Math.min(amount,Math.max(0,fl-6)/-backward);
