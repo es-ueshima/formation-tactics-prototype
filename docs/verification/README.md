@@ -895,3 +895,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-17追記：No.399 blocked再試行中の取消・部隊切替・reset
 
 [No.399検証記録](399-blocked-retry-cancel-switch-reset.md)：blocked後のB route再試行中にdraft取消またはCへ部隊切替した場合、候補Workerを無効化し、既存B routeだけを再予約することを確認。旧候補Worker応答は新pendingに干渉しない。resetではWorker／pending／draft／scheduleを破棄し、旧応答が新しい部隊オブジェクトへ作用しない。製品コード変更なし。39 assertion、HTML／Worker／Playwright構文PASS、source contract確認PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.400 blocked再試行の取消・部隊切替後における再予約失敗
+
+[No.400検証記録](400-blocked-retry-replacement-failure.md)：No.399で確認したdraft取消・部隊切替後のreplacement Workerが失敗する2ケースを追加。pending解除後はblocked／worker-errorへ収束し、既存B routeを同一オブジェクトのままglobalStartAt=Infinityで保持。candidate Workerの遅延successは最新状態へ干渉せず、部隊切替ケースでは選択Cを維持。製品コード変更なし。37 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
