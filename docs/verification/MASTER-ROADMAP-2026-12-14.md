@@ -1161,3 +1161,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-17追記：No.405 最新残存route Worker失敗後のclean blocked収束
 
 [No.405検証記録](./405-latest-survivor-worker-failure-clean-blocked.md)：A・Bの連続無効化後、最新C-only Workerがonerrorまたはno-safe-orderで失敗するケースを検証。旧世代応答が到着してもblocked状態・理由・routeIds=[]を維持し、C routeは未予約のまま保持される。製品コード変更なし。2ケース・45 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.406 最新Worker失敗後のblocked状態からの再予約復帰
+
+[No.406検証記録](./406-recovery-from-latest-worker-blocked-state.md)：worker-errorおよびno-safe-orderのblocked状態から、残存C routeだけを再予約して新しいC-only scheduleへ復帰する2ケースを検証。失敗理由や旧世代応答を引き継がず、遅延success／errorも復帰後のscheduleを上書きしない。製品コード変更なし。2ケース・50 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
