@@ -173,3 +173,31 @@ Python Playwright 1.57.0が管理する既定Chromiumは143.0.7499.4であり、
 - `6d253d73b2c01552c08c704a2e15726f66646007`（No.355要件表記）
 
 **重要：この修正は実行基盤の整備であり、E2EのPASSを意味しない。** 最新HEADでのNo.355・統合E2Eは、まだ実Chromiumで実行していない。
+
+
+## 8. 追加対応：統合E2Eの失敗証跡も統一
+
+No.355だけでなく統合E2EにもPlaywright traceを追加した。
+
+- 正常終了時はtraceを停止して通常の診断ファイルを残さない。
+- 例外終了時は `integrated-e2e-failure-trace.zip` と `integrated-e2e-failure.png` を保存する。
+- ブラウザのバージョンは終了前に取得し、JSONレポートへ記録する。
+- No.355も統合E2Eも `CHROMIUM_PATH` を利用できる。
+
+追加コミット：`9c7fa84898c90c5ee84133984c3cee318b64e956`（trace導入）、`5bcb7dc0ac40df6e0549370b1161c165249616e0`（trace正常終了とbrowser versionの確定）。
+
+### 最新ソースの構文検査
+
+GitHubから取得した最新ファイルをV8へ渡して構文コンパイルした結果：
+
+- `scripts/run-phase1-e2e.mjs`：PASS
+- `scripts/run-integrated-e2e.mjs`：PASS
+- `tests/browser/no355-formation-workflow.spec.mjs`：PASS
+
+これは構文検査であり、Node.js実行・Chromium E2EのPASSではない。
+
+### 実行環境の再確認
+
+コンテナにリポジトリのcheckoutがなく、Node用Playwrightも未導入であることを再確認した。Node.js 22.16.0 / npm 10.9.2は存在するが、GitHubからリポジトリを直接取得する経路は現在の実行環境で利用できない。したがって、この環境内で最新ゲーム一式を使った実Chromium E2Eを走らせることは、現時点ではできない。
+
+最新main：`5bcb7dc0ac40df6e0549370b1161c165249616e0`。
