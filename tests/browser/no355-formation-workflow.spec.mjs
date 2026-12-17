@@ -2946,6 +2946,58 @@ try {
   assert.equal(noRoutesAfterBlocked401.draft,null);
   record('all routes removed after blocked failure clears schedule without an empty Worker reservation',async()=>{});
 
+
+  // No.402A: a routed unit must interrupt, never naturally complete, its active schedule.
+  const routedInvalidation402 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    const b=api.getUnitRefForTest('B');api.setUnit('B',{route:route(b,90,25)});api.requestGlobalMoveSchedule();
+    const w=workers.at(-1);w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:22});
+    const before=api.getGlobalMoveSchedule();
+    api.setUnit('B',{routed:true,routReason:'test-rout'});
+    const changed=api.updateGlobalMovementSchedule();
+    return {changed,workers:workers.length,before,after:api.getGlobalMoveSchedule(),pending:api.getGlobalMovePending(),unit:{routed:api.getUnitRefForTest('B').routed,route:api.getUnitRefForTest('B').route,routeCompletedAt:api.getUnitRefForTest('B').routeCompletedAt}};
+  });
+  assert.equal(routedInvalidation402.changed,true);
+  assert.equal(routedInvalidation402.workers,1,'routed-only invalidation must not create an empty Worker');
+  assert.equal(routedInvalidation402.before.active,true);
+  assert.deepEqual(routedInvalidation402.before.routeIds,['B']);
+  assert.equal(routedInvalidation402.after.active,false);
+  assert.equal(routedInvalidation402.after.status,'interrupted');
+  assert.equal(routedInvalidation402.after.reason,'rout-no-valid-routes');
+  assert.equal(routedInvalidation402.after.completedAt,undefined);
+  assert.ok(Number.isFinite(routedInvalidation402.after.interruptedAt));
+  assert.equal(routedInvalidation402.pending,null);
+  assert.equal(routedInvalidation402.unit.routed,true);
+  assert.equal(routedInvalidation402.unit.routeCompletedAt,null);
+  record('routed unit invalidates final route as interrupted/rout-no-valid-routes, never complete',async()=>{});
+
+  // No.402B: manual route removal with no completion marker must be classified as route-removed.
+  const manualRemoval402 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    const b=api.getUnitRefForTest('B');api.setUnit('B',{route:route(b,90,25)});api.requestGlobalMoveSchedule();
+    const w=workers.at(-1);w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:22});
+    api.setUnit('B',{route:null});
+    const changed=api.updateGlobalMovementSchedule();
+    return {changed,workers:workers.length,schedule:api.getGlobalMoveSchedule(),pending:api.getGlobalMovePending(),unit:{routed:api.getUnitRefForTest('B').routed,routeCompletedAt:api.getUnitRefForTest('B').routeCompletedAt}};
+  });
+  assert.equal(manualRemoval402.changed,true);
+  assert.equal(manualRemoval402.workers,1,'manual route removal must not create an empty Worker');
+  assert.equal(manualRemoval402.schedule.active,false);
+  assert.equal(manualRemoval402.schedule.status,'interrupted');
+  assert.equal(manualRemoval402.schedule.reason,'route-removed');
+  assert.equal(manualRemoval402.schedule.completedAt,undefined);
+  assert.ok(Number.isFinite(manualRemoval402.schedule.interruptedAt));
+  assert.equal(manualRemoval402.pending,null);
+  assert.equal(manualRemoval402.unit.routed,false);
+  assert.equal(manualRemoval402.unit.routeCompletedAt,null);
+  record('manual route removal without completion marker is interrupted/route-removed, never complete',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
