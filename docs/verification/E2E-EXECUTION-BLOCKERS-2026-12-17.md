@@ -1,0 +1,148 @@
+# E2E実行障害の洗い出し・外部調査・対策案（2026-12-17）
+
+- 対象：`main`
+- 調査時点のHEAD：`defda094f8c1b232af3449802df680243f5b375c`
+- 対象：`scripts/run-phase1-e2e.mjs`、`scripts/run-integrated-e2e.mjs`、`tests/browser/no355-formation-workflow.spec.mjs`、統合HTMLとWorker群
+- 目的：最新コードの実Chromium E2Eを再現可能に実行し、失敗箇所を証跡付きで特定する。調査・関数テストをE2E完了の代替にしない。
+
+## 1. 結論
+
+現状の主な障害はゲームロジック以前に、**実行環境とリポジトリの間にある断絶、およびテスト環境の再現性不足**である。
+
+- リポジトリには実Chromium E2Eランナーとテストが存在する。
+- ユーザーのWindows環境ではNode.js 26とPlaywright/Chromiumの導入、Chromium起動まで到達した履歴がある。したがって「Windowsで実行不能」とは言えない。
+- 一方、今回のアシスタント実行環境はGitHub連携でファイルを読むことはできるが、作業コンテナにリポジトリを配置できない。コンテナからGitHubへのDNS解決も失敗する。Node用Playwrightも未導入である。
+- さらに、現行ランナーはPlaywrightのバージョンを固定せず、Node.js要件の記載も現行Playwrightの要件とずれている。実行環境が変わると同じテストでも条件が変わり得る。
+- 現行の統合E2Eは重要な統合スモークテストだが、開始から勝敗までの一試合全体を通すテストではない。
+
+従って、まず実行環境の確立とランナーの再現性を直し、その後にNo.355と統合E2Eを最新HEADで実行する。これらが通った後に、別途「開始から勝利／敗北まで」の試合E2Eを作る。
+
+## 2. 現行リポジトリの事実確認
+
+調査対象HEADは `defda094f8c1b232af3449802df680243f5b375c`。Git Trees APIで803項目を取得し、treeのtruncatedはfalse。
+
+### 現行実行経路
+
+`node scripts/run-phase1-e2e.mjs` は次の順で処理する。
+
+1. Nodeバージョン確認
+2. formation-layout-regression（Node単体）
+3. route-polyline-regression（Node単体）
+4. `npm install --no-save --package-lock=false playwright`
+5. `npx playwright install chromium`
+6. No.355ブラウザ操作ハーネス
+7. 統合Chromium E2E
+
+統合E2EはローカルHTTPサーバーを起動し、`integrated-simulator.html` と同一originのWorkerを読み込む。Canvas操作、移動経路の作成・編集、時計、状態契約Worker、再編Worker、No.281/282、狭い画面、console/pageerror、失敗リクエストを確認する。
+
+### 検出した問題点
+
+| 優先度 | 問題 | 根拠・影響 |
+|---|---|---|
+| P0 | アシスタント実行環境にリポジトリを展開できない | GitHub連携はファイル取得可能だが、コンテナにはcheckoutがない。コンテナから `raw.githubusercontent.com` へのcurlはDNS解決失敗。現行コードをそのままブラウザに読み込ませられない。 |
+| P0 | 実行場所が分離している | コンテナにはNode.js 22.16.0、npm 10.9.2、Python Playwright 1.57.0、Chromium 144.0.7559.96がある一方、Node用Playwrightは未導入。Python版Playwrightは既存Nodeハーネスを直接実行する代替にはならない。 |
+| P1 | Playwrightバージョンが未固定 | package.json/package-lock.jsonがリポジトリに存在せず、ランナーは `playwright` のlatestを毎回解決する。Playwrightと対応ブラウザの組み合わせが時期により変わり、結果を再現しにくい。 |
+| P1 | Node要件の記載が古い | ランナーはNode.js 20以上と判定するが、Playwright 1.66の公式リリースノートはNode.js 20のテストを終了し、22/24/26を要件としている。Node 20を許可する表示は不正確。 |
+| P1 | 単体テスト失敗でブラウザE2Eが起動しない | 先行するNode単体テストが失敗すると、Playwright導入・Chromium・No.355・統合E2Eまでスキップされる。どの層で失敗したかの切り分けを妨げる。 |
+| P1 | No.355と統合E2Eの起動条件が不統一 | 統合E2Eは `CHROMIUM_PATH` を受け付けるが、No.355は `chromium.launch({headless:true})` 固定。実行環境のブラウザ指定を共有できない。 |
+| P1 | 「一試合E2E」がまだ存在しない | 統合E2Eは複数の埋め込み回帰、Canvas経路、Worker、時計等を確認するが、配置から接敵・戦闘・勝敗までを一試合で通していない。フェーズ3/5の完了条件は未達。 |
+| P2 | No.355の失敗証跡が不足 | No.355はpageerrorを記録するが、console.error、失敗リクエスト、スクリーンショット、Playwright traceの保存が統合E2Eほど整っていない。失敗原因の再現・診断に余計な往復が発生する。 |
+| P2 | 依存導入とテスト実行が一つのコマンドに密結合 | 既に導入済みでも依存解決・ブラウザ導入を毎回試みる。初回セットアップと通常の再実行を分けた方が、ネットワーク問題とテスト失敗を分離できる。 |
+
+## 3. 実行環境の実測
+
+今回の作業コンテナで確認した値：
+
+- Node.js：v22.16.0
+- npm：10.9.2
+- Node用 `playwright`：未導入
+- Python用 `playwright`：1.57.0
+- システムChromium：144.0.7559.96
+- `raw.githubusercontent.com`：DNS解決不可
+
+Python Playwright 1.57.0が管理する既定Chromiumは143.0.7499.4であり、システムChromium 144とは同一ビルドではない。Playwright公式は、対応ブラウザのバイナリがPlaywrightのバージョンに結び付くこと、外部の実行ファイル指定は注意して使うことを説明している。したがって、システムChromiumを使う場合は診断用の代替とし、正式なPASS判定は固定したPlaywrightが取得する対応Chromiumで行う。
+
+過去のユーザー環境ではNode.js 26.15.0でPlaywright/Chromium導入後にChromium起動まで成功している。現時点で必要なのは、同じ環境で最新HEADの全テストを再実行し、結果を回収する経路である。
+
+## 4. 外部調査で確認した公式情報
+
+1. Playwright公式 Installation / System requirements  
+   https://playwright.dev/docs/intro  
+   現行PlaywrightのNode要件、インストール、テスト実行、HTMLレポートの説明。
+
+2. Playwright公式 Release notes  
+   https://playwright.dev/docs/release-notes  
+   Version 1.66のリリースノートに「Node.js 20のテストを終了。22/24/26を使用」と明記。
+
+3. Playwright公式 Browsers  
+   https://playwright.dev/docs/browsers  
+   Playwright各バージョンは対応するブラウザバイナリを必要とし、Playwright更新後はブラウザの再インストールが必要になり得る。外部Chrome/Chromium実行ファイルの使用には注意が必要。
+
+4. Playwright公式 Trace Viewer  
+   https://playwright.dev/docs/trace-viewer  
+   traceには操作履歴、DOM snapshot、スクリーンショット、ログ、ネットワーク情報が記録され、失敗原因の調査に使える。Playwright Testを使わない場合もBrowserContext tracing APIを利用できる。
+
+5. Playwright公式 Web server  
+   https://playwright.dev/docs/test-webserver  
+   テスト開始前にローカルサーバーを起動し、URLの応答を待つ方式を公式に提供している。現行の独自HTTPサーバー方式も成立するが、起動・待機・終了の責務を明確にする参考になる。
+
+6. npm公式 npm ci / package-lock  
+   https://docs.npmjs.com/cli/commands/npm-ci/  
+   https://docs.npmjs.com/cli/configuring-npm/package-lock-json  
+   lockfileとpackage manifestを使うことで、同じ依存ツリーを再現できる。現行のlatest解決＋lockfile無効化はこの利点を捨てている。
+
+7. GitHub公式 Pages  
+   https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site  
+   Pagesは静的配信であり、Node/PythonのローカルHTTPサーバーやテストランナーを実行する場所ではない。Pages上のゲームを公開確認する用途と、ローカルでWorkerを含む自動E2Eを走らせる用途は分ける。
+
+8. BrowserStack Local Testing  
+   https://www.browserstack.com/docs/automate/playwright/local-testing/introduction  
+   外部クラウドブラウザからlocalhost等へ接続する選択肢はあるが、アカウント・認証情報・外部サービスへの依存が増える。現時点の第一選択にはしない。
+
+## 5. 対策案と実施順
+
+### A. まずランナーの再現性を確立
+
+- Playwrightを固定バージョンにする。調査時点のstableは1.66.0。
+- Node.js要件を22以上に修正する（ユーザーのNode 26は範囲内）。
+- package.json/package-lock.jsonを追加し、可能なら `npm ci` で固定インストールする。
+- 初回セットアップと通常のE2E再実行を分離する。通常実行では依存導入・ブラウザダウンロードを行わず、未導入なら理由を明示して停止する。
+- No.355と統合E2Eで同じブラウザ選択設定を使う。
+- 先行する単体テストが失敗しても、可能なブラウザE2Eは独立して実行し、結果を個別に残す。
+
+### B. 失敗の証跡を統一
+
+各実行に以下を必ず残す。
+
+- commit SHA、Node/npm/Playwright/Chromiumの各バージョン
+- suiteごとのPASS/FAILと個別チェック
+- console.error、pageerror、requestfailed、Worker URL
+- 失敗時スクリーンショットとPlaywright trace
+- 実行開始・終了時刻と終了コード
+
+これにより、ユーザー側のログを受け取る場合も、巨大な全ログではなくsummaryと失敗traceを中心に判定できる。
+
+### C. E2Eを三層に分ける
+
+1. **操作E2E（No.355）**：陣形作成・編集、移動線、部隊切替、予約、Worker競合。
+2. **統合E2E（現行run-integrated-e2e）**：Canvas、実Worker、戦闘回帰、slot HP、時計、画面幅、console/network。
+3. **一試合E2E（新設が必要）**：初期状態から配置、移動、接敵、損耗、突破または阻止、敗走、勝敗表示までを同一ブラウザ試合で実行。
+
+各層は別々にPASS/FAILを記録し、上位層の成功を下位層の成功で代用しない。
+
+### D. 実行場所の選択
+
+- **第一候補：既にChromium起動に成功したユーザーWindows環境**。新しいクラウド契約やGitHub Actionsは不要。ただし、実行手順と証跡回収を整え、ユーザーに何度も試行錯誤させない。
+- **アシスタント作業コンテナ：現時点では不可**。GitHubへのDNSがなく、リポジトリを配置できず、Node用Playwrightもない。現状のままでは実ブラウザE2Eを実行したと主張できない。
+- **GitHub Codespaces / BrowserStack等：代替候補**。別途環境作成、認証、場合により費用が必要。ユーザーの既存方針と権限を確認せず採用しない。
+- GitHub Actionsはユーザー方針により使用しない。
+
+## 6. 直近の実施項目
+
+1. 本監査内容を唯一のロードマップから参照できるようにする。
+2. Playwright固定、Node要件、ブラウザ指定、ログ・traceをランナーへ反映する。
+3. 最新HEADでNo.355と統合E2Eを実行する。未実行なら未完了と記録する。
+4. 両方の結果が安定した後に、一試合E2Eを追加する。
+5. α版完了は一試合E2Eで勝利・敗北まで確認するまで宣言しない。
+
+**今回の監査ではゲーム本体のPASS判定を一切増やしていない。** ソース確認と環境実測は、実Chromium E2Eの実行結果ではない。
