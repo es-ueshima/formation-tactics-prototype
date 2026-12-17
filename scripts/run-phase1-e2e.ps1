@@ -40,7 +40,21 @@ try {
   if ($LASTEXITCODE -eq 0) { "Commit: $sha" | Add-Content $summary }
   else { "Commit: unavailable (run from a Git checkout)" | Add-Content $summary }
 
-  if ((Get-Command npm -ErrorAction SilentlyContinue) -and (Get-Command node -ErrorAction SilentlyContinue)) {
+  # Playwright 1.66 requires Node.js 20+. Check the runtime before npm installs.
+  $nodeCommand = Get-Command node -ErrorAction SilentlyContinue
+  $npmCommand = Get-Command npm -ErrorAction SilentlyContinue
+  $nodeVersionText = $null
+  if ($nodeCommand -and $npmCommand) {
+    $nodeVersionText = (& node --version 2>&1 | Out-String).Trim()
+  }
+  if ($nodeVersionText -match '^v?(\d+)\.') {
+    $nodeMajor = [int]$Matches[1]
+  } else {
+    $nodeMajor = 0
+  }
+
+  if ($nodeCommand -and $npmCommand -and $nodeMajor -ge 20) {
+    "Node.js: $nodeVersionText" | Add-Content $summary
     $ok = Invoke-LoggedStep "Node Playwright install" "npm" @("install","--no-save","--package-lock=false","playwright") (Join-Path $artifacts "node-install.log")
     if ($ok) {
       $ok = Invoke-LoggedStep "Node Chromium install" "npx" @("playwright","install","chromium") (Join-Path $artifacts "node-browser.log")
@@ -50,14 +64,47 @@ try {
     }
     if (-not $ok) { $failed = $true }
   } else {
-    "FAIL: Node.js/npm missing" | Add-Content $summary
+    "SKIP: Node Playwright requires Node.js 20+; detected '$nodeVersionText'. Update Node.js and rerun." | Add-Content $summary
     $failed = $true
   }
 
-  $py = Get-Command py -ErrorAction SilentlyContinue
-  if ($py) { $python = "py"; $prefix = @("-3") }
-  elseif (Get-Command python -ErrorAction SilentlyContinue) { $python = "python"; $prefix = @() }
-  else { $python = $null }
+  # Ignore the Microsoft Store execution-alias stub: accept only a working Python 3.
+  $python = $null
+  $prefix = @()
+  $pyCommand = Get-Command py -ErrorAction SilentlyContinue
+  if ($pyCommand) {
+    $candidate = "py"
+    $candidatePrefix = @("-3")
+  } elseif (Get-Command python -ErrorAction SilentlyContinue) {
+    $candidate = "python"
+    $candidatePrefix = @()
+  } else {
+    $candidate = $null
+  }
+  if ($candidate) {
+    $probeOutput = & $candidate @($candidatePrefix + @("-c","import sys; print('%d.%d.%d' % sys.version_info[:3])")) 2>&1
+    $probeCode = $LASTEXITCODE
+    $probeText = ($probeOutput | Out-String).Trim()
+    if ($probeCode -eq 0 -and $probeText -match '^\d+\.\d+\.\d+
+  if ($failed) {
+    "OVERALL: FAIL OR INCOMPLETE" | Add-Content $summary
+    Get-Content $summary
+    exit 1
+  }
+  "OVERALL: BOTH RUNNERS COMPLETED" | Add-Content $summary
+  Get-Content $summary
+}
+finally { Pop-Location }
+) {
+      $python = $candidate
+      $prefix = $candidatePrefix
+      "Python: $probeText ($python)" | Add-Content $summary
+    } else {
+      "SKIP: No working Python 3 interpreter; '$candidate' returned '$probeText' (exit $probeCode)." | Add-Content $summary
+    }
+  } else {
+    "SKIP: Python 3 launcher/interpreter not found." | Add-Content $summary
+  }
 
   if ($python) {
     $pipArgs = $prefix + @("-m","pip","install","playwright")
@@ -72,7 +119,6 @@ try {
     }
     if (-not $ok) { $failed = $true }
   } else {
-    "FAIL: Python 3 missing" | Add-Content $summary
     $failed = $true
   }
 
