@@ -56,10 +56,12 @@ const circleLines = [.5, .28, .06].map(radius => {
 });
 
 // Match the canvas-relative vertices used by the No.355 browser workflow.
+const canvasWidth = unit.x / .22;
+const canvasHeight = unit.y / .34;
 const openLine = {
   pts: [
-    { x: 1280 * .48, y: 388 * .48 },
-    { x: 1280 * .58, y: 388 * .58 },
+    { x: canvasWidth * .48, y: canvasHeight * .48 },
+    { x: canvasWidth * .58, y: canvasHeight * .58 },
   ],
 };
 
