@@ -151,7 +151,7 @@ function generalMods(side,target=null){
 function applyFrontlinePush(target,attacks,pressure,dt){
  // Test fixtures and transient combat snapshots may omit slot-health arrays.
  // Such units cannot receive formation deformation, but must not crash the tick.
- if(!target||!Array.isArray(target.hp)||!Array.isArray(target.formationSlots))return false;
+ if(!target||!Array.isArray(target.hp)||!Array.isArray(target.formationSlots)||!Array.isArray(pressure))return false;
  const pushes=new Map();
  for(const attack of attacks){
   const troop=troopMods(attack.attacker);
@@ -299,7 +299,7 @@ function applyAttackResolutions(batches){
  const all=batches.flatMap(batch=>batch.resolutions);
  // Both sides' push vectors were captured from the same pre-combat positions.
  // Apply all pushes before either side's HP changes.
- for(const batch of batches)for(const item of batch.resolutions)applyFrontlinePush(item.target,item.attacks,item.pressure,batch.dt);
+ for(const batch of batches)for(const item of batch.resolutions)applyFrontlinePush(item.target,item.attacks,item.spread,batch.dt);
  for(const batch of batches)for(const item of batch.resolutions){const target=item.target;target.sectionPressure=item.spread.map((v,i)=>Math.max(target.sectionPressure?.[i]||0,Math.min(10,v)));for(let i=0;i<5;i++){const preferred=item.attacks.flatMap(a=>a.pairs.filter(p=>p.section===i).map(p=>p.defender.id));applySectionDamage(target,i,item.spread[i]*batch.dt,preferred)}}
  for(const batch of batches)for(const fire of batch.friendlyFire)applyFriendlyFireDamage(fire.blocker,fire.pressure,batch.dt);
 }
