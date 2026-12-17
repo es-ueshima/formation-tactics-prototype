@@ -1116,3 +1116,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-17追記：No.396 混在終端状態からの最新Worker失敗
 
 [No.396検証記録](396-mixed-terminal-latest-worker-failure.md)：A自然完了＋B手動解除後のC-only再計画失敗、および再計画中のC解除・B route追加後に最新B-only Workerが失敗するケースを追加。最新失敗はcleanなblocked／worker-errorへ収束し、旧completedAt／interruptedAtを継承せず、終了済みA/C routeを復活させない。B routeは未予約状態で保持。製品コード変更なし。31 assertion、HTML／Worker／Playwright構文PASS、source audit 12/12。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.397 blocked状態からの新規route確定による復帰
+
+[No.397検証記録](./397-recovery-from-blocked-movement-schedule.md)：Worker error後のblocked／worker-error状態からBの新規route draftを確定し、旧Worker世代の遅延successを無視して最新Worker successのみでB-only新scheduleへ復帰することを確認。旧reason／completedAt／interruptedAtは継承されず、globalStartAtはInfinityから有限値へ更新。製品コード変更なし。22 assertion、HTML／Worker／Playwright構文PASS、source audit 14/14。実Chromium E2E未実施。
