@@ -885,3 +885,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-17追記：No.397 blocked状態からの新規route確定による復帰
 
 [No.397検証記録](397-recovery-from-blocked-movement-schedule.md)：Worker errorでblockedとなりB routeのglobalStartAtがInfinityになった後、Bの新規draftを確定。旧Worker世代の遅延successは最新pending／blocked scheduleを変更せず、最新Worker successでB-onlyの新scheduleへ復帰。旧worker-error reason／completedAt／interruptedAtを継承せず、globalStartAtは有限値へ更新、draftも消費。製品コード変更なし。22 assertion追加、HTML／Worker／Playwright構文PASS、source audit 14/14。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.398 blocked後のroute確定失敗とdraft再試行
+
+[No.398検証記録](398-blocked-route-failure-draft-retry.md)：blocked後のB route draft確定でno-safe-orderとなるケース、および既存blocked状態からの再確定時にWorker constructor例外が起きるケースを追加。両方でpendingが残らず、draftが編集可能なまま保持され、再試行successでB-only新scheduleへ復帰。製品コード変更なし。31 assertion、HTML／Worker／Playwright構文PASS、source contract確認PASS。実Chromium E2E未実施。
