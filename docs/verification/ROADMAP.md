@@ -5069,10 +5069,10 @@ No.405のclean blocked状態から、最後に残ったC routeを再予約して
 - [x] 旧Workerの遅延successが最新pending／draft／scheduleへ干渉しない
 - [x] 最新Worker successでC-onlyの最新route geometryを確定
 - [x] running復元後、Cが最新route終点へ実移動し自然完了
-- [x] No.355 browser workflow harnessへ1ケース・42 assertion追加
+- [x] No.355 browser workflow harnessへ1ケース・43 assertion追加
 - [x] 製品コード変更なし
 - [x] HTML inline script／Worker／Playwright構文PASS
-- [ ] 実Chromium E2E（42 assertionの実行確認は未実施）
+- [ ] 実Chromium E2E（43 assertionの実行確認は未実施）
 
 詳細：[No.412](412-edit-route-before-natural-completion.md)。
 
