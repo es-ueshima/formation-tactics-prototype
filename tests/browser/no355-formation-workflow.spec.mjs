@@ -2891,6 +2891,61 @@ try {
   assert.equal(switchThenFail400.afterStale.schedule.reason,'worker-error');
   record('unit switch followed by replacement Worker failure preserves B route and clean blocked state',async()=>{});
 
+
+  // No.401A: a blocked schedule can be retried from existing routes without a draft.
+  const existingRouteRetry401 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic failure'})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    let b=api.getUnitRefForTest('B');api.setUnit('B',{route:route(b,90,20)});const original=api.getUnitRefForTest('B').route;
+    api.requestGlobalMoveSchedule();const first=workers.at(-1);first.fail();
+    const blocked=api.getGlobalMoveSchedule(),blockedStart=original.globalStartAt;
+    api.requestGlobalMoveSchedule();
+    const retry=workers.at(-1),pending=api.getGlobalMovePending(),draft=api.getRouteDraftInfo();
+    retry.reply({taskId:retry.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[6,6,6],end:6,minGap:24});
+    return {count:workers.length,firstTerminated:first.terminated,blocked,blockedStart,pending,draft,retrySchedule:api.getGlobalMoveSchedule(),route:api.getUnitRefForTest('B').route};
+  });
+  assert.equal(existingRouteRetry401.count,2);
+  assert.equal(existingRouteRetry401.firstTerminated,true);
+  assert.equal(existingRouteRetry401.blocked.status,'blocked');
+  assert.equal(existingRouteRetry401.blocked.reason,'worker-error');
+  assert.equal(existingRouteRetry401.blockedStart,Infinity);
+  assert.ok(existingRouteRetry401.pending.taskId);
+  assert.equal(existingRouteRetry401.pending.hasDraft,false);
+  assert.equal(existingRouteRetry401.draft,null);
+  assert.equal(existingRouteRetry401.retrySchedule.active,true);
+  assert.equal(existingRouteRetry401.retrySchedule.status,'scheduled');
+  assert.deepEqual(existingRouteRetry401.retrySchedule.routeIds,['B']);
+  assert.equal(existingRouteRetry401.retrySchedule.reason,undefined);
+  assert.equal(existingRouteRetry401.retrySchedule.completedAt,undefined);
+  assert.equal(existingRouteRetry401.retrySchedule.interruptedAt,undefined);
+  assert.ok(Number.isFinite(existingRouteRetry401.route.globalStartAt));
+  assert.ok(existingRouteRetry401.route.globalStartAt>=existingRouteRetry401.retrySchedule.startElapsed);
+  record('blocked schedule retries existing routes without a draft and commits a fresh B-only schedule',async()=>{});
+
+  // No.401B: when every route has been removed, clear the obsolete blocked schedule without spawning an empty Worker.
+  const noRoutesAfterBlocked401 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    const b=api.getUnitRefForTest('B');api.setUnit('B',{route:route(b,85,35)});api.requestGlobalMoveSchedule();workers.at(-1).fail();
+    const before=api.getGlobalMoveSchedule();
+    api.setUnit('B',{route:null});
+    const accepted=api.requestGlobalMoveSchedule();
+    return {workerCount:workers.length,before,accepted,pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),route:api.getUnitRefForTest('B').route,draft:api.getRouteDraftInfo()};
+  });
+  assert.equal(noRoutesAfterBlocked401.workerCount,1,'no empty Worker should be created');
+  assert.equal(noRoutesAfterBlocked401.before.status,'blocked');
+  assert.equal(noRoutesAfterBlocked401.before.reason,'worker-error');
+  assert.equal(noRoutesAfterBlocked401.accepted,false);
+  assert.equal(noRoutesAfterBlocked401.pending,null);
+  assert.equal(noRoutesAfterBlocked401.schedule,null,'obsolete blocked schedule should be cleared');
+  assert.equal(noRoutesAfterBlocked401.route,null);
+  assert.equal(noRoutesAfterBlocked401.draft,null);
+  record('all routes removed after blocked failure clears schedule without an empty Worker reservation',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
