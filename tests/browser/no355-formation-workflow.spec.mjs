@@ -2998,6 +2998,73 @@ try {
   assert.equal(manualRemoval402.unit.routeCompletedAt,null);
   record('manual route removal without completion marker is interrupted/route-removed, never complete',async()=>{});
 
+
+  // No.403A: one unit routs while another route survives; only the survivor is re-reserved.
+  const survivorAfterRout403 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
+    api.setUnit('A',{route:route(a,85,20)});api.setUnit('B',{route:route(b,80,55)});
+    api.requestGlobalMoveSchedule();
+    workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
+    const initial=api.getGlobalMoveSchedule();
+    api.setUnit('A',{routed:true,routReason:'test-rout'});
+    const triggered=api.updateGlobalMovementSchedule(),pending=api.getGlobalMovePending();
+    const replacement=workers.at(-1);
+    replacement.reply({taskId:replacement.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,7,0],end:7,minGap:23});
+    return {initial,triggered,workerCount:workers.length,oldTerminated:workers[0].terminated,pending,schedule:api.getGlobalMoveSchedule(),a:{routed:api.getUnitRefForTest('A').routed,route:api.getUnitRefForTest('A').route,routeCompletedAt:api.getUnitRefForTest('A').routeCompletedAt},b:{routed:api.getUnitRefForTest('B').routed,route:api.getUnitRefForTest('B').route,routeCompletedAt:api.getUnitRefForTest('B').routeCompletedAt}};
+  });
+  assert.deepEqual(survivorAfterRout403.initial.routeIds,['A','B']);
+  assert.equal(survivorAfterRout403.triggered,true);
+  assert.equal(survivorAfterRout403.workerCount,2);
+  assert.equal(survivorAfterRout403.oldTerminated,true);
+  assert.ok(survivorAfterRout403.pending.taskId);
+  assert.deepEqual(survivorAfterRout403.schedule.routeIds,['B']);
+  assert.equal(survivorAfterRout403.schedule.active,true);
+  assert.equal(survivorAfterRout403.schedule.status,'scheduled');
+  assert.equal(survivorAfterRout403.schedule.reason,undefined);
+  assert.equal(survivorAfterRout403.schedule.completedAt,undefined);
+  assert.equal(survivorAfterRout403.a.routed,true);
+  assert.ok(survivorAfterRout403.a.route,'routed unit route may remain on the unit but must not enter schedule');
+  assert.equal(survivorAfterRout403.a.routeCompletedAt,null);
+  assert.equal(survivorAfterRout403.b.routed,false);
+  assert.ok(survivorAfterRout403.b.route);
+  assert.equal(survivorAfterRout403.b.route.globalStartAt,survivorAfterRout403.schedule.startElapsed);
+  record('partial rout removes only the routed unit from schedule and re-reserves surviving B route',async()=>{});
+
+  // No.403B: manual removal of A route leaves B scheduled; the removed route must not return.
+  const survivorAfterRemoval403 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    const a=api.getUnitRefForTest('A'),b=api.getUnitRefForTest('B');
+    api.setUnit('A',{route:route(a,85,20)});api.setUnit('B',{route:route(b,80,55)});
+    api.requestGlobalMoveSchedule();
+    workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
+    api.setUnit('A',{route:null});
+    const triggered=api.updateGlobalMovementSchedule(),pending=api.getGlobalMovePending(),replacement=workers.at(-1);
+    replacement.reply({taskId:replacement.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,7,0],end:7,minGap:23});
+    return {triggered,workerCount:workers.length,pending,schedule:api.getGlobalMoveSchedule(),a:{route:api.getUnitRefForTest('A').route,routed:api.getUnitRefForTest('A').routed,routeCompletedAt:api.getUnitRefForTest('A').routeCompletedAt},b:{route:api.getUnitRefForTest('B').route,routed:api.getUnitRefForTest('B').routed}};
+  });
+  assert.equal(survivorAfterRemoval403.triggered,true);
+  assert.equal(survivorAfterRemoval403.workerCount,2);
+  assert.ok(survivorAfterRemoval403.pending.taskId);
+  assert.deepEqual(survivorAfterRemoval403.schedule.routeIds,['B']);
+  assert.equal(survivorAfterRemoval403.schedule.active,true);
+  assert.equal(survivorAfterRemoval403.schedule.status,'scheduled');
+  assert.equal(survivorAfterRemoval403.schedule.reason,undefined);
+  assert.equal(survivorAfterRemoval403.schedule.completedAt,undefined);
+  assert.equal(survivorAfterRemoval403.a.route,null);
+  assert.equal(survivorAfterRemoval403.a.routed,false);
+  assert.equal(survivorAfterRemoval403.a.routeCompletedAt,null);
+  assert.ok(survivorAfterRemoval403.b.route);
+  assert.equal(survivorAfterRemoval403.b.routed,false);
+  assert.equal(survivorAfterRemoval403.b.route.globalStartAt,survivorAfterRemoval403.schedule.startElapsed);
+  record('manual removal excludes A permanently while surviving B receives a fresh schedule',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
