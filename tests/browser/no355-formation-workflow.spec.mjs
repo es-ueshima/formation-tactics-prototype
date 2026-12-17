@@ -110,6 +110,9 @@ try {
   assert.ok(secondFormationVertex && secondFormationVertex.points.length >= 2, 'second Ctrl-click should append a formation polyline vertex');
   await page.keyboard.press('Enter');
   await assertPreview(true);
+  const polylinePreview = await page.evaluate(() => window.__generalBattleTest.getFormationPreviewInfo());
+  assert.equal(await page.locator('#confirmFormation').isEnabled(), true,
+    'mixed closed-circle and open-polyline layout should remain committable; preview=' + JSON.stringify(polylinePreview) + '; status=' + await page.locator('#formationStatus').innerText());
   await click('confirmFormation');
   await assertPreview(false);
   const afterPolyline = await unitA();
