@@ -1195,3 +1195,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 - 新C-only scheduleを確定し、実移動・自然完了を確認するテストを追加
 - 1ケース・52 assertion。製品コード変更なし。実Chromium E2E未実施。
 詳細：[No.411](411-redraw-route-after-failed-draft-cancel.md)。
+
+
+## 2026-12-17追記：No.412 移動中routeの再編集と最新経路への切替
+
+[No.412検証記録](./412-edit-route-before-natural-completion.md)：Cの移動中にrouteを再編集して確定し、旧Workerの遅延successを無効化したうえで、最新routeだけを再予約・実移動・自然完了する回帰ケースを追加。1ケース・42 assertion。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
