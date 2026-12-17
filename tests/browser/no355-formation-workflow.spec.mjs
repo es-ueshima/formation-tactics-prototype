@@ -2812,6 +2812,85 @@ try {
   assert.equal(resetBlockedRetry399.count,2);
   record('reset invalidates retry Worker and clears draft, pending and schedule',async()=>{});
 
+
+  // No.400A: after cancelling a blocked retry, failure of the replacement reservation must converge cleanly.
+  const cancelThenFail400 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic failure'})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    let b=api.getUnitRefForTest('B');api.setUnit('B',{route:route(b,75,30)});api.requestGlobalMoveSchedule();
+    const initial=workers.at(-1);initial.fail();
+    const blockedBefore=api.getGlobalMoveSchedule();
+    b=api.getUnitRefForTest('B');const originalRoute=b.route;
+    api.setRouteDraftForTest('B',route(b,35,120));api.commitRouteDraft();
+    const candidate=workers.at(-1),candidateTask=candidate.message.taskId;
+    api.cancelRouteDraft();
+    const replacement=workers.at(-1),pending=api.getGlobalMovePending();
+    replacement.fail();
+    const failed={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),route:api.getUnitRefForTest('B').route,draft:api.getRouteDraftInfo()};
+    candidate.reply({taskId:candidateTask,ok:true,order:[0,1,2],delays:[0,0,0],durations:[4,4,4],end:4,minGap:20});
+    return {count:workers.length,initialTerminated:initial.terminated,candidateTerminated:candidate.terminated,pendingBefore:pending,blockedBefore,failed,afterStale:{pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),route:api.getUnitRefForTest('B').route},sameRoute:api.getUnitRefForTest('B').route===originalRoute};
+  });
+  assert.equal(cancelThenFail400.count,3);
+  assert.equal(cancelThenFail400.initialTerminated,true);
+  assert.equal(cancelThenFail400.candidateTerminated,true);
+  assert.ok(cancelThenFail400.pendingBefore.taskId);
+  assert.equal(cancelThenFail400.pendingBefore.hasDraft,false);
+  assert.equal(cancelThenFail400.blockedBefore.status,'blocked');
+  assert.equal(cancelThenFail400.failed.pending,null);
+  assert.equal(cancelThenFail400.failed.schedule.active,false);
+  assert.equal(cancelThenFail400.failed.schedule.status,'blocked');
+  assert.equal(cancelThenFail400.failed.schedule.reason,'worker-error');
+  assert.deepEqual(cancelThenFail400.failed.schedule.routeIds,[]);
+  assert.equal(cancelThenFail400.failed.schedule.completedAt,undefined);
+  assert.equal(cancelThenFail400.failed.schedule.interruptedAt,undefined);
+  assert.equal(cancelThenFail400.failed.route, cancelThenFail400.afterStale.route);
+  assert.equal(cancelThenFail400.sameRoute,true,'failed replacement must preserve the original live route object');
+  assert.equal(cancelThenFail400.failed.route.globalStartAt,Infinity);
+  assert.equal(cancelThenFail400.failed.draft,null);
+  assert.equal(cancelThenFail400.afterStale.pending,null);
+  assert.equal(cancelThenFail400.afterStale.schedule.reason,'worker-error');
+  record('cancelled blocked retry followed by replacement Worker failure converges cleanly; stale candidate ignored',async()=>{});
+
+  // No.400B: switching units during a blocked retry has the same failure contract.
+  const switchThenFail400 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic failure'})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    let b=api.getUnitRefForTest('B');api.setUnit('B',{route:route(b,80,25)});api.requestGlobalMoveSchedule();
+    const initial=workers.at(-1);initial.fail();
+    b=api.getUnitRefForTest('B');const originalRoute=b.route;
+    api.setRouteDraftForTest('B',route(b,30,125));api.commitRouteDraft();
+    const candidate=workers.at(-1),candidateTask=candidate.message.taskId;
+    document.querySelector('[data-unit="C"]').click();
+    const replacement=workers.at(-1),pending=api.getGlobalMovePending(),selected=api.getSelected();
+    replacement.fail();
+    const failed={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),route:api.getUnitRefForTest('B').route,draft:api.getRouteDraftInfo()};
+    candidate.reply({taskId:candidateTask,ok:true,order:[0,1,2],delays:[0,0,0],durations:[4,4,4],end:4,minGap:20});
+    return {count:workers.length,initialTerminated:initial.terminated,candidateTerminated:candidate.terminated,pendingBefore:pending,selected,failed,afterStale:{pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule()},sameRoute:api.getUnitRefForTest('B').route===originalRoute};
+  });
+  assert.equal(switchThenFail400.count,3);
+  assert.equal(switchThenFail400.initialTerminated,true);
+  assert.equal(switchThenFail400.candidateTerminated,true);
+  assert.equal(switchThenFail400.selected,'C');
+  assert.ok(switchThenFail400.pendingBefore.taskId);
+  assert.equal(switchThenFail400.pendingBefore.hasDraft,false);
+  assert.equal(switchThenFail400.failed.pending,null);
+  assert.equal(switchThenFail400.failed.schedule.active,false);
+  assert.equal(switchThenFail400.failed.schedule.status,'blocked');
+  assert.equal(switchThenFail400.failed.schedule.reason,'worker-error');
+  assert.deepEqual(switchThenFail400.failed.schedule.routeIds,[]);
+  assert.equal(switchThenFail400.failed.schedule.completedAt,undefined);
+  assert.equal(switchThenFail400.failed.schedule.interruptedAt,undefined);
+  assert.equal(switchThenFail400.failed.route.globalStartAt,Infinity);
+  assert.equal(switchThenFail400.failed.draft,null);
+  assert.equal(switchThenFail400.sameRoute,true,'unit switch must not replace the original B route');
+  assert.equal(switchThenFail400.afterStale.pending,null);
+  assert.equal(switchThenFail400.afterStale.schedule.reason,'worker-error');
+  record('unit switch followed by replacement Worker failure preserves B route and clean blocked state',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
