@@ -363,3 +363,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 
 - No.412：移動中routeの再編集後、最新routeだけを再予約・自然完了する回帰ケースを追加（1ケース・43 assertion）。HTML／Worker／Playwright構文PASS、実Chromium E2E未実施。詳細は [検証記録](docs/verification/412-edit-route-before-natural-completion.md)。
+
+
+- No.413：移動中routeの再編集予約がWorker error／no-safe-orderで失敗した場合の既存route維持・draft保持・取消／再試行を追加（2ケース・81 assertion）。製品コード変更なし。構文PASS、実Chromium E2E未実施。詳細は [検証記録](docs/verification/413-moving-route-edit-failure-and-retry.md)。
