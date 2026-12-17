@@ -4838,3 +4838,22 @@ blocked後の新規route確定がno-safe-orderまたはWorker起動例外にな�
 
 ### 次の検証：No.399
 blockedからの再試行中にdraft取消・部隊切替・resetが行われた場合、pending／Worker世代／既存scheduleが整合することを確認する。
+
+
+### No.399：blocked再試行中の取消・部隊切替・reset（2026-12-17）
+
+- [x] blocked後のB draft確定中に取消し、candidate Workerをterminate
+- [x] draft取消後は既存B routeだけを再予約し、draftを残さない
+- [x] 旧candidate successが新しいB-only pending／blocked scheduleへ干渉しない
+- [x] 部隊切替Cでも同じ取消・再予約となり、選択はCのまま
+- [x] resetでWorker／pending／draft／scheduleを破棄し、選択Aへ復帰
+- [x] reset後の旧Worker successが新しいB unitへrouteを設定しない
+- [x] No.355 browser workflow harnessへ3ケース・39 assertion追加
+- [x] 製品コード変更不要
+- [x] HTML／Worker／Playwright構文PASS、source contract確認PASS
+- [ ] 実Chromium E2E
+
+詳細：[No.399](399-blocked-retry-cancel-switch-reset.md)。
+
+### 次の検証：No.400
+draft取消・部隊切替後に再予約された既存routeがさらに失敗した場合、candidate状態や旧blocked metadataを復活させず、最新route集合に対して安定してblockedへ収束することを確認する。
