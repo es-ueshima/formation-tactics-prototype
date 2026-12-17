@@ -13,7 +13,7 @@ function Invoke-LoggedStep {
     [string]$LogPath
   )
   "RUN: $Label" | Add-Content $summary
-  & $Executable @CommandArgs 2>&1 | Tee-Object $LogPath
+  & $Executable @CommandArgs 2>&1 | Tee-Object $LogPath | Out-Host
   $code = $LASTEXITCODE
   if ($code -eq 0) {
     "PASS: $Label" | Add-Content $summary
