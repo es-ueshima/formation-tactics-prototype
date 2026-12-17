@@ -905,3 +905,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-17追記：No.401 blocked状態からのdraftなし再予約と全route解除
 
 [No.401検証記録](401-blocked-schedule-retry-without-draft.md)：blocked／worker-error後、draftなしで既存B routeを再予約し、B-onlyのfresh scheduled stateへ復帰するケースと、全route解除後に空Workerを作らずscheduleをnullへ整理するケースを追加。製品コード変更なし。2ケース・24 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.402 敗走・手動解除を自然完了と誤判定しない
+
+[No.402検証記録](402-rout-and-manual-removal-not-natural-completion.md)：最終route部隊の敗走はinterrupted／rout-no-valid-routes、手動route解除はinterrupted／route-removedへ分類し、どちらもcompleteへ誤遷移しない2ケースを追加。completedAtなし・interruptedAt有限・pendingなし・空Workerなしを確認。製品コード変更なし。2ケース・22 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
