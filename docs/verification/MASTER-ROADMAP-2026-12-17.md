@@ -261,3 +261,23 @@ GitHubから現行 integrated-simulator.html の実ソースを取得し、compu
 - scripts/run-phase1-e2e.mjs にNode-only回帰テストを先行実行する処理を追加（commit 88046171d9dfb90e80ba38dd38efe1f01367e72c）
 
 **未確認:** No.355の実Canvas操作を含むChromium E2E、および統合E2E 25項目の現行commitでの再実行。GitHub Actionsは使用していない。
+
+
+### 2026-12-17 第7回：移動Ctrl折れ線のソース回帰テスト追加
+
+No.355の後半にある移動Ctrl折れ線について、ブラウザE2Eでは「draftができる・点が1つ以上ある」までの確認だったため、確定処理の本番関数 `finishRoutePolyline` と確定前の整理関数 `prepareRouteDraftForCommit` を直接抽出するNode-only回帰テストを追加した。
+
+確認項目：
+- 最初のCtrlクリック位置はpivotとして保持し、経由点配列へ重複登録しない。
+- 2点目以降の経由点と最後の線分から求める最終陣形角を保持する。
+- 確定可能なdraftでは確定・取消ボタンを有効化する。
+- 選択部隊が開始時と異なるdraft、および1点だけのdraftは破棄する。
+- 確定前の経路点整理で折れ線の角と最終角度を維持する。
+
+GitHub上の現行 `integrated-simulator.html` から取得した実関数を使ったこちら側のV8実行では7/7 PASS。これは本番関数のソース実行であり、Nodeテストファイルをリポジトリ全体から実行した結果でも、実CanvasのChromium E2Eでもない。テストファイル `tests/unit/route-polyline-regression.test.mjs` を追加し、`scripts/run-phase1-e2e.mjs` で既存の陣形配置回帰テストの直後、Playwright/Chromium導入前に実行するよう登録した。
+
+変更:
+- `tests/unit/route-polyline-regression.test.mjs` 追加（commit `edc1b11102ba30e79adfa823f589091e4661efeb`）
+- `scripts/run-phase1-e2e.mjs` にNode-onlyテストを追加（commit `424df0f0041e41f591ba2d20f0ff58fec7e4356d`）
+
+**未確認:** リポジトリの完全なNode実行環境での新テスト実行、No.355全体の修正後Chromium E2E。次はNo.355後半の経路編集・予約中キャンセル・部隊切替・Worker再予約の状態遷移を引き続き監査し、重複のない最小テストに整理する。
