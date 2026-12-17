@@ -1136,3 +1136,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-17追記：No.400 blocked再試行の取消・部隊切替後における再予約失敗
 
 [No.400検証記録](./400-blocked-retry-replacement-failure.md)：blocked後のdraft取消／部隊切替で起動したreplacement Workerが失敗する2ケースを追加。最新失敗後はpending解除・blocked／worker-errorへ収束し、既存B routeを保持したままglobalStartAt=Infinityへ戻す。candidate Workerの遅延successは無効化され、旧terminal metadataを持たない。製品コード変更なし。37 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.401 blocked状態からのdraftなし再予約と全route解除
+
+[No.401検証記録](./401-blocked-schedule-retry-without-draft.md)：blocked／worker-error後の既存routeのみの再予約でB-only fresh scheduleへ復帰するケース、および全route解除後に空Workerを生成せずschedule=nullへ整理するケースを追加。製品コード変更なし。2ケース・24 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
