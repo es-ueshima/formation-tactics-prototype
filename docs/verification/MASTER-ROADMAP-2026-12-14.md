@@ -1209,4 +1209,4 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 
 ## 2026-12-17追記：No.414 移動中route再編集pending中の状態変化
 
-[No.414検証記録](./414-pending-route-edit-state-invalidation.md)：Cのroute再編集Worker pending中にBのroute解除が発生した場合はC-onlyへ再計画し、旧Worker successを無効化。編集対象Cが敗走した場合はdraftを破棄してinterrupted／rout-no-valid-routesへ収束する2ケース・46 assertionを追加。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+[No.414検証記録](./414-pending-route-edit-state-invalidation.md)：Cのroute再編集Worker pending中にBのroute解除が発生した場合はC-onlyへ再計画し、旧Worker successを無効化。編集対象Cが敗走した場合はdraftを破棄してinterrupted／rout-no-valid-routesへ収束する2ケース・49 assertionを追加。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
