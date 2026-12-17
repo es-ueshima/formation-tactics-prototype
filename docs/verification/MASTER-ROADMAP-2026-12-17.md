@@ -96,8 +96,8 @@
 ### フェーズ1：ブラウザ実行基盤の確立
 
 **実行対象とコマンド**
-- 推奨コマンド：`node scripts/run-phase1-e2e.mjs`（Node.js 20以上のみ。初回はnpm経由でPlaywrightとChromiumを導入。ログは `artifacts/phase1/`）
-- PowerShell互換ラッパー：`powershell -ExecutionPolicy Bypass -File scripts/run-phase1-e2e.ps1`（内部で上記Node.jsランナーを呼ぶだけ。Python不要）
+- 推奨コマンド（Windows PowerShell）：`powershell -ExecutionPolicy Bypass -File scripts/run-phase1-e2e.ps1`。mainの最新取得→安全確認（mainブランチ・作業ツリーclean）→Node.js 22以上確認→No.355／統合E2E実行→`artifacts/e2e-results.zip`作成までを一度に行う。ローカル変更を上書きするreset/checkoutは行わない。
+- 直接実行：`node scripts/run-phase1-e2e.mjs`（Node.js 22以上。初回はnpm経由でPlaywrightとChromiumを導入。ログは `artifacts/phase1/`）。Python不要。
 - ランナーはNo.355移動・経路編集回帰ハーネス（No.365〜414を含む）と、統合Canvas・UI・戦闘・WorkerのE2Eを順に実行する。統合E2Eは `scripts/run-integrated-e2e.mjs`。
 - ゲーム本体にNode.js/Pythonは不要。Node.jsは開発者が自動ブラウザ検証を行う場合だけ必要なテスト用ランタイム。Python版は通常手順から除外した。
 
