@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Integrated Chromium E2E runner (Node.js only).
- * Requirements: Node.js 20+, npm, Playwright.
+ * Requirements: Node.js 22+, npm, Playwright 1.66.0.
  * Run: node scripts/run-integrated-e2e.mjs
  */
 import fs from 'node:fs';
@@ -222,6 +222,8 @@ async function main() {
     base_url: base,
     generated_at: new Date().toISOString(),
     browser: 'Chromium via Playwright (Node.js)',
+    node_version: process.versions.node,
+    browser_version: browser?.version?.() || null,
     passed: results.filter(item => item.status === 'PASS').length,
     failed: results.filter(item => item.status === 'FAIL').length,
     results,
