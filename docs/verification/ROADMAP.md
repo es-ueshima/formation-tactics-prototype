@@ -4797,3 +4797,24 @@ JSON：[no299-route1-two-line-troop-matrix.json](data/no299-route1-two-line-troo
 
 ### 次の検証：No.397
 blocked後にrouteを編集・再確定した場合、古いblocked metadataやInfinity開始値を引き継がず、新規scheduleとして正常復帰できることを確認する。
+
+
+### No.397：blocked状態からの新規route確定による復帰（2026-12-17）
+
+- [x] Worker error後にblocked／worker-errorへ収束することを確認
+- [x] blocked後のB routeはglobalStartAt=Infinityで未予約になることを確認
+- [x] Bの新規route draftを確定して新Workerを起動
+- [x] 旧Worker世代の遅延successが最新pending／blocked scheduleを変更しない
+- [x] 最新successでB-onlyの新scheduleへ復帰
+- [x] reason／completedAt／interruptedAtの旧metadata非継承
+- [x] globalStartAtがInfinityから有限値へ更新されることを確認
+- [x] success時にroute draftが消費されることを確認
+- [x] No.355 browser workflow harnessへ1ケース・22 assertion追加
+- [x] 製品コード変更不要
+- [x] HTML／Worker／Playwright構文PASS、source audit 14/14
+- [ ] 実Chromium E2E
+
+詳細：[No.397](397-recovery-from-blocked-movement-schedule.md)。
+
+### 次の検証：No.398
+blocked後の新規route確定がno-safe-orderまたはWorker起動例外になった場合、draftの編集可能性・blocked状態・再試行可能性が維持されることを確認する。
