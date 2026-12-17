@@ -82,7 +82,8 @@ try {
     $candidate = $null
   }
   if ($candidate) {
-    $probeOutput = & $candidate @($candidatePrefix + @("-c","import sys; print('%d.%d.%d' % sys.version_info[:3])")) 2>&1
+    $probeArgs = $candidatePrefix + @("-c","import sys; print('%d.%d.%d' % sys.version_info[:3])")
+    $probeOutput = & $candidate @probeArgs 2>&1
     $probeCode = $LASTEXITCODE
     $probeText = ($probeOutput | Out-String).Trim()
     if ($probeCode -eq 0 -and $probeText -match '^\d+\.\d+\.\d+
