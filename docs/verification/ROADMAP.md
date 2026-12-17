@@ -5040,7 +5040,7 @@ No.405のclean blocked状態から、最後に残ったC routeを再予約して
 - [x] retry pending中のresetでWorker／pending／draft／scheduleを初期化
 - [x] reset後のroute／routeCompletedAt／elapsed／runningを初期値へ戻す
 - [x] terminate済みWorkerの遅延successでreset状態を変更させない
-- [x] No.355 browser workflow harnessへ2ケース・44 assertion追加
+- [x] No.355 browser workflow harnessへ2ケース・54 assertion追加
 - [x] 製品コード変更なし（既存の世代管理・reset cleanupで成立）
 - [x] HTML inline script／Worker／Playwright構文PASS
 - [ ] 実Chromium E2E
