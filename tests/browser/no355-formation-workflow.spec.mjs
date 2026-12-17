@@ -2727,6 +2727,91 @@ try {
   assert.equal(startupRetry398.count,1);
   record('Worker startup exception preserves editable draft; retry commits a fresh schedule',async()=>{});
 
+  // No.399A: cancelling a retry draft invalidates its Worker and re-reserves the original live route.
+  const cancelBlockedRetry399 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic failure'})}};
+    api.reset();const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    let b=api.getUnitRefForTest('B');api.setUnit('B',{route:route(b,75,30)});api.requestGlobalMoveSchedule();workers.at(-1).fail();
+    const blocked=api.getGlobalMoveSchedule();b=api.getUnitRefForTest('B');api.setRouteDraftForTest('B',route(b,30,115));api.commitRouteDraft();
+    const candidate=workers.at(-1),task=candidate.message.taskId;api.cancelRouteDraft();
+    const replacement=workers.at(-1),pending=api.getGlobalMovePending(),draft=api.getRouteDraftInfo(),schedule=api.getGlobalMoveSchedule();
+    candidate.reply({taskId:task,ok:true,order:[0,1,2],delays:[0,0,0],durations:[4,4,4],end:4,minGap:20});
+    const afterStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule()};
+    replacement.reply({taskId:replacement.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[6,6,6],end:6,minGap:21});
+    return {blocked,candidateTerminated:candidate.terminated,ids:replacement.message.units.filter(u=>u.route).map(u=>u.id),pending,draft,schedule,afterStale,finalPending:api.getGlobalMovePending(),finalSchedule:api.getGlobalMoveSchedule(),route:api.getUnitRefForTest('B').route,count:workers.length};
+  });
+  assert.equal(cancelBlockedRetry399.blocked.status,'blocked');
+  assert.equal(cancelBlockedRetry399.candidateTerminated,true);
+  assert.deepEqual(cancelBlockedRetry399.ids,['B']);
+  assert.ok(cancelBlockedRetry399.pending.taskId);
+  assert.equal(cancelBlockedRetry399.pending.hasDraft,false);
+  assert.equal(cancelBlockedRetry399.draft,null);
+  assert.equal(cancelBlockedRetry399.schedule.status,'blocked');
+  assert.equal(cancelBlockedRetry399.afterStale.pending.taskId,cancelBlockedRetry399.pending.taskId);
+  assert.equal(cancelBlockedRetry399.afterStale.schedule.status,'blocked');
+  assert.equal(cancelBlockedRetry399.finalPending,null);
+  assert.equal(cancelBlockedRetry399.finalSchedule.status,'scheduled');
+  assert.deepEqual(cancelBlockedRetry399.finalSchedule.routeIds,['B']);
+  assert.ok(Number.isFinite(cancelBlockedRetry399.route.globalStartAt));
+  assert.equal(cancelBlockedRetry399.count,3);
+  record('cancel retry invalidates candidate and re-reserves original B route',async()=>{});
+
+  // No.399B: changing selected unit cancels the owner-bound draft and ignores its stale response.
+  const switchBlockedRetry399 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic failure'})}};
+    api.reset();const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    let b=api.getUnitRefForTest('B');api.setUnit('B',{route:route(b,80,25)});api.requestGlobalMoveSchedule();workers.at(-1).fail();
+    b=api.getUnitRefForTest('B');api.setRouteDraftForTest('B',route(b,35,120));api.commitRouteDraft();
+    const candidate=workers.at(-1),task=candidate.message.taskId;document.querySelector('[data-unit="C"]').click();
+    const replacement=workers.at(-1),pending=api.getGlobalMovePending(),draft=api.getRouteDraftInfo(),selected=api.getSelected();
+    candidate.reply({taskId:task,ok:true,order:[0,1,2],delays:[0,0,0],durations:[4,4,4],end:4,minGap:20});
+    const afterStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule()};
+    replacement.reply({taskId:replacement.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[6,6,6],end:6,minGap:21});
+    return {terminated:candidate.terminated,ids:replacement.message.units.filter(u=>u.route).map(u=>u.id),pending,draft,selected,afterStale,finalPending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),route:api.getUnitRefForTest('B').route,count:workers.length};
+  });
+  assert.equal(switchBlockedRetry399.terminated,true);
+  assert.deepEqual(switchBlockedRetry399.ids,['B']);
+  assert.equal(switchBlockedRetry399.selected,'C');
+  assert.equal(switchBlockedRetry399.draft,null);
+  assert.ok(switchBlockedRetry399.pending.taskId);
+  assert.equal(switchBlockedRetry399.pending.hasDraft,false);
+  assert.equal(switchBlockedRetry399.afterStale.pending.taskId,switchBlockedRetry399.pending.taskId);
+  assert.equal(switchBlockedRetry399.afterStale.schedule.status,'blocked');
+  assert.equal(switchBlockedRetry399.finalPending,null);
+  assert.equal(switchBlockedRetry399.schedule.status,'scheduled');
+  assert.deepEqual(switchBlockedRetry399.schedule.routeIds,['B']);
+  assert.ok(Number.isFinite(switchBlockedRetry399.route.globalStartAt));
+  assert.equal(switchBlockedRetry399.count,3);
+  record('unit switch cancels retry draft and preserves original B route reservation',async()=>{});
+
+  // No.399C: reset invalidates the pending retry and clears every movement artifact.
+  const resetBlockedRetry399 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic failure'})}};
+    api.reset();const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    let b=api.getUnitRefForTest('B');api.setUnit('B',{route:route(b,85,20)});api.requestGlobalMoveSchedule();workers.at(-1).fail();
+    b=api.getUnitRefForTest('B');api.setRouteDraftForTest('B',route(b,30,125));api.commitRouteDraft();
+    const candidate=workers.at(-1),task=candidate.message.taskId,oldB=b;api.reset();
+    const state={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule(),selected:api.getSelected()};
+    candidate.reply({taskId:task,ok:true,order:[0,1,2],delays:[0,0,0],durations:[4,4,4],end:4,minGap:20});
+    return {terminated:candidate.terminated,state,pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule(),selected:api.getSelected(),newB:api.getUnitRefForTest('B'),sameB:api.getUnitRefForTest('B')===oldB,count:workers.length};
+  });
+  assert.equal(resetBlockedRetry399.terminated,true);
+  assert.equal(resetBlockedRetry399.state.pending,null);
+  assert.equal(resetBlockedRetry399.state.draft,null);
+  assert.equal(resetBlockedRetry399.state.schedule,null);
+  assert.equal(resetBlockedRetry399.state.selected,'A');
+  assert.equal(resetBlockedRetry399.pending,null);
+  assert.equal(resetBlockedRetry399.draft,null);
+  assert.equal(resetBlockedRetry399.schedule,null);
+  assert.equal(resetBlockedRetry399.selected,'A');
+  assert.equal(resetBlockedRetry399.sameB,false);
+  assert.equal(resetBlockedRetry399.newB.route,null);
+  assert.equal(resetBlockedRetry399.count,2);
+  record('reset invalidates retry Worker and clears draft, pending and schedule',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
