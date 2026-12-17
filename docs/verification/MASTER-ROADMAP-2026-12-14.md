@@ -1176,3 +1176,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-17追記：No.408 自然完了後に確定した新routeの独立性
 
 [No.408検証記録](./408-fresh-route-after-natural-completion.md)：C-only schedule自然完了後に新しいC routeを確定する1ケースを追加。旧routeCompletedAtの消去、新scheduleの新しいstartElapsedと終端メタデータ初期化、旧Worker応答の無視、2本目のrouteの実移動・自然完了を検査する34 assertion。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施（assertion実行PASSではない）。
+
+
+## 2026-12-17追記：No.409 自然完了後の新route失敗・draft保持・再試行
+
+[No.409検証記録](./409-fresh-route-failure-draft-retry.md)：自然完了後の新C route予約がWorker onerror／no-safe-orderで失敗する2ケースを追加。onerror時に旧complete scheduleが残る問題を修正し、clean blocked、draft保持、再試行success、旧Worker応答無効化、2本目routeの実移動・自然完了を確認する76 assertion。HTML inline script／Worker／Playwright構文PASS。実Chromium E2E未実施。
