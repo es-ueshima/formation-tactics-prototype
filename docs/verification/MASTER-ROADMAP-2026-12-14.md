@@ -1156,3 +1156,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-17追記：No.404 複数世代の残存route再予約競合
 
 [No.404検証記録](./404-multi-generation-survivor-replan-race.md)：Aの敗走後、Bも手動解除または敗走する連続無効化を検証。第2世代Workerの遅延success／errorが第3世代を上書きせず、最後に残るCだけがscheduleへ確定することを確認。製品コード変更なし。2ケース・37 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.405 最新残存route Worker失敗後のclean blocked収束
+
+[No.405検証記録](./405-latest-survivor-worker-failure-clean-blocked.md)：A・Bの連続無効化後、最新C-only Workerがonerrorまたはno-safe-orderで失敗するケースを検証。旧世代応答が到着してもblocked状態・理由・routeIds=[]を維持し、C routeは未予約のまま保持される。製品コード変更なし。2ケース・45 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
