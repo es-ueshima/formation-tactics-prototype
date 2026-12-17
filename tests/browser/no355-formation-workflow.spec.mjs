@@ -39,7 +39,7 @@ try {
   const state = () => page.evaluate(() => window.__generalBattleTest.getState());
   const unitA = async () => (await state()).units.find(u=>u.id==='A');
   const click = id => page.locator('#'+id).click();
-  const assertPreview = async expected => assert.equal((await state()).hasFormationPreview, expected);
+  const assertPreview = async expected => { const actual=(await state()).hasFormationPreview; assert.equal(actual,expected,`formation preview expected ${expected}, got ${actual}; state=${JSON.stringify(await state())}`); };
 
   await click('stampSquare');
   await assertPreview(true);
@@ -4156,7 +4156,7 @@ try {
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
-  console.error(JSON.stringify({status:'FAIL',message:String(error),completed:results.map(x=>x.name)},null,2));
+  console.error(JSON.stringify({status:'FAIL',message:String(error),stack:error?.stack||null,completed:results.map(x=>x.name)},null,2));
   process.exitCode = 1;
 } finally {
   if (browser) await browser.close();
