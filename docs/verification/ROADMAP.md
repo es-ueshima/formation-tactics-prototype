@@ -4965,3 +4965,22 @@ blocked状態でrouteが残る一方、全routeが敗走またはroute解除に�
 
 ### 次の検証：No.406
 No.405のclean blocked状態から、最後に残ったC routeを再予約して成功させる。失敗理由や旧世代のroute情報を引き継がず、新しいC-only scheduleとして正常復帰できることを確認する。
+
+
+### No.406：最新Worker失敗後のblocked状態からの再予約復帰（2026-12-17）
+
+- [x] worker-error blocked状態からC routeのみ再予約
+- [x] no-safe-order blocked状態からC routeのみ再予約
+- [x] 新しいscheduleはC-only／active／scheduled
+- [x] reason／completedAt／interruptedAtを引き継がない
+- [x] CのglobalStartAtを新scheduleに合わせて再設定
+- [x] 旧世代の遅延success／errorを無視
+- [x] No.355 browser workflow harnessへ2ケース・50 assertion追加
+- [x] 製品コード変更不要
+- [x] HTML／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E
+
+詳細：[No.406](406-recovery-from-latest-worker-blocked-state.md)。
+
+### 次の検証：No.407
+No.406で復帰したC-only scheduleが、実際の時間進行・移動完了・自然完了判定まで一貫して進むかを確認する。再予約直後のpaused／running状態、完了時刻、routeCompletedAtの整合性も検証する。
