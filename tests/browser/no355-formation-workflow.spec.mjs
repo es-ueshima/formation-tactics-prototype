@@ -2645,6 +2645,81 @@ try {
   assert.equal(blockedRecovery397.workerCount,2);
   record('blocked Worker schedule recovers through a fresh B-only route draft; stale generation ignored',async()=>{});
 
+
+  // No.398: a candidate route rejected by the Worker must remain editable and retryable.
+  const noSafeRetry398 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no398Workers=workers;
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();
+    const b=api.getUnitRefForTest('B');
+    const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),settling:false});
+    api.setUnit('A',{route:null});api.setUnit('B',{route:null});api.setUnit('C',{route:null});
+    api.setRouteDraftForTest('B',route(b,30,105));
+    api.commitRouteDraft();
+    const rejected=workers.at(-1);
+    rejected.reply({taskId:rejected.message.taskId,ok:false,reason:'no-safe-order',conflict:{unitA:'A',unitB:'B',distance:3,time:1}});
+    const afterReject={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),draft:api.getRouteDraftInfo(),route:api.getUnitRefForTest('B').route};
+    const edited=api.getUnitRefForTest('B');
+    api.setRouteDraftForTest('B',route(edited,125,20));
+    api.commitRouteDraft();
+    const retry=workers.at(-1),retryPending=api.getGlobalMovePending();
+    retry.reply({taskId:retry.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:25});
+    return {afterReject,retryPending,finalPending:api.getGlobalMovePending(),finalSchedule:api.getGlobalMoveSchedule(),finalRoute:api.getUnitRefForTest('B').route,draft:api.getRouteDraftInfo(),count:workers.length};
+  });
+  assert.equal(noSafeRetry398.afterReject.pending,null);
+  assert.equal(noSafeRetry398.afterReject.schedule.status,'blocked');
+  assert.equal(noSafeRetry398.afterReject.schedule.reason,'no-safe-order');
+  assert.equal(noSafeRetry398.afterReject.schedule.active,false);
+  assert.deepEqual(noSafeRetry398.afterReject.schedule.routeIds,[]);
+  assert.equal(noSafeRetry398.afterReject.route,null,'rejected candidate must not be installed as a live route');
+  assert.equal(noSafeRetry398.afterReject.draft.unitId,'B','rejected draft must remain available for editing');
+  assert.equal(noSafeRetry398.afterReject.draft.points.length,1);
+  assert.ok(noSafeRetry398.retryPending.taskId,'edited draft must be retryable');
+  assert.equal(noSafeRetry398.retryPending.hasDraft,true);
+  assert.equal(noSafeRetry398.finalPending,null);
+  assert.equal(noSafeRetry398.finalSchedule.status,'scheduled');
+  assert.deepEqual(noSafeRetry398.finalSchedule.routeIds,['B']);
+  assert.ok(Number.isFinite(noSafeRetry398.finalRoute.globalStartAt));
+  assert.equal(noSafeRetry398.draft,null);
+  assert.equal(noSafeRetry398.count,2);
+  record('no-safe-order rejection preserves editable draft; edited route retries successfully',async()=>{});
+
+  // A Worker constructor exception follows the same recoverable draft contract.
+  const startupRetry398 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.__no398StartupWorkers=workers;
+    api.reset();
+    const b=api.getUnitRefForTest('B');
+    const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),settling:false});
+    api.setRouteDraftForTest('B',route(b,40,100));
+    window.Worker=class{constructor(){throw new Error('synthetic worker startup failure')}};
+    api.commitRouteDraft();
+    const failed={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),draft:api.getRouteDraftInfo(),route:api.getUnitRefForTest('B').route};
+    window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    const edited=api.getUnitRefForTest('B');
+    api.setRouteDraftForTest('B',route(edited,140,35));
+    api.commitRouteDraft();
+    const retry=workers.at(-1),pending=api.getGlobalMovePending();
+    retry.reply({taskId:retry.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[9,9,9],end:9,minGap:26});
+    return {failed,pending,finalPending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),route:api.getUnitRefForTest('B').route,draft:api.getRouteDraftInfo(),count:workers.length};
+  });
+  assert.equal(startupRetry398.failed.pending,null);
+  assert.equal(startupRetry398.failed.schedule.status,'blocked');
+  assert.equal(startupRetry398.failed.schedule.reason,'worker-unavailable');
+  assert.equal(startupRetry398.failed.schedule.active,false);
+  assert.equal(startupRetry398.failed.route,null);
+  assert.equal(startupRetry398.failed.draft.unitId,'B','startup failure must preserve the uncommitted draft');
+  assert.ok(startupRetry398.pending.taskId);
+  assert.equal(startupRetry398.pending.hasDraft,true);
+  assert.equal(startupRetry398.finalPending,null);
+  assert.equal(startupRetry398.schedule.status,'scheduled');
+  assert.deepEqual(startupRetry398.schedule.routeIds,['B']);
+  assert.ok(Number.isFinite(startupRetry398.route.globalStartAt));
+  assert.equal(startupRetry398.draft,null);
+  assert.equal(startupRetry398.count,1);
+  record('Worker startup exception preserves editable draft; retry commits a fresh schedule',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
