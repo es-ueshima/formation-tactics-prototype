@@ -77,11 +77,36 @@ try {
   // Formation polylines do not require a soldier hit; use stable canvas-relative points.
   const p1 = {x:canvas.width*0.48, y:canvas.height*0.48};
   const p2 = {x:canvas.width*0.58, y:canvas.height*0.58};
-  await page.mouse.click(canvas.x+p1.x,canvas.y+p1.y,{modifiers:['Control']});
-  const firstFormationVertex = await page.evaluate(() => window.__generalBattleTest.getFormationPolylineDraftInfo());
-  assert.ok(firstFormationVertex && firstFormationVertex.points.length === 1, 'first Ctrl-click should start a formation polyline draft');
-  await page.mouse.click(canvas.x+p2.x,canvas.y+p2.y,{modifiers:['Control']});
-  const secondFormationVertex = await page.evaluate(() => window.__generalBattleTest.getFormationPolylineDraftInfo());
+  await page.evaluate(() => {
+    window.__no355PointerTrace = [];
+    document.querySelector('#field').addEventListener('pointerdown', e => {
+      window.__no355PointerTrace.push({ctrlKey:e.ctrlKey, pointerType:e.pointerType, x:e.offsetX, y:e.offsetY});
+    }, true);
+  });
+  await page.keyboard.down('Control');
+  let firstFormationVertex;
+  try {
+    await page.mouse.click(canvas.x+p1.x,canvas.y+p1.y);
+    firstFormationVertex = await page.evaluate(() => window.__generalBattleTest.getFormationPolylineDraftInfo());
+  } finally {
+    await page.keyboard.up('Control');
+  }
+  const firstPointerDiagnostics = await page.evaluate(() => ({
+    trace: window.__no355PointerTrace,
+    state: window.__generalBattleTest.getState(),
+    selected: window.__generalBattleTest.getSelected(),
+    status: document.querySelector('#status')?.textContent
+  }));
+  assert.ok(firstFormationVertex && firstFormationVertex.points.length === 1,
+    'first Ctrl-click should start a formation polyline draft; diagnostics=' + JSON.stringify(firstPointerDiagnostics));
+  await page.keyboard.down('Control');
+  let secondFormationVertex;
+  try {
+    await page.mouse.click(canvas.x+p2.x,canvas.y+p2.y);
+    secondFormationVertex = await page.evaluate(() => window.__generalBattleTest.getFormationPolylineDraftInfo());
+  } finally {
+    await page.keyboard.up('Control');
+  }
   assert.ok(secondFormationVertex && secondFormationVertex.points.length >= 2, 'second Ctrl-click should append a formation polyline vertex');
   await page.keyboard.press('Enter');
   await assertPreview(true);
