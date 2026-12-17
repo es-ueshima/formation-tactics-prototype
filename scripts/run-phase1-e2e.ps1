@@ -13,9 +13,7 @@ function Invoke-LoggedStep {
     [string]$LogPath
   )
   "RUN: $Label" | Add-Content $summary
-  # Windows PowerShell 5.1 can promote native stderr (including npm WARN lines)
-  # to terminating errors when ErrorActionPreference is Stop. Keep stderr visible
-  # and logged, but determine success from the native process exit code instead.
+  # Windows PowerShell 5.1 may promote native stderr warnings to errors.
   $previousErrorActionPreference = $ErrorActionPreference
   try {
     $ErrorActionPreference = "Continue"
@@ -40,17 +38,16 @@ try {
   if ($LASTEXITCODE -eq 0) { "Commit: $sha" | Add-Content $summary }
   else { "Commit: unavailable (run from a Git checkout)" | Add-Content $summary }
 
-  # Playwright 1.66 requires Node.js 20+. Check the runtime before npm installs.
+  # Playwright 1.66 requires Node.js 20 or newer.
   $nodeCommand = Get-Command node -ErrorAction SilentlyContinue
   $npmCommand = Get-Command npm -ErrorAction SilentlyContinue
   $nodeVersionText = $null
   if ($nodeCommand -and $npmCommand) {
     $nodeVersionText = (& node --version 2>&1 | Out-String).Trim()
   }
-  if ($nodeVersionText -match '^v?(\d+)\.') {
+  $nodeMajor = 0
+  if ($nodeVersionText -match '^v?([0-9]+)\.') {
     $nodeMajor = [int]$Matches[1]
-  } else {
-    $nodeMajor = 0
   }
 
   if ($nodeCommand -and $npmCommand -and $nodeMajor -ge 20) {
@@ -68,7 +65,7 @@ try {
     $failed = $true
   }
 
-  # Ignore the Microsoft Store execution-alias stub: accept only a working Python 3.
+  # Ignore the Microsoft Store execution-alias stub; accept only working Python 3.
   $python = $null
   $prefix = @()
   $pyCommand = Get-Command py -ErrorAction SilentlyContinue
@@ -81,22 +78,13 @@ try {
   } else {
     $candidate = $null
   }
+
   if ($candidate) {
     $probeArgs = $candidatePrefix + @("-c","import sys; print('%d.%d.%d' % sys.version_info[:3])")
     $probeOutput = & $candidate @probeArgs 2>&1
     $probeCode = $LASTEXITCODE
     $probeText = ($probeOutput | Out-String).Trim()
-    if ($probeCode -eq 0 -and $probeText -match '^\d+\.\d+\.\d+
-  if ($failed) {
-    "OVERALL: FAIL OR INCOMPLETE" | Add-Content $summary
-    Get-Content $summary
-    exit 1
-  }
-  "OVERALL: BOTH RUNNERS COMPLETED" | Add-Content $summary
-  Get-Content $summary
-}
-finally { Pop-Location }
-) {
+    if ($probeCode -eq 0 -and $probeText -match '^[0-9]+\.[0-9]+\.[0-9]+$') {
       $python = $candidate
       $prefix = $candidatePrefix
       "Python: $probeText ($python)" | Add-Content $summary
