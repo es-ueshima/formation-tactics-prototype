@@ -366,3 +366,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 
 - No.413：移動中routeの再編集予約がWorker error／no-safe-orderで失敗した場合の既存route維持・draft保持・取消／再試行を追加（2ケース・81 assertion）。製品コード変更なし。構文PASS、実Chromium E2E未実施。詳細は [検証記録](docs/verification/413-moving-route-edit-failure-and-retry.md)。
+
+
+- No.414：移動中route再編集pending中に別部隊route解除／編集中部隊敗走が起きた場合のsnapshot再計画を追加（2ケース・46 assertion）。無効route／draftの復活なし。製品コード変更なし。構文PASS、実Chromium E2E未実施。詳細は [検証記録](docs/verification/414-pending-route-edit-state-invalidation.md)。
