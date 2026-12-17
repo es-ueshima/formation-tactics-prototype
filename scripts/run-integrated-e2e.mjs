@@ -1,0 +1,238 @@
+#!/usr/bin/env node
+/**
+ * Integrated Chromium E2E runner (Node.js only).
+ * Requirements: Node.js 20+, npm, Playwright.
+ * Run: node scripts/run-integrated-e2e.mjs
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ARTIFACTS = path.join(ROOT, 'artifacts', 'browser-e2e');
+fs.mkdirSync(ARTIFACTS, { recursive: true });
+
+function gitSha() {
+  try { return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); }
+  catch { return 'unknown-working-tree'; }
+}
+function check(condition, name, detail = '') {
+  return { name, status: condition ? 'PASS' : 'FAIL', detail };
+}
+function makeServer() {
+  const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8' };
+  return http.createServer((req, res) => {
+    let pathname;
+    try { pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname); }
+    catch { res.writeHead(400).end('Bad URL'); return; }
+    const target = path.resolve(ROOT, '.' + pathname);
+    if (target !== ROOT && !target.startsWith(ROOT + path.sep)) { res.writeHead(403).end('Forbidden'); return; }
+    fs.readFile(target, (err, data) => {
+      if (err) { res.writeHead(404).end(String(err)); return; }
+      res.writeHead(200, { 'content-type': mime[path.extname(target)] || 'application/octet-stream' });
+      res.end(data);
+    });
+  });
+}
+const results = [];
+const errors = [];
+const workerUrls = [];
+const failedRequests = [];
+const sha = gitSha();
+const server = makeServer();
+
+function addCheck(condition, name, detail = '') {
+  results.push(check(condition, name, detail));
+}
+
+async function main() {
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  let browser;
+  try {
+    const executable = process.env.CHROMIUM_PATH || undefined;
+    browser = await chromium.launch({ headless: true, ...(executable ? { executablePath: executable } : {}), args: ['--no-sandbox'] });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    page.on('pageerror', error => errors.push(`pageerror: ${error}`));
+    page.on('console', message => { if (message.type() === 'error') errors.push(`console.error: ${message.text()}`); });
+    page.on('requestfailed', request => failedRequests.push(`${request.url()}: ${request.failure()?.errorText || 'unknown'}`));
+    page.on('worker', worker => workerUrls.push(worker.url()));
+
+    const response = await page.goto(base + '/integrated-simulator.html', { waitUntil: 'load', timeout: 30000 });
+    addCheck(!!response && response.status() === 200, 'integrated simulator HTTP load', `status=${response?.status() ?? 'no response'}`);
+    const title = await page.title();
+    const canvas = page.locator('#field');
+    addCheck(title !== '' && await canvas.count() === 1, 'integrated HTML and Canvas are present', `title=${title}`);
+    let box = await canvas.boundingBox();
+    addCheck(!!box && box.width > 300 && box.height > 200, 'Canvas has a usable rendered size', JSON.stringify(box));
+
+    const initialPlayMode = await page.locator('body').evaluate(el => el.classList.contains('play-mode'));
+    await page.locator('#uiModeToggle').click();
+    const devMode = await page.locator('body').evaluate(el => el.classList.contains('dev-mode'));
+    await page.locator('#uiModeToggle').click();
+    const restoredPlayMode = await page.locator('body').evaluate(el => el.classList.contains('play-mode'));
+    addCheck(initialPlayMode && devMode && restoredPlayMode && await canvas.count() === 1, 'play/developer UI mode round trip');
+
+    const embeddedTests = [
+      ['runFriendlyFireSlotTests', 12, 'Integrated friendly-fire slot regression'],
+      ['runBreakthroughCorridorTests', 10, 'Integrated breakthrough corridor regression'],
+      ['runEnemyBreachTraversalTests', 5, 'Integrated enemy breach traversal regression'],
+      ['runEnemyBreachUpdateLoopTests', 4, 'Actual update(dt) enemy breach movement regression'],
+      ['runEnemyBreachTests', 9, 'Integrated enemy breach AI regression'],
+      ['runIntegratedBattleFlowTests', 6, 'Integrated contact-to-rout battle flow regression'],
+    ];
+    for (const [method, expected, label] of embeddedTests) {
+      const result = await page.evaluate(method => window.__generalBattleTest[method](), method);
+      addCheck(result?.passed === expected && result?.total === expected, label, JSON.stringify(result));
+    }
+
+    // Draw and commit a route through the production Canvas pointer handlers.
+    box = await canvas.boundingBox();
+    const start = { x: box.x + 0.22 * box.width + 6, y: box.y + 0.34 * box.height - 32 };
+    const end = { x: start.x + 76, y: start.y + 58 };
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    await page.mouse.move(end.x, end.y, { steps: 10 });
+    await page.mouse.up();
+    let draftOk = false;
+    try {
+      await page.waitForFunction(() => !document.querySelector('#commitRoute').disabled, null, { timeout: 5000 });
+      draftOk = true;
+    } catch {}
+    addCheck(draftOk, 'Canvas Pointer drag creates a confirmable route draft', await page.locator('#status').innerText());
+
+    if (draftOk) {
+      await page.locator('#commitRoute').click();
+      try {
+        await page.waitForFunction(() => {
+          const text = document.querySelector('#status').textContent;
+          return text.startsWith('移動予約：') || text.includes('Workerエラー') || text.includes('衝突あり');
+        }, null, { timeout: 15000 });
+      } catch {}
+      const movementWorkerSeen = workerUrls.some(url => url.includes('integrated-global-movement-worker.js'));
+      addCheck(movementWorkerSeen, 'Global movement Worker was created', workerUrls.join('; '));
+      const routeStatus = await page.locator('#status').innerText();
+      addCheck(routeStatus.startsWith('移動予約：'), 'Global movement Worker returns a usable route reservation', routeStatus);
+
+      const beforeRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route);
+      if (beforeRoute?.points?.length) {
+        const pivot = beforeRoute.pivot;
+        const firstPoint = beforeRoute.points[0];
+        const editX = box.x + pivot.x + (firstPoint.x - pivot.x) * 0.75;
+        const editY = box.y + pivot.y + (firstPoint.y - pivot.y) * 0.75;
+        await page.mouse.move(editX, editY);
+        await page.mouse.down();
+        await page.mouse.move(editX + 8, editY + 35, { steps: 6 });
+        await page.mouse.up();
+        let editDraft = false;
+        try {
+          await page.waitForFunction(() => !document.querySelector('#commitRoute').disabled, null, { timeout: 5000 });
+          editDraft = true;
+        } catch {}
+        addCheck(editDraft, 'Existing route can be grabbed and edited', await page.locator('#status').innerText());
+        if (editDraft) {
+          await page.locator('#commitRoute').click();
+          let editCommitted = false;
+          try {
+            await page.waitForFunction(() => document.querySelector('#status').textContent.startsWith('移動予約：'), null, { timeout: 15000 });
+            editCommitted = true;
+          } catch {}
+          const afterRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route);
+          const changed = !!afterRoute && JSON.stringify(afterRoute.points) !== JSON.stringify(beforeRoute.points);
+          addCheck(editCommitted && changed, 'Edited route is replaced after Worker reservation', await page.locator('#status').innerText());
+        }
+      }
+    }
+
+    const beforeClock = await page.locator('#matchClock').innerText();
+    await page.locator('#play').click();
+    await page.waitForTimeout(1200);
+    const afterClock = await page.locator('#matchClock').innerText();
+    await page.locator('#play').click();
+    addCheck(beforeClock !== afterClock, 'Fixed-tick match clock advances and can be paused', `${beforeClock} -> ${afterClock}`);
+    await page.locator('#reset').click();
+
+    await page.locator('#uiModeToggle').click();
+    await page.locator('#auditWorker').click();
+    try {
+      await page.waitForFunction(() => {
+        const text = document.querySelector('#status').textContent;
+        return text.includes('状態契約チェックPASS') || text.includes('状態契約チェックFAIL') || text.includes('Workerエラー');
+      }, null, { timeout: 15000 });
+    } catch {}
+    const contractWorkerSeen = workerUrls.some(url => url.includes('integrated-simulator-worker.js'));
+    addCheck(contractWorkerSeen, 'State-contract Worker was created', workerUrls.join('; '));
+    const contractStatus = await page.locator('#status').innerText();
+    addCheck(contractStatus.startsWith('状態契約チェックPASS'), 'State-contract Worker validates the six-unit snapshot', contractStatus);
+    await page.locator('#uiModeToggle').click();
+
+    await page.locator('#reformPanelWrap').evaluate(el => { el.open = true; });
+    await page.locator('#reformStart').click();
+    try {
+      await page.waitForFunction(() => !document.querySelector('#reformStatus').textContent.includes('計画中'), null, { timeout: 20000 });
+    } catch {}
+    const reformSeen = workerUrls.some(url => url.includes('integrated-global-reform-worker.js'));
+    addCheck(reformSeen, 'Global reformation Worker was created', workerUrls.join('; '));
+    const reformStatus = await page.locator('#reformStatus').innerText();
+    addCheck(!reformStatus.endsWith('計画中…'), 'Global reformation Worker resolves or reports a terminal state', reformStatus);
+
+    for (const [route, expected, label] of [
+      ['/no281-integrated-slot-hp-tests.html', '17/17 PASS', 'No.281 slot HP browser harness'],
+      ['/no282-slot-hp-stress-tests.html', '4/4 PASS', 'No.282 slot HP stress browser harness'],
+    ]) {
+      const testPage = await browser.newPage({ viewport: { width: 1100, height: 800 } });
+      testPage.on('pageerror', error => errors.push(`${label}: ${error}`));
+      const testResponse = await testPage.goto(base + route, { waitUntil: 'load', timeout: 30000 });
+      let summary = '';
+      let ok = false;
+      try {
+        await testPage.waitForFunction(expected => document.querySelector('#summary')?.textContent.includes(expected), expected, { timeout: 30000 });
+        summary = await testPage.locator('#summary').innerText();
+        ok = summary.includes(expected);
+      } catch {
+        summary = await testPage.locator('#summary').innerText().catch(() => '');
+      }
+      addCheck(!!testResponse && testResponse.status() === 200 && ok, label, summary);
+      await testPage.close();
+    }
+
+    await page.setViewportSize({ width: 800, height: 600 });
+    await page.waitForTimeout(150);
+    const narrow = await canvas.boundingBox();
+    addCheck(!!narrow && narrow.width > 200 && narrow.height > 150, 'Narrow viewport Canvas resize', JSON.stringify(narrow));
+    addCheck(errors.length === 0, 'No uncaught browser or console errors', errors.slice(0, 20).join(' | '));
+    addCheck(failedRequests.length === 0, 'No failed network/Worker requests', failedRequests.slice(0, 20).join(' | '));
+    await page.screenshot({ path: path.join(ARTIFACTS, 'integrated-simulator-final.png'), fullPage: true });
+  } catch (error) {
+    addCheck(false, 'Chromium E2E environment started', `${error?.name || 'Error'}: ${error?.message || error}`);
+  } finally {
+    if (browser) await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+
+  const report = {
+    commit: sha,
+    base_url: base,
+    generated_at: new Date().toISOString(),
+    browser: 'Chromium via Playwright (Node.js)',
+    passed: results.filter(item => item.status === 'PASS').length,
+    failed: results.filter(item => item.status === 'FAIL').length,
+    results,
+    page_errors: errors,
+    failed_requests: failedRequests,
+    worker_urls: workerUrls,
+  };
+  fs.writeFileSync(path.join(ARTIFACTS, 'latest-report.json'), JSON.stringify(report, null, 2) + os.EOL, 'utf8');
+  process.stdout.write(JSON.stringify(report, null, 2) + os.EOL);
+  return report.failed === 0 ? 0 : 1;
+}
+
+main().then(code => { process.exitCode = code; }).catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+  try { server.close(); } catch {}
+});
