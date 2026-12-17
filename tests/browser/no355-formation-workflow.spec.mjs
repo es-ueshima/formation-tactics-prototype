@@ -139,6 +139,34 @@ try {
   assert.ok(afterShift.formationLineCount > beforeShift.formationLineCount, 'Shift-drag should commit a straight formation line');
   record('Shift-drag straight formation line with held keyboard modifier', async()=>{});
 
+  // Starting a Ctrl movement polyline from a different friendly unit must
+  // synchronize the selected-unit highlight with the actual owner.
+  await page.evaluate(() => window.__generalBattleTest.setFormationMode('move'));
+  await click('reset');
+  await page.locator('[data-unit="B"]').click();
+  const selectionCanvas = await page.locator('canvas').boundingBox();
+  const selectionSlotA = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
+  await page.keyboard.down('Control');
+  try {
+    await page.mouse.click(selectionCanvas.x+selectionSlotA.x,selectionCanvas.y+selectionSlotA.y);
+  } finally {
+    await page.keyboard.up('Control');
+  }
+  const selectionAfterPolylineStart = await page.evaluate(() => ({
+    selected: window.__generalBattleTest.getSelected(),
+    aActive: document.querySelector('[data-unit="A"]').classList.contains('active'),
+    bActive: document.querySelector('[data-unit="B"]').classList.contains('active'),
+    draft: window.__generalBattleTest.getRoutePolylineDraftInfo()
+  }));
+  assert.equal(selectionAfterPolylineStart.selected,'A');
+  assert.equal(selectionAfterPolylineStart.aActive,true,'Ctrl-click owner must be highlighted as selected');
+  assert.equal(selectionAfterPolylineStart.bActive,false,'previous unit highlight must be cleared');
+  assert.equal(selectionAfterPolylineStart.draft.unitId,'A');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()),null);
+  await page.locator('[data-unit="A"]').click();
+  record('Ctrl movement polyline owner selection synchronizes active unit highlight', async()=>{});
+
   // Movement Ctrl polyline: start from a real friendly slot, finish with Enter.
   await page.evaluate(() => window.__generalBattleTest.setFormationMode('move'));
   await click('reset');
