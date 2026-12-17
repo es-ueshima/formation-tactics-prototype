@@ -4857,3 +4857,22 @@ blockedからの再試行中にdraft取消・部隊切替・resetが行われた
 
 ### 次の検証：No.400
 draft取消・部隊切替後に再予約された既存routeがさらに失敗した場合、candidate状態や旧blocked metadataを復活させず、最新route集合に対して安定してblockedへ収束することを確認する。
+
+
+### No.400：blocked再試行の取消・部隊切替後における再予約失敗（2026-12-17）
+
+- [x] blocked後のB draft取消後、既存B routeだけのreplacement Workerを起動
+- [x] replacement Worker失敗でpending解除・blocked／worker-errorへ収束
+- [x] Bの既存routeオブジェクトを維持し、globalStartAt=Infinityへ戻す
+- [x] candidate Workerの遅延successでroute／scheduleを復活させない
+- [x] 部隊切替C後のreplacement Worker失敗でも同じblocked契約を維持
+- [x] 部隊切替後の選択Cと既存B routeを維持
+- [x] No.355 browser workflow harnessへ2ケース・37 assertion追加
+- [x] 製品コード変更不要
+- [x] HTML／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E
+
+詳細：[No.400](400-blocked-retry-replacement-failure.md)。
+
+### 次の検証：No.401
+blocked状態から、未確定draftなしで既存routeを再予約する経路と、routeがすべて解除済みの場合のschedule解除を確認する。空のWorker予約や旧blocked状態の誤保持がないことを検証する。
