@@ -890,3 +890,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-17追記：No.398 blocked後のroute確定失敗とdraft再試行
 
 [No.398検証記録](398-blocked-route-failure-draft-retry.md)：blocked後のB route draft確定でno-safe-orderとなるケース、および既存blocked状態からの再確定時にWorker constructor例外が起きるケースを追加。両方でpendingが残らず、draftが編集可能なまま保持され、再試行successでB-only新scheduleへ復帰。製品コード変更なし。31 assertion、HTML／Worker／Playwright構文PASS、source contract確認PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.399 blocked再試行中の取消・部隊切替・reset
+
+[No.399検証記録](399-blocked-retry-cancel-switch-reset.md)：blocked後のB route再試行中にdraft取消またはCへ部隊切替した場合、候補Workerを無効化し、既存B routeだけを再予約することを確認。旧候補Worker応答は新pendingに干渉しない。resetではWorker／pending／draft／scheduleを破棄し、旧応答が新しい部隊オブジェクトへ作用しない。製品コード変更なし。39 assertion、HTML／Worker／Playwright構文PASS、source contract確認PASS。実Chromium E2E未実施。
