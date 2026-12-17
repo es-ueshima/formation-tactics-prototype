@@ -201,3 +201,31 @@ GitHubから取得した最新ファイルをV8へ渡して構文コンパイル
 コンテナにリポジトリのcheckoutがなく、Node用Playwrightも未導入であることを再確認した。Node.js 22.16.0 / npm 10.9.2は存在するが、GitHubからリポジトリを直接取得する経路は現在の実行環境で利用できない。したがって、この環境内で最新ゲーム一式を使った実Chromium E2Eを走らせることは、現時点ではできない。
 
 最新main：`5bcb7dc0ac40df6e0549370b1161c165249616e0`。
+
+
+## 9. 2026-12-18：最新main取得から証跡回収までの一括実行
+
+最新HEADでの再実行を何度も手作業で準備しなくて済むよう、Windows PowerShell用の単一ランチャーを追加した。
+
+`scripts/run-phase1-e2e.ps1` は次を順番に行う。
+
+1. GitとNode.js 22以上の存在を確認。
+2. 現在のブランチが `main` であること、作業ツリーがcleanであることを確認。条件を満たさない場合は停止し、ブランチ切替・reset・ローカル変更の上書きをしない。
+3. `origin/main` をfetchし、`git pull --ff-only` で安全にfast-forward更新。
+4. 対象commit SHAとNode.jsバージョンを表示。
+5. 既存の `node scripts/run-phase1-e2e.mjs` を実行。
+6. 生成された `artifacts/` 配下の結果ディレクトリを `artifacts/e2e-results.zip` にまとめる（テスト失敗時も証跡回収を試みる）。
+
+実行コマンド：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run-phase1-e2e.ps1
+```
+
+反映コミット：
+- `88adc2842dde9a45046d414078a206cee56697da`（一括ランチャー）
+- `1122301263208654823d6ff94cdc97e1f254f491`（ロードマップの実行手順更新）
+
+この変更で、ユーザー側に必要な操作は「上記コマンドを一度実行し、生成されたZIPを返す」までに集約した。ただし、**このランチャー自体も、最新main上の実Chromium E2Eも、この作業環境からは実行できていない**。GitHubへの書き込み確認とソース内容の確認はできたが、実行成功とは扱わない。GitHub Actionsは使用していない。
+
+最新main（この追記時点）：`1122301263208654823d6ff94cdc97e1f254f491`。
