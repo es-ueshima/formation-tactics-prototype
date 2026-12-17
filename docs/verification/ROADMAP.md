@@ -4982,5 +4982,20 @@ No.405のclean blocked状態から、最後に残ったC routeを再予約して
 
 詳細：[No.406](406-recovery-from-latest-worker-blocked-state.md)。
 
-### 次の検証：No.407
-No.406で復帰したC-only scheduleが、実際の時間進行・移動完了・自然完了判定まで一貫して進むかを確認する。再予約直後のpaused／running状態、完了時刻、routeCompletedAtの整合性も検証する。
+### No.407：blocked復帰後のC-only route時間進行・自然完了（2026-12-17）
+
+- [x] worker-error blockedからpaused状態でC-only再予約を成功
+- [x] paused中のstepではelapsed・routeCompletedAt・schedule activeが変化しない
+- [x] runningへ再開後、Cがrouteに沿って実際に移動
+- [x] C route消失・routed=false・routeCompletedAt有限値を確認する回帰ケースを追加
+- [x] scheduleがcomplete／active=false／completedAt有限値へ自然完了するケースを追加
+- [x] no-safe-order blockedからrunning状態で再予約し、success後にrunningが復元されるケースを追加
+- [x] No.355 browser workflow harnessへ2ケース・37 assertion追加
+- [x] 製品コード変更なし
+- [x] HTML／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E（37 assertionの実行確認は未実施）
+
+詳細：[No.407](407-recovered-c-only-route-natural-completion.md)。
+
+### 次の検証：No.408
+自然完了したC-only scheduleの後に新しいrouteを確定し、前scheduleのcompletedAt／routeCompletedAt／routeIdsが混入せず、新しいstartElapsedを基準に再び移動・自然完了できることを確認する。
