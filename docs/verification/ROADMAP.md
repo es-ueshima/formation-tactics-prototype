@@ -4947,3 +4947,21 @@ blocked状態でrouteが残る一方、全routeが敗走またはroute解除に�
 
 ### 次の検証：No.405
 第3世代の最新Worker自体が失敗した場合を検証する。旧世代の成功情報や完了・中断メタデータを復活させず、最後の残存routeだけがunscheduledのままclean blocked状態へ収束することを確認する。
+
+
+### No.405：最新残存route Worker失敗後のclean blocked収束（2026-12-17）
+
+- [x] A・B連続無効化後の最新C-only Worker onerror
+- [x] A敗走・B手動解除後の最新C-only no-safe-order
+- [x] 旧世代の遅延success／errorが最新blocked状態を上書きしない
+- [x] routeIds=[]、pendingなし、completedAt／interruptedAtなし
+- [x] C routeは保持しglobalStartAt=Infinityで未予約
+- [x] No.355 browser workflow harnessへ2ケース・45 assertion追加
+- [x] 製品コード変更不要
+- [x] HTML／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E
+
+詳細：[No.405](405-latest-survivor-worker-failure-clean-blocked.md)。
+
+### 次の検証：No.406
+No.405のclean blocked状態から、最後に残ったC routeを再予約して成功させる。失敗理由や旧世代のroute情報を引き継がず、新しいC-only scheduleとして正常復帰できることを確認する。
