@@ -953,3 +953,11 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 - [x] 2ケース・54 assertion追加／製品コード変更なし
 - [ ] 実Chromium E2E
 詳細：[No.410](410-cancel-failed-draft-and-reset-pending-retry.md)。
+
+
+### No.411：失敗draft取消後の同一部隊route再描画
+- [x] 取消後の同一部隊route再描画・旧Worker応答の無効化
+- [x] 新C-only scheduleの確定と自然完了
+- [x] 1ケース・52 assertion追加／製品コード変更なし
+- [ ] 実Chromium E2E
+詳細：[No.411](411-redraw-route-after-failed-draft-cancel.md)。
