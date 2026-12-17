@@ -113,4 +113,6 @@ Windows実行時にNode.js 16とMicrosoft StoreのPython実行エイリアスが
 - `scripts/run-phase1-e2e.ps1` はNode.jsランナーを呼び出すだけの互換ラッパーに変更。Pythonの探索・インストールを廃止。
 - 実行ログは従来どおり `artifacts/phase1/` と `artifacts/browser-e2e/` に保存する。
 
+- No.355ハーネス内の `page.waitForFunction` 2か所で、timeoutオプションが第2引数に渡されていたため、第2引数を `null`、第3引数をtimeout設定とする正しいPlaywright API呼び出しへ修正した。
+
 **必要なのは自動ブラウザ検証用のNode.js 20以上のみ。** ゲーム本体とプレイヤー環境にNode.js/Pythonを要求する変更ではない。なお、新しいNode.js統合ランナーは追加した段階であり、実Chromiumでの実行成功はまだ確認していない。
