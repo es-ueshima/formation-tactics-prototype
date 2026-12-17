@@ -1181,3 +1181,10 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-17追記：No.409 自然完了後の新route失敗・draft保持・再試行
 
 [No.409検証記録](./409-fresh-route-failure-draft-retry.md)：自然完了後の新C route予約がWorker onerror／no-safe-orderで失敗する2ケースを追加。onerror時に旧complete scheduleが残る問題を修正し、clean blocked、draft保持、再試行success、旧Worker応答無効化、2本目routeの実移動・自然完了を確認する76 assertion。HTML inline script／Worker／Playwright構文PASS。実Chromium E2E未実施。
+
+
+### No.410：失敗draft取消・再予約中reset後の状態整合性
+- draft取消後にblocked状態とmarkerを維持し、旧Worker応答を無効化
+- retry pending中resetでpending／draft／schedule／route／markerを初期化
+- 2ケース・44 assertion追加。製品コード変更なし。実Chromium E2E未実施。
+詳細：[No.410](410-cancel-failed-draft-and-reset-pending-retry.md)。
