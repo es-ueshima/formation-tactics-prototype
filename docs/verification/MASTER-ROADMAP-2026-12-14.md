@@ -1166,3 +1166,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-17追記：No.406 最新Worker失敗後のblocked状態からの再予約復帰
 
 [No.406検証記録](./406-recovery-from-latest-worker-blocked-state.md)：worker-errorおよびno-safe-orderのblocked状態から、残存C routeだけを再予約して新しいC-only scheduleへ復帰する2ケースを検証。失敗理由や旧世代応答を引き継がず、遅延success／errorも復帰後のscheduleを上書きしない。製品コード変更なし。2ケース・50 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.407 blocked復帰後のC-only route時間進行・自然完了
+
+[No.407検証記録](./407-recovered-c-only-route-natural-completion.md)：worker-errorからpausedで復帰するケースと、no-safe-orderからrunningで復帰するケースを追加。paused中の時間停止、running復帰後のCの物理移動、routeCompletedAt／schedule.completedAtの自然完了整合を検査する37 assertion。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施（assertion実行PASSではない）。
