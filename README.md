@@ -357,3 +357,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 
 
 - No.410：失敗draft取消・再予約中reset後の状態整合性を追加（2ケース・54 assertion）。実Chromium E2Eは未実施。詳細は [検証記録](docs/verification/410-cancel-failed-draft-and-reset-pending-retry.md)。
+
+
+- No.411：失敗draft取消後の同一部隊route再描画を追加（1ケース・52 assertion）。実Chromium E2Eは未実施。詳細は [検証記録](docs/verification/411-redraw-route-after-failed-draft-cancel.md)。
