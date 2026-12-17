@@ -1146,3 +1146,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-17追記：No.402 敗走・手動解除を自然完了と誤判定しない
 
 [No.402検証記録](./402-rout-and-manual-removal-not-natural-completion.md)：最終routeが敗走で無効になった場合はrout-no-valid-routes、手動解除の場合はroute-removedとしてinterruptedへ収束。どちらも自然完了扱いにせず、completedAtなし・interruptedAt有限・pendingなし・空Workerなしを確認。製品コード変更なし。2ケース・22 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.403 一部route無効化後の残存route再予約
+
+[No.403検証記録](./403-surviving-routes-after-partial-invalidation.md)：複数routeのうちAだけが敗走または手動解除された場合、旧Workerを無効化し、残存Bだけを再予約する2ケースを追加。最終scheduleはB-only／active／scheduledで、無効routeは復活しない。製品コード変更なし。2ケース・30 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
