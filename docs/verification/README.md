@@ -925,3 +925,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-17追記：No.405 最新残存route Worker失敗後のclean blocked収束
 
 [No.405検証記録](405-latest-survivor-worker-failure-clean-blocked.md)：A・Bが順次無効化された後、最新C-only Workerがonerrorまたはno-safe-orderで失敗する2ケースを追加。旧世代の遅延success／error後もblocked理由が維持され、routeIds=[]、pendingなし、C routeはglobalStartAt=Infinityで保持されることを確認。completedAt／interruptedAtなし。製品コード変更なし。2ケース・45 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.406 最新Worker失敗後のblocked状態からの再予約復帰
+
+[No.406検証記録](406-recovery-from-latest-worker-blocked-state.md)：No.405のworker-error／no-safe-order blocked状態から、最後のC routeだけを再予約する2ケースを追加。新しいC-only scheduleがscheduled状態へ復帰し、旧失敗理由・完了／中断情報を引き継がず、旧世代の遅延success／errorにも上書きされないことを確認。製品コード変更なし。2ケース・50 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
