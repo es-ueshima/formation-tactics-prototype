@@ -346,3 +346,5 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [No.404：複数世代の残存route再予約競合](docs/verification/404-multi-generation-survivor-replan-race.md)
 
 - [No.405：最新残存route Worker失敗後のclean blocked収束](docs/verification/405-latest-survivor-worker-failure-clean-blocked.md)
+
+- [No.406：最新Worker失敗後のblocked状態からの再予約復帰](docs/verification/406-recovery-from-latest-worker-blocked-state.md)
