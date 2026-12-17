@@ -311,3 +311,12 @@ No.355の候補Workerエラー回帰を強化し、既存scheduleのactive/statu
 - `tests/browser/no355-formation-workflow.spec.mjs` の候補Workerエラー期待値を強化（commit `de10a0b86aa28d62fc4e90211b6689983034ff19`）
 
 **未確認:** No.355全体のChromium再実行。次は経路再予約中に速度・将軍・兵種以外の状態が変化した場合のWorker入力スナップショットと、経路の完了／敗走時の予約終了条件を引き続き監査する。
+
+
+## 2026-12-18 E2E実行基盤の追加整備
+
+- Playwright 1.66.0固定、Node.js 22以上、No.355と統合E2Eの独立実行、共通の `CHROMIUM_PATH`、失敗時trace/スクリーンショットを反映。
+- 3つの実行ファイルをV8構文コンパイルで確認。
+- ただし、最新HEADの実Chromium E2Eは未実行。アシスタント側のコンテナにはcheckoutがなく、Node用Playwrightもなく、GitHub取得もできないため。
+- 現在の完了条件は引き続き未達。No.355・統合E2Eの最新HEADでのPASSを確認してから、一試合E2Eへ進む。
+- 詳細：[E2E実行障害監査](E2E-EXECUTION-BLOCKERS-2026-12-17.md)。
