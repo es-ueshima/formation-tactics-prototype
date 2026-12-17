@@ -249,3 +249,15 @@ No.355はスタンプ4項目の後、最初の陣形Ctrlクリックでdraftが�
 原因は陣形配置計算で、複数ラインがすべて閉じている場合に限って閉ループ扱いし、開いたラインが1本混ざると、円形ラインまで開線として端点を両方配置していたこと。円の始点と終点が同じ座標になるため、slot重複が発生し配置不能になっていた。各ラインごとに閉ループを判定し、閉じたラインでは `j/n`、開いたラインでは `j/(n-1)` で配置するよう修正。全ライン閉ループ時の従来の均等配分は維持した（commit `4e6a7b538b5c5ff8d4d83abfdc737163bb6ac43a`）。No.355には混在状態のプレビュー診断と確定可能性のassertionを追加（commit `24c6bf1af21b8218502c120f48cb709c2096d060`）。
 
 **修正後のChromium実行は未確認。** 次回は `node scripts/run-phase1-e2e.mjs` を再実行し、No.355の折れ線確定と後続操作まで通ることを確認する。
+
+### 2026-12-17 第6回：こちら側での陣形配置ロジック検証と回帰テスト追加
+
+GitHubから現行 integrated-simulator.html の実ソースを取得し、computeFormationLayout を修正前commit 99accaf909cdec18e97f6f965540f1e4f449a5d2 と現行commit ef277c7ca0d6a773a9a2c5e4d940587cfad3704a で同一条件実行して比較した。円形3ラインに開いた折れ線1本を追加する条件で、修正前は15 slot中3 slotが重複（最小間隔0.196px）、修正後は重複0（最小間隔11px）となることを確認。円形スタンプ単体も15 slot・重複0・最小間隔11pxを確認した。これはGitHubから取得した実際の本番関数を使ったロジック検証であり、統合HTMLを起動したChromium E2Eではない。
+
+同じ条件を継続的に検査できるNode標準ライブラリのみの回帰テスト tests/unit/formation-layout-regression.test.mjs を追加し、run-phase1-e2e.mjs の先頭でPlaywright/Chromiumのインストールより前に実行するよう変更した。これにより、配置ロジックの再発検知はブラウザ依存・ネット接続なしで行える。こちら側では同じ本番関数断片を用いたNode実行で2/2 PASSを確認した。テスト本体が利用者環境の完全な integrated-simulator.html から関数を抽出して動くことは、GitHub上のソース確認とローカルfixture実行で検証済みだが、リポジトリ全体をこちらの実行環境に転送できないため、本番HTMLそのものに対する同テストの実行は未確認。
+
+変更:
+- tests/unit/formation-layout-regression.test.mjs 追加（commit b7a9a77ecdad3463d65bd7cbaf81cb9143f12910）
+- scripts/run-phase1-e2e.mjs にNode-only回帰テストを先行実行する処理を追加（commit 88046171d9dfb90e80ba38dd38efe1f01367e72c）
+
+**未確認:** No.355の実Canvas操作を含むChromium E2E、および統合E2E 25項目の現行commitでの再実行。GitHub Actionsは使用していない。
