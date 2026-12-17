@@ -880,3 +880,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-17追記：No.396 混在終端状態からの最新Worker失敗
 
 [No.396検証記録](396-mixed-terminal-latest-worker-failure.md)：A自然完了＋B手動解除後のC-only再計画で最新Workerを失敗させるケースと、再計画中にC解除・B route追加→旧C-only success→最新B-only Worker失敗となるケースを追加。最新失敗後はpending解除・blocked／worker-errorへ収束し、completedAt／interruptedAtを継承せず、Aの到着markerと終了routeの不在を維持。B routeは未予約（globalStartAt=Infinity）で保持。製品コード変更なし。31 assertion追加、HTML／Worker／Playwright構文PASS、source audit 12/12。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.397 blocked状態からの新規route確定による復帰
+
+[No.397検証記録](397-recovery-from-blocked-movement-schedule.md)：Worker errorでblockedとなりB routeのglobalStartAtがInfinityになった後、Bの新規draftを確定。旧Worker世代の遅延successは最新pending／blocked scheduleを変更せず、最新Worker successでB-onlyの新scheduleへ復帰。旧worker-error reason／completedAt／interruptedAtを継承せず、globalStartAtは有限値へ更新、draftも消費。製品コード変更なし。22 assertion追加、HTML／Worker／Playwright構文PASS、source audit 14/14。実Chromium E2E未実施。
