@@ -162,8 +162,8 @@ try {
   assert.equal(selectionAfterPolylineStart.aActive,true,'Ctrl-click owner must be highlighted as selected');
   assert.equal(selectionAfterPolylineStart.bActive,false,'previous unit highlight must be cleared');
   assert.equal(selectionAfterPolylineStart.draft.unitId,'A');
-  await page.keyboard.press('Escape');
-  assert.equal(await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()),null);
+  await page.locator('[data-unit="B"]').click();
+  assert.equal(await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()),null,'switching away from the draft owner must clear the unfinished polyline');
   await page.locator('[data-unit="A"]').click();
   record('Ctrl movement polyline owner selection synchronizes active unit highlight', async()=>{});
 
