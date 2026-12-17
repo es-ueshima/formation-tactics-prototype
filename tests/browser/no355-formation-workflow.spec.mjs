@@ -1,6 +1,6 @@
 /**
  * No.355 real-browser smoke/integration harness.
- * Prerequisite: npm install --no-save playwright && npx playwright install chromium
+ * Prerequisite: Node.js 20+, npm install --no-save playwright && npx playwright install chromium
  * Run: node tests/browser/no355-formation-workflow.spec.mjs
  */
 import { chromium } from 'playwright';
@@ -597,7 +597,7 @@ try {
     }});
     api.requestGlobalMoveSchedule(null,false);
   });
-  await page.waitForFunction(() => !window.__generalBattleTest.getGlobalMovePending(),{timeout:10000});
+  await page.waitForFunction(() => !window.__generalBattleTest.getGlobalMovePending(),null,{timeout:10000});
   const planned = await page.evaluate(() => {
     const s=window.__generalBattleTest.getGlobalMoveSchedule();
     return {schedule:s,elapsed:window.__generalBattleTest.getState().elapsed,route:window.__generalBattleTest.getRoutes().find(u=>u.id==='A').route};
@@ -643,7 +643,7 @@ try {
     api.setUnit('C',{route:null});
     api.requestGlobalMoveSchedule(null,false);
   });
-  await page.waitForFunction(() => !window.__generalBattleTest.getGlobalMovePending(),{timeout:10000});
+  await page.waitForFunction(() => !window.__generalBattleTest.getGlobalMovePending(),null,{timeout:10000});
   const multiPlan=await page.evaluate(()=>{
     const s=window.__generalBattleTest.getGlobalMoveSchedule();
     return {s};
