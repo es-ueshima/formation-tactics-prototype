@@ -5062,5 +5062,19 @@ No.405のclean blocked状態から、最後に残ったC routeを再予約して
 
 詳細：[No.411](411-redraw-route-after-failed-draft-cancel.md)。
 
-### 次の検証：No.412
-新route確定後、自然完了前にユーザーがrouteを再編集した場合、進行中scheduleの旧経路情報が無効化され、最新routeのみで再予約・完了することを確認する。
+### No.412：移動中routeの再編集と最新経路への切替（2026-12-17）
+
+- [x] Cのrouteを予約・実移動させ、自然完了前に同じ部隊のrouteを再編集
+- [x] 再予約pending中に旧routeを維持し、runningを一時停止
+- [x] 旧Workerの遅延successが最新pending／draft／scheduleへ干渉しない
+- [x] 最新Worker successでC-onlyの最新route geometryを確定
+- [x] running復元後、Cが最新route終点へ実移動し自然完了
+- [x] No.355 browser workflow harnessへ1ケース・42 assertion追加
+- [x] 製品コード変更なし
+- [x] HTML inline script／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E（42 assertionの実行確認は未実施）
+
+詳細：[No.412](412-edit-route-before-natural-completion.md)。
+
+### 次の検証：No.413
+移動中routeの再編集予約がWorker errorまたはno-safe-orderで失敗した場合、旧routeの扱い、編集draftの保持・取消・再試行を検証する。
