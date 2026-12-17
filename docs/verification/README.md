@@ -915,3 +915,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-17追記：No.403 一部route無効化後の残存route再予約
 
 [No.403検証記録](403-surviving-routes-after-partial-invalidation.md)：A・Bの複数route予約中、A敗走またはAの手動解除後にBだけを再予約する2ケースを追加。旧Workerをterminateし、最終scheduleはB-only／active／scheduled。無効化されたA routeをscheduleへ戻さず、Bの開始時刻が新scheduleに一致することを確認。製品コード変更なし。2ケース・30 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.404 複数世代の残存route再予約競合
+
+[No.404検証記録](404-multi-generation-survivor-replan-race.md)：A無効化後のB・C再予約中にBも無効化し、Cだけの第3世代へ再予約する2ケースを追加。第2世代の遅延success／errorが第3世代pendingを上書きせず、最終scheduleがC-only／active／scheduledとなることを確認。製品コード変更なし。2ケース・37 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
