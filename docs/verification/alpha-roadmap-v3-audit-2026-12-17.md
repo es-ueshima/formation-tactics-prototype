@@ -47,7 +47,7 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 
 しかし、`M1-browser-e2e-runner.md` には、過去の作業環境でChromiumの `file://` および `http://127.0.0.1` 遷移が `net::ERR_BLOCKED_BY_ADMINISTRATOR` で拒否され、GitHub cloneもDNS解決できなかったと記録されている。独立Pointer fixtureの3/3 PASSはあるが、製品Canvas・製品Workerの統合E2Eではない。
 
-今回の監査時にも、作業用コンテナからGitHub cloneを試みたが、`Could not resolve host: github.com` で失敗した。したがって、現時点でこの監査環境からリポジトリをcheckoutしてChromiumランナーを再実行できていない。
+今回の監査時の作業用コンテナでは `/usr/bin/chromium` とPython Playwrightは利用可能だったが、Node.js Playwrightは未導入だった。GitHub cloneは `Could not resolve host: github.com` で失敗し、GitHubのIPを指定したHTTPS接続も拒否された。したがって、現時点でこの監査環境からリポジトリをcheckoutしてChromiumランナーを再実行できていない。
 
 ## 5. 結論
 
@@ -55,7 +55,7 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 2. No.355ハーネスは大きな回帰シナリオ集になっているが、構文が通ることとテストが実行されたことは別である。
 3. 現時点の最大の未確認事項は、統合HTMLを実Chromiumで起動し、Canvas・Pointer・Workerを使ったE2Eを実際に走らせること。
 4. 新しいNo.415は作らない。No.365〜414の細分化はここで止め、必要なケースは既存ハーネス内の代表回帰セットへ整理する。
-5. フェーズ0の一次棚卸しは完了したが、全50件の製品コード差分を厳密に一件ずつ分類する作業は未完。α版に必要な範囲に限定して差分を再確認し、フェーズ1へ進む。
+5. フェーズ0の一次棚卸しは完了。全50件の製品コード差分を厳密に一件ずつ分類する作業はα版完成に不要なため保留し、フェーズ1へ進む。
 
 ## 次の作業
 
