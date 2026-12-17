@@ -328,3 +328,5 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [No.395：混在終端後の残存route再計画中に発生する状態変化](docs/verification/395-mixed-terminal-replan-state-race.md)
 
 - [No.396：混在終端状態からの最新Worker失敗とblocked収束](docs/verification/396-mixed-terminal-latest-worker-failure.md)
+
+- [No.397：blocked状態からの新規route確定による復帰](docs/verification/397-recovery-from-blocked-movement-schedule.md)
