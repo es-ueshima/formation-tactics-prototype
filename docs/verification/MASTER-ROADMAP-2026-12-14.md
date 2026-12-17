@@ -1186,5 +1186,5 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ### No.410：失敗draft取消・再予約中reset後の状態整合性
 - draft取消後にblocked状態とmarkerを維持し、旧Worker応答を無効化
 - retry pending中resetでpending／draft／schedule／route／markerを初期化
-- 2ケース・44 assertion追加。製品コード変更なし。実Chromium E2E未実施。
+- 2ケース・54 assertion追加。製品コード変更なし。実Chromium E2E未実施。
 詳細：[No.410](410-cancel-failed-draft-and-reset-pending-retry.md)。
