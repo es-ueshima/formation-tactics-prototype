@@ -54,7 +54,8 @@ if (nodeMajor < 20) {
 }
 writeSummary();
 
-let ok = run('Node Playwright install', 'npm', ['install', '--no-save', '--package-lock=false', 'playwright'], 'node-install.log');
+let ok = run('Formation layout regression (Node only)', 'node', ['tests/unit/formation-layout-regression.test.mjs'], 'formation-layout.log');
+if (ok) ok = run('Node Playwright install', 'npm', ['install', '--no-save', '--package-lock=false', 'playwright'], 'node-install.log');
 if (ok) ok = run('Chromium install', 'npx', ['playwright', 'install', 'chromium'], 'browser-install.log');
 if (ok) {
   const no355 = run('No.355 Node browser workflow', 'node', ['tests/browser/no355-formation-workflow.spec.mjs'], 'no355.log');
