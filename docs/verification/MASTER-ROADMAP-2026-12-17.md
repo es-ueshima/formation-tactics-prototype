@@ -92,8 +92,9 @@
 ### フェーズ1：ブラウザ実行基盤の確立
 
 **実行対象とコマンド**
-- No.355移動・経路編集回帰ハーネス：`npm install --no-save playwright` → `npx playwright install chromium` → `node tests/browser/no355-formation-workflow.spec.mjs`
-- 統合HTMLのブラウザE2Eランナー：`python -m pip install playwright` → `playwright install chromium` → `python scripts/run-integrated-e2e.py`
+- Windowsで両方を一括実行する場合：`powershell -ExecutionPolicy Bypass -File scripts/run-phase1-e2e.ps1`（Node.js/npmとPython 3が必要。ログは `artifacts/phase1/`）
+- No.355移動・経路編集回帰ハーネス：`npm install --no-save --package-lock=false playwright` → `npx playwright install chromium` → `node tests/browser/no355-formation-workflow.spec.mjs`
+- 統合HTMLのブラウザE2Eランナー：`python -m pip install playwright` → `python -m playwright install chromium` → `python scripts/run-integrated-e2e.py`
 - 2つは対象が異なるため、両方を実行する。前者はNo.365〜414を含む移動予約・draft・Worker競合ケース、後者は統合Canvas・UI・戦闘・Workerの一連のE2Eを担当する。
 
 **作業内容**
