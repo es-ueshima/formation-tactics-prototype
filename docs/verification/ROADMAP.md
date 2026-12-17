@@ -4929,3 +4929,21 @@ blocked状態でrouteが残る一方、全routeが敗走またはroute解除に�
 
 ### 次の検証：No.404
 残存routeの再予約中に、さらに別のrouteが敗走または手動解除された場合を検証する。複数世代のWorker応答が逆順で返っても、最新状態だけを反映し、最後に残ったrouteだけがscheduleへ確定することを確認する。
+
+
+### No.404：複数世代の残存route再予約競合（2026-12-17）
+
+- [x] A敗走後、B手動解除中にC-onlyへ再予約
+- [x] A・Bの連続敗走中にC-onlyへ再予約
+- [x] 第2世代Workerをterminate
+- [x] 第2世代の遅延success／errorが第3世代pendingを上書きしない
+- [x] 最終scheduleがC-only／active／scheduled
+- [x] No.355 browser workflow harnessへ2ケース・37 assertion追加
+- [x] 製品コード変更不要
+- [x] HTML／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E
+
+詳細：[No.404](404-multi-generation-survivor-replan-race.md)。
+
+### 次の検証：No.405
+第3世代の最新Worker自体が失敗した場合を検証する。旧世代の成功情報や完了・中断メタデータを復活させず、最後の残存routeだけがunscheduledのままclean blocked状態へ収束することを確認する。
