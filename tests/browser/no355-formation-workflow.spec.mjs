@@ -78,7 +78,11 @@ try {
   const p1 = {x:Math.max(24,Math.min(canvas.width-24,slot.x)), y:Math.max(24,Math.min(canvas.height-24,slot.y))};
   const p2 = {x:Math.min(canvas.width-24,p1.x+90), y:Math.min(canvas.height-24,p1.y+55)};
   await page.mouse.click(canvas.x+p1.x,canvas.y+p1.y,{modifiers:['Control']});
+  const firstFormationVertex = await page.evaluate(() => window.__generalBattleTest.getFormationPolylineDraftInfo());
+  assert.ok(firstFormationVertex && firstFormationVertex.points.length === 1, 'first Ctrl-click should start a formation polyline draft');
   await page.mouse.click(canvas.x+p2.x,canvas.y+p2.y,{modifiers:['Control']});
+  const secondFormationVertex = await page.evaluate(() => window.__generalBattleTest.getFormationPolylineDraftInfo());
+  assert.ok(secondFormationVertex && secondFormationVertex.points.length >= 2, 'second Ctrl-click should append a formation polyline vertex');
   await page.keyboard.press('Enter');
   await assertPreview(true);
   await click('confirmFormation');
