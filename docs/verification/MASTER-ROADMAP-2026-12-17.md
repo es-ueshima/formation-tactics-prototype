@@ -92,10 +92,10 @@
 ### フェーズ1：ブラウザ実行基盤の確立
 
 **実行対象とコマンド**
-- Windowsで両方を一括実行する場合：`powershell -ExecutionPolicy Bypass -File scripts/run-phase1-e2e.ps1`（Node.js/npmとPython 3が必要。ログは `artifacts/phase1/`）
-- No.355移動・経路編集回帰ハーネス：`npm install --no-save --package-lock=false playwright` → `npx playwright install chromium` → `node tests/browser/no355-formation-workflow.spec.mjs`
-- 統合HTMLのブラウザE2Eランナー：`python -m pip install playwright` → `python -m playwright install chromium` → `python scripts/run-integrated-e2e.py`
-- 2つは対象が異なるため、両方を実行する。前者はNo.365〜414を含む移動予約・draft・Worker競合ケース、後者は統合Canvas・UI・戦闘・Workerの一連のE2Eを担当する。
+- 推奨コマンド：`node scripts/run-phase1-e2e.mjs`（Node.js 20以上のみ。初回はnpm経由でPlaywrightとChromiumを導入。ログは `artifacts/phase1/`）
+- PowerShell互換ラッパー：`powershell -ExecutionPolicy Bypass -File scripts/run-phase1-e2e.ps1`（内部で上記Node.jsランナーを呼ぶだけ。Python不要）
+- ランナーはNo.355移動・経路編集回帰ハーネス（No.365〜414を含む）と、統合Canvas・UI・戦闘・WorkerのE2Eを順に実行する。統合E2Eは `scripts/run-integrated-e2e.mjs`。
+- ゲーム本体にNode.js/Pythonは不要。Node.jsは開発者が自動ブラウザ検証を行う場合だけ必要なテスト用ランタイム。Python版は通常手順から除外した。
 
 **作業内容**
 - [ ] ローカルHTTP配信とPlaywright起動を確認し、同一commitのHTML・Workerを読み込む。
@@ -110,7 +110,7 @@
 - 実Chromiumで統合HTMLが読み込まれ、実Canvasと実Workerを利用した自動テストが再現可能に実行できる。
 - 実行コマンド、環境、commit SHA、結果ログが記録されている。
 
-**現在の状態：未完了（実Chromium実行待ち）。** GitHub連携でmainの再帰tree（789ファイル）と必要な個別ファイルを取得できるため、リポジトリ閲覧・調査は可能。一方、その取得結果をこのコンテナのファイルシステムへ展開する経路は未確立で、コンテナからのgit clone／raw取得も失敗している。Windows用一括実行スクリプトは用意し、各工程のRUN/PASS/FAILと詳細ログを保存するよう改善したが、Windows PowerShell上での実行確認は未実施。リモートブラウザ・シェル・Codespaces操作も利用可能ツールから確認できていない。GitHub Actionsは使わず、同一commitのソースを実行できる環境を確保してから両ランナーを実行する。詳細は[M1実行環境再調査](M1-browser-e2e-runner.md#2026-12-17フェーズ1の実行環境再調査)。
+**現在の状態：未完了（実Chromium実行待ち）。** Windowsでの初回実行により、Node.js 16.14.2は現行Playwrightの要件（Node.js 20以上）を満たさず、PythonコマンドはMicrosoft Storeの実行エイリアスであることを確認。ゲーム本体にPythonは不要なため、統合E2EをNode.jsへ移植し、Node.js 20以上だけを使う一括ランナー `scripts/run-phase1-e2e.mjs` に統一した。No.355ハーネスと統合E2Eを連続実行し、ログを保存する。新ランナーはGitHub mainへ保存済みだが、実Chromiumでの成功はまだ未確認。Node.jsを更新した後に新コマンドを実行する。GitHub Actionsは使わない。詳細は[M1実行環境再調査](M1-browser-e2e-runner.md#2026-12-17フェーズ1の実行環境再調査)。
 
 ### フェーズ2：基本操作の通し確認
 
