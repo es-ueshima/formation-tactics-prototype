@@ -320,3 +320,12 @@ No.355の候補Workerエラー回帰を強化し、既存scheduleのactive/statu
 - ただし、最新HEADの実Chromium E2Eは未実行。アシスタント側のコンテナにはcheckoutがなく、Node用Playwrightもなく、GitHub取得もできないため。
 - 現在の完了条件は引き続き未達。No.355・統合E2Eの最新HEADでのPASSを確認してから、一試合E2Eへ進む。
 - 詳細：[E2E実行障害監査](E2E-EXECUTION-BLOCKERS-2026-12-17.md)。
+
+
+### 2026-12-18追記：一括実行ランチャー
+
+- `scripts/run-phase1-e2e.ps1` を更新し、main最新取得・作業ツリー保護・Node.js 22+確認・No.355／統合E2E・証跡ZIP作成を一回のPowerShellコマンドに集約した。
+- 実行コマンド：`powershell -ExecutionPolicy Bypass -File scripts/run-phase1-e2e.ps1`
+- ランチャーはmain以外のブランチ、未コミット変更がある状態では停止する。自動checkout/resetは行わない。
+- 反映：`88adc2842dde9a45046d414078a206cee56697da`。監査記録：`6f50002864315d2bb9e63eef196f2d50527cd0d6`。
+- **現在の最新main：`6f50002864315d2bb9e63eef196f2d50527cd0d6`。最新HEADの実Chromium E2Eは未実行であり、フェーズ1は未完了。** この作業環境ではPowerShellもPlaywright付きNode実行環境も利用できず、ランチャーの実動作も未検証。実行結果のZIPを受け取った後に失敗を修正し、同じ一括手順で再検証する。
