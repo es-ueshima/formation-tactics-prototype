@@ -21,7 +21,7 @@ No.397で確認したblocked状態からの復帰について、再確定した�
 
 ## 結果
 - 追加ケース：2
-- 追加assertion：24
+- 追加assertion：31
 - `no-safe-order` はblocked状態へ収束し、candidate draftはlive routeへ適用されず、draft UIを再度確定可能にする。
 - Worker constructor例外は既存のblocked metadataを上書きせず、draftを保持する。pendingも残さない。
 - 両ケースとも編集後の再試行が成功し、B-only scheduleへ復帰。新しいrouteの `globalStartAt` は有限値となり、成功時にdraftは消費される。
