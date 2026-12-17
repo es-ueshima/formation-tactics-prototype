@@ -3619,6 +3619,114 @@ try {
   assert.ok(freshAfterCompleteNoSafeOrder409.completed.c.x>freshAfterCompleteNoSafeOrder409.recovered.c.x);
   record('fresh route no-safe-order preserves draft for retry and naturally completes with a clean schedule',async()=>{});
 
+
+  // No.410A: cancelling a preserved draft after a fresh-route failure keeps the blocked state clean.
+  const cancelFailedDraft410 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic worker failure'})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    let c=api.getUnitRefForTest('C');
+    api.setUnit('C',{route:route(c,28,0)});
+    api.requestGlobalMoveSchedule();
+    workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,1],end:1,minGap:24});
+    api.setRunning(true);
+    for(let i=0;i<180;i++)api.step(1/60);
+    c=api.getUnitRefForTest('C');
+    api.setRouteDraftForTest('C',route(c,36,0));
+    api.commitRouteDraft();
+    const failedWorker=workers[1];
+    failedWorker.fail();
+    const beforeCancel={schedule:api.getGlobalMoveSchedule(),draft:api.getRouteDraftInfo(),state:api.getState(),c:{route:api.getUnitRefForTest('C').route,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    api.cancelRouteDraft();
+    const cancelled={schedule:api.getGlobalMoveSchedule(),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),state:api.getState(),c:{route:api.getUnitRefForTest('C').route,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    failedWorker.reply({taskId:failedWorker.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,99],end:99,minGap:24});
+    const afterStale={schedule:api.getGlobalMoveSchedule(),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),state:api.getState(),c:{route:api.getUnitRefForTest('C').route,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    return{workerCount:workers.length,beforeCancel,cancelled,afterStale,failedWorkerTerminated:failedWorker.terminated};
+  });
+  assert.equal(cancelFailedDraft410.workerCount,2);
+  assert.equal(cancelFailedDraft410.beforeCancel.schedule.status,'blocked');
+  assert.equal(cancelFailedDraft410.beforeCancel.schedule.reason,'worker-error');
+  assert.deepEqual(cancelFailedDraft410.beforeCancel.schedule.routeIds,[]);
+  assert.equal(cancelFailedDraft410.beforeCancel.draft.unitId,'C');
+  assert.equal(cancelFailedDraft410.beforeCancel.state.hasRouteDraft,true);
+  assert.equal(cancelFailedDraft410.beforeCancel.c.route,null);
+  assert.equal(cancelFailedDraft410.beforeCancel.c.routeCompletedAt,null);
+  assert.equal(cancelFailedDraft410.cancelled.pending,null);
+  assert.equal(cancelFailedDraft410.cancelled.draft,null);
+  assert.equal(cancelFailedDraft410.cancelled.state.hasRouteDraft,false);
+  assert.equal(cancelFailedDraft410.cancelled.state.movementPending,false);
+  assert.equal(cancelFailedDraft410.cancelled.schedule.status,'blocked');
+  assert.equal(cancelFailedDraft410.cancelled.schedule.reason,'worker-error');
+  assert.deepEqual(cancelFailedDraft410.cancelled.schedule.routeIds,[]);
+  assert.equal(cancelFailedDraft410.cancelled.schedule.completedAt,undefined);
+  assert.equal(cancelFailedDraft410.cancelled.schedule.interruptedAt,undefined);
+  assert.equal(cancelFailedDraft410.cancelled.c.route,null);
+  assert.equal(cancelFailedDraft410.cancelled.c.routeCompletedAt,null);
+  assert.equal(cancelFailedDraft410.failedWorkerTerminated,true);
+  assert.equal(cancelFailedDraft410.afterStale.schedule.status,'blocked');
+  assert.equal(cancelFailedDraft410.afterStale.schedule.reason,'worker-error');
+  assert.deepEqual(cancelFailedDraft410.afterStale.schedule.routeIds,[]);
+  assert.equal(cancelFailedDraft410.afterStale.pending,null);
+  assert.equal(cancelFailedDraft410.afterStale.draft,null);
+  assert.equal(cancelFailedDraft410.afterStale.c.route,null);
+  assert.equal(cancelFailedDraft410.afterStale.c.routeCompletedAt,null);
+  record('cancel after blocked fresh-route failure clears only the draft and ignores stale Worker success',async()=>{});
+
+
+  // No.410B: reset during a retry reservation discards pending Worker, draft, and all prior completion markers.
+  const resetDuringRetry410 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    let c=api.getUnitRefForTest('C');
+    api.setUnit('C',{route:route(c,28,0)});
+    api.requestGlobalMoveSchedule();
+    workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,1],end:1,minGap:24});
+    api.setRunning(true);
+    for(let i=0;i<180;i++)api.step(1/60);
+    const first={schedule:api.getGlobalMoveSchedule(),marker:api.getUnitRefForTest('C').routeCompletedAt};
+    c=api.getUnitRefForTest('C');
+    api.setRouteDraftForTest('C',route(c,36,0));
+    api.commitRouteDraft();
+    const retryWorker=workers[1];
+    const pendingBeforeReset={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),state:api.getState(),schedule:api.getGlobalMoveSchedule()};
+    api.reset();
+    const afterReset={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),state:api.getState(),schedule:api.getGlobalMoveSchedule(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    retryWorker.reply({taskId:retryWorker.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,99],end:99,minGap:24});
+    const afterStale={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),state:api.getState(),schedule:api.getGlobalMoveSchedule(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    return{workerCount:workers.length,first,pendingBeforeReset,afterReset,afterStale,retryWorkerTerminated:retryWorker.terminated};
+  });
+  assert.equal(resetDuringRetry410.workerCount,2);
+  assert.equal(resetDuringRetry410.first.schedule.status,'complete');
+  assert.ok(Number.isFinite(resetDuringRetry410.first.schedule.completedAt));
+  assert.ok(Number.isFinite(resetDuringRetry410.first.marker));
+  assert.equal(resetDuringRetry410.pendingBeforeReset.pending.hasDraft,true);
+  assert.equal(resetDuringRetry410.pendingBeforeReset.draft.unitId,'C');
+  assert.equal(resetDuringRetry410.pendingBeforeReset.state.movementPending,true);
+  assert.equal(resetDuringRetry410.afterReset.pending,null);
+  assert.equal(resetDuringRetry410.afterReset.draft,null);
+  assert.equal(resetDuringRetry410.afterReset.state.movementPending,false);
+  assert.equal(resetDuringRetry410.afterReset.state.hasRouteDraft,false);
+  assert.equal(resetDuringRetry410.afterReset.state.running,false);
+  assert.equal(resetDuringRetry410.afterReset.state.elapsed,0);
+  assert.equal(resetDuringRetry410.afterReset.schedule,null);
+  assert.equal(resetDuringRetry410.afterReset.c.route,null);
+  assert.equal(resetDuringRetry410.afterReset.c.routeCompletedAt,null);
+  assert.equal(resetDuringRetry410.retryWorkerTerminated,true);
+  assert.equal(resetDuringRetry410.afterStale.pending,null);
+  assert.equal(resetDuringRetry410.afterStale.draft,null);
+  assert.equal(resetDuringRetry410.afterStale.state.movementPending,false);
+  assert.equal(resetDuringRetry410.afterStale.state.hasRouteDraft,false);
+  assert.equal(resetDuringRetry410.afterStale.state.running,false);
+  assert.equal(resetDuringRetry410.afterStale.state.elapsed,0);
+  assert.equal(resetDuringRetry410.afterStale.schedule,null);
+  assert.equal(resetDuringRetry410.afterStale.c.route,null);
+  assert.equal(resetDuringRetry410.afterStale.c.routeCompletedAt,null);
+  assert.equal(resetDuringRetry410.afterStale.c.x,resetDuringRetry410.afterReset.c.x);
+  record('reset during retry clears all movement state and stale Worker success cannot resurrect it',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
