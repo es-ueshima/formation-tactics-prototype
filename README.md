@@ -352,3 +352,5 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [No.407：blocked復帰後のC-only route時間進行・自然完了](docs/verification/407-recovered-c-only-route-natural-completion.md)
 
 - [No.408：自然完了後に確定した新routeの独立性](docs/verification/408-fresh-route-after-natural-completion.md)
+
+- [No.409：自然完了後の新route失敗・draft保持・再試行](docs/verification/409-fresh-route-failure-draft-retry.md)
