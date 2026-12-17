@@ -973,3 +973,15 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 - [x] HTML inline script／Worker／Playwright構文PASS
 - [ ] 実Chromium E2E（43 assertionの実行確認は未実施）
 詳細：[No.412](412-edit-route-before-natural-completion.md)。
+
+
+### No.413：移動中route再編集の予約失敗・draft保持・再試行
+- [x] Worker error時にblocked／worker-errorへ収束し、旧routeをglobalStartAt=Infinityで停止
+- [x] Worker error時も編集draftを保持し、取消後に旧routeの再予約を可能にする
+- [x] 旧route再予約後、新draftを確定して最新routeの実移動・自然完了を確認
+- [x] no-safe-order時は既存scheduleをcandidate-blockedとして維持し、旧routeが移動を継続
+- [x] draft再編集・再確定後は最新routeだけに置き換わり、自然完了
+- [x] 2ケース・81 assertion追加／製品コード変更なし
+- [x] HTML inline script／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E（81 assertionの実行確認は未実施）
+詳細：[No.413](413-moving-route-edit-failure-and-retry.md)。
