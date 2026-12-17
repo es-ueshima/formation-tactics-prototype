@@ -3411,6 +3411,72 @@ try {
   assert.ok(recoveredRunning407.completed.c.x>recoveredRunning407.recovered.c.x,'C physically advances along the committed route');
   record('running C-only recovery resumes immediately and naturally completes with consistent arrival markers',async()=>{});
 
+
+  // No.408A: a fresh route committed after natural completion must not inherit prior terminal metadata.
+  const freshAfterComplete408 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    const c=api.getUnitRefForTest('C');
+    api.setUnit('C',{route:route(c,28,0)});
+    api.requestGlobalMoveSchedule();
+    workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,1],end:1,minGap:24});
+    api.setRunning(true);
+    for(let i=0;i<180;i++)api.step(1/60);
+    const first={schedule:api.getGlobalMoveSchedule(),elapsed:api.getState().elapsed,c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    const oldWorker=workers[0];
+    const newC=api.getUnitRefForTest('C');
+    const draftRoute=route(newC,36,0);
+    const draftAccepted=api.setRouteDraftForTest('C',draftRoute);
+    api.commitRouteDraft();
+    const pending=api.getGlobalMovePending();
+    const afterCommit={schedule:api.getGlobalMoveSchedule(),state:api.getState(),routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt,route:api.getUnitRefForTest('C').route};
+    const retry=workers[1];
+    retry.reply({taskId:retry.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,1],end:1,minGap:24});
+    const second={schedule:api.getGlobalMoveSchedule(),state:api.getState(),routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt,route:api.getUnitRefForTest('C').route,x:api.getUnitRefForTest('C').x};
+    oldWorker.reply({taskId:oldWorker.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,99],end:99,minGap:24});
+    const afterStale={schedule:api.getGlobalMoveSchedule(),pending:api.getGlobalMovePending()};
+    for(let i=0;i<180;i++)api.step(1/60);
+    const completed={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    return {workerCount:workers.length,draftAccepted,pending,first,afterCommit,second,afterStale,completed};
+  });
+  assert.equal(freshAfterComplete408.workerCount,2);
+  assert.equal(freshAfterComplete408.first.schedule.status,'complete');
+  assert.equal(freshAfterComplete408.first.schedule.active,false);
+  assert.ok(Number.isFinite(freshAfterComplete408.first.schedule.completedAt));
+  assert.equal(freshAfterComplete408.first.schedule.routeIds.join(','),'C');
+  assert.equal(freshAfterComplete408.first.c.route,null);
+  assert.ok(Number.isFinite(freshAfterComplete408.first.c.routeCompletedAt));
+  assert.equal(freshAfterComplete408.draftAccepted,true);
+  assert.equal(freshAfterComplete408.pending.hasDraft,true);
+  assert.equal(freshAfterComplete408.afterCommit.routeCompletedAt,null,'new route commit clears previous arrival marker');
+  assert.ok(freshAfterComplete408.afterCommit.route);
+  assert.equal(freshAfterComplete408.afterCommit.state.movementPending,true);
+  assert.equal(freshAfterComplete408.second.schedule.status,'scheduled');
+  assert.equal(freshAfterComplete408.second.schedule.active,true);
+  assert.deepEqual(freshAfterComplete408.second.schedule.routeIds,['C']);
+  assert.ok(Number.isFinite(freshAfterComplete408.second.schedule.startElapsed));
+  assert.equal(freshAfterComplete408.second.schedule.startElapsed,freshAfterComplete408.first.elapsed,'new schedule uses current elapsed as its fresh time origin');
+  assert.equal(freshAfterComplete408.second.schedule.completedAt,undefined);
+  assert.equal(freshAfterComplete408.second.schedule.interruptedAt,undefined);
+  assert.equal(freshAfterComplete408.second.schedule.reason,undefined);
+  assert.equal(freshAfterComplete408.second.routeCompletedAt,null);
+  assert.ok(freshAfterComplete408.second.route);
+  assert.equal(freshAfterComplete408.afterStale.schedule.status,'scheduled','old Worker response cannot overwrite the new schedule');
+  assert.deepEqual(freshAfterComplete408.afterStale.schedule.routeIds,['C']);
+  assert.equal(freshAfterComplete408.afterStale.pending,null);
+  assert.equal(freshAfterComplete408.completed.schedule.status,'complete');
+  assert.equal(freshAfterComplete408.completed.schedule.active,false);
+  assert.ok(Number.isFinite(freshAfterComplete408.completed.schedule.completedAt));
+  assert.ok(freshAfterComplete408.completed.schedule.completedAt>freshAfterComplete408.first.schedule.completedAt);
+  assert.equal(freshAfterComplete408.completed.c.route,null);
+  assert.equal(freshAfterComplete408.completed.c.routed,false);
+  assert.ok(Number.isFinite(freshAfterComplete408.completed.c.routeCompletedAt));
+  assert.ok(freshAfterComplete408.completed.c.routeCompletedAt>freshAfterComplete408.first.c.routeCompletedAt);
+  assert.ok(freshAfterComplete408.completed.c.x>freshAfterComplete408.second.x,'second route physically moves C again');
+  record('new C route after natural completion starts a clean schedule and completes without stale metadata',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
