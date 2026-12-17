@@ -1200,3 +1200,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-17追記：No.412 移動中routeの再編集と最新経路への切替
 
 [No.412検証記録](./412-edit-route-before-natural-completion.md)：Cの移動中にrouteを再編集して確定し、旧Workerの遅延successを無効化したうえで、最新routeだけを再予約・実移動・自然完了する回帰ケースを追加。1ケース・43 assertion。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.413 移動中route再編集の予約失敗・draft保持・再試行
+
+[No.413検証記録](./413-moving-route-edit-failure-and-retry.md)：移動中routeの編集予約がWorker errorで失敗した場合はblocked／worker-errorとして旧routeを停止しdraftを保持、取消後に旧routeを再予約できることを確認。no-safe-order時は既存scheduleをcandidate-blockedとして維持し旧routeの移動を継続、draft再編集後に最新routeへ置換して自然完了する2ケース・81 assertionを追加。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
