@@ -4997,5 +4997,22 @@ No.405のclean blocked状態から、最後に残ったC routeを再予約して
 
 詳細：[No.407](407-recovered-c-only-route-natural-completion.md)。
 
-### 次の検証：No.408
-自然完了したC-only scheduleの後に新しいrouteを確定し、前scheduleのcompletedAt／routeCompletedAt／routeIdsが混入せず、新しいstartElapsedを基準に再び移動・自然完了できることを確認する。
+### No.408：自然完了後に確定した新routeの独立性（2026-12-17）
+
+- [x] C-only scheduleを実際に移動させて自然完了
+- [x] 完了済みCに新しいroute draftを作成・確定
+- [x] commit時に旧routeCompletedAtがnullへ初期化されることを検査
+- [x] 新scheduleがC-only／active／scheduledで開始
+- [x] 新startElapsedが新予約時点のelapsedと一致
+- [x] completedAt／interruptedAt／reasonを引き継がない
+- [x] 旧Workerの遅延応答が新scheduleを上書きしない
+- [x] 2本目のrouteでもCが実移動し、初回より新しいmarkerで自然完了
+- [x] No.355 browser workflow harnessへ1ケース・34 assertion追加
+- [x] 製品コード変更不要
+- [x] HTML／Worker／Playwright構文PASS
+- [ ] 実Chromium E2E（34 assertionの実行確認は未実施）
+
+詳細：[No.408](408-fresh-route-after-natural-completion.md)。
+
+### 次の検証：No.409
+自然完了後の新route予約がWorker onerrorまたはno-safe-orderで失敗した場合、前scheduleの完了情報を復活させず、draft保持・再試行・最終的な新schedule成功まで状態が一貫するかを確認する。
