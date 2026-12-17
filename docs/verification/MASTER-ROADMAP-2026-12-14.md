@@ -1141,3 +1141,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-17追記：No.401 blocked状態からのdraftなし再予約と全route解除
 
 [No.401検証記録](./401-blocked-schedule-retry-without-draft.md)：blocked／worker-error後の既存routeのみの再予約でB-only fresh scheduleへ復帰するケース、および全route解除後に空Workerを生成せずschedule=nullへ整理するケースを追加。製品コード変更なし。2ケース・24 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.402 敗走・手動解除を自然完了と誤判定しない
+
+[No.402検証記録](./402-rout-and-manual-removal-not-natural-completion.md)：最終routeが敗走で無効になった場合はrout-no-valid-routes、手動解除の場合はroute-removedとしてinterruptedへ収束。どちらも自然完了扱いにせず、completedAtなし・interruptedAt有限・pendingなし・空Workerなしを確認。製品コード変更なし。2ケース・22 assertion、HTML／Worker／Playwright構文PASS。実Chromium E2E未実施。
