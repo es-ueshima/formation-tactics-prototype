@@ -28,11 +28,14 @@ try {
   elseif (Get-Command python -ErrorAction SilentlyContinue) { $python = "python"; $prefix = @() }
   else { $python = $null }
   if ($python) {
-    & $python @($prefix + @("-m","pip","install","playwright")) 2>&1 | Tee-Object (Join-Path $artifacts "python-install.log")
+    $pipArgs = $prefix + @("-m","pip","install","playwright")
+    & $python @pipArgs 2>&1 | Tee-Object (Join-Path $artifacts "python-install.log")
     if ($LASTEXITCODE -eq 0) {
-      & $python @($prefix + @("-m","playwright","install","chromium")) 2>&1 | Tee-Object (Join-Path $artifacts "python-browser.log")
+      $browserArgs = $prefix + @("-m","playwright","install","chromium")
+      & $python @browserArgs 2>&1 | Tee-Object (Join-Path $artifacts "python-browser.log")
       if ($LASTEXITCODE -eq 0) {
-        & $python @($prefix + @("scripts/run-integrated-e2e.py")) 2>&1 | Tee-Object (Join-Path $artifacts "integrated-e2e.log")
+        $runnerArgs = $prefix + @("scripts/run-integrated-e2e.py")
+        & $python @runnerArgs 2>&1 | Tee-Object (Join-Path $artifacts "integrated-e2e.log")
         if ($LASTEXITCODE -ne 0) { $failed = $true }
       } else { $failed = $true }
     } else { $failed = $true }
