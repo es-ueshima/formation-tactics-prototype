@@ -1121,3 +1121,8 @@ WorkerのsimulateRouteと製品moveBlueが、1/60秒刻みで旋回・直進・s
 ## 2026-12-17追記：No.397 blocked状態からの新規route確定による復帰
 
 [No.397検証記録](./397-recovery-from-blocked-movement-schedule.md)：Worker error後のblocked／worker-error状態からBの新規route draftを確定し、旧Worker世代の遅延successを無視して最新Worker successのみでB-only新scheduleへ復帰することを確認。旧reason／completedAt／interruptedAtは継承されず、globalStartAtはInfinityから有限値へ更新。製品コード変更なし。22 assertion、HTML／Worker／Playwright構文PASS、source audit 14/14。実Chromium E2E未実施。
+
+
+## 2026-12-17追記：No.398 blocked後のroute確定失敗とdraft再試行
+
+[No.398検証記録](./398-blocked-route-failure-draft-retry.md)：no-safe-orderとWorker constructor例外の2ケースを追加。失敗後もpendingは解除され、candidate draftは編集可能な状態で保持。constructor例外時は既存blocked metadataを維持し、再試行successでB-only新scheduleへ復帰。製品コード変更なし。31 assertion、HTML／Worker／Playwright構文PASS、source contract確認PASS。実Chromium E2E未実施。
