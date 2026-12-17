@@ -13,8 +13,18 @@ function Invoke-LoggedStep {
     [string]$LogPath
   )
   "RUN: $Label" | Add-Content $summary
-  & $Executable @CommandArgs 2>&1 | Tee-Object $LogPath | Out-Host
-  $code = $LASTEXITCODE
+  # Windows PowerShell 5.1 can promote native stderr (including npm WARN lines)
+  # to terminating errors when ErrorActionPreference is Stop. Keep stderr visible
+  # and logged, but determine success from the native process exit code instead.
+  $previousErrorActionPreference = $ErrorActionPreference
+  try {
+    $ErrorActionPreference = "Continue"
+    & $Executable @CommandArgs 2>&1 | Tee-Object $LogPath | Out-Host
+    $code = $LASTEXITCODE
+  }
+  finally {
+    $ErrorActionPreference = $previousErrorActionPreference
+  }
   if ($code -eq 0) {
     "PASS: $Label" | Add-Content $summary
     return $true
