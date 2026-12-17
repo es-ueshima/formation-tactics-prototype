@@ -3065,6 +3065,85 @@ try {
   assert.equal(survivorAfterRemoval403.b.route.globalStartAt,survivorAfterRemoval403.schedule.startElapsed);
   record('manual removal excludes A permanently while surviving B receives a fresh schedule',async()=>{});
 
+
+  // No.404A: a second route is manually removed while the first survivor replan is pending.
+  const multiGenerationRemoval404 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic stale worker failure'})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
+    api.requestGlobalMoveSchedule();
+    workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
+    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    const generation2=api.getGlobalMovePending(),worker2=workers[1];
+    api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();
+    const generation3=api.getGlobalMovePending(),worker3=workers[2];
+    const beforeStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule()};
+    worker2.reply({taskId:worker2.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,7,7],end:7,minGap:23});
+    const afterStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule()};
+    worker3.reply({taskId:worker3.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,6],end:6,minGap:24});
+    return {workerCount:workers.length,generation2,generation3,beforeStale,afterStale,worker2Terminated:worker2.terminated,schedule:api.getGlobalMoveSchedule(),a:{routed:api.getUnitRefForTest('A').routed,route:api.getUnitRefForTest('A').route},b:{routed:api.getUnitRefForTest('B').routed,route:api.getUnitRefForTest('B').route},c:{routed:api.getUnitRefForTest('C').routed,route:api.getUnitRefForTest('C').route}};
+  });
+  assert.equal(multiGenerationRemoval404.workerCount,3);
+  assert.ok(multiGenerationRemoval404.generation2.taskId);
+  assert.ok(multiGenerationRemoval404.generation3.taskId);
+  assert.notEqual(multiGenerationRemoval404.generation2.taskId,multiGenerationRemoval404.generation3.taskId);
+  assert.equal(multiGenerationRemoval404.worker2Terminated,true);
+  assert.ok(multiGenerationRemoval404.beforeStale.pending.taskId);
+  assert.equal(multiGenerationRemoval404.beforeStale.pending.taskId,multiGenerationRemoval404.generation3.taskId);
+  assert.equal(multiGenerationRemoval404.afterStale.pending.taskId,multiGenerationRemoval404.generation3.taskId);
+  assert.deepEqual(multiGenerationRemoval404.afterStale.schedule.routeIds,['A','B','C']);
+  assert.deepEqual(multiGenerationRemoval404.schedule.routeIds,['C']);
+  assert.equal(multiGenerationRemoval404.schedule.active,true);
+  assert.equal(multiGenerationRemoval404.schedule.status,'scheduled');
+  assert.equal(multiGenerationRemoval404.schedule.reason,undefined);
+  assert.equal(multiGenerationRemoval404.schedule.completedAt,undefined);
+  assert.equal(multiGenerationRemoval404.a.routed,true);
+  assert.equal(multiGenerationRemoval404.b.route,null);
+  assert.equal(multiGenerationRemoval404.b.routed,false);
+  assert.equal(multiGenerationRemoval404.c.routed,false);
+  assert.ok(multiGenerationRemoval404.c.route);
+  assert.equal(multiGenerationRemoval404.c.route.globalStartAt,multiGenerationRemoval404.schedule.startElapsed);
+  record('second manual removal during survivor replan advances generation; stale success cannot overwrite latest C-only plan',async()=>{});
+
+  // No.404B: a second survivor routs while the prior replan is pending; stale error cannot block final survivor.
+  const multiGenerationRout404 = await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic stale worker failure'})}};
+    api.reset();
+    const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
+    for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
+    api.requestGlobalMoveSchedule();
+    workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
+    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    const generation2=api.getGlobalMovePending(),worker2=workers[1];
+    api.setUnit('B',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    const generation3=api.getGlobalMovePending(),worker3=workers[2];
+    worker2.fail();
+    const afterStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule()};
+    worker3.reply({taskId:worker3.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,6],end:6,minGap:24});
+    return {workerCount:workers.length,generation2,generation3,worker2Terminated:worker2.terminated,afterStale,schedule:api.getGlobalMoveSchedule(),a:{routed:api.getUnitRefForTest('A').routed,route:api.getUnitRefForTest('A').route},b:{routed:api.getUnitRefForTest('B').routed,route:api.getUnitRefForTest('B').route},c:{routed:api.getUnitRefForTest('C').routed,route:api.getUnitRefForTest('C').route}};
+  });
+  assert.equal(multiGenerationRout404.workerCount,3);
+  assert.ok(multiGenerationRout404.generation2.taskId);
+  assert.ok(multiGenerationRout404.generation3.taskId);
+  assert.notEqual(multiGenerationRout404.generation2.taskId,multiGenerationRout404.generation3.taskId);
+  assert.equal(multiGenerationRout404.worker2Terminated,true);
+  assert.equal(multiGenerationRout404.afterStale.pending.taskId,multiGenerationRout404.generation3.taskId);
+  assert.deepEqual(multiGenerationRout404.afterStale.schedule.routeIds,['A','B','C']);
+  assert.deepEqual(multiGenerationRout404.schedule.routeIds,['C']);
+  assert.equal(multiGenerationRout404.schedule.active,true);
+  assert.equal(multiGenerationRout404.schedule.status,'scheduled');
+  assert.equal(multiGenerationRout404.schedule.reason,undefined);
+  assert.equal(multiGenerationRout404.schedule.completedAt,undefined);
+  assert.equal(multiGenerationRout404.a.routed,true);
+  assert.equal(multiGenerationRout404.b.routed,true);
+  assert.equal(multiGenerationRout404.c.routed,false);
+  assert.ok(multiGenerationRout404.c.route);
+  assert.equal(multiGenerationRout404.c.route.globalStartAt,multiGenerationRout404.schedule.startElapsed);
+  record('second rout during survivor replan advances generation; stale error cannot block latest C-only plan',async()=>{});
+
   assert.deepEqual(pageErrors, [], 'browser console page errors');
   console.log(JSON.stringify({status:'PASS',checks:results.map(x=>x.name),pageErrors},null,2));
 } catch (error) {
