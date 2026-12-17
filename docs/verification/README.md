@@ -935,3 +935,8 @@ No.355のテストを製品HTMLと照合し、公開テストAPI・プリセッ�
 ## 2026-12-17追記：No.407 blocked復帰後のC-only route時間進行・自然完了
 
 [No.407検証記録](407-recovered-c-only-route-natural-completion.md)：worker-errorからpausedで復帰するケースと、no-safe-orderからrunningで復帰するケースを追加。paused中に時間が進まないこと、running復帰後にCが実移動し、routeCompletedAtとschedule.completedAtが整合して自然完了することを検査する37 assertion。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施（assertion実行PASSではない）。
+
+
+## 2026-12-17追記：No.408 自然完了後に確定した新routeの独立性
+
+[No.408検証記録](408-fresh-route-after-natural-completion.md)：C-only schedule自然完了後に新しいC routeを確定する1ケースを追加。旧routeCompletedAtをcommit時に消去し、新scheduleが新しいelapsedをstartElapsedとしてC-only／scheduledで開始、旧completedAt／interruptedAt／reasonを持たないことを検査。旧Worker応答を無視し、2本目のrouteも実移動・自然完了する34 assertion。製品コード変更なし。HTML／Worker／Playwright構文PASS。実Chromium E2E未実施（assertion実行PASSではない）。
