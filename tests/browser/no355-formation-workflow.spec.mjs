@@ -3828,6 +3828,7 @@ try {
     const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),settling:false});
     const success=(worker,duration=1)=>worker.reply({taskId:worker.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,duration],end:duration,minGap:24});
     let c=api.getUnitRefForTest('C');
+    const initialPosition={x:c.x,y:c.y};
     const firstRoute=route(c,90,0),firstTarget={...firstRoute.points[0]};
     api.setUnit('C',{route:firstRoute});
     api.requestGlobalMoveSchedule();
@@ -3850,10 +3851,10 @@ try {
     for(let i=0;i<240;i++)api.step(1/60);
     c=api.getUnitRefForTest('C');
     const completed={schedule:api.getGlobalMoveSchedule(),state:api.getState(),x:c.x,y:c.y,route:c.route,routeCompletedAt:c.routeCompletedAt,routed:c.routed};
-    return{workerCount:workers.length,firstTarget,latestTarget,accepted,committed,afterFirstMovement,pending,afterStale,scheduled,completed,oldWorkerTerminated:workers[0].terminated,replacementWorkerTerminated:replacementWorker.terminated};
+    return{workerCount:workers.length,initialPosition,firstTarget,latestTarget,accepted,committed,afterFirstMovement,pending,afterStale,scheduled,completed,oldWorkerTerminated:workers[0].terminated,replacementWorkerTerminated:replacementWorker.terminated};
   });
   assert.equal(editMovingRoute412.workerCount,2);
-  assert.ok(editMovingRoute412.afterFirstMovement.x>0);
+  assert.ok(editMovingRoute412.afterFirstMovement.x>editMovingRoute412.initialPosition.x+5);
   assert.ok(editMovingRoute412.afterFirstMovement.elapsed>0);
   assert.equal(editMovingRoute412.afterFirstMovement.schedule.status,'scheduled');
   assert.deepEqual(editMovingRoute412.afterFirstMovement.schedule.routeIds,['C']);
