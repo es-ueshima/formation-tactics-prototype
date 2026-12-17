@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Run same-commit Chromium E2E checks for the integrated formation simulator.
+"""LEGACY Python runner. Superseded by scripts/run-integrated-e2e.mjs.
+
+Kept temporarily for historical comparison; do not use for the current workflow.
 
 Requirements:
   python -m pip install playwright
