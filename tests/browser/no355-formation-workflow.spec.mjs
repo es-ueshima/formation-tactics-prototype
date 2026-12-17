@@ -73,10 +73,10 @@ try {
   // Actual canvas pointer path: Ctrl-click creates vertices; Enter finishes.
   await page.evaluate(() => window.__generalBattleTest.setFormationMode('add'));
   const beforePolyline = await unitA();
-  const slot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
   const canvas = await page.locator('canvas').boundingBox();
-  const p1 = {x:Math.max(24,Math.min(canvas.width-24,slot.x)), y:Math.max(24,Math.min(canvas.height-24,slot.y))};
-  const p2 = {x:Math.min(canvas.width-24,p1.x+90), y:Math.min(canvas.height-24,p1.y+55)};
+  // Formation polylines do not require a soldier hit; use stable canvas-relative points.
+  const p1 = {x:canvas.width*0.48, y:canvas.height*0.48};
+  const p2 = {x:canvas.width*0.58, y:canvas.height*0.58};
   await page.mouse.click(canvas.x+p1.x,canvas.y+p1.y,{modifiers:['Control']});
   const firstFormationVertex = await page.evaluate(() => window.__generalBattleTest.getFormationPolylineDraftInfo());
   assert.ok(firstFormationVertex && firstFormationVertex.points.length === 1, 'first Ctrl-click should start a formation polyline draft');
