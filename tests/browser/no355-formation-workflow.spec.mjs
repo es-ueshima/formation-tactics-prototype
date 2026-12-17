@@ -1,6 +1,6 @@
 /**
  * No.355 real-browser smoke/integration harness.
- * Prerequisite: Node.js 20+, npm install --no-save playwright && npx playwright install chromium
+ * Prerequisite: Node.js 22+, npm install --no-save playwright@1.66.0 && npx playwright install chromium
  * Run: node tests/browser/no355-formation-workflow.spec.mjs
  */
 import { chromium } from 'playwright';
