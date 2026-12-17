@@ -93,7 +93,7 @@ async function main() {
     // Draw and commit a route through the production Canvas pointer handlers.
     box = await canvas.boundingBox();
     const start = { x: box.x + 0.22 * box.width + 6, y: box.y + 0.34 * box.height - 32 };
-    const end = { x: start.x + 76, y: start.y + 58 };
+    const end = { x: start.x + 92, y: start.y - 82 };
     await page.mouse.move(start.x, start.y);
     await page.mouse.down();
     await page.mouse.move(end.x, end.y, { steps: 10 });
@@ -110,13 +110,13 @@ async function main() {
       try {
         await page.waitForFunction(() => {
           const text = document.querySelector('#status').textContent;
-          return text.startsWith('移動予約：') || text.includes('Workerエラー') || text.includes('衝突あり');
+          return text.includes('移動予約完了') || text.startsWith('移動予約：') || text.includes('Workerエラー') || text.includes('衝突あり');
         }, null, { timeout: 15000 });
       } catch {}
       const movementWorkerSeen = workerUrls.some(url => url.includes('integrated-global-movement-worker.js'));
       addCheck(movementWorkerSeen, 'Global movement Worker was created', workerUrls.join('; '));
       const routeStatus = await page.locator('#status').innerText();
-      addCheck(routeStatus.startsWith('移動予約：'), 'Global movement Worker returns a usable route reservation', routeStatus);
+      addCheck(routeStatus.includes('移動予約完了') || routeStatus.startsWith('移動予約：'), 'Global movement Worker returns a usable route reservation', routeStatus);
 
       const beforeRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route);
       if (beforeRoute?.points?.length) {
@@ -126,7 +126,7 @@ async function main() {
         const editY = box.y + pivot.y + (firstPoint.y - pivot.y) * 0.75;
         await page.mouse.move(editX, editY);
         await page.mouse.down();
-        await page.mouse.move(editX + 8, editY + 35, { steps: 6 });
+        await page.mouse.move(editX + 8, editY - 28, { steps: 6 });
         await page.mouse.up();
         let editDraft = false;
         try {
@@ -138,7 +138,7 @@ async function main() {
           await page.locator('#commitRoute').click();
           let editCommitted = false;
           try {
-            await page.waitForFunction(() => document.querySelector('#status').textContent.startsWith('移動予約：'), null, { timeout: 15000 });
+            await page.waitForFunction(() => { const s=document.querySelector('#status').textContent; return s.includes('移動予約完了') || s.startsWith('移動予約：'); }, null, { timeout: 15000 });
             editCommitted = true;
           } catch {}
           const afterRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route);
@@ -148,6 +148,9 @@ async function main() {
       }
     }
 
+    // Isolate clock verification from any route reservation, pending Worker, or edit state.
+    await page.locator('#reset').click();
+    await page.waitForTimeout(100);
     const beforeClock = await page.locator('#matchClock').innerText();
     await page.locator('#play').click();
     await page.waitForTimeout(1200);
