@@ -354,3 +354,6 @@ GitHub Actions の workflow は使用しません。main ブランチへのコ�
 - [No.408：自然完了後に確定した新routeの独立性](docs/verification/408-fresh-route-after-natural-completion.md)
 
 - [No.409：自然完了後の新route失敗・draft保持・再試行](docs/verification/409-fresh-route-failure-draft-retry.md)
+
+
+- No.410：失敗draft取消・再予約中reset後の状態整合性を追加（2ケース・44 assertion）。実Chromium E2Eは未実施。詳細は [検証記録](docs/verification/410-cancel-failed-draft-and-reset-pending-retry.md)。
