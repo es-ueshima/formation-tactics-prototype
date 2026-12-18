@@ -358,3 +358,8 @@ No.355後半のNo.414Aシナリオを静的監査し、`page.evaluate` 内で `c
 - `scripts/run-integrated-e2e.mjs` に命令プリセットの設定・Worker予約完了確認・命令付き一試合完走assertionを追加（commit `d58f0f52507ce7ffc8f05cb4ea6d4705ae0b8dca`）。
 
 **未確認:** この変更後のNode実行・Chromium E2Eは未実行。構文検査だけでPASS扱いにしない。命令付き一試合が10分以内に終わらない、またはWorker予約が成立しない場合は、該当assertionとtraceを基に原因を修正する。勝利・敗北・時間切れの独立した3分岐網羅も未完了。
+
+追加確認:
+- 試合終了時の各部隊の位置・敗走状態・経路完了時刻を `advanceMatchForTest` の結果へ含めた（commit `748f60ade16f17602d724d01e825c7645f985d19`）。
+- 開始時のB部隊位置と終了時の位置を比較し、Bの予約経路が試合中に実際に動いたこと（移動距離5px超）もassertするよう追加（commit `1070796a4e5e90a47b644e8e4dc9069dd8d0fd30`）。
+- 変更後の統合HTMLインラインJS 1本とE2EランナーをV8構文コンパイルしPASS。**実際のWorker・Canvas・戦闘進行を動かした結果ではないため、E2E実行結果は未確認のまま。**
