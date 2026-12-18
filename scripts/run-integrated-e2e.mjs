@@ -165,20 +165,46 @@ async function main() {
     addCheck(beforeClock !== afterClock, 'Fixed-tick match clock advances and can be paused', `${beforeClock} -> ${afterClock}`);
     await page.locator('#reset').click();
 
-    // A real match pass: start from the production initial 3v3 setup and
-    // advance the production update loop at its fixed 1/60-second tick until
-    // a side wins/loses or the ten-minute timeout resolves.
+    // Exercise a complete match with the established A-hold / B-flank / C-support
+    // player plan. The preset uses the production route-scheduling Worker; the
+    // actual match itself advances only through production update(FIXED_DT).
+    await page.locator('#uiModeToggle').click();
+    await page.locator('#preset').click();
+    let presetReady = false;
+    try {
+      await page.waitForFunction(() => {
+        const state = window.__generalBattleTest.getState();
+        return !state.movementPending;
+      }, null, { timeout: 20000 });
+      presetReady = true;
+    } catch {}
+    const orderState = await page.evaluate(() => {
+      const api = window.__generalBattleTest;
+      const state = api.getState();
+      const routes = api.getRoutes();
+      return {
+        movementPending: state.movementPending,
+        schedule: state.globalMovement,
+        blueRoutes: routes.map(item => ({ id: item.id, hasRoute: !!item.route && item.route.points.length >= 2 })),
+        supportCutAI: state.supportCutAI,
+      };
+    });
+    const bHasRoute = orderState.blueRoutes.some(item => item.id === 'B' && item.hasRoute);
+    addCheck(presetReady && !orderState.movementPending && !!orderState.schedule?.active && bHasRoute && orderState.supportCutAI,
+      'A-hold / B-flank / C-support plan is reserved before match start',
+      JSON.stringify(orderState));
+    await page.locator('#uiModeToggle').click();
     await page.locator('#play').click();
     const fullMatch = await page.evaluate(() => window.__generalBattleTest.advanceMatchForTest(36000));
     const terminalText = /味方の勝利|敵軍の勝利|引き分け|10分経過/.test(fullMatch.status);
     addCheck(fullMatch.ticks > 0 && fullMatch.elapsed > 0 && !fullMatch.running && terminalText,
-      'Full 3v3 match reaches a terminal result from the production initial setup',
+      'Ordered 3v3 match reaches a terminal result from the production initial setup',
       JSON.stringify(fullMatch));
     const displayedSeconds = Math.min(600, Math.max(0, Math.floor(fullMatch.elapsed)));
     const expectedClock = '試合時間 ' + Math.floor(displayedSeconds / 60) + ':' +
       String(displayedSeconds % 60).padStart(2, '0') + ' / 10:00';
     addCheck(fullMatch.elapsed <= 600.000001 && fullMatch.clock === expectedClock,
-      'Full-match clock agrees with the terminal simulation time',
+      'Ordered full-match clock agrees with the terminal simulation time',
       fullMatch.clock + ' / expected ' + expectedClock + ' / ' + fullMatch.status);
     await page.locator('#reset').click();
 
