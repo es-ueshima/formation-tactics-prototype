@@ -165,6 +165,20 @@ async function main() {
     addCheck(beforeClock !== afterClock, 'Fixed-tick match clock advances and can be paused', `${beforeClock} -> ${afterClock}`);
     await page.locator('#reset').click();
 
+    // A real match pass: start from the production initial 3v3 setup and
+    // advance the production update loop at its fixed 1/60-second tick until
+    // a side wins/loses or the ten-minute timeout resolves.
+    await page.locator('#play').click();
+    const fullMatch = await page.evaluate(() => window.__generalBattleTest.advanceMatchForTest(36000));
+    const terminalText = /味方の勝利|敵軍の勝利|引き分け|10分経過/.test(fullMatch.status);
+    addCheck(fullMatch.ticks > 0 && fullMatch.elapsed > 0 && !fullMatch.running && terminalText,
+      'Full 3v3 match reaches a terminal result from the production initial setup',
+      JSON.stringify(fullMatch));
+    addCheck(fullMatch.clock.includes('/ 10:00') && (fullMatch.elapsed >= 600 || terminalText),
+      'Full-match result is reflected in the match clock and terminal UI',
+      fullMatch.clock + ' / ' + fullMatch.status);
+    await page.locator('#reset').click();
+
     await page.locator('#uiModeToggle').click();
     await page.locator('#auditWorker').click();
     try {
