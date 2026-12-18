@@ -174,9 +174,12 @@ async function main() {
     addCheck(fullMatch.ticks > 0 && fullMatch.elapsed > 0 && !fullMatch.running && terminalText,
       'Full 3v3 match reaches a terminal result from the production initial setup',
       JSON.stringify(fullMatch));
-    addCheck(fullMatch.clock.includes('/ 10:00') && (fullMatch.elapsed >= 600 || terminalText),
-      'Full-match result is reflected in the match clock and terminal UI',
-      fullMatch.clock + ' / ' + fullMatch.status);
+    const displayedSeconds = Math.min(600, Math.max(0, Math.floor(fullMatch.elapsed)));
+    const expectedClock = '試合時間 ' + Math.floor(displayedSeconds / 60) + ':' +
+      String(displayedSeconds % 60).padStart(2, '0') + ' / 10:00';
+    addCheck(fullMatch.elapsed <= 600.000001 && fullMatch.clock === expectedClock,
+      'Full-match clock agrees with the terminal simulation time',
+      fullMatch.clock + ' / expected ' + expectedClock + ' / ' + fullMatch.status);
     await page.locator('#reset').click();
 
     await page.locator('#uiModeToggle').click();
