@@ -187,6 +187,7 @@ async function main() {
         schedule: state.globalMovement,
         blueRoutes: routes.map(item => ({ id: item.id, hasRoute: !!item.route && item.route.points.length >= 2 })),
         supportCutAI: state.supportCutAI,
+        startB: state.units.find(unit => unit.id === 'B'),
       };
     });
     const bHasRoute = orderState.blueRoutes.some(item => item.id === 'B' && item.hasRoute);
@@ -200,6 +201,13 @@ async function main() {
     addCheck(fullMatch.ticks > 0 && fullMatch.elapsed > 0 && !fullMatch.running && terminalText,
       'Ordered 3v3 match reaches a terminal result from the production initial setup',
       JSON.stringify(fullMatch));
+    const finalB = fullMatch.units?.find(unit => unit.id === 'B');
+    const bDisplacement = finalB && orderState.startB
+      ? Math.hypot(finalB.x - orderState.startB.x, finalB.y - orderState.startB.y)
+      : 0;
+    addCheck(bDisplacement > 5,
+      'B executes its reserved flank movement during the match',
+      JSON.stringify({ start: orderState.startB, end: finalB, displacement: bDisplacement }));
     const displayedSeconds = Math.min(600, Math.max(0, Math.floor(fullMatch.elapsed)));
     const expectedClock = '試合時間 ' + Math.floor(displayedSeconds / 60) + ':' +
       String(displayedSeconds % 60).padStart(2, '0') + ' / 10:00';
