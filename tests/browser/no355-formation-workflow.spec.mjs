@@ -4144,7 +4144,7 @@ try {
     api.reset();
     const route=(u,dx,dy)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+dx,y:u.y+dy}],index:0,finalAngle:Math.atan2(dy,dx),settling:false});
     const success=worker=>worker.reply({taskId:worker.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,1],end:1,minGap:24});
-    const b=api.getUnitRefForTest('B'),c=api.getUnitRefForTest('C');
+    const b=api.getUnitRefForTest('B');let c=api.getUnitRefForTest('C');
     const bRoute=route(b,70,12),cRoute=route(c,90,0);
     api.setUnit('B',{route:bRoute});api.setUnit('C',{route:cRoute});
     api.requestGlobalMoveSchedule();success(workers[0]);
