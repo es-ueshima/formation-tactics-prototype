@@ -214,6 +214,9 @@ try {
     aActive: document.querySelector('[data-unit="A"]').classList.contains('active'),
     bActive: document.querySelector('[data-unit="B"]').classList.contains('active'),
     draft: window.__generalBattleTest.getRoutePolylineDraftInfo(),
+    routeDraft: window.__generalBattleTest.getRouteDraftInfo(),
+    status: document.querySelector('#status')?.textContent || '',
+    formationMode: window.__generalBattleTest.getState()?.formationMode ?? null,
     pointer: window.__no355SelectionPointer
   }));
   assert.equal(selectionAfterPolylineStart.selected,'A','Ctrl-click should select the unit owning the clicked slot; observed='+JSON.stringify(selectionAfterPolylineStart)+'; click='+JSON.stringify({point:selectionClick,canvas:selectionCanvas,slot:selectionSlotA}));
