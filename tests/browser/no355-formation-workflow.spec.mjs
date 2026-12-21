@@ -198,7 +198,10 @@ try {
       ).sort((a,b)=>a.distance-b.distance).slice(0,5);
       window.__no355SelectionPointer.push({
         ctrlKey:e.ctrlKey, client:{x:e.clientX,y:e.clientY},
+        button:e.button, buttons:e.buttons, target:e.target?.tagName || null,
         rect:{x:rect.left,y:rect.top,width:rect.width,height:rect.height},
+        logical:{x:(e.clientX-rect.left)*canvas.width/rect.width,y:(e.clientY-rect.top)*canvas.height/rect.height},
+        before:api.getState(),
         local:p, nearest
       });
     }, true);
