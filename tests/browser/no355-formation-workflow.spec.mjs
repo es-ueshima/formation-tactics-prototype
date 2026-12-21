@@ -181,6 +181,28 @@ try {
   assert.ok(selectionSlotA && selectionSlotA.nearestOtherDistance > 25,
     'Test setup must click an unambiguous A slot; slot='+JSON.stringify(selectionSlotA));
   const selectionClick = await slotScreenPoint(selectionCanvas, selectionSlotA);
+  // Capture the exact browser pointer coordinates and independently recompute
+  // the nearest live soldier slot before the simulator's handler processes it.
+  await page.evaluate(() => {
+    window.__no355SelectionPointer = [];
+    const canvas = document.querySelector('canvas');
+    canvas.addEventListener('pointerdown', e => {
+      const rect = canvas.getBoundingClientRect();
+      const p = {x:(e.clientX-rect.left), y:(e.clientY-rect.top)};
+      const api = window.__generalBattleTest;
+      const nearest = ['A','B','C'].flatMap(id =>
+        api.getSoldierSlotsByUnitId(id).map(slot => ({
+          unitId:id, slotId:slot.id, x:slot.x, y:slot.y,
+          distance:Math.hypot(p.x-slot.x,p.y-slot.y)
+        }))
+      ).sort((a,b)=>a.distance-b.distance).slice(0,5);
+      window.__no355SelectionPointer.push({
+        ctrlKey:e.ctrlKey, client:{x:e.clientX,y:e.clientY},
+        rect:{x:rect.left,y:rect.top,width:rect.width,height:rect.height},
+        local:p, nearest
+      });
+    }, true);
+  });
   await page.keyboard.down('Control');
   try {
     await page.mouse.click(selectionClick.x,selectionClick.y);
@@ -191,7 +213,8 @@ try {
     selected: window.__generalBattleTest.getSelected(),
     aActive: document.querySelector('[data-unit="A"]').classList.contains('active'),
     bActive: document.querySelector('[data-unit="B"]').classList.contains('active'),
-    draft: window.__generalBattleTest.getRoutePolylineDraftInfo()
+    draft: window.__generalBattleTest.getRoutePolylineDraftInfo(),
+    pointer: window.__no355SelectionPointer
   }));
   assert.equal(selectionAfterPolylineStart.selected,'A','Ctrl-click should select the unit owning the clicked slot; observed='+JSON.stringify(selectionAfterPolylineStart)+'; click='+JSON.stringify({point:selectionClick,canvas:selectionCanvas,slot:selectionSlotA}));
   assert.equal(selectionAfterPolylineStart.aActive,true,'Ctrl-click owner must be highlighted as selected');
