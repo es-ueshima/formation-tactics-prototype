@@ -160,7 +160,17 @@ try {
   await click('reset');
   await page.locator('[data-unit="B"]').click();
   const selectionCanvas = await page.locator('canvas').boundingBox();
-  const selectionSlotA = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
+  const selectionSlotA = await page.evaluate(() => {
+    const api = window.__generalBattleTest;
+    const own = api.getSoldierSlotsByUnitId('A');
+    const others = ['B','C'].flatMap(id => api.getSoldierSlotsByUnitId(id));
+    return own.map(slot => ({
+      ...slot,
+      nearestOtherDistance: Math.min(...others.map(other => Math.hypot(slot.x-other.x, slot.y-other.y)))
+    })).sort((a,b) => b.nearestOtherDistance-a.nearestOtherDistance)[0];
+  });
+  assert.ok(selectionSlotA && selectionSlotA.nearestOtherDistance > 25,
+    'Test setup must click an unambiguous A slot; slot='+JSON.stringify(selectionSlotA));
   await page.keyboard.down('Control');
   try {
     await page.mouse.click(selectionCanvas.x+selectionSlotA.x,selectionCanvas.y+selectionSlotA.y);
