@@ -1,0 +1,10 @@
+{
+  "name": "Formation Tactics E2E (Playwright 1.66.0)",
+  "image": "mcr.microsoft.com/playwright:v1.66.0-noble",
+  "remoteUser": "root",
+  "containerEnv": {
+    "PLAYWRIGHT_BROWSERS_PATH": "/ms-playwright"
+  },
+  "forwardPorts": [],
+  "shutdownAction": "stopContainer"
+}
