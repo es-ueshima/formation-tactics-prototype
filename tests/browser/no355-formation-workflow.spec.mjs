@@ -55,7 +55,12 @@ try {
   const unitA = async () => (await state()).units.find(u=>u.id==='A');
   const click = id => page.locator('#'+id).click();
   const slotScreenPoint = async (box, slot) => {
-    const size = await page.locator('canvas').evaluate(el => ({width:el.width,height:el.height}));
+    // Slot coordinates are in the simulator's logical canvas space (CSS pixels),
+    // not the HiDPI backing-store dimensions exposed by canvas.width/height.
+    const size = await page.locator('canvas').evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return {width:rect.width,height:rect.height};
+    });
     return {x:box.x + slot.x * box.width / size.width, y:box.y + slot.y * box.height / size.height};
   };
   const assertPreview = async expected => { const actual=(await state()).hasFormationPreview; assert.equal(actual,expected,`formation preview expected ${expected}, got ${actual}; state=${JSON.stringify(await state())}`); };
