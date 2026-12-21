@@ -1,0 +1,27 @@
+version: 2.1
+
+jobs:
+  formation-tactics-e2e:
+    docker:
+      - image: mcr.microsoft.com/playwright:v1.66.0-noble
+    resource_class: medium
+    working_directory: ~/project
+    steps:
+      - checkout
+      - run:
+          name: Check Node.js runtime
+          command: |
+            node --version
+            node -e "if (Number(process.versions.node.split('.')[0]) < 22) process.exit(1)"
+      - run:
+          name: Run phase-1, No.355, and integrated Chromium E2E
+          command: node scripts/run-phase1-e2e.mjs
+      - store_artifacts:
+          path: artifacts
+          destination: e2e-artifacts
+          when: always
+
+workflows:
+  formation-tactics-e2e:
+    jobs:
+      - formation-tactics-e2e
