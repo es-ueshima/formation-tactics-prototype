@@ -19,11 +19,9 @@ jobs:
       - run:
           name: Run phase-1, No.355, and integrated Chromium E2E
           command: node scripts/run-phase1-e2e.mjs
-      - when: always
-        steps:
-          - store_artifacts:
-              path: artifacts
-              destination: e2e-artifacts
+      - store_artifacts:
+          path: artifacts
+          destination: e2e-artifacts
 
 workflows:
   formation-tactics-e2e:
