@@ -3,7 +3,7 @@ version: 2.1
 jobs:
   formation-tactics-e2e:
     docker:
-      - image: mcr.microsoft.com/playwright:v1.66.0-noble
+      - image: cimg/node:22.14
     resource_class: medium
     working_directory: ~/project
     steps:
@@ -13,6 +13,9 @@ jobs:
           command: |
             node --version
             node -e "if (Number(process.versions.node.split('.')[0]) < 22) process.exit(1)"
+      - run:
+          name: Install Chromium system dependencies
+          command: npx --yes playwright@1.66.0 install-deps chromium
       - run:
           name: Run phase-1, No.355, and integrated Chromium E2E
           command: node scripts/run-phase1-e2e.mjs
