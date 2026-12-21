@@ -54,6 +54,10 @@ try {
   const state = () => page.evaluate(() => window.__generalBattleTest.getState());
   const unitA = async () => (await state()).units.find(u=>u.id==='A');
   const click = id => page.locator('#'+id).click();
+  const slotScreenPoint = async (box, slot) => {
+    const size = await page.locator('canvas').evaluate(el => ({width:el.width,height:el.height}));
+    return {x:box.x + slot.x * box.width / size.width, y:box.y + slot.y * box.height / size.height};
+  };
   const assertPreview = async expected => { const actual=(await state()).hasFormationPreview; assert.equal(actual,expected,`formation preview expected ${expected}, got ${actual}; state=${JSON.stringify(await state())}`); };
 
   await click('stampSquare');
@@ -171,9 +175,10 @@ try {
   });
   assert.ok(selectionSlotA && selectionSlotA.nearestOtherDistance > 25,
     'Test setup must click an unambiguous A slot; slot='+JSON.stringify(selectionSlotA));
+  const selectionClick = await slotScreenPoint(selectionCanvas, selectionSlotA);
   await page.keyboard.down('Control');
   try {
-    await page.mouse.click(selectionCanvas.x+selectionSlotA.x,selectionCanvas.y+selectionSlotA.y);
+    await page.mouse.click(selectionClick.x,selectionClick.y);
   } finally {
     await page.keyboard.up('Control');
   }
@@ -183,7 +188,7 @@ try {
     bActive: document.querySelector('[data-unit="B"]').classList.contains('active'),
     draft: window.__generalBattleTest.getRoutePolylineDraftInfo()
   }));
-  assert.equal(selectionAfterPolylineStart.selected,'A','Ctrl-click should select the unit owning the clicked slot; observed='+JSON.stringify(selectionAfterPolylineStart)+'; click='+JSON.stringify({x:selectionCanvas.x+selectionSlotA.x,y:selectionCanvas.y+selectionSlotA.y,canvas:selectionCanvas,slot:selectionSlotA}));
+  assert.equal(selectionAfterPolylineStart.selected,'A','Ctrl-click should select the unit owning the clicked slot; observed='+JSON.stringify(selectionAfterPolylineStart)+'; click='+JSON.stringify({point:selectionClick,canvas:selectionCanvas,slot:selectionSlotA}));
   assert.equal(selectionAfterPolylineStart.aActive,true,'Ctrl-click owner must be highlighted as selected');
   assert.equal(selectionAfterPolylineStart.bActive,false,'previous unit highlight must be cleared');
   assert.equal(selectionAfterPolylineStart.draft.unitId,'A');
@@ -197,7 +202,7 @@ try {
   await click('reset');
   const routeCanvas = await page.locator('canvas').boundingBox();
   const routeSlotA = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
-  const routeStart = {x:routeCanvas.x+routeSlotA.x,y:routeCanvas.y+routeSlotA.y};
+  const routeStart = await slotScreenPoint(routeCanvas, routeSlotA);
   await page.mouse.click(routeStart.x,routeStart.y,{modifiers:['Control']});
   assert.equal((await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()))?.unitId,'A');
   await page.mouse.click(routeStart.x+110,routeStart.y+65,{modifiers:['Control']});
@@ -214,7 +219,7 @@ try {
 
   // A unit switch while a movement polyline is unfinished must discard its owner-bound draft.
   const routeSlotA2 = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
-  const routeStart2 = {x:routeCanvas.x+routeSlotA2.x,y:routeCanvas.y+routeSlotA2.y};
+  const routeStart2 = await slotScreenPoint(routeCanvas, routeSlotA2);
   await page.mouse.click(routeStart2.x,routeStart2.y,{modifiers:['Control']});
   assert.ok(await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()));
   await page.locator('[data-unit="B"]').click();
@@ -224,7 +229,7 @@ try {
   // Shift-drag from a real soldier creates a movement route draft.
   await page.locator('[data-unit="A"]').click();
   const routeSlotA3 = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
-  const shiftRouteStart = {x:routeCanvas.x+routeSlotA3.x,y:routeCanvas.y+routeSlotA3.y};
+  const shiftRouteStart = await slotScreenPoint(routeCanvas, routeSlotA3);
   await page.keyboard.down('Shift');
   try {
     await page.mouse.move(shiftRouteStart.x,shiftRouteStart.y);
@@ -260,7 +265,7 @@ try {
   await assertPreview(true);
   const moveCanvas = await page.locator('canvas').boundingBox();
   const moveSlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
-  const moveStart = {x:moveCanvas.x+moveSlot.x,y:moveCanvas.y+moveSlot.y};
+  const moveStart = await slotScreenPoint(moveCanvas, moveSlot);
   await page.keyboard.down('Shift');
   try {
     await page.mouse.move(moveStart.x,moveStart.y);
@@ -311,7 +316,7 @@ try {
   // A failed new draft reservation must not erase an already valid schedule.
   const failureCanvas = await page.locator('canvas').boundingBox();
   const failureSlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
-  const failureStart = {x:failureCanvas.x+failureSlot.x,y:failureCanvas.y+failureSlot.y};
+  const failureStart = await slotScreenPoint(failureCanvas, failureSlot);
   await page.keyboard.down('Shift');
   try {
     await page.mouse.move(failureStart.x,failureStart.y);
@@ -569,7 +574,7 @@ try {
   await click('reset');
   const emptyCanvas = await page.locator('canvas').boundingBox();
   const emptySlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
-  const emptyStart = {x:emptyCanvas.x+emptySlot.x,y:emptyCanvas.y+emptySlot.y};
+  const emptyStart = await slotScreenPoint(emptyCanvas, emptySlot);
   await page.keyboard.down('Shift');
   try {
     await page.mouse.move(emptyStart.x,emptyStart.y);
@@ -593,7 +598,7 @@ try {
   await click('reset');
   const cancelCanvas = await page.locator('canvas').boundingBox();
   const cancelSlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
-  const cancelStart = {x:cancelCanvas.x+cancelSlot.x,y:cancelCanvas.y+cancelSlot.y};
+  const cancelStart = await slotScreenPoint(cancelCanvas, cancelSlot);
   await page.keyboard.down('Shift');
   try {
     await page.mouse.move(cancelStart.x,cancelStart.y);
