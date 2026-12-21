@@ -173,7 +173,7 @@ try {
     bActive: document.querySelector('[data-unit="B"]').classList.contains('active'),
     draft: window.__generalBattleTest.getRoutePolylineDraftInfo()
   }));
-  assert.equal(selectionAfterPolylineStart.selected,'A');
+  assert.equal(selectionAfterPolylineStart.selected,'A','Ctrl-click should select the unit owning the clicked slot; observed='+JSON.stringify(selectionAfterPolylineStart)+'; click='+JSON.stringify({x:selectionCanvas.x+selectionSlotA.x,y:selectionCanvas.y+selectionSlotA.y,canvas:selectionCanvas,slot:selectionSlotA}));
   assert.equal(selectionAfterPolylineStart.aActive,true,'Ctrl-click owner must be highlighted as selected');
   assert.equal(selectionAfterPolylineStart.bActive,false,'previous unit highlight must be cleared');
   assert.equal(selectionAfterPolylineStart.draft.unitId,'A');
