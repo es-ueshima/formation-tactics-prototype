@@ -1331,7 +1331,7 @@ try {
   const resizeAudit=await page.evaluate(()=>({oldTerminated:window.__no376Resize.old.terminated,workers:window.__no376Resize.latest.message.units,taskId:window.__no376Resize.taskId,before:window.__no376Resize.before,after:window.__no376Resize.after,pending:window.__generalBattleTest.getGlobalMovePending()}));
   assert.equal(resizeAudit.oldTerminated,true,'resize terminates the worker calculated from old canvas dimensions');
   assert.ok(Math.abs(resizeAudit.after.x-resizeAudit.before.x*1.25)<1e-6,'route x coordinate is scaled with the canvas');
-  assert.ok(Math.abs(resizeAudit.after.y-resizeAudit.before.y*1.2)<1e-6,'route y coordinate is scaled with the canvas');
+  assert.ok(Math.abs(resizeAudit.after.y-resizeAudit.before.y*1.2)<1e-6,`route y coordinate is scaled with the canvas: ${JSON.stringify({before:resizeAudit.before,after:resizeAudit.after,expectedY:resizeAudit.before.y*1.2,delta:resizeAudit.after.y-resizeAudit.before.y*1.2,pending:resizeAudit.pending})}`);
   assert.equal(resizeAudit.pending.taskId,resizeAudit.taskId,'the replacement reservation is the current pending task');
   record('canvas resize rescales route geometry and replans with a fresh worker',async()=>{});
 
