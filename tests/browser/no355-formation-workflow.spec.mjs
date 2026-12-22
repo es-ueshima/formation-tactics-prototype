@@ -291,8 +291,14 @@ try {
   // A unit switch while a movement polyline is unfinished must discard its owner-bound draft.
   const routeSlotA2 = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
   const routeStart2 = await slotScreenPoint(routeCanvas, routeSlotA2);
-  await page.mouse.click(routeStart2.x,routeStart2.y,{modifiers:['Control']});
-  assert.ok(await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()));
+  await page.keyboard.down('Control');
+  try {
+    await page.mouse.click(routeStart2.x,routeStart2.y);
+  } finally {
+    await page.keyboard.up('Control');
+  }
+  assert.ok(await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()),
+    'Ctrl-click should start an owner-bound movement polyline before switching units');
   await page.locator('[data-unit="B"]').click();
   assert.equal(await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()),null,'unit switch should discard movement polyline draft');
   record('unit switch clears unfinished movement polyline', async()=>{});
