@@ -986,7 +986,10 @@ try {
     api.updateGlobalMovementSchedule();
   });
   const routedRouteLoss=await page.evaluate(()=>({schedule:window.__generalBattleTest.getGlobalMoveSchedule(),status:document.querySelector('#status').textContent,marker:window.__generalBattleTest.getState().units.find(v=>v.id==='B').routeCompletedAt}));
-  assert.equal(routedRouteLoss.schedule,null,'routed route loss must clear/replan, not retain a completed schedule');
+  assert.ok(routedRouteLoss.schedule,'routed route loss should retain an interruption record for diagnostics');
+  assert.equal(routedRouteLoss.schedule.active,false,'routed unit must stop the movement reservation');
+  assert.equal(routedRouteLoss.schedule.status,'interrupted','rout invalidation is an interruption, not successful completion');
+  assert.equal(routedRouteLoss.schedule.reason,'rout','the interruption reason should identify the routed unit');
   assert.notEqual(routedRouteLoss.status,'移動完了','routed unit must never be announced as arrived');
 
   // A route disappearing without rout remains a genuine movement completion.
