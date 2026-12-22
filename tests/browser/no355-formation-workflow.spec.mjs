@@ -876,8 +876,11 @@ try {
     api.updateGlobalMovementSchedule();
   });
   const allRouted=await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule());
-  assert.equal(allRouted,null,'when every remaining route is invalidated by rout, reservation is cleared rather than marked complete');
-  assert.notEqual(allRouted?.status,'complete');
+  assert.ok(allRouted,'rout invalidation should retain an interruption record for diagnostics');
+  assert.equal(allRouted.active,false,'all routed units must stop the reservation');
+  assert.equal(allRouted.status,'interrupted','rout invalidation is an interruption, not successful completion');
+  assert.equal(allRouted.reason,'rout-no-valid-routes','the interruption reason should identify that no routed unit remains eligible');
+  assert.notEqual(allRouted.status,'complete');
   record('mid-route rout replans only surviving units and does not create false completion', async()=>{});
 
   // No.366: pending replan is stable across ticks, superseded only by a new state change.
