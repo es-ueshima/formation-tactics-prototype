@@ -646,7 +646,7 @@ try {
   assert.equal(unavailable.schedule.active,false);
   assert.equal(unavailable.schedule.reason,'worker-unavailable');
   record('forceInvalidate Worker construction failure stops previous schedule', async()=>{});
-  await click('cancelFormation');
+  // No formation preview is active here; the cancel control is intentionally disabled.
 
   // If an in-flight draft reservation is superseded by a reschedule with
   // no committed routes, the old pending state must be cleared and the
