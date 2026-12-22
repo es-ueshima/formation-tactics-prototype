@@ -576,7 +576,7 @@ try {
   // that draft, cancel its Worker, and replan only from committed routes.
   const routeBeforeUnitSwitch = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route);
   await page.evaluate(() => window.__generalBattleTest.requestGlobalMoveSchedule(null,false));
-  const unitSwitchOldWorker = await page.evaluate(() => window.__fakeMoveWorkers.at(-1));
+  const unitSwitchOldWorkerTaskId = await page.evaluate(() => window.__fakeMoveWorkers.at(-1).message.taskId);
   const unitSwitchMid = {
     x:(routeBeforeUnitSwitch.pivot.x+routeBeforeUnitSwitch.points[0].x)/2,
     y:(routeBeforeUnitSwitch.pivot.y+routeBeforeUnitSwitch.points[0].y)/2
@@ -604,7 +604,8 @@ try {
   assert.deepEqual(afterUnitSwitch.route.points,routeBeforeUnitSwitch.points,'unit switch must preserve prior committed route');
   assert.equal(afterUnitSwitch.pending,null,'unit switch should cancel the transient reservation for the discarded draft');
   assert.equal(afterUnitSwitch.state.globalMovement.status,'scheduled','the previously committed route schedule should remain active');
-  assert.equal(unitSwitchOldWorker.terminated,true,'unit switch must invalidate old pending Worker');
+  const unitSwitchOldWorkerTerminated = await page.evaluate(taskId => window.__fakeMoveWorkers.find(w=>w.message.taskId===taskId)?.terminated, unitSwitchOldWorkerTaskId);
+  assert.equal(unitSwitchOldWorkerTerminated,true,'unit switch must invalidate old pending Worker');
   assert.equal((await state()).movementPending,false,'discarding the draft must leave no transient Worker pending');
   record('unit switch discards prior unit draft and replans committed route only', async()=>{});
 
