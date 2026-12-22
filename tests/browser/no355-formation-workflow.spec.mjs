@@ -795,14 +795,14 @@ try {
     live=await page.evaluate(() => {
       const api=window.__generalBattleTest;
       const state=api.getState();
-      return {elapsed:state.elapsed,route:api.getRoutes().find(u=>u.id==='A').route,schedule:api.getGlobalMoveSchedule()};
+      return {elapsed:state.elapsed,route:api.getRoutes().find(u=>u.id==='A').route,schedule:api.getGlobalMoveSchedule(),unit:state.units.find(u=>u.id==='A')};
     });
     if(!live.route){completedElapsed=live.elapsed;break;}
   }
   assert.equal(live.route,null,'production moveBlue should finish the route');
   const actualDuration=completedElapsed-planned.schedule.startElapsed-moveDelay;
   assert.ok(Math.abs(actualDuration-plannedDuration)<=1/60+1e-6,
-    'live route duration should match Worker prediction within one fixed tick: '+actualDuration+' vs '+plannedDuration);
+    'live route duration should match Worker prediction within one fixed tick: '+JSON.stringify({actualDuration,plannedDuration,difference:actualDuration-plannedDuration,startElapsed:planned.schedule.startElapsed,moveDelay,completedElapsed,routeAtCompletion:live.route,unit:live.unit}));
   await page.evaluate(() => window.__generalBattleTest.step(1/60));
   live=await page.evaluate(() => ({schedule:window.__generalBattleTest.getGlobalMoveSchedule()}));
   assert.equal(live.schedule.active,false,'schedule should become inactive after all routes complete');
