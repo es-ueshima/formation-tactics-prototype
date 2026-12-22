@@ -476,9 +476,11 @@ try {
     y: (existingRoute.pivot.y + existingRoute.points[0].y) / 2
   };
   const routeBox = await page.locator('canvas').boundingBox();
-  await page.mouse.move(routeBox.x+routeMid.x,routeBox.y+routeMid.y);
+  const routeCanvasSize = await page.locator('canvas').evaluate(el => ({width:el.width,height:el.height}));
+  const routeMidScreen = {x:routeBox.x+routeMid.x*routeBox.width/routeCanvasSize.width,y:routeBox.y+routeMid.y*routeBox.height/routeCanvasSize.height};
+  await page.mouse.move(routeMidScreen.x,routeMidScreen.y);
   await page.mouse.down();
-  await page.mouse.move(routeBox.x+routeMid.x+35,routeBox.y+routeMid.y+45,{steps:5});
+  await page.mouse.move(routeMidScreen.x+35,routeMidScreen.y+45,{steps:5});
   await page.mouse.up();
   assert.equal((await state()).hasRouteDraft,true,'route edit should produce a draft while reservation is pending');
   assert.equal((await state()).movementPending,true,'editing alone must not silently replace the pending reservation');
@@ -516,9 +518,10 @@ try {
     x:(stableRoute.pivot.x+stableRoute.points[0].x)/2,
     y:(stableRoute.pivot.y+stableRoute.points[0].y)/2
   };
-  await page.mouse.move(routeBox.x+cancelMid.x,routeBox.y+cancelMid.y);
+  const cancelMidScreen = {x:routeBox.x+cancelMid.x*routeBox.width/routeCanvasSize.width,y:routeBox.y+cancelMid.y*routeBox.height/routeCanvasSize.height};
+  await page.mouse.move(cancelMidScreen.x,cancelMidScreen.y);
   await page.mouse.down();
-  await page.mouse.move(routeBox.x+cancelMid.x-30,routeBox.y+cancelMid.y+38,{steps:5});
+  await page.mouse.move(cancelMidScreen.x-30,cancelMidScreen.y+38,{steps:5});
   await page.mouse.up();
   assert.equal((await state()).hasRouteDraft,true);
   await click('cancelRouteDraft');
@@ -548,9 +551,10 @@ try {
     x:(routeBeforePointerCancel.pivot.x+routeBeforePointerCancel.points[0].x)/2,
     y:(routeBeforePointerCancel.pivot.y+routeBeforePointerCancel.points[0].y)/2
   };
-  await page.mouse.move(routeBox.x+pointerCancelMid.x,routeBox.y+pointerCancelMid.y);
+  const pointerCancelMidScreen = {x:routeBox.x+pointerCancelMid.x*routeBox.width/routeCanvasSize.width,y:routeBox.y+pointerCancelMid.y*routeBox.height/routeCanvasSize.height};
+  await page.mouse.move(pointerCancelMidScreen.x,pointerCancelMidScreen.y);
   await page.mouse.down();
-  await page.mouse.move(routeBox.x+pointerCancelMid.x+28,routeBox.y+pointerCancelMid.y-34,{steps:4});
+  await page.mouse.move(pointerCancelMidScreen.x+28,pointerCancelMidScreen.y-34,{steps:4});
   assert.equal((await state()).hasRouteEdit,true);
   await page.locator('canvas').evaluate(canvas => canvas.dispatchEvent(new PointerEvent('pointercancel',{pointerId:1,bubbles:true})));
   await page.mouse.up();
