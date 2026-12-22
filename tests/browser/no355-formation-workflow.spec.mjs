@@ -989,7 +989,7 @@ try {
   assert.ok(routedRouteLoss.schedule,'routed route loss should retain an interruption record for diagnostics');
   assert.equal(routedRouteLoss.schedule.active,false,'routed unit must stop the movement reservation');
   assert.equal(routedRouteLoss.schedule.status,'interrupted','rout invalidation is an interruption, not successful completion');
-  assert.equal(routedRouteLoss.schedule.reason,'rout','the interruption reason should identify the routed unit');
+  assert.equal(routedRouteLoss.schedule.reason,'rout-no-valid-routes','the interruption reason should identify that no routed unit remains eligible');
   assert.notEqual(routedRouteLoss.status,'移動完了','routed unit must never be announced as arrived');
 
   // A route disappearing without rout remains a genuine movement completion.
