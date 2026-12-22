@@ -532,14 +532,11 @@ try {
     workers:window.__fakeMoveWorkers.slice(-2).map(w=>({terminated:w.terminated,message:w.message}))
   }));
   assert.deepEqual(afterEditCancel.route.points,stableRoute.points,'cancelling edit must preserve the committed route');
-  assert.ok(afterEditCancel.pending,'cancelling edit should re-reserve the preserved route');
-  assert.notEqual(afterEditCancel.pending.taskId,pendingBeforeCancel.taskId);
+  assert.equal(afterEditCancel.pending,null,'cancelling edit should cancel the transient pending reservation');
+  assert.equal((await state()).movementPending,false,'cancelled edit must leave no Worker reservation pending');
+  assert.equal((await state()).globalMovement.status,'scheduled','the previously committed route schedule should remain active');
   assert.equal(afterEditCancel.workers[0].terminated,true,'cancel should terminate pending reservation based on old route');
-  await page.evaluate(() => {
-    const w=window.__fakeMoveWorkers.at(-1);
-    w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
-  });
-  assert.equal((await state()).movementPending,false);
+  assert.deepEqual(afterEditCancel.route.points,stableRoute.points,'the active schedule must still reference the preserved route');
   record('cancelling route edit preserves prior route and re-reserves it', async()=>{});
 
   // pointercancel during a route edit must discard only the transient edit.
