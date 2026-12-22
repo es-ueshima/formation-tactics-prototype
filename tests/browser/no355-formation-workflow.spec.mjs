@@ -773,8 +773,8 @@ try {
     api.reset();
     const a=api.getState().units.find(u=>u.id==='A');
     api.setUnit('A',{route:{
-      pivot:{x:a.x,y:a.y},anchor:{x:0,y:-32},
-      points:[{x:a.x+150,y:a.y-60}],index:0,finalAngle:Math.atan2(-60,150)-Math.atan2(-32,0),settling:false
+      pivot:{x:a.x,y:a.y-32},anchor:{x:0,y:-32},
+      points:[{x:a.x+150,y:a.y-92}],index:0,finalAngle:Math.atan2(-60,150)-Math.atan2(-32,0),settling:false
     }});
     api.requestGlobalMoveSchedule(null,false);
   });
