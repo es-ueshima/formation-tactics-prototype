@@ -581,9 +581,13 @@ try {
     x:(routeBeforeUnitSwitch.pivot.x+routeBeforeUnitSwitch.points[0].x)/2,
     y:(routeBeforeUnitSwitch.pivot.y+routeBeforeUnitSwitch.points[0].y)/2
   };
-  await page.mouse.move(routeBox.x+unitSwitchMid.x,routeBox.y+unitSwitchMid.y);
+  const unitSwitchMidScreen = {
+    x:routeBox.x+unitSwitchMid.x*routeBox.width/routeCanvasSize.width,
+    y:routeBox.y+unitSwitchMid.y*routeBox.height/routeCanvasSize.height
+  };
+  await page.mouse.move(unitSwitchMidScreen.x,unitSwitchMidScreen.y);
   await page.mouse.down();
-  await page.mouse.move(routeBox.x+unitSwitchMid.x-26,routeBox.y+unitSwitchMid.y-31,{steps:4});
+  await page.mouse.move(unitSwitchMidScreen.x-26,unitSwitchMidScreen.y-31,{steps:4});
   await page.mouse.up();
   assert.equal((await state()).hasRouteDraft,true);
   assert.equal((await page.evaluate(() => window.__generalBattleTest.getRouteDraftInfo())).unitId,'A');
