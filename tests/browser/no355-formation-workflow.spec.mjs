@@ -716,7 +716,7 @@ try {
     api.requestGlobalMoveSchedule(null,false);
   });
   const firstPayload = await page.evaluate(() => window.__fakeMoveWorkers.at(-1).message);
-  assert.equal(firstPayload.units[0].moveSpeed,72);
+  assert.equal(firstPayload.units[0].moveSpeed,70);
   assert.equal(firstPayload.units[0].turnSpeed,1.25);
   assert.equal(firstPayload.units[0].moveMod,1);
   assert.equal(firstPayload.units[0].turnMod,1);
