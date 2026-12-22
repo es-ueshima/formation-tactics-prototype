@@ -202,6 +202,7 @@ try {
         rect:{x:rect.left,y:rect.top,width:rect.width,height:rect.height},
         logical:{x:(e.clientX-rect.left)*canvas.width/rect.width,y:(e.clientY-rect.top)*canvas.height/rect.height},
         before:api.getState(),
+        actual:api.getPointerHitForTest(e),
         local:p, nearest
       });
     }, true);
