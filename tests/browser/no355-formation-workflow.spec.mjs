@@ -1121,7 +1121,7 @@ try {
   assert.equal(routResult.current.reason,'rout-no-valid-routes','the interruption reason is explicit');
   assert.ok(Number.isFinite(routResult.current.interruptedAt),'the interruption timestamp is recorded');
   assert.equal(routResult.current.completedAt,undefined,'an interrupted schedule has no completion timestamp');
-  assert.ok(routResult.status.includes('移動予約中断'),'the visible status says movement reservation interrupted');
+  assert.ok(routResult.status.includes('移動予約中断'),`the visible status says movement reservation interrupted; actual=${JSON.stringify(routResult.status)}; schedule=${JSON.stringify(routResult.current)}`);
   record('pause preserves schedule; rout without remaining routes records visible interruption',async()=>{});
 
 
