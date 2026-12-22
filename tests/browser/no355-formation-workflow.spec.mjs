@@ -256,7 +256,11 @@ try {
       });
     }, true);
   });
-  await page.mouse.click(routeStart.x,routeStart.y,{modifiers:['Control']});
+  // Keep Control explicitly held across the pointer event. The modifier
+  // option on mouse.click was not reflected in this post-reset pointerdown.
+  await page.keyboard.down('Control');
+  await page.mouse.click(routeStart.x,routeStart.y);
+  await page.keyboard.up('Control');
   const routePolylineStartState = await page.evaluate(() => ({
     draft:window.__generalBattleTest.getRoutePolylineDraftInfo(),
     selected:window.__generalBattleTest.getSelected(),
@@ -270,7 +274,9 @@ try {
     'Ctrl movement polyline should start on A slot; observed='+JSON.stringify({
       routeCanvas,routeSlotA,routeStart,routePolylineStartState
     }));
-  await page.mouse.click(routeStart.x+110,routeStart.y+65,{modifiers:['Control']});
+  await page.keyboard.down('Control');
+  await page.mouse.click(routeStart.x+110,routeStart.y+65);
+  await page.keyboard.up('Control');
   await page.keyboard.press('Enter');
   assert.equal((await state()).hasRouteDraft,true,'Enter should finish movement Ctrl polyline into route preview');
   assert.ok((await page.evaluate(() => window.__generalBattleTest.getRouteDraftInfo())).points.length >= 1);
