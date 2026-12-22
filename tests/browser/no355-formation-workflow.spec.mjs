@@ -602,14 +602,10 @@ try {
   assert.equal(afterUnitSwitch.selected,'B');
   assert.equal(afterUnitSwitch.draft,null,'unit switch must discard draft owned by prior unit');
   assert.deepEqual(afterUnitSwitch.route.points,routeBeforeUnitSwitch.points,'unit switch must preserve prior committed route');
-  assert.ok(afterUnitSwitch.pending,'committed route should be re-reserved after draft cancellation');
-  assert.notEqual(afterUnitSwitch.pending.taskId,unitSwitchOldWorker.message.taskId);
+  assert.equal(afterUnitSwitch.pending,null,'unit switch should cancel the transient reservation for the discarded draft');
+  assert.equal(afterUnitSwitch.state.globalMovement.status,'scheduled','the previously committed route schedule should remain active');
   assert.equal(unitSwitchOldWorker.terminated,true,'unit switch must invalidate old pending Worker');
-  await page.evaluate(() => {
-    const w=window.__fakeMoveWorkers.at(-1);
-    w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
-  });
-  assert.equal((await state()).movementPending,false);
+  assert.equal((await state()).movementPending,false,'discarding the draft must leave no transient Worker pending');
   record('unit switch discards prior unit draft and replans committed route only', async()=>{});
 
   // forceInvalidate is used after troop/general parameter changes: unlike a
