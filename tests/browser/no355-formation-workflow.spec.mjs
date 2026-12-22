@@ -240,7 +240,17 @@ try {
   const routeSlotA = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
   const routeStart = await slotScreenPoint(routeCanvas, routeSlotA);
   await page.mouse.click(routeStart.x,routeStart.y,{modifiers:['Control']});
-  assert.equal((await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()))?.unitId,'A');
+  const routePolylineStartState = await page.evaluate(() => ({
+    draft:window.__generalBattleTest.getRoutePolylineDraftInfo(),
+    selected:window.__generalBattleTest.getSelected(),
+    state:window.__generalBattleTest.getState(),
+    pointer:window.__no355SelectionPointer,
+    hit:window.__no355SelectionPointer?.at(-1)?.actual || null
+  }));
+  assert.equal(routePolylineStartState.draft?.unitId,'A',
+    'Ctrl movement polyline should start on A slot; observed='+JSON.stringify({
+      routeCanvas,routeSlotA,routeStart,routePolylineStartState
+    }));
   await page.mouse.click(routeStart.x+110,routeStart.y+65,{modifiers:['Control']});
   await page.keyboard.press('Enter');
   assert.equal((await state()).hasRouteDraft,true,'Enter should finish movement Ctrl polyline into route preview');
