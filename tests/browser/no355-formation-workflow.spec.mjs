@@ -1205,7 +1205,7 @@ try {
     replanning.reply({taskId:replanning.message.taskId,ok:true,order:[1],delays:[0,0,0],durations:[0,4,0],end:4,minGap:18});
   });
   const bothRouted=await page.evaluate(()=>({count:window.__no371Stale.count,oldTerminated:window.__no371Stale.old.terminated,schedule:window.__generalBattleTest.getGlobalMoveSchedule(),pending:window.__generalBattleTest.getGlobalMovePending()}));
-  assert.ok(bothRouted.count>=3,'second rout while replan is pending triggers a newer state evaluation');
+  assert.equal(bothRouted.count,2,'the second rout leaves no valid route, so state evaluation must not create an empty Worker');
   assert.equal(bothRouted.oldTerminated,true,'the now-stale survivor Worker is terminated');
   assert.equal(bothRouted.schedule.status,'interrupted','all routed units leave an interrupted schedule');
   assert.equal(bothRouted.schedule.reason,'rout-no-valid-routes','the interruption reason identifies that no route survives');
