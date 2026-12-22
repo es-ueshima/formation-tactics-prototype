@@ -469,7 +469,7 @@ try {
   const existingRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route);
   assert.ok(existingRoute && existingRoute.points.length);
   await page.evaluate(() => window.__generalBattleTest.requestGlobalMoveSchedule(null,false));
-  const supersededRouteWorker = await page.evaluate(() => window.__fakeMoveWorkers.at(-1));
+  const supersededRouteTaskId = await page.evaluate(() => window.__fakeMoveWorkers.at(-1).message.taskId);
   await page.evaluate(() => window.__generalBattleTest.setUnit('A',{routeCompletedAt:999}));
   const routeMid = {
     x: (existingRoute.pivot.x + existingRoute.points[0].x) / 2,
@@ -488,8 +488,9 @@ try {
   await click('commitRoute');
   const replacementPending = await page.evaluate(() => window.__generalBattleTest.getGlobalMovePending());
   assert.ok(replacementPending && replacementPending.taskId);
-  assert.notEqual(replacementPending.taskId, supersededRouteWorker.message.taskId);
-  assert.equal(supersededRouteWorker.terminated,true,'committing edited route must terminate old Worker');
+  assert.notEqual(replacementPending.taskId, supersededRouteTaskId);
+  const supersededRouteWorkerTerminated = await page.evaluate(taskId => window.__fakeMoveWorkers.find(w=>w.message.taskId===taskId)?.terminated, supersededRouteTaskId);
+  assert.equal(supersededRouteWorkerTerminated,true,'committing edited route must terminate old Worker');
   assert.equal((await state()).hasRouteDraft,true,'draft remains visible until the replacement Worker accepts it');
   assert.equal((await unitA()).routeCompletedAt,null,'committing a replacement route must clear the old arrival marker immediately');
   await page.evaluate(() => {
