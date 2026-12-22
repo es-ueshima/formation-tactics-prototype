@@ -239,13 +239,32 @@ try {
   const routeCanvas = await page.locator('canvas').boundingBox();
   const routeSlotA = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
   const routeStart = await slotScreenPoint(routeCanvas, routeSlotA);
+  // Reattach diagnostics after reset and capture at document level so the
+  // trace also reveals clicks intercepted by an overlay or a replaced canvas.
+  await page.evaluate(() => {
+    window.__no355MovementPointer = [];
+    document.addEventListener('pointerdown', e => {
+      const canvas = document.querySelector('canvas');
+      const rect = canvas?.getBoundingClientRect();
+      window.__no355MovementPointer.push({
+        ctrlKey:e.ctrlKey,
+        target:e.target?.tagName || null,
+        targetId:e.target?.id || null,
+        client:{x:e.clientX,y:e.clientY},
+        canvasRect:rect ? {x:rect.left,y:rect.top,width:rect.width,height:rect.height} : null,
+        canvasIsTarget:e.target===canvas
+      });
+    }, true);
+  });
   await page.mouse.click(routeStart.x,routeStart.y,{modifiers:['Control']});
   const routePolylineStartState = await page.evaluate(() => ({
     draft:window.__generalBattleTest.getRoutePolylineDraftInfo(),
     selected:window.__generalBattleTest.getSelected(),
     state:window.__generalBattleTest.getState(),
-    pointer:window.__no355SelectionPointer,
-    hit:window.__no355SelectionPointer?.at(-1)?.actual || null
+    movementPointer:window.__no355MovementPointer,
+    selectionPointer:window.__no355SelectionPointer,
+    hit:window.__no355SelectionPointer?.at(-1)?.actual || null,
+    status:document.querySelector('#status')?.textContent || ''
   }));
   assert.equal(routePolylineStartState.draft?.unitId,'A',
     'Ctrl movement polyline should start on A slot; observed='+JSON.stringify({
