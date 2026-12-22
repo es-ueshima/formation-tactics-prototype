@@ -1236,7 +1236,7 @@ try {
   assert.equal(manualRemoval.schedule.status,'interrupted','manual route removal cannot be mistaken for natural completion');
   assert.equal(manualRemoval.schedule.reason,'route-removed','manual route removal has a distinct interruption reason');
   assert.ok(Number.isFinite(manualRemoval.schedule.interruptedAt),'manual route removal records interruption time');
-  assert.ok(manualRemoval.status.includes('移動予約中断'),'manual route removal is visible as interruption: actual='+JSON.stringify(manualRemoval));
+  assert.ok(manualRemoval.status.includes('移動予約を中断しました'),'manual route removal is visible as interruption: actual='+JSON.stringify(manualRemoval));
   record('manual route removal is distinguished from natural arrival',async()=>{});
 
 
