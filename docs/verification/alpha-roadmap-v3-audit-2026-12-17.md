@@ -102,3 +102,16 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - 失敗が続く場合は、1回の失敗につき原因を1つに絞って修正する。別の問題を先回りで大量追加しない。
 - 新しいNo.番号を増やさない。既存No.355ハーネスの回帰ケースを整理して使う。
 - このE2E収束作業の目的は、移動予約・経路編集・Canvas入力・Worker非同期処理の実行時信頼性を確認すること。これをゲーム全体の完成や面白さの証明とは扱わない。
+
+
+## 7. 2026-12-23 追加調査：UI切替後のCanvas寸法同期
+
+- `6263f587`（ドキュメント更新のみ）のCircleCIもFAILURE。CircleCIジョブ詳細はGitHub statusにURLしか返らず、ログ本文はこの接続から取得できない。したがって、失敗行が前回と同じかどうかは未確認。
+- No.376の既存失敗値ではX方向の倍率は期待値と一致する一方、Y方向が一致しなかった。テストはページ起動直後に `setUIMode('dev')` を呼び、開発UIの詳細パネルを展開する。この操作でCanvas親要素の高さが変わるが、従来はResizeObserverの通知を待つだけだった。
+- ソースを確認したところ、`setUIMode` はDOMクラスとdetailsのopen状態を同期的に変更するが、その直後にCanvas寸法を再測定していなかった。Observer通知とのタイミング競合があり得るため、UI切替後の次フレームで `resize()` を実行するよう変更した。
+- 同時にNo.376の失敗診断へ、変更前のCanvas表示矩形・backing store寸法・DPRと変更後のbacking store寸法を記録するよう追加した。倍率許容値は変更していない。
+- 製品コード修正：`3d114943b119710daf196cad209e6fc7fbea28d0`。
+- 診断テスト追加：`ac6a5aa3ed1b9694123a71b4b84e7c43d5f591c5`。
+- このコミットのCircleCIは現在 **PENDING**。結果が出るまで修正の有効性は未確認。
+- 次の確認対象：[CircleCI job](https://app.circleci.com/workflow/36195d33-824b-4f3e-bef6-8c4fba2ccea6/job/e6992c7c-9c68-4160-a326-afd1019dfa64)。
+
