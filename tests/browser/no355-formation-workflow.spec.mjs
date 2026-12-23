@@ -65,6 +65,19 @@ try {
     return {x:box.x + slot.x * box.width / size.width, y:box.y + slot.y * box.height / size.height};
   };
   const assertPreview = async expected => { const actual=(await state()).hasFormationPreview; assert.equal(actual,expected,`formation preview expected ${expected}, got ${actual}; state=${JSON.stringify(await state())}`); };
+  // Simulate genuine canvas dimension changes. resize() intentionally ignores
+  // ResizeObserver callbacks when the measured dimensions have not changed.
+  await page.evaluate(() => {
+    const canvas=document.querySelector('#field'),rect=canvas.getBoundingClientRect();
+    let generation=0;
+    window.__forceCanvasResize=()=>{
+      generation++;
+      const factor=1+generation*.08,width=rect.width*factor,height=rect.height*factor;
+      Object.defineProperty(canvas,'getBoundingClientRect',{configurable:true,value:()=>({...rect,width,height,right:rect.left+width,bottom:rect.top+height})});
+      window.__generalBattleTest.resize();
+      return {generation,width,height};
+    };
+  });
 
   await click('stampSquare');
   await assertPreview(true);
@@ -2031,7 +2044,7 @@ try {
     window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
     api.reset();const b=api.getUnitRefForTest('B'),route={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+10,y:b.y+120}],index:0,finalAngle:Math.PI/2,settling:false};
     api.setRouteDraftForTest('B',route);api.setRunning(true);api.commitRouteDraft();const first=workers.at(-1);
-    api.resize();const latest=workers.at(-1);
+    window.__forceCanvasResize();const latest=workers.at(-1);
     window.__no385ResizeBefore={first,latest,pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,route:api.getRoutes().find(u=>u.id==='B').route};
     latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
     window.__no385ResizeAfter={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule()};
@@ -2048,7 +2061,7 @@ try {
     window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
     api.reset();const b=api.getUnitRefForTest('B'),route={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+15,y:b.y+125}],index:0,finalAngle:Math.PI/2,settling:false};
     api.setRouteDraftForTest('B',route);api.setRunning(true);api.commitRouteDraft();const first=workers.at(-1);
-    api.resize();const second=workers.at(-1);api.resize();const third=workers.at(-1);
+    window.__forceCanvasResize();const second=workers.at(-1);window.__forceCanvasResize();const third=workers.at(-1);
     window.__no386RepeatedBefore={firstTerminated:first.terminated,secondTerminated:second.terminated,thirdTerminated:third.terminated,pending:api.getGlobalMovePending(),running:api.getState().running,draft:api.getRouteDraftInfo()};
     third.reply({taskId:third.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
     window.__no386RepeatedAfter={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule()};
@@ -2063,7 +2076,7 @@ try {
     const api=window.__generalBattleTest,workers=[];window.__no386Committed=workers;
     window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
     api.reset();const a=api.getUnitRefForTest('A'),route={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+140,y:a.y+5}],index:0,finalAngle:0,settling:false};
-    api.setUnit('A',{route});api.setRunning(false);api.requestGlobalMoveSchedule();const first=workers.at(-1);api.resize();const latest=workers.at(-1);
+    api.setUnit('A',{route});api.setRunning(false);api.requestGlobalMoveSchedule();const first=workers.at(-1);window.__forceCanvasResize();const latest=workers.at(-1);
     window.__no386CommittedBefore={first,latest,pending:api.getGlobalMovePending(),running:api.getState().running,draft:api.getRouteDraftInfo()};
     latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
     window.__no386CommittedAfter={pending:api.getGlobalMovePending(),running:api.getState().running,schedule:api.getGlobalMoveSchedule()};
@@ -2097,7 +2110,7 @@ try {
     const routeA={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+125,y:a.y}],index:0,finalAngle:0,settling:false};
     const routeB={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+10,y:b.y+130}],index:0,finalAngle:Math.PI/2,settling:false};
     api.setUnit('A',{route:routeA});api.setRouteDraftForTest('B',routeB);api.setRunning(true);api.commitRouteDraft();const first=workers.at(-1);
-    api.resize();const second=workers.at(-1);api.resize();const latest=workers.at(-1);
+    window.__forceCanvasResize();const second=workers.at(-1);window.__forceCanvasResize();const latest=workers.at(-1);
     first.reply({taskId:first.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
     second.fail();
     const mid={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,routes:api.getRoutes()};
@@ -2118,7 +2131,7 @@ try {
     const routeA={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+135,y:a.y+8}],index:0,finalAngle:0,settling:false};
     const routeB={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+20,y:b.y+135}],index:0,finalAngle:Math.PI/2,settling:false};
     api.setUnit('A',{route:routeA});api.setRouteDraftForTest('B',routeB);api.setRunning(true);api.commitRouteDraft();const first=workers.at(-1);
-    api.resize();const second=workers.at(-1);api.cancelRouteDraft();const latest=workers.at(-1);
+    window.__forceCanvasResize();const second=workers.at(-1);api.cancelRouteDraft();const latest=workers.at(-1);
     first.fail();second.reply({taskId:second.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
     const mid={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running};
     latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
