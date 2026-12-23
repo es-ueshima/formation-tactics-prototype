@@ -170,10 +170,23 @@ async function main() {
 
       const beforeRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route);
       if (beforeRoute?.points?.length) {
-        const pivot = beforeRoute.pivot;
-        const firstPoint = beforeRoute.points[0];
-        const editX = box.x + pivot.x + (firstPoint.x - pivot.x) * 0.75;
-        const editY = box.y + pivot.y + (firstPoint.y - pivot.y) * 0.75;
+        const editTarget = await page.evaluate(route => {
+          const canvas=document.querySelector('#field'),rect=canvas.getBoundingClientRect();
+          const api=window.__generalBattleTest;
+          const metrics=api.getPointerHitForTest({clientX:rect.x,clientY:rect.y}).logicalSize;
+          let best=null;
+          // Route editing yields to soldier selection inside the 25px hit radius.
+          // Sample the current committed segment and choose a point clear of all friendly soldiers.
+          for(let i=1;i<20;i++){
+            const t=i/20,logical={x:route.pivot.x+(route.points[0].x-route.pivot.x)*t,y:route.pivot.y+(route.points[0].y-route.pivot.y)*t};
+            const client={x:rect.x+logical.x*rect.width/metrics.w,y:rect.y+logical.y*rect.height/metrics.h};
+            const hit=api.getPointerHitForTest({clientX:client.x,clientY:client.y}),nearestDistance=hit.nearest[0]?.d??Infinity;
+            if(!best||nearestDistance>best.nearestDistance)best={x:client.x,y:client.y,logical,nearestDistance,rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},logicalSize:metrics};
+          }
+          return best;
+        }, beforeRoute);
+        const editX = editTarget.x;
+        const editY = editTarget.y;
         await page.mouse.move(editX, editY);
         await page.mouse.down();
         const routeEditEntered = await page.evaluate(() => window.__generalBattleTest.getState().hasRouteEdit);
@@ -195,7 +208,7 @@ async function main() {
         const committedUnchanged = JSON.stringify(editAudit.committed) === JSON.stringify(beforeRoute);
         const draftGeometryChanged = !!editAudit.draft?.points?.length &&
           JSON.stringify(editAudit.draft.points) !== JSON.stringify(beforeRoute.points);
-        addCheck(routeEditEntered, 'Existing-route pointerdown enters routeEdit before movement', JSON.stringify({ editX, editY, editAudit }));
+        addCheck(routeEditEntered, 'Existing-route pointerdown enters routeEdit before movement', JSON.stringify({ editX, editY, editTarget, editAudit }));
         addCheck(editDraft && draftBelongsToA && draftKeepsOrigin && committedUnchanged && draftGeometryChanged,
           'Existing route edit changes only its candidate geometry before confirmation',
           JSON.stringify({ status: await page.locator('#status').innerText(), editAudit, draftBelongsToA, draftKeepsOrigin, committedUnchanged, draftGeometryChanged }));
