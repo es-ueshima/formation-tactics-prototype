@@ -771,7 +771,13 @@ try {
     window.Worker=window.__NativeMoveWorker;
     const api=window.__generalBattleTest;
     api.reset();
-    const a=api.getState().units.find(u=>u.id==='A');
+    const a=api.getUnitRefForTest('A');
+    // This case measures one unit's live route duration, not deployment
+    // congestion. Move the two stationary formations clear of the route.
+    for(const [id,x,y] of [['B',900,500],['C',1100,500]]){
+      const u=api.getUnitRefForTest(id),dx=x-u.x,dy=y-u.y;
+      api.setUnit(id,{x,y,formationSlots:u.formationSlots.map(s=>({...s,x:s.x+dx,y:s.y+dy}))});
+    }
     api.setUnit('A',{route:{
       pivot:{x:a.x,y:a.y-32},anchor:{x:0,y:-32},
       points:[{x:a.x+150,y:a.y-92}],index:0,finalAngle:Math.atan2(-60,150)-Math.atan2(-32,0),settling:false
