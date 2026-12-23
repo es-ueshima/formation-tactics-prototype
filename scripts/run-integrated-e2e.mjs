@@ -97,13 +97,28 @@ async function main() {
     }
 
     // Draw and commit a route through the production Canvas pointer handlers.
-    box = await canvas.boundingBox();
-    const startSlot = await page.evaluate(() => {
+    // Let the UI-mode resize settle, then read the Canvas rect and slot in one
+    // browser task so coordinates cannot mix pre- and post-resize geometry.
+    await page.evaluate(async () => {
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+    });
+    const pointerStart = await page.evaluate(() => {
+      const canvas = document.querySelector('#field');
+      const rect = canvas.getBoundingClientRect();
       const api = window.__generalBattleTest;
       const unit = api.getUnitRefForTest('A');
-      return api.getSoldierSlotsByUnitId('A').sort((a, b) => Math.hypot(a.x - unit.x, a.y - unit.y) - Math.hypot(b.x - unit.x, b.y - unit.y))[0];
+      const startSlot = api.getSoldierSlotsByUnitId('A')
+        .sort((a, b) => Math.hypot(a.x - unit.x, a.y - unit.y) - Math.hypot(b.x - unit.x, b.y - unit.y))[0];
+      return {
+        rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+        startSlot,
+        start: { x: rect.x + startSlot.x, y: rect.y + startSlot.y },
+      };
     });
-    const start = { x: box.x + startSlot.x, y: box.y + startSlot.y };
+    box = { x: pointerStart.rect.x, y: pointerStart.rect.y, width: pointerStart.rect.width, height: pointerStart.rect.height };
+    const startSlot = pointerStart.startSlot;
+    const start = pointerStart.start;
     const startHit = await page.evaluate(({x,y}) => window.__generalBattleTest.getPointerHitForTest({clientX:x,clientY:y}), start);
     const end = { x: start.x + 92, y: start.y - 82 };
     await page.mouse.move(start.x, start.y);
@@ -185,6 +200,19 @@ async function main() {
       }, null, { timeout: 20000 });
       presetReady = true;
     } catch {}
+    // Returning from developer UI changes the Canvas height and therefore
+    // replans routes. Wait for that production Worker too before starting ticks.
+    await page.locator('#uiModeToggle').click();
+    let playModeReservationReady = false;
+    try {
+      await page.waitForFunction(() => {
+        const api = window.__generalBattleTest;
+        const state = api.getState();
+        const schedule = api.getGlobalMoveSchedule();
+        return !state.movementPending && schedule?.active && schedule.status === 'scheduled' && schedule.routeIds.includes('B');
+      }, null, { timeout: 20000 });
+      playModeReservationReady = true;
+    } catch {}
     const orderState = await page.evaluate(() => {
       const api = window.__generalBattleTest;
       const state = api.getState();
@@ -199,10 +227,9 @@ async function main() {
       };
     });
     const bHasRoute = orderState.blueRoutes.some(item => item.id === 'B' && item.hasRoute);
-    addCheck(presetReady && !orderState.movementPending && !!orderState.schedule?.active && bHasRoute && orderState.supportCutAI,
+    addCheck(presetReady && playModeReservationReady && !orderState.movementPending && !!orderState.schedule?.active && bHasRoute && orderState.supportCutAI,
       'A-hold / B-flank / C-support plan is reserved before match start',
       JSON.stringify(orderState));
-    await page.locator('#uiModeToggle').click();
     await page.locator('#play').click();
     const fullMatch = await page.evaluate(() => window.__generalBattleTest.advanceMatchForTest(36000));
     const terminalText = /味方の勝利|敵軍の勝利|引き分け|10分経過/.test(fullMatch.status);
