@@ -109,6 +109,16 @@ async function main() {
         Math.abs(rect.height - canvas.height / dpr) < 1;
     }, null, { timeout: 15000 });
 
+    const waitForRouteCommitReady = async () => {
+      await waitForStableCanvas();
+      await page.waitForFunction(() => {
+        const api = window.__generalBattleTest;
+        const state = api.getState();
+        return !!api.getRouteDraftInfo() && !state.movementPending &&
+          !document.querySelector('#commitRoute').disabled;
+      }, null, { timeout: 20000 });
+    };
+
     // Draw and commit a route through the production Canvas pointer handlers.
     // Wait for both CSS layout and logical Canvas dimensions to stop changing.
     // A couple of animation frames can precede a delayed ResizeObserver callback.
@@ -137,7 +147,7 @@ async function main() {
     await page.mouse.up();
     let draftOk = false;
     try {
-      await page.waitForFunction(() => !document.querySelector('#commitRoute').disabled, null, { timeout: 5000 });
+      await waitForRouteCommitReady();
       draftOk = true;
     } catch {}
     const pointerAudit = await page.evaluate(({x,y}) => ({ draft: window.__generalBattleTest.getRouteDraftInfo(), hit: window.__generalBattleTest.getPointerHitForTest({clientX:x,clientY:y}) }), start);
@@ -168,7 +178,7 @@ async function main() {
         await page.mouse.up();
         let editDraft = false;
         try {
-          await page.waitForFunction(() => !document.querySelector('#commitRoute').disabled, null, { timeout: 5000 });
+          await waitForRouteCommitReady();
           editDraft = true;
         } catch {}
         addCheck(editDraft, 'Existing route can be grabbed and edited', await page.locator('#status').innerText());
