@@ -30,11 +30,15 @@ function reset(){cancelGlobalReformWorker();globalReformTaskId++;globalReform=nu
 function say(s){$('status').textContent=s}
 function presetFlankSupport(){reset();const b=units.find(u=>u.id==='B'&&u.side==='blue');if(!b)return;const anchor={x:18,y:0},pivot={x:b.x+anchor.x,y:b.y},points=[{x:w*.52,y:h*.64},{x:w*.50,y:h*.36}],last=points[points.length-1],prev=points[points.length-2];b.route={anchor,anchorSection:2,pivot,points,index:0,finalAngle:Math.atan2(last.y-prev.y,last.x-prev.x)-Math.atan2(anchor.y,anchor.x),settling:false};const y=units.find(u=>u.id==='Y'&&u.side==='red'),z=units.find(u=>u.id==='Z'&&u.side==='red');if(y){y.targetId='A';y.baseTargetId='A';y.strategicTargetId='A'}if(z){z.targetId='B';z.baseTargetId='B';z.strategicTargetId='B'}selected='B';syncTroopSelect();document.querySelectorAll('[data-unit]').forEach(b=>b.classList.toggle('active',b.dataset.unit===selected));supportCutAI=true;$('supportAI').textContent='敵AI：支援狙いON';$('supportAI').classList.add('active');say('テスト配置：Aは正面維持、BはYの側面へ迂回、CはAの後方支援。敵YはAを拘束し、敵XはCの支援接続を狙います。敵ZはBを牽制します。');requestGlobalMoveSchedule(null,false);draw()}
 function resize(){
- const r=canvas.getBoundingClientRect(),oldW=w,oldH=h,nextW=Math.max(1,r.width),nextH=Math.max(1,r.height),sx=nextW/Math.max(1,oldW),sy=nextH/Math.max(1,oldH);
+ const r=canvas.getBoundingClientRect(),oldW=w,oldH=h,nextW=Math.max(1,r.width),nextH=Math.max(1,r.height),nextDpr=Math.min(devicePixelRatio||1,2);
+ // ResizeObserver and UI-mode callbacks can fire repeatedly without a real size change.
+ // A no-op resize must not cancel or replan an in-flight movement Worker.
+ if(Math.abs(nextW-oldW)<.5&&Math.abs(nextH-oldH)<.5&&nextDpr===dpr)return;
+ const sx=nextW/Math.max(1,oldW),sy=nextH/Math.max(1,oldH);
  const pendingWasRunning=!!(globalMovePending&&globalMovePending.wasRunning),pendingDraft=globalMovePending?.draft||routeDraft,hadRoutes=units.some(u=>u.side==='blue'&&u.route&&!u.routed),hadReform=!!(globalReform&&(globalReform.active||globalReform.pending));
  if(globalMoveWorker){cancelGlobalMoveWorker();globalMoveTaskId++;globalMovePending=null}
  if(hadReform)stopReform();
- w=nextW;h=nextH;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ w=nextW;h=nextH;dpr=nextDpr;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
  for(const u of units){
   u.x*=sx;u.y*=sy;
   for(const slot of u.formationSlots||[]){slot.x*=sx;slot.y*=sy}

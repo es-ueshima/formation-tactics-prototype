@@ -828,12 +828,14 @@ try {
     const api=window.__generalBattleTest;
     api.reset();
     const route=(x,y,ex,ey)=>({pivot:{x,y},anchor:{x:0,y:0},points:[{x:ex,y:ey}],index:0,finalAngle:Math.atan2(ey-y,ex-x),settling:false});
-    const a=api.getState().units.find(u=>u.id==='A'),b=api.getState().units.find(u=>u.id==='B');
-    const slotsA=api.getSoldierSlotsByUnitId('A'),slotsB=api.getSoldierSlotsByUnitId('B');
-    const ax=100,ay=100,bx=300,by=-100;
+    const a=api.getState().units.find(u=>u.id==='A'),b=api.getState().units.find(u=>u.id==='B'),c=api.getState().units.find(u=>u.id==='C');
+    const slotsA=api.getSoldierSlotsByUnitId('A'),slotsB=api.getSoldierSlotsByUnitId('B'),slotsC=api.getSoldierSlotsByUnitId('C');
+    const ax=100,ay=100,bx=300,by=-100,cx=1000,cy=1000;
     api.setUnit('A',{x:ax,y:ay,angle:0,formationSlots:slotsA.map(s=>({...s,x:s.x+ax-a.x,y:s.y+ay-a.y})),route:route(ax,ay,500,ay)});
     api.setUnit('B',{x:bx,y:by,angle:0,formationSlots:slotsB.map(s=>({...s,x:s.x+bx-b.x,y:s.y+by-b.y})),route:route(bx,by,bx,300)});
-    api.setUnit('C',{route:null});
+    // C is intentionally stationary and outside both trajectories. Keep this
+    // fixture independent of the current canvas aspect ratio and default spawn layout.
+    api.setUnit('C',{x:cx,y:cy,formationSlots:slotsC.map(s=>({...s,x:s.x+cx-c.x,y:s.y+cy-c.y})),route:null});
     api.requestGlobalMoveSchedule(null,false);
   });
   await page.waitForFunction(() => !window.__generalBattleTest.getGlobalMovePending(),null,{timeout:10000});
