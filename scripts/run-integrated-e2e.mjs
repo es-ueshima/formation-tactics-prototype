@@ -176,6 +176,7 @@ async function main() {
         const editY = box.y + pivot.y + (firstPoint.y - pivot.y) * 0.75;
         await page.mouse.move(editX, editY);
         await page.mouse.down();
+        const routeEditEntered = await page.evaluate(() => window.__generalBattleTest.getState().hasRouteEdit);
         await page.mouse.move(editX + 8, editY - 28, { steps: 6 });
         await page.mouse.up();
         let editDraft = false;
@@ -183,7 +184,21 @@ async function main() {
           await waitForRouteCommitReady();
           editDraft = true;
         } catch {}
-        addCheck(editDraft, 'Existing route can be grabbed and edited', await page.locator('#status').innerText());
+        const editAudit = await page.evaluate(() => ({
+          draft: window.__generalBattleTest.getRouteDraftInfo(),
+          committed: window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route,
+        }));
+        const draftBelongsToA = editAudit.draft?.unitId === 'A';
+        const draftKeepsOrigin = !!editAudit.draft &&
+          JSON.stringify(editAudit.draft.pivot) === JSON.stringify(beforeRoute.pivot) &&
+          JSON.stringify(editAudit.draft.anchor) === JSON.stringify(beforeRoute.anchor);
+        const committedUnchanged = JSON.stringify(editAudit.committed) === JSON.stringify(beforeRoute);
+        const draftGeometryChanged = !!editAudit.draft?.points?.length &&
+          JSON.stringify(editAudit.draft.points) !== JSON.stringify(beforeRoute.points);
+        addCheck(routeEditEntered, 'Existing-route pointerdown enters routeEdit before movement', JSON.stringify({ editX, editY, editAudit }));
+        addCheck(editDraft && draftBelongsToA && draftKeepsOrigin && committedUnchanged && draftGeometryChanged,
+          'Existing route edit changes only its candidate geometry before confirmation',
+          JSON.stringify({ status: await page.locator('#status').innerText(), editAudit, draftBelongsToA, draftKeepsOrigin, committedUnchanged, draftGeometryChanged }));
         if (editDraft) {
           await page.locator('#commitRoute').click();
           let editCommitted = false;
