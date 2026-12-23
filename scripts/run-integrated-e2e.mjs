@@ -96,21 +96,22 @@ async function main() {
       addCheck(result?.passed === expected && result?.total === expected, label, JSON.stringify(result));
     }
 
-    const waitForStableCanvas = async () => page.waitForFunction(() => {
+    const waitForStableCanvas = async (stableMs = 700) => page.waitForFunction(stableMs => {
       const canvas = document.querySelector('#field');
       const rect = canvas.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
       const signature = [rect.x, rect.y, rect.width, rect.height, canvas.width / dpr, canvas.height / dpr]
         .map(value => Math.round(value * 100) / 100).join(':');
       const previous = window.__e2eCanvasStable;
-      const count = previous?.signature === signature ? previous.count + 1 : 0;
-      window.__e2eCanvasStable = { signature, count };
-      return count >= 8 && Math.abs(rect.width - canvas.width / dpr) < 1 &&
+      const since = previous?.signature === signature ? previous.since : performance.now();
+      window.__e2eCanvasStable = { signature, since };
+      return performance.now() - since >= stableMs &&
+        Math.abs(rect.width - canvas.width / dpr) < 1 &&
         Math.abs(rect.height - canvas.height / dpr) < 1;
-    }, null, { timeout: 15000 });
+    }, stableMs, { timeout: 20000 });
 
     const waitForRouteCommitReady = async () => {
-      await waitForStableCanvas();
+      await waitForStableCanvas(1000);
       await page.waitForFunction(() => {
         const api = window.__generalBattleTest;
         const state = api.getState();
@@ -122,7 +123,7 @@ async function main() {
     // Draw and commit a route through the production Canvas pointer handlers.
     // Wait for both CSS layout and logical Canvas dimensions to stop changing.
     // A couple of animation frames can precede a delayed ResizeObserver callback.
-    await waitForStableCanvas();
+    await waitForStableCanvas(1000);
     const pointerStart = await page.evaluate(() => {
       const canvas = document.querySelector('#field');
       const rect = canvas.getBoundingClientRect();
@@ -238,8 +239,8 @@ async function main() {
         const previous = window.__e2eReservationStable;
         const since = ready && previous?.signature === signature ? previous.since : performance.now();
         window.__e2eReservationStable = { signature, since };
-        return ready && performance.now() - since >= 500;
-      }, null, { timeout: 25000 });
+        return ready && performance.now() - since >= 1200;
+      }, null, { timeout: 40000 });
       playModeReservationReady = true;
     } catch {}
     const orderState = await page.evaluate(() => {
@@ -260,7 +261,10 @@ async function main() {
       'A-hold / B-flank / C-support plan is reserved before match start',
       JSON.stringify(orderState));
     await page.locator('#play').click();
-    const fullMatch = await page.evaluate(() => window.__generalBattleTest.advanceMatchForTest(36000));
+    await page.waitForTimeout(250);
+    const reservationStillReady = await page.evaluate(() => { const api=window.__generalBattleTest, state=api.getState(), schedule=api.getGlobalMoveSchedule(); return !state.movementPending && !!schedule?.active && schedule.status==='scheduled' && schedule.routeIds.includes('B'); });
+    addCheck(reservationStillReady, 'A/B/C reservation remains settled immediately before match start');
+    const fullMatch = reservationStillReady ? await page.evaluate(() => window.__generalBattleTest.advanceMatchForTest(36000)) : {ticks:0,elapsed:0,running:false,status:'移動予約未完了のため試合開始を中止',clock:await page.locator('#matchClock').innerText(),units:[]};
     const terminalText = /味方の勝利|敵軍の勝利|引き分け|10分経過/.test(fullMatch.status);
     addCheck(fullMatch.ticks > 0 && fullMatch.elapsed > 0 && !fullMatch.running && terminalText,
       'Ordered 3v3 match reaches a terminal result from the production initial setup',
