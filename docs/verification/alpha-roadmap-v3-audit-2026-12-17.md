@@ -60,3 +60,45 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 ## 次の作業
 
 フェーズ0の残りとして、No.355ハーネスと統合E2Eランナーの実行条件・必要依存・起動方法を確定する。その後フェーズ1で、Chromiumのページ遷移制限を回避できる実行環境を使い、実際のブラウザ実行ログを取得する。
+
+
+---
+
+## 6. 2026-12-23 進捗・実行計画（E2E収束）
+
+### 現在地
+
+- 作業ブランチ：`ci/circleci-e2e-runner`
+- PR：[#2 Add external CircleCI Playwright E2E runner](https://github.com/es-ueshima/formation-tactics-prototype/pull/2)（draft、未マージ）
+- 最新コミット：`5ef74c7c366f963b14531cb1711401dce2d4d0c6`
+- 最新コミットのCircleCI：**FAILURE**。失敗ジョブは [CircleCI job](https://app.circleci.com/workflow/5b37243c-649c-4844-9a1f-090c011b16d2/job/458191bf-f861-4241-a123-ed87cb826fe6)。
+- 直前のログで確認できた範囲：Formation layout 2/2 PASS、Route polyline 3/3 PASS、統合Chromium E2E 29/29 PASS。No.355は多数のケースを通過した後、Canvasリサイズ時のY座標スケーリング検査で停止。
+- 上記29/29は独立した統合E2Eスイートの結果であり、No.355を含む全体PASSではない。
+- 最新コミットはCanvas親要素をResizeObserverで監視する修正。修正後のジョブはFAILUREだが、GitHub上のstatus APIだけでは失敗箇所・ログ本文を取得できていない。修正が原因と断定せず、CircleCIの失敗ログで切り分ける。
+
+### 作業の担当境界
+
+| 作業 | 実施場所 | 理由 |
+|---|---|---|
+| ソースコード・テスト・設定の修正 | GitHubブランチ／PR | 差分を追跡し、レビュー可能な形で残す |
+| ロードマップ・調査記録・PR説明の更新 | GitHub | 作業履歴と判断をリポジトリに集約する |
+| コミット状態・PR状態・差分確認 | GitHub | API／Webで確認できる |
+| 実Chromium、Canvas、Pointer、Workerを使うE2E | CircleCI | 実ブラウザを動かす実行基盤が必要 |
+| CircleCI失敗ログの取得・実行結果確認 | CircleCI | GitHubのstatusは成否とジョブURLまで。詳細ログはCircleCI側 |
+| GitHub Actions | **使用しない** | 本プロジェクトの実行方針外 |
+
+### 残作業チェックリスト（順番を固定）
+
+1. [ ] CircleCI最新失敗ログを取得し、最初の失敗テスト・assertion・実測値を特定する。
+2. [ ] 失敗を「製品コードの不具合」「テストfixture／入力の誤り」「非同期タイミング・待機条件」のいずれかに分類する。根拠なしに許容誤差を広げない。
+3. [ ] 原因に対応する最小修正をGitHubブランチへコミットする。必要なら失敗再現の診断情報もテストに追加する。
+4. [ ] CircleCIを再実行し、Formation layout 2/2、Route polyline 3/3、統合Chromium E2E 29/29、No.355全ケースを確認する。
+5. [ ] 全スイートが同一コミットでPASSしたら、PR説明と本ロードマップに最終結果・SHAを記録する。
+6. [ ] PRはレビュー可能な状態に整える。ただし、**マージはユーザーの明示許可があるまで行わない**。
+
+### 完了条件・作業の打ち切り条件
+
+- 完了条件は「No.355単体の全ケースPASS」だけではなく、同じコミットで3つの実行群すべてがPASSし、CircleCIの成功ステータスが確認できること。
+- 失敗が続く場合は、1回の失敗につき原因を1つに絞って修正する。別の問題を先回りで大量追加しない。
+- 新しいNo.番号を増やさない。既存No.355ハーネスの回帰ケースを整理して使う。
+- このE2E収束作業の目的は、移動予約・経路編集・Canvas入力・Worker非同期処理の実行時信頼性を確認すること。これをゲーム全体の完成や面白さの証明とは扱わない。
