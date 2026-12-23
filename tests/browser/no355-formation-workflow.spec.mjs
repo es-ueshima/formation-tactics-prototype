@@ -2037,7 +2037,7 @@ try {
     window.__no385ResizeAfter={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule()};
   });
   const resize385=await page.evaluate(()=>({firstTerminated:window.__no385ResizeBefore.first.terminated,pending:window.__no385ResizeBefore.pending,draft:window.__no385ResizeBefore.draft,runningBefore:window.__no385ResizeBefore.running,route:window.__no385ResizeBefore.route,after:window.__no385ResizeAfter}));
-  assert.equal(resize385.firstTerminated,true);assert.equal(resize385.pending.wasRunning,true);assert.equal(resize385.runningBefore,false);assert.equal(resize385.draft.unitId,'B');assert.ok(resize385.route.points.length>0);
+  assert.equal(resize385.firstTerminated,true);assert.equal(resize385.pending.wasRunning,true);assert.equal(resize385.runningBefore,false);assert.equal(resize385.draft.unitId,'B');assert.ok(resize385.draft.points.length>0);
   assert.equal(resize385.after.running,true);assert.equal(resize385.after.pending,null);assert.equal(resize385.after.draft,null);assert.deepEqual(resize385.after.schedule.routeIds,['B']);
   record('resize replacement Worker preserves initial running state and transformed draft',async()=>{});
 
