@@ -98,8 +98,13 @@ async function main() {
 
     // Draw and commit a route through the production Canvas pointer handlers.
     box = await canvas.boundingBox();
-    const startSlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
+    const startSlot = await page.evaluate(() => {
+      const api = window.__generalBattleTest;
+      const unit = api.getUnitRefForTest('A');
+      return api.getSoldierSlotsByUnitId('A').sort((a, b) => Math.hypot(a.x - unit.x, a.y - unit.y) - Math.hypot(b.x - unit.x, b.y - unit.y))[0];
+    });
     const start = { x: box.x + startSlot.x, y: box.y + startSlot.y };
+    const startHit = await page.evaluate(({x,y}) => window.__generalBattleTest.getPointerHitForTest({clientX:x,clientY:y}), start);
     const end = { x: start.x + 92, y: start.y - 82 };
     await page.mouse.move(start.x, start.y);
     await page.mouse.down();
@@ -110,8 +115,8 @@ async function main() {
       await page.waitForFunction(() => !document.querySelector('#commitRoute').disabled, null, { timeout: 5000 });
       draftOk = true;
     } catch {}
-    const pointerAudit = await page.evaluate(() => ({ draft: window.__generalBattleTest.getRouteDraftInfo(), hit: window.__generalBattleTest.getPointerHitForTest({clientX:0,clientY:0}) }));
-    addCheck(draftOk, 'Canvas Pointer drag creates a confirmable route draft', JSON.stringify({status: await page.locator('#status').innerText(), pointerAudit}));
+    const pointerAudit = await page.evaluate(({x,y}) => ({ draft: window.__generalBattleTest.getRouteDraftInfo(), hit: window.__generalBattleTest.getPointerHitForTest({clientX:x,clientY:y}) }), start);
+    addCheck(draftOk, 'Canvas Pointer drag creates a confirmable route draft', JSON.stringify({status: await page.locator('#status').innerText(), startSlot, startHit, pointerAudit}));
 
     if (draftOk) {
       await page.locator('#commitRoute').click();
