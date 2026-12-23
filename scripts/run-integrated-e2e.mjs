@@ -96,13 +96,23 @@ async function main() {
       addCheck(result?.passed === expected && result?.total === expected, label, JSON.stringify(result));
     }
 
+    const waitForStableCanvas = async () => page.waitForFunction(() => {
+      const canvas = document.querySelector('#field');
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const signature = [rect.x, rect.y, rect.width, rect.height, canvas.width / dpr, canvas.height / dpr]
+        .map(value => Math.round(value * 100) / 100).join(':');
+      const previous = window.__e2eCanvasStable;
+      const count = previous?.signature === signature ? previous.count + 1 : 0;
+      window.__e2eCanvasStable = { signature, count };
+      return count >= 8 && Math.abs(rect.width - canvas.width / dpr) < 1 &&
+        Math.abs(rect.height - canvas.height / dpr) < 1;
+    }, null, { timeout: 15000 });
+
     // Draw and commit a route through the production Canvas pointer handlers.
-    // Let the UI-mode resize settle, then read the Canvas rect and slot in one
-    // browser task so coordinates cannot mix pre- and post-resize geometry.
-    await page.evaluate(async () => {
-      await new Promise(requestAnimationFrame);
-      await new Promise(requestAnimationFrame);
-    });
+    // Wait for both CSS layout and logical Canvas dimensions to stop changing.
+    // A couple of animation frames can precede a delayed ResizeObserver callback.
+    await waitForStableCanvas();
     const pointerStart = await page.evaluate(() => {
       const canvas = document.querySelector('#field');
       const rect = canvas.getBoundingClientRect();
@@ -200,17 +210,26 @@ async function main() {
       }, null, { timeout: 20000 });
       presetReady = true;
     } catch {}
-    // Returning from developer UI changes the Canvas height and therefore
-    // replans routes. Wait for that production Worker too before starting ticks.
+    // Returning from developer UI changes Canvas height and replans routes.
+    // Wait for final layout, then require the B reservation to remain settled,
+    // avoiding a transient gap before ResizeObserver starts the replacement Worker.
     await page.locator('#uiModeToggle').click();
     let playModeReservationReady = false;
     try {
+      await waitForStableCanvas();
       await page.waitForFunction(() => {
         const api = window.__generalBattleTest;
         const state = api.getState();
         const schedule = api.getGlobalMoveSchedule();
-        return !state.movementPending && schedule?.active && schedule.status === 'scheduled' && schedule.routeIds.includes('B');
-      }, null, { timeout: 20000 });
+        const rect = document.querySelector('#field').getBoundingClientRect();
+        const signature = [rect.x, rect.y, rect.width, rect.height, schedule?.status, ...(schedule?.routeIds || [])]
+          .map(value => String(value)).join(':');
+        const ready = !state.movementPending && schedule?.active && schedule.status === 'scheduled' && schedule.routeIds.includes('B');
+        const previous = window.__e2eReservationStable;
+        const since = ready && previous?.signature === signature ? previous.since : performance.now();
+        window.__e2eReservationStable = { signature, since };
+        return ready && performance.now() - since >= 500;
+      }, null, { timeout: 25000 });
       playModeReservationReady = true;
     } catch {}
     const orderState = await page.evaluate(() => {

@@ -1784,7 +1784,8 @@ try {
   const errorAudit=await page.evaluate(()=>({terminated:window.__no381Error.candidate.terminated,before:window.__no381Error.before,after:window.__no381Error.after,aStart:window.__no381Error.aStart,aAfter:window.__no381Error.aAfter,draft:window.__no381Error.draft,pending:window.__no381Error.pending,running:window.__no381Error.state.running,buttons:window.__no381Error.buttons,cancel:window.__no381ErrorCancel}));
   assert.equal(errorAudit.terminated,true);
   assert.deepEqual(errorAudit.after.routeIds,errorAudit.before.routeIds);
-  assert.equal(errorAudit.after.status,'scheduled');
+  assert.equal(errorAudit.after.status,'candidate-blocked','candidate Worker error preserves the prior schedule until retry resolves');
+  assert.equal(errorAudit.after.lastError,'worker-error');
   assert.equal(errorAudit.aAfter,errorAudit.aStart);
   assert.equal(errorAudit.draft.unitId,'B');
   assert.equal(errorAudit.pending,null);
@@ -1794,9 +1795,12 @@ try {
   assert.equal(errorAudit.cancel.draft,null);
   assert.equal(errorAudit.cancel.pending.hasDraft,false);
   assert.deepEqual(errorAudit.cancel.worker.message.units.filter(u=>u.route).map(u=>u.id),['A']);
-  assert.equal(errorAudit.cancel.schedule.status,'scheduled');
+  assert.equal(errorAudit.cancel.schedule.status,'candidate-blocked','the previous schedule remains visible while its replacement Worker is pending');
   await page.evaluate(()=>{const w=window.__no381ErrorCancel.worker;w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[7,0,0],end:7,minGap:20});});
-  assert.deepEqual((await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule())).routeIds,['A']);
+  const errorRetrySchedule=await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule());
+  assert.deepEqual(errorRetrySchedule.routeIds,['A']);
+  assert.equal(errorRetrySchedule.status,'scheduled');
+  assert.equal(errorRetrySchedule.lastError,undefined);
   record('candidate Worker error preserves active schedule; draft cancel re-reserves only existing route',async()=>{});
 
 
