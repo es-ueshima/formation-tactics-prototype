@@ -800,9 +800,15 @@ try {
     if(!live.route){completedElapsed=live.elapsed;break;}
   }
   assert.equal(live.route,null,'production moveBlue should finish the route');
-  const actualDuration=completedElapsed-planned.schedule.startElapsed-moveDelay;
+  // routeCompletedAt records the movement's actual arrival tick. The route
+  // object is cleared by the following schedule/state reconciliation, so the
+  // first observed null route can lag arrival by one or more fixed ticks.
+  const routeCompletedAt=live.unit.routeCompletedAt;
+  assert.ok(Number.isFinite(routeCompletedAt),
+    'live moveBlue should record the route arrival tick: '+JSON.stringify({completedElapsed,unit:live.unit,schedule:live.schedule}));
+  const actualDuration=routeCompletedAt-planned.schedule.startElapsed-moveDelay;
   assert.ok(Math.abs(actualDuration-plannedDuration)<=1/60+1e-6,
-    'live route duration should match Worker prediction within one fixed tick: '+JSON.stringify({actualDuration,plannedDuration,difference:actualDuration-plannedDuration,startElapsed:planned.schedule.startElapsed,moveDelay,completedElapsed,routeAtCompletion:live.route,unit:live.unit}));
+    'live route arrival should match Worker prediction within one fixed tick: '+JSON.stringify({actualDuration,plannedDuration,difference:actualDuration-plannedDuration,startElapsed:planned.schedule.startElapsed,moveDelay,routeCompletedAt,routeRemovalObservedAt:completedElapsed,routeAtCompletion:live.route,unit:live.unit}));
   await page.evaluate(() => window.__generalBattleTest.step(1/60));
   live=await page.evaluate(() => ({schedule:window.__generalBattleTest.getGlobalMoveSchedule()}));
   assert.equal(live.schedule.active,false,'schedule should become inactive after all routes complete');
