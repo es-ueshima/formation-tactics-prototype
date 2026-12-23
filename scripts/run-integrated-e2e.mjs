@@ -98,7 +98,8 @@ async function main() {
 
     // Draw and commit a route through the production Canvas pointer handlers.
     box = await canvas.boundingBox();
-    const start = { x: box.x + 0.22 * box.width + 6, y: box.y + 0.34 * box.height - 32 };
+    const startSlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
+    const start = { x: box.x + startSlot.x, y: box.y + startSlot.y };
     const end = { x: start.x + 92, y: start.y - 82 };
     await page.mouse.move(start.x, start.y);
     await page.mouse.down();
@@ -109,7 +110,8 @@ async function main() {
       await page.waitForFunction(() => !document.querySelector('#commitRoute').disabled, null, { timeout: 5000 });
       draftOk = true;
     } catch {}
-    addCheck(draftOk, 'Canvas Pointer drag creates a confirmable route draft', await page.locator('#status').innerText());
+    const pointerAudit = await page.evaluate(() => ({ draft: window.__generalBattleTest.getRouteDraftInfo(), hit: window.__generalBattleTest.getPointerHitForTest({clientX:0,clientY:0}) }));
+    addCheck(draftOk, 'Canvas Pointer drag creates a confirmable route draft', JSON.stringify({status: await page.locator('#status').innerText(), pointerAudit}));
 
     if (draftOk) {
       await page.locator('#commitRoute').click();
@@ -184,7 +186,8 @@ async function main() {
       const routes = api.getRoutes();
       return {
         movementPending: state.movementPending,
-        schedule: state.globalMovement,
+        schedule: api.getGlobalMoveSchedule(),
+        canvas: document.querySelector('#field').getBoundingClientRect().toJSON(),
         blueRoutes: routes.map(item => ({ id: item.id, hasRoute: !!item.route && item.route.points.length >= 2 })),
         supportCutAI: state.supportCutAI,
         startB: state.units.find(unit => unit.id === 'B'),

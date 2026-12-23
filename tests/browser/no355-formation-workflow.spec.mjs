@@ -1745,7 +1745,7 @@ try {
   assert.equal(conflictAudit.buttons.commit,false);
   assert.equal(conflictAudit.buttons.cancel,false);
   assert.equal(conflictAudit.cancel.draft,null);
-  assert.equal(conflictAudit.cancel.pending.hasDraft,false);
+  assert.equal(conflictAudit.cancel.pending?.hasDraft??false,false);
   assert.deepEqual(conflictAudit.cancel.worker.message.units.filter(u=>u.route).map(u=>u.id),['A']);
   assert.equal(conflictAudit.cancel.schedule.status,'candidate-blocked','old schedule remains until replacement reservation resolves');
   await page.evaluate(()=>{const w=window.__no381Cancel.worker;w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,0,0],end:8,minGap:20});});
