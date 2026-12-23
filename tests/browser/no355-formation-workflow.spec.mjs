@@ -1328,11 +1328,11 @@ try {
     api.setUnit('A',{route});
     api.requestGlobalMoveSchedule(null,false);
     const old=workers.at(-1),before=old.message.units.find(v=>v.id==='A').route.points[0];
-    const canvas=document.querySelector('#field'),rect=canvas.getBoundingClientRect();
+    const canvas=document.querySelector('#field'),rect=canvas.getBoundingClientRect(),logicalBefore={width:canvas.width,height:canvas.height,dpr:window.devicePixelRatio||1};
     Object.defineProperty(canvas,'getBoundingClientRect',{configurable:true,value:()=>({...rect,width:rect.width*1.25,height:rect.height*1.2,right:rect.left+rect.width*1.25,bottom:rect.top+rect.height*1.2})});
     api.resize();
     const latest=workers.at(-1);
-    window.__no376Resize={old,latest,before,after:latest.message.units.find(v=>v.id==='A').route.points[0],taskId:latest.message.taskId};
+    window.__no376Resize={old,latest,before,after:latest.message.units.find(v=>v.id==='A').route.points[0],taskId:latest.message.taskId,rectBefore:{width:rect.width,height:rect.height},logicalBefore,logicalAfter:{width:canvas.width,height:canvas.height,dpr:window.devicePixelRatio||1}};
   });
   const resizeAudit=await page.evaluate(()=>({oldTerminated:window.__no376Resize.old.terminated,workers:window.__no376Resize.latest.message.units,taskId:window.__no376Resize.taskId,before:window.__no376Resize.before,after:window.__no376Resize.after,pending:window.__generalBattleTest.getGlobalMovePending()}));
   assert.equal(resizeAudit.oldTerminated,true,'resize terminates the worker calculated from old canvas dimensions');
