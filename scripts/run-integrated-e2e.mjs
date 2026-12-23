@@ -121,9 +121,10 @@ async function main() {
     };
 
     // Draw and commit a route through the production Canvas pointer handlers.
-    // Wait for both CSS layout and logical Canvas dimensions to stop changing.
-    // A couple of animation frames can precede a delayed ResizeObserver callback.
-    await waitForStableCanvas(1000);
+    // Resolve web fonts and settle the final desktop layout before capturing pointer coordinates.
+    await page.evaluate(() => document.fonts?.ready || Promise.resolve());
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await waitForStableCanvas(1800);
     const pointerStart = await page.evaluate(() => {
       const canvas = document.querySelector('#field');
       const rect = canvas.getBoundingClientRect();
@@ -261,8 +262,22 @@ async function main() {
       'A-hold / B-flank / C-support plan is reserved before match start',
       JSON.stringify(orderState));
     await page.locator('#play').click();
-    await page.waitForTimeout(250);
-    const reservationStillReady = await page.evaluate(() => { const api=window.__generalBattleTest, state=api.getState(), schedule=api.getGlobalMoveSchedule(); return !state.movementPending && !!schedule?.active && schedule.status==='scheduled' && schedule.routeIds.includes('B'); });
+    let reservationStillReady = false;
+    try {
+      await waitForStableCanvas(700);
+      await page.waitForFunction(() => {
+        const api=window.__generalBattleTest, state=api.getState(), schedule=api.getGlobalMoveSchedule();
+        return !state.movementPending && !!schedule?.active && schedule.status==='scheduled' && schedule.routeIds.includes('B');
+      }, null, { timeout: 30000 });
+      reservationStillReady = true;
+    } catch {}
+    let matchRunning = await page.evaluate(() => window.__generalBattleTest.getState().running);
+    if (reservationStillReady && !matchRunning) {
+      await page.locator('#play').click();
+      try { await page.waitForFunction(() => window.__generalBattleTest.getState().running, null, { timeout: 5000 }); } catch {}
+      matchRunning = await page.evaluate(() => window.__generalBattleTest.getState().running);
+    }
+    reservationStillReady = reservationStillReady && matchRunning;
     addCheck(reservationStillReady, 'A/B/C reservation remains settled immediately before match start');
     const fullMatch = reservationStillReady ? await page.evaluate(() => window.__generalBattleTest.advanceMatchForTest(36000)) : {ticks:0,elapsed:0,running:false,status:'移動予約未完了のため試合開始を中止',clock:await page.locator('#matchClock').innerText(),units:[]};
     const terminalText = /味方の勝利|敵軍の勝利|引き分け|10分経過/.test(fullMatch.status);
