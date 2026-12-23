@@ -2049,11 +2049,11 @@ try {
     api.reset();const b=api.getUnitRefForTest('B'),route={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+15,y:b.y+125}],index:0,finalAngle:Math.PI/2,settling:false};
     api.setRouteDraftForTest('B',route);api.setRunning(true);api.commitRouteDraft();const first=workers.at(-1);
     api.resize();const second=workers.at(-1);api.resize();const third=workers.at(-1);
-    window.__no386RepeatedBefore={first,second,third,pending:api.getGlobalMovePending(),running:api.getState().running,draft:api.getRouteDraftInfo()};
+    window.__no386RepeatedBefore={firstTerminated:first.terminated,secondTerminated:second.terminated,thirdTerminated:third.terminated,pending:api.getGlobalMovePending(),running:api.getState().running,draft:api.getRouteDraftInfo()};
     third.reply({taskId:third.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
     window.__no386RepeatedAfter={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule()};
   });
-  const repeated386=await page.evaluate(()=>({first:window.__no386RepeatedBefore.first.terminated,second:window.__no386RepeatedBefore.second.terminated,third:window.__no386RepeatedBefore.third.terminated,pending:window.__no386RepeatedBefore.pending,runningBefore:window.__no386RepeatedBefore.running,draft:window.__no386RepeatedBefore.draft,after:window.__no386RepeatedAfter}));
+  const repeated386=await page.evaluate(()=>({first:window.__no386RepeatedBefore.firstTerminated,second:window.__no386RepeatedBefore.secondTerminated,third:window.__no386RepeatedBefore.thirdTerminated,pending:window.__no386RepeatedBefore.pending,runningBefore:window.__no386RepeatedBefore.running,draft:window.__no386RepeatedBefore.draft,after:window.__no386RepeatedAfter}));
   assert.equal(repeated386.first,true);assert.equal(repeated386.second,true);assert.equal(repeated386.third,false);assert.equal(repeated386.pending.wasRunning,true);assert.equal(repeated386.runningBefore,false);assert.equal(repeated386.draft.unitId,'B');
   assert.equal(repeated386.after.running,true);assert.equal(repeated386.after.pending,null);assert.equal(repeated386.after.draft,null);assert.deepEqual(repeated386.after.schedule.routeIds,['B']);
   record('two consecutive resize generations preserve initial running state and latest draft',async()=>{});
