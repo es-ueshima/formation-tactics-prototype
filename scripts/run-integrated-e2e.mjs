@@ -180,6 +180,15 @@ async function main() {
       // so later pointer edits are compared in the same logical coordinate space.
       await waitForStableCanvas(1800);
       try { await waitForScheduledReservation('A'); } catch {}
+      // Freeze the live battle before checking that route editing changes only a candidate.
+      // Otherwise a moving unit can legitimately translate its route pivot while the
+      // pointer gesture is in progress, which is unrelated to candidate isolation.
+      const battleWasRunning = await page.evaluate(() => window.__generalBattleTest.getState().running);
+      if (battleWasRunning) {
+        await page.locator('#play').click();
+        await page.waitForFunction(() => !window.__generalBattleTest.getState().running, null, { timeout: 5000 });
+      }
+      await waitForStableCanvas(700);
       // Capture the committed route and the coordinate transform atomically.
       // A responsive layout update between separate reads can otherwise make the
       // pointer target and comparison baseline refer to different Canvas spaces.
