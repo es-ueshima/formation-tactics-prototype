@@ -2744,10 +2744,10 @@ try {
   assert.equal(mixedReplanRace395.schedule.completedAt,undefined);
   assert.equal(mixedReplanRace395.schedule.interruptedAt,undefined);
   assert.equal(mixedReplanRace395.pendingAfter,null);
-  assert.equal(mixedReplanRace395.units.find(u=>u.id==='A').route,null);
+  assert.equal(mixedReplanRace395.units.find(u=>u.id==='A').route??null,null,'naturally completed A must have no committed route');
   assert.equal(mixedReplanRace395.units.find(u=>u.id==='A').routeCompletedAt,mixedReplanRace395.at);
   assert.notEqual(mixedReplanRace395.units.find(u=>u.id==='B').route,null);
-  assert.equal(mixedReplanRace395.units.find(u=>u.id==='C').route,null);
+  assert.equal(mixedReplanRace395.units.find(u=>u.id==='C').route??null,null,'routed C must have no committed route');
   record('mixed-terminal survivor replan invalidates stale Worker and commits only latest B route',async()=>{});
 
 
