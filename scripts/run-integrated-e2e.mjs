@@ -180,12 +180,16 @@ async function main() {
       // so later pointer edits are compared in the same logical coordinate space.
       await waitForStableCanvas(1800);
       try { await waitForScheduledReservation('A'); } catch {}
-      const beforeRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route);
-      if (beforeRoute?.points?.length) {
-        const editTarget = await page.evaluate(route => {
-          const canvas=document.querySelector('#field'),rect=canvas.getBoundingClientRect();
-          const api=window.__generalBattleTest;
-          const metrics=api.getPointerHitForTest({clientX:rect.x,clientY:rect.y}).logicalSize;
+      // Capture the committed route and the coordinate transform atomically.
+      // A responsive layout update between separate reads can otherwise make the
+      // pointer target and comparison baseline refer to different Canvas spaces.
+      const routeBaseline = await page.evaluate(() => {
+        const canvas=document.querySelector('#field'),rect=canvas.getBoundingClientRect();
+        const route=window.__generalBattleTest.getRoutes().find(item=>item.id==='A')?.route;
+        const api=window.__generalBattleTest;
+        const metrics=api.getPointerHitForTest({clientX:rect.x,clientY:rect.y}).logicalSize;
+        let target=null;
+        if(route?.points?.length){
           let best=null;
           // Route editing intentionally yields to soldier selection inside the 25px hit radius.
           // Search every remaining segment, not only the first short segment near the formation.
@@ -196,8 +200,13 @@ async function main() {
             const hit=api.getPointerHitForTest({clientX:client.x,clientY:client.y}),nearestDistance=hit.nearest[0]?.d??Infinity;
             if(!best||nearestDistance>best.nearestDistance)best={x:client.x,y:client.y,logical,nearestDistance,rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},logicalSize:metrics,segment};
           }
-          return best;
-        }, beforeRoute);
+          target=best;
+        }
+        return {route,rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},target};
+      });
+      const beforeRoute=routeBaseline.route,beforeRect=routeBaseline.rect;
+      if (beforeRoute?.points?.length) {
+        const editTarget = routeBaseline.target;
         const editX = editTarget.x;
         const editY = editTarget.y;
         await page.mouse.move(editX, editY);
@@ -210,21 +219,35 @@ async function main() {
           await waitForRouteCommitReady();
           editDraft = true;
         } catch {}
-        const editAudit = await page.evaluate(() => ({
-          draft: window.__generalBattleTest.getRouteDraftInfo(),
-          committed: window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route,
-        }));
+        const editAudit = await page.evaluate(() => {
+          const rect=document.querySelector('#field').getBoundingClientRect();
+          return {
+            draft: window.__generalBattleTest.getRouteDraftInfo(),
+            committed: window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route,
+            rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},
+          };
+        });
+        // resize() intentionally scales committed route geometry when the responsive
+        // Canvas changes size. Compare against the same route transformed into the
+        // post-edit logical coordinate space; anchor is a local vector and is not scaled.
+        const sx=editAudit.rect.width/Math.max(1,beforeRect.width);
+        const sy=editAudit.rect.height/Math.max(1,beforeRect.height);
+        const expectedRoute={
+          ...beforeRoute,
+          pivot:{x:beforeRoute.pivot.x*sx,y:beforeRoute.pivot.y*sy},
+          points:beforeRoute.points.map(p=>({x:p.x*sx,y:p.y*sy})),
+        };
         const draftBelongsToA = editAudit.draft?.unitId === 'A';
         const draftKeepsOrigin = !!editAudit.draft &&
-          JSON.stringify(editAudit.draft.pivot) === JSON.stringify(beforeRoute.pivot) &&
-          JSON.stringify(editAudit.draft.anchor) === JSON.stringify(beforeRoute.anchor);
-        const committedUnchanged = JSON.stringify(editAudit.committed) === JSON.stringify(beforeRoute);
+          JSON.stringify(editAudit.draft.pivot) === JSON.stringify(expectedRoute.pivot) &&
+          JSON.stringify(editAudit.draft.anchor) === JSON.stringify(expectedRoute.anchor);
+        const committedUnchanged = JSON.stringify(editAudit.committed) === JSON.stringify(expectedRoute);
         const draftGeometryChanged = !!editAudit.draft?.points?.length &&
-          JSON.stringify(editAudit.draft.points) !== JSON.stringify(beforeRoute.points);
+          JSON.stringify(editAudit.draft.points) !== JSON.stringify(expectedRoute.points);
         addCheck(routeEditEntered, 'Existing-route pointerdown enters routeEdit before movement', JSON.stringify({ editX, editY, editTarget, editAudit }));
         addCheck(editDraft && draftBelongsToA && draftKeepsOrigin && committedUnchanged && draftGeometryChanged,
           'Existing route edit changes only its candidate geometry before confirmation',
-          JSON.stringify({ status: await page.locator('#status').innerText(), editAudit, draftBelongsToA, draftKeepsOrigin, committedUnchanged, draftGeometryChanged }));
+          JSON.stringify({ status: await page.locator('#status').innerText(), beforeRoute, beforeRect, expectedRoute, editAudit, draftBelongsToA, draftKeepsOrigin, committedUnchanged, draftGeometryChanged }));
         if (editDraft) {
           await page.locator('#commitRoute').click();
           let editCommitted = false;
