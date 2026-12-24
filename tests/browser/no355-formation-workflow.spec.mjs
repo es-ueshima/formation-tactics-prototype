@@ -496,6 +496,7 @@ try {
   await page.mouse.move(routeMidScreen.x+35,routeMidScreen.y+45,{steps:5});
   await page.mouse.up();
   assert.equal((await state()).hasRouteDraft,true,'route edit should produce a draft while reservation is pending');
+  assert.equal((await state()).routeDraftSharesCommittedPivot,false,'edited route draft must own an independent pivot so resize cannot scale the committed pivot twice');
   assert.equal((await state()).movementPending,true,'editing alone must not silently replace the pending reservation');
   assert.equal((await unitA()).routeCompletedAt,999,'an uncommitted edit must not clear the old marker');
   await click('commitRoute');
@@ -3613,6 +3614,7 @@ try {
   assert.equal(recoveredPaused407.completed.schedule.status,'complete');
   assert.ok(Number.isFinite(recoveredPaused407.completed.schedule.completedAt));
   assert.equal(recoveredPaused407.completed.c.route,null);
+  console.log('NO407A_COMPLETED_C',JSON.stringify(recoveredPaused407.completed.c));
   assert.equal(recoveredPaused407.completed.c.routed,false,'C was marked routed despite natural route completion: '+JSON.stringify(recoveredPaused407.completed.c));
   assert.ok(Number.isFinite(recoveredPaused407.completed.c.routeCompletedAt));
   assert.ok(recoveredPaused407.completed.c.routeCompletedAt>=recoveredPaused407.completed.schedule.startElapsed);
