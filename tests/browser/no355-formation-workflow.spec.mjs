@@ -2939,7 +2939,7 @@ try {
     api.setRouteDraftForTest('B',route(currentB,40,100));
     window.Worker=class{constructor(){throw new Error('synthetic worker startup failure')}};
     api.commitRouteDraft();
-    const failed={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),draft:api.getRouteDraftInfo(),route:api.getUnitRefForTest('B').route,priorBlocked};
+    const failed={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),draft:api.getRouteDraftInfo(),route:api.getUnitRefForTest('B').route,priorRoute:currentB.route,priorBlocked};
     window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
     const edited=api.getUnitRefForTest('B');
     api.setRouteDraftForTest('B',route(edited,140,35));
@@ -2953,7 +2953,7 @@ try {
   assert.equal(startupRetry398.failed.schedule.reason,'worker-error','startup failure must not corrupt the existing blocked schedule');
   assert.equal(startupRetry398.failed.schedule.status,startupRetry398.failed.priorBlocked.status);
   assert.equal(startupRetry398.failed.schedule.active,false);
-  assert.equal(startupRetry398.failed.route,null);
+  assert.deepEqual(startupRetry398.failed.route,startupRetry398.failed.priorRoute,'Worker startup failure must preserve the previously committed route');
   assert.equal(startupRetry398.failed.draft.unitId,'B','startup failure must preserve the uncommitted draft');
   assert.ok(startupRetry398.pending.taskId);
   assert.equal(startupRetry398.pending.hasDraft,true);
@@ -2962,7 +2962,7 @@ try {
   assert.deepEqual(startupRetry398.schedule.routeIds,['B']);
   assert.ok(Number.isFinite(startupRetry398.route.globalStartAt));
   assert.equal(startupRetry398.draft,null);
-  assert.equal(startupRetry398.count,1);
+  assert.equal(startupRetry398.count,2,'the initial failed Worker and the successful retry are both constructed');
   record('Worker startup exception preserves editable draft; retry commits a fresh schedule',async()=>{});
 
   // No.399A: cancelling a retry draft invalidates its Worker and re-reserves the original live route.
