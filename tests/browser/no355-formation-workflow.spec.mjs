@@ -1937,11 +1937,11 @@ try {
   // Cancel the edited draft while its Worker is pending; no stale response may resurrect it.
   await page.evaluate(()=>{window.__generalBattleTest.cancelRouteDraft();window.__no383AfterCancel={pending:window.__generalBattleTest.getGlobalMovePending(),draft:window.__generalBattleTest.getRouteDraftInfo(),schedule:window.__generalBattleTest.getGlobalMoveSchedule(),latest:window.__no383Stage.afterEdit};});
   const cancel383=await page.evaluate(()=>window.__no383AfterCancel);
-  assert.equal(cancel383.pending,null);assert.equal(cancel383.draft,null);assert.equal(cancel383.schedule.status,'interrupted');assert.equal(cancel383.schedule.reason,'rout');
+  assert.equal(cancel383.pending,null);assert.equal(cancel383.draft,null);assert.equal(cancel383.schedule.status,'interrupted');assert.equal(cancel383.schedule.reason,'route-removed');
   assert.equal(cancel383.latest.terminated,true,'cancel terminates latest pending Worker');
   await page.evaluate(()=>{const w=window.__no383Stage.afterEdit;w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[4,0,0],end:4,minGap:20});w.fail();});
   const afterCancel383=await page.evaluate(()=>({pending:window.__generalBattleTest.getGlobalMovePending(),draft:window.__generalBattleTest.getRouteDraftInfo(),schedule:window.__generalBattleTest.getGlobalMoveSchedule(),routes:window.__generalBattleTest.getRoutes(),units:window.__generalBattleTest.getState().units}));
-  assert.equal(afterCancel383.pending,null);assert.equal(afterCancel383.draft,null);assert.equal(afterCancel383.schedule.status,'interrupted');assert.equal(afterCancel383.schedule.reason,'rout');
+  assert.equal(afterCancel383.pending,null);assert.equal(afterCancel383.draft,null);assert.equal(afterCancel383.schedule.status,'interrupted');assert.equal(afterCancel383.schedule.reason,'route-removed');
   assert.equal(afterCancel383.routes.find(u=>u.id==='B').route,null);
   assert.equal(afterCancel383.units.find(u=>u.id==='C').routed,true);
   record('sequential A/C changes, B draft edit, stale Worker ordering, and final cancellation preserve latest intent',async()=>{});
