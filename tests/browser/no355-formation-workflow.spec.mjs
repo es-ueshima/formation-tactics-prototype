@@ -2696,9 +2696,9 @@ try {
   assert.equal(mixedSurvivor394.schedule.active,true);
   assert.equal(mixedSurvivor394.schedule.completedAt,undefined);
   assert.equal(mixedSurvivor394.schedule.interruptedAt,undefined);
-  assert.equal(mixedSurvivor394.units.find(u=>u.id==='A').route,null);
+  assert.equal(mixedSurvivor394.units.find(u=>u.id==='A').route??null,null,'naturally completed A must have no committed route');
   assert.equal(mixedSurvivor394.units.find(u=>u.id==='A').routeCompletedAt,mixedSurvivor394.at,'natural completion marker must survive survivor replan');
-  assert.equal(mixedSurvivor394.units.find(u=>u.id==='B').route,null);
+  assert.equal(mixedSurvivor394.units.find(u=>u.id==='B').route??null,null,'manually removed B must have no committed route');
   record('mixed terminal units are excluded while the sole surviving route is re-reserved',async()=>{});
 
 
