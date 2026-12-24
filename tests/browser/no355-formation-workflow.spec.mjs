@@ -3313,7 +3313,7 @@ try {
     for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     const generation2=api.getGlobalMovePending(),worker2=workers[1];
     api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();
     const generation3=api.getGlobalMovePending(),worker3=workers[2];
@@ -3354,9 +3354,9 @@ try {
     for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     const generation2=api.getGlobalMovePending(),worker2=workers[1];
-    api.setUnit('B',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('B',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     const generation3=api.getGlobalMovePending(),worker3=workers[2];
     worker2.fail();
     const afterStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule()};
@@ -3392,9 +3392,9 @@ try {
     for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     const worker2=workers[1],generation2=api.getGlobalMovePending();
-    api.setUnit('B',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('B',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     const worker3=workers[2],generation3=api.getGlobalMovePending();
     worker3.fail();
     const failed={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),c:{route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
@@ -3436,7 +3436,7 @@ try {
     for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     const worker2=workers[1];
     api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();
     const worker3=workers[2];
@@ -3573,8 +3573,8 @@ try {
     for(const [id,x,y] of [['A',12,0],['B',18,0],['C',30,0]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
-    api.setUnit('B',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
+    api.setUnit('B',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     workers[2].fail();
     const blocked=api.getGlobalMoveSchedule();
     const accepted=api.requestGlobalMoveSchedule(),retry=workers[3];
@@ -3617,7 +3617,7 @@ try {
     for(const [id,x,y] of [['A',12,0],['B',18,0],['C',30,0]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();
     workers[2].reply({taskId:workers[2].message.taskId,ok:false,reason:'no-safe-order'});
     const blocked=api.getGlobalMoveSchedule();
