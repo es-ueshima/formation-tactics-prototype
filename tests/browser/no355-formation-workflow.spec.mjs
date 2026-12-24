@@ -1937,11 +1937,11 @@ try {
   // Cancel the edited draft while its Worker is pending; no stale response may resurrect it.
   await page.evaluate(()=>{window.__generalBattleTest.cancelRouteDraft();window.__no383AfterCancel={pending:window.__generalBattleTest.getGlobalMovePending(),draft:window.__generalBattleTest.getRouteDraftInfo(),schedule:window.__generalBattleTest.getGlobalMoveSchedule(),latest:window.__no383Stage.afterEdit};});
   const cancel383=await page.evaluate(()=>window.__no383AfterCancel);
-  assert.equal(cancel383.pending,null);assert.equal(cancel383.draft,null);assert.equal(cancel383.schedule,null);
+  assert.equal(cancel383.pending,null);assert.equal(cancel383.draft,null);assert.equal(cancel383.schedule.status,'interrupted');assert.equal(cancel383.schedule.reason,'rout');
   assert.equal(cancel383.latest.terminated,true,'cancel terminates latest pending Worker');
   await page.evaluate(()=>{const w=window.__no383Stage.afterEdit;w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[4,0,0],end:4,minGap:20});w.fail();});
   const afterCancel383=await page.evaluate(()=>({pending:window.__generalBattleTest.getGlobalMovePending(),draft:window.__generalBattleTest.getRouteDraftInfo(),schedule:window.__generalBattleTest.getGlobalMoveSchedule(),routes:window.__generalBattleTest.getRoutes(),units:window.__generalBattleTest.getState().units}));
-  assert.equal(afterCancel383.pending,null);assert.equal(afterCancel383.draft,null);assert.equal(afterCancel383.schedule,null);
+  assert.equal(afterCancel383.pending,null);assert.equal(afterCancel383.draft,null);assert.equal(afterCancel383.schedule.status,'interrupted');assert.equal(afterCancel383.schedule.reason,'rout');
   assert.equal(afterCancel383.routes.find(u=>u.id==='B').route,null);
   assert.equal(afterCancel383.units.find(u=>u.id==='C').routed,true);
   record('sequential A/C changes, B draft edit, stale Worker ordering, and final cancellation preserve latest intent',async()=>{});
@@ -2070,6 +2070,24 @@ try {
   assert.equal(repeated386.first,true);assert.equal(repeated386.second,true);assert.equal(repeated386.third,false);assert.equal(repeated386.pending.wasRunning,true);assert.equal(repeated386.runningBefore,false);assert.equal(repeated386.draft.unitId,'B');
   assert.equal(repeated386.after.running,true);assert.equal(repeated386.after.pending,null);assert.equal(repeated386.after.draft,null);assert.deepEqual(repeated386.after.schedule.routeIds,['B']);
   record('two consecutive resize generations preserve initial running state and latest draft',async()=>{});
+
+  // No.386: resizing an ordinary, uncommitted route draft must not promote it to a Worker candidate.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    api.reset();
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}};
+    const b=api.getUnitRefForTest('B'),route={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+30,y:b.y+125}],index:0,finalAngle:Math.PI/2,settling:false};
+    api.setRouteDraftForTest('B',route);
+    const before=api.getRouteDraftInfo();
+    window.__forceCanvasResize();
+    window.__no386Uncommitted={workers:workers.length,before,after:api.getRouteDraftInfo(),pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes()};
+  });
+  const uncommitted386=await page.evaluate(()=>window.__no386Uncommitted);
+  assert.equal(uncommitted386.workers,0,'resize must not create a Worker for an uncommitted route draft');
+  assert.equal(uncommitted386.before.unitId,'B');assert.equal(uncommitted386.after.unitId,'B');
+  assert.equal(uncommitted386.pending,null);assert.equal(uncommitted386.schedule,null);
+  assert.equal(uncommitted386.routes.find(u=>u.id==='B').route,null,'unconfirmed draft must not become a committed route');
+  record('resize preserves ordinary uncommitted route draft without reserving or committing it',async()=>{});
 
   // No.386: committed routes without a candidate draft retain initially-paused state through resize.
   await page.evaluate(()=>{
