@@ -120,6 +120,17 @@ async function main() {
       }, null, { timeout: 20000 });
     };
 
+    const waitForScheduledReservation = async routeId => page.waitForFunction(routeId => {
+      const canvas=document.querySelector('#field'),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+      const signature=[rect.x,rect.y,rect.width,rect.height,canvas.width/dpr,canvas.height/dpr].map(v=>Math.round(v*100)/100).join(':');
+      const previous=window.__e2eReservationStable;
+      const since=previous?.signature===signature?previous.since:performance.now();
+      window.__e2eReservationStable={signature,since};
+      const state=window.__generalBattleTest.getState(),schedule=state.globalMovement;
+      return performance.now()-since>=700&&Math.abs(rect.width-canvas.width/dpr)<1&&Math.abs(rect.height-canvas.height/dpr)<1&&
+        !state.movementPending&&!!schedule?.active&&schedule.status==='scheduled'&&schedule.routeIds.includes(routeId);
+    },routeId,{timeout:15000});
+
     // Draw and commit a route through the production Canvas pointer handlers.
     // Resolve web fonts and settle the final desktop layout before capturing pointer coordinates.
     await page.evaluate(() => document.fonts?.ready || Promise.resolve());
@@ -157,17 +168,13 @@ async function main() {
 
     if (draftOk) {
       await page.locator('#commitRoute').click();
-      try {
-        await page.waitForFunction(() => {
-          const text = document.querySelector('#status').textContent;
-          return text.includes('移動予約完了') || text.startsWith('移動予約：') || text.includes('Workerエラー') || text.includes('衝突あり');
-        }, null, { timeout: 15000 });
-      } catch {}
+      try { await waitForScheduledReservation('A'); } catch {}
       const movementWorkerSeen = workerUrls.some(url => url.includes('integrated-global-movement-worker.js'));
       addCheck(movementWorkerSeen, 'Global movement Worker was created', workerUrls.join('; '));
       const routeStatus = await page.locator('#status').innerText();
       addCheck(routeStatus.includes('移動予約完了') || routeStatus.startsWith('移動予約：'), 'Global movement Worker returns a usable route reservation', routeStatus);
 
+      try { await waitForScheduledReservation('A'); } catch {}
       const beforeRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route);
       if (beforeRoute?.points?.length) {
         const editTarget = await page.evaluate(route => {
@@ -175,13 +182,14 @@ async function main() {
           const api=window.__generalBattleTest;
           const metrics=api.getPointerHitForTest({clientX:rect.x,clientY:rect.y}).logicalSize;
           let best=null;
-          // Route editing yields to soldier selection inside the 25px hit radius.
-          // Sample the current committed segment and choose a point clear of all friendly soldiers.
-          for(let i=1;i<20;i++){
-            const t=i/20,logical={x:route.pivot.x+(route.points[0].x-route.pivot.x)*t,y:route.pivot.y+(route.points[0].y-route.pivot.y)*t};
+          // Route editing intentionally yields to soldier selection inside the 25px hit radius.
+          // Search every remaining segment, not only the first short segment near the formation.
+          const points=[route.pivot,...route.points];
+          for(let segment=1;segment<points.length;segment++)for(let i=1;i<20;i++){
+            const a=points[segment-1],b=points[segment],t=i/20,logical={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
             const client={x:rect.x+logical.x*rect.width/metrics.w,y:rect.y+logical.y*rect.height/metrics.h};
             const hit=api.getPointerHitForTest({clientX:client.x,clientY:client.y}),nearestDistance=hit.nearest[0]?.d??Infinity;
-            if(!best||nearestDistance>best.nearestDistance)best={x:client.x,y:client.y,logical,nearestDistance,rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},logicalSize:metrics};
+            if(!best||nearestDistance>best.nearestDistance)best={x:client.x,y:client.y,logical,nearestDistance,rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},logicalSize:metrics,segment};
           }
           return best;
         }, beforeRoute);
