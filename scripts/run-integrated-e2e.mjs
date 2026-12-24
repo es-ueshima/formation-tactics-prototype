@@ -344,8 +344,12 @@ async function main() {
     addCheck(presetReady && playModeReservationReady && !orderState.movementPending && !!orderState.schedule?.active && bHasRoute && orderState.supportCutAI,
       'A-hold / B-flank / C-support plan is reserved before match start',
       JSON.stringify(orderState));
-    // The reservation was already proven stable immediately before this click.
-    // Avoid a Canvas-stability wait after start: the live match is advancing.
+    // Verify the reservation using the state captured before the start click.
+    // Once the match starts, B may immediately advance or complete its route.
+    const reservationReadyBeforeStart = playModeReservationReady && !orderState.movementPending &&
+      !!orderState.schedule?.active && orderState.schedule.status==='scheduled' &&
+      orderState.schedule.routeIds.includes('B');
+    addCheck(reservationReadyBeforeStart, 'A/B/C reservation remains settled immediately before match start');
     await page.locator('#play').click();
     try {
       await page.waitForFunction(() => window.__generalBattleTest.getState().running, null, { timeout: 5000 });
@@ -360,11 +364,8 @@ async function main() {
       };
     });
     const matchRunning = startAudit.running;
-    const reservationStillReady = playModeReservationReady && !startAudit.movementPending &&
-      !!startAudit.schedule?.active && startAudit.schedule.status==='scheduled' &&
-      startAudit.schedule.routeIds.includes('B');
-    addCheck(reservationStillReady, 'A/B/C reservation remains settled immediately before match start');
-    const fullMatch = reservationStillReady ? await page.evaluate(() => window.__generalBattleTest.advanceMatchForTest(36000)) : {ticks:0,elapsed:0,running:false,status:'移動予約未完了のため試合開始を中止',clock:await page.locator('#matchClock').innerText(),units:[]};
+    addCheck(matchRunning, 'Match starts after the A/B/C reservation is confirmed', JSON.stringify(startAudit));
+    const fullMatch = reservationReadyBeforeStart && matchRunning ? await page.evaluate(() => window.__generalBattleTest.advanceMatchForTest(36000)) : {ticks:0,elapsed:0,running:false,status:'移動予約または試合開始未完了のため進行を中止',clock:await page.locator('#matchClock').innerText(),units:[]};
     const terminalText = /味方の勝利|敵軍の勝利|引き分け|10分経過/.test(fullMatch.status);
     addCheck(fullMatch.ticks > 0 && fullMatch.elapsed > 0 && !fullMatch.running && terminalText,
       'Ordered 3v3 match reaches a terminal result from the production initial setup',
