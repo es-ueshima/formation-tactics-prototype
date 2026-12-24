@@ -115,3 +115,12 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - このコミットのCircleCIは現在 **PENDING**。結果が出るまで修正の有効性は未確認。
 - 次の確認対象：[CircleCI job](https://app.circleci.com/workflow/36195d33-824b-4f3e-bef6-8c4fba2ccea6/job/e6992c7c-9c68-4160-a326-afd1019dfa64)。
 
+
+
+## 2026-12-24 follow-up: log `d956e172`
+- Supplied CircleCI log matches PR head `d956e17245b7765147527833e86d97dc839284a5`. Formation layout 2/2 and route polyline 3/3 passed. No.355 reached No.407A, where C's route completed but C was unexpectedly marked routed; the failure was `routed: true` versus the expected `false`, not a nullish route mismatch.
+- Integrated Chromium E2E was 25/31. The existing-route-edit isolation check observed the committed route pivot move from Y=159.7206 to Y=153.1254, exactly the 534/557 scale ratio. In the A/B/C setup, the CSS Canvas rect was 1280×534 while logical and backing dimensions were 1280×557. Reservation metadata itself was scheduled, but the dimension mismatch prevented the runner's stable-canvas gate; the post-click pending state and skipped match checks were downstream effects.
+- Product-side resize observation now watches the actual Canvas element rather than only its parent, so resize synchronization follows the rendered box used by pointer coordinates.
+- No.407A/407B route-lifecycle fixtures now move enemy formations out of contact range, isolating route completion/retry from unrelated combat and breakthrough outcomes. The No.407A assertion also records rout reason, breakthrough source/risk, and HP if it still fails.
+- These are a product resize-observation correction and test-fixture isolation/diagnostics. No gameplay combat rules, pass criteria, or timeouts were relaxed.
+- Await CircleCI validation on the new head. PR remains Draft/Open/unmerged.
