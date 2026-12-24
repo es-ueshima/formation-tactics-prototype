@@ -230,7 +230,16 @@ async function main() {
         await page.mouse.up();
         let editDraft = false;
         try {
-          await waitForRouteCommitReady();
+          // The Canvas was already held stable before pointerdown and the committed
+          // route baseline was captured in that coordinate space. After pointerup,
+          // wait for the actual candidate-commit contract only; requiring another
+          // full layout-stability window here can time out despite a valid draft.
+          await page.waitForFunction(() => {
+            const api = window.__generalBattleTest;
+            const state = api.getState();
+            return !!api.getRouteDraftInfo() && !state.movementPending &&
+              !document.querySelector('#commitRoute').disabled;
+          }, null, { timeout: 20000 });
           editDraft = true;
         } catch {}
         const editAudit = await page.evaluate(() => {
@@ -263,7 +272,7 @@ async function main() {
         addCheck(routeEditEntered, 'Existing-route pointerdown enters routeEdit before movement', JSON.stringify({ editX, editY, editTarget, editAudit }));
         addCheck(editDraft && draftBelongsToA && draftKeepsOrigin && committedUnchanged && draftGeometryChanged,
           'Existing route edit changes only its candidate geometry before confirmation',
-          JSON.stringify({ status: await page.locator('#status').innerText(), beforeRoute, beforeRect, beforeLogicalSize:routeBaseline.logicalSize, beforeBackingSize:routeBaseline.backingSize, expectedRoute, editAudit, draftBelongsToA, draftKeepsOrigin, committedUnchanged, draftGeometryChanged }));
+          JSON.stringify({ editDraft, status: await page.locator('#status').innerText(), beforeRoute, beforeRect, beforeLogicalSize:routeBaseline.logicalSize, beforeBackingSize:routeBaseline.backingSize, expectedRoute, editAudit, draftBelongsToA, draftKeepsOrigin, committedUnchanged, draftGeometryChanged }));
         if (editDraft) {
           await page.locator('#commitRoute').click();
           let editCommitted = false;
@@ -365,7 +374,19 @@ async function main() {
     });
     const matchRunning = startAudit.running;
     addCheck(matchRunning, 'Match starts after the A/B/C reservation is confirmed', JSON.stringify(startAudit));
-    const fullMatch = reservationReadyBeforeStart && matchRunning ? await page.evaluate(() => window.__generalBattleTest.advanceMatchForTest(36000)) : {ticks:0,elapsed:0,running:false,status:'移動予約または試合開始未完了のため進行を中止',clock:await page.locator('#matchClock').innerText(),units:[]};
+    const fullMatch = reservationReadyBeforeStart && matchRunning ? await page.evaluate(() => {
+      const api=window.__generalBattleTest;
+      const result=api.advanceMatchForTest(36000);
+      return {
+        ...result,
+        diagnostic:{
+          state:api.getState(),
+          pending:api.getGlobalMovePending(),
+          schedule:api.getGlobalMoveSchedule(),
+          routes:api.getRoutes(),
+        },
+      };
+    }) : {ticks:0,elapsed:0,running:false,status:'移動予約または試合開始未完了のため進行を中止',clock:await page.locator('#matchClock').innerText(),units:[]};
     const terminalText = /味方の勝利|敵軍の勝利|引き分け|10分経過/.test(fullMatch.status);
     addCheck(fullMatch.ticks > 0 && fullMatch.elapsed > 0 && !fullMatch.running && terminalText,
       'Ordered 3v3 match reaches a terminal result from the production initial setup',
