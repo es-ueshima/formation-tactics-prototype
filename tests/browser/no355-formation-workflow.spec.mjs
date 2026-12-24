@@ -3165,7 +3165,7 @@ try {
   // No.401B: when every route has been removed, clear the obsolete blocked schedule without spawning an empty Worker.
   const noRoutesAfterBlocked401 = await page.evaluate(()=>{
     const api=window.__generalBattleTest,workers=[];
-    window.Worker=class{constructor(){workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}};
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}fail(){this.onerror?.({message:'synthetic failure'})}};
     api.reset();
     const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
     const b=api.getUnitRefForTest('B');api.setUnit('B',{route:route(b,85,35)});api.requestGlobalMoveSchedule();workers.at(-1).fail();
