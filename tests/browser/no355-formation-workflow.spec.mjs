@@ -3479,8 +3479,8 @@ try {
     const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
     for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();const old=workers[1];
-    api.setUnit('B',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();const latest=workers[2];latest.fail();
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();const old=workers[1];
+    api.setUnit('B',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();const latest=workers[2];latest.fail();
     const blocked=api.getGlobalMoveSchedule();
     const accepted=api.requestGlobalMoveSchedule(),pending=api.getGlobalMovePending(),retry=workers[3];
     const retryMessage=retry.message;
@@ -3525,7 +3525,7 @@ try {
     const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
     for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();const old=workers[1];
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();const old=workers[1];
     api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();const latest=workers[2];
     latest.reply({taskId:latest.message.taskId,ok:false,reason:'no-safe-order'});
     const blocked=api.getGlobalMoveSchedule();
