@@ -3595,7 +3595,7 @@ try {
     const pausedStep={elapsed:api.getState().elapsed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt,active:api.getGlobalMoveSchedule().active};
     api.setRunning(true);
     for(let i=0;i<120;i++)api.step(1/60);
-    const completed={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    const completed={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt,routReason:api.getUnitRefForTest('C').routReason,breakthroughRisk:api.getUnitRefForTest('C').breakthroughRisk,breakthroughSource:api.getUnitRefForTest('C').breakthroughSource,hp:[...api.getUnitRefForTest('C').hp],sectionPressure:[...(api.getUnitRefForTest('C').sectionPressure||[])],sectionDisorder:[...(api.getUnitRefForTest('C').sectionDisorder||[])]}};
     return {workerCount:workers.length,accepted,blocked,recovered,pausedStep,completed};
   });
   assert.equal(recoveredPaused407.workerCount,4);
