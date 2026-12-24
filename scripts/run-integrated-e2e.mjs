@@ -344,23 +344,25 @@ async function main() {
     addCheck(presetReady && playModeReservationReady && !orderState.movementPending && !!orderState.schedule?.active && bHasRoute && orderState.supportCutAI,
       'A-hold / B-flank / C-support plan is reserved before match start',
       JSON.stringify(orderState));
+    // The reservation was already proven stable immediately before this click.
+    // Avoid a Canvas-stability wait after start: the live match is advancing.
     await page.locator('#play').click();
-    let reservationStillReady = false;
     try {
-      await waitForStableCanvas(700);
-      await page.waitForFunction(() => {
-        const api=window.__generalBattleTest, state=api.getState(), schedule=api.getGlobalMoveSchedule();
-        return !state.movementPending && !!schedule?.active && schedule.status==='scheduled' && schedule.routeIds.includes('B');
-      }, null, { timeout: 30000 });
-      reservationStillReady = true;
+      await page.waitForFunction(() => window.__generalBattleTest.getState().running, null, { timeout: 5000 });
     } catch {}
-    let matchRunning = await page.evaluate(() => window.__generalBattleTest.getState().running);
-    if (reservationStillReady && !matchRunning) {
-      await page.locator('#play').click();
-      try { await page.waitForFunction(() => window.__generalBattleTest.getState().running, null, { timeout: 5000 }); } catch {}
-      matchRunning = await page.evaluate(() => window.__generalBattleTest.getState().running);
-    }
-    reservationStillReady = reservationStillReady && matchRunning;
+    const startAudit = await page.evaluate(() => {
+      const api=window.__generalBattleTest, state=api.getState(), schedule=api.getGlobalMoveSchedule();
+      return {
+        running:state.running,
+        movementPending:state.movementPending,
+        schedule,
+        bRoute:api.getRoutes().find(route=>route.id==='B')?.route ?? null,
+      };
+    });
+    const matchRunning = startAudit.running;
+    const reservationStillReady = playModeReservationReady && !startAudit.movementPending &&
+      !!startAudit.schedule?.active && startAudit.schedule.status==='scheduled' &&
+      startAudit.schedule.routeIds.includes('B');
     addCheck(reservationStillReady, 'A/B/C reservation remains settled immediately before match start');
     const fullMatch = reservationStillReady ? await page.evaluate(() => window.__generalBattleTest.advanceMatchForTest(36000)) : {ticks:0,elapsed:0,running:false,status:'移動予約未完了のため試合開始を中止',clock:await page.locator('#matchClock').innerText(),units:[]};
     const terminalText = /味方の勝利|敵軍の勝利|引き分け|10分経過/.test(fullMatch.status);
