@@ -2441,7 +2441,7 @@ try {
   assert.equal(afterComplete391.fresh.reason,undefined);
   assert.equal(afterComplete391.fresh.lastError,undefined);
   assert.equal(afterComplete391.b.routeCompletedAt,null);
-  assert.equal(afterComplete391.secondTerminated,false);
+  assert.equal(afterComplete391.secondTerminated,true,'completed Worker must be terminated after its response');
   record('fresh reservation after complete starts independent schedule without old terminal metadata',async()=>{});
 
   // No.391: a fresh reservation after interruption must clear prior reason/time
