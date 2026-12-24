@@ -239,7 +239,7 @@ async function main() {
             draft: window.__generalBattleTest.getRouteDraftInfo(),
             committed: window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route,
             rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},
-            logicalSize:api.getPointerHitForTest({clientX:rect.x,clientY:rect.y}).logicalSize,
+            logicalSize:window.__generalBattleTest.getPointerHitForTest({clientX:rect.x,clientY:rect.y}).logicalSize,
             backingSize:{width:document.querySelector('#field').width,height:document.querySelector('#field').height},
           };
         });
