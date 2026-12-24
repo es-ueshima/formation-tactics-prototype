@@ -3569,6 +3569,17 @@ try {
     const api=window.__generalBattleTest,workers=[];
     window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic worker failure'})}};
     api.reset();
+    // This regression validates route lifecycle only; keep combatants out of contact range.
+    for(const id of ['X','Y','Z']){
+      const enemy=api.getUnitRefForTest(id),dx=5000,dy=5000;
+      api.setUnit(id,{
+        x:enemy.x+dx,y:enemy.y+dy,
+        formationSlots:enemy.formationSlots?.map(slot=>({...slot,x:slot.x+dx,y:slot.y+dy})),
+        formationLines:enemy.formationLines?.map(line=>({...line,pts:line.pts.map(p=>({...p,x:p.x+dx,y:p.y+dy}))})),
+        sections:enemy.sections?.map(section=>({...section,center:{x:section.center.x+dx,y:section.center.y+dy}})),
+        target:null,targetId:null,baseTargetId:null,strategicTargetId:null,interceptTargetId:null,
+      });
+    }
     const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
     for(const [id,x,y] of [['A',12,0],['B',18,0],['C',30,0]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();
@@ -3579,7 +3590,7 @@ try {
     const blocked=api.getGlobalMoveSchedule();
     const accepted=api.requestGlobalMoveSchedule(),retry=workers[3];
     retry.reply({taskId:retry.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,1],end:1,minGap:24});
-    const recovered={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    const recovered={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt,routReason:api.getUnitRefForTest('C').routReason,breakthroughRisk:api.getUnitRefForTest('C').breakthroughRisk,breakthroughSource:api.getUnitRefForTest('C').breakthroughSource,hp:[...api.getUnitRefForTest('C').hp]}};
     for(let i=0;i<10;i++)api.step(1/60);
     const pausedStep={elapsed:api.getState().elapsed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt,active:api.getGlobalMoveSchedule().active};
     api.setRunning(true);
@@ -3602,7 +3613,7 @@ try {
   assert.equal(recoveredPaused407.completed.schedule.status,'complete');
   assert.ok(Number.isFinite(recoveredPaused407.completed.schedule.completedAt));
   assert.equal(recoveredPaused407.completed.c.route,null);
-  assert.equal(recoveredPaused407.completed.c.routed,false);
+  assert.equal(recoveredPaused407.completed.c.routed,false,JSON.stringify(recoveredPaused407.completed.c));
   assert.ok(Number.isFinite(recoveredPaused407.completed.c.routeCompletedAt));
   assert.ok(recoveredPaused407.completed.c.routeCompletedAt>=recoveredPaused407.completed.schedule.startElapsed);
   assert.ok(recoveredPaused407.completed.c.x>recoveredPaused407.recovered.c.x,'C physically advances along the committed route');
@@ -3613,6 +3624,17 @@ try {
     const api=window.__generalBattleTest,workers=[];
     window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic worker failure'})}};
     api.reset();
+    // This regression validates route lifecycle only; keep combatants out of contact range.
+    for(const id of ['X','Y','Z']){
+      const enemy=api.getUnitRefForTest(id),dx=5000,dy=5000;
+      api.setUnit(id,{
+        x:enemy.x+dx,y:enemy.y+dy,
+        formationSlots:enemy.formationSlots?.map(slot=>({...slot,x:slot.x+dx,y:slot.y+dy})),
+        formationLines:enemy.formationLines?.map(line=>({...line,pts:line.pts.map(p=>({...p,x:p.x+dx,y:p.y+dy}))})),
+        sections:enemy.sections?.map(section=>({...section,center:{x:section.center.x+dx,y:section.center.y+dy}})),
+        target:null,targetId:null,baseTargetId:null,strategicTargetId:null,interceptTargetId:null,
+      });
+    }
     const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
     for(const [id,x,y] of [['A',12,0],['B',18,0],['C',30,0]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();
