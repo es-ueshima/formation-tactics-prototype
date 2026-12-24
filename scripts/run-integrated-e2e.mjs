@@ -100,14 +100,17 @@ async function main() {
       const canvas = document.querySelector('#field');
       const rect = canvas.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
-      const signature = [rect.x, rect.y, rect.width, rect.height, canvas.width / dpr, canvas.height / dpr]
+      const logical = window.__generalBattleTest.getPointerHitForTest({clientX:rect.x,clientY:rect.y}).logicalSize;
+      const signature = [rect.x, rect.y, rect.width, rect.height, canvas.width / dpr, canvas.height / dpr, logical.w, logical.h]
         .map(value => Math.round(value * 100) / 100).join(':');
       const previous = window.__e2eCanvasStable;
       const since = previous?.signature === signature ? previous.since : performance.now();
       window.__e2eCanvasStable = { signature, since };
       return performance.now() - since >= stableMs &&
         Math.abs(rect.width - canvas.width / dpr) < 1 &&
-        Math.abs(rect.height - canvas.height / dpr) < 1;
+        Math.abs(rect.height - canvas.height / dpr) < 1 &&
+        Math.abs(rect.width - logical.w) < 1 &&
+        Math.abs(rect.height - logical.h) < 1;
     }, stableMs, { timeout: 20000 });
 
     const waitForRouteCommitReady = async () => {
@@ -122,12 +125,14 @@ async function main() {
 
     const waitForScheduledReservation = async routeId => page.waitForFunction(routeId => {
       const canvas=document.querySelector('#field'),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
-      const signature=[rect.x,rect.y,rect.width,rect.height,canvas.width/dpr,canvas.height/dpr].map(v=>Math.round(v*100)/100).join(':');
+      const logical=window.__generalBattleTest.getPointerHitForTest({clientX:rect.x,clientY:rect.y}).logicalSize;
+      const signature=[rect.x,rect.y,rect.width,rect.height,canvas.width/dpr,canvas.height/dpr,logical.w,logical.h].map(v=>Math.round(v*100)/100).join(':');
       const previous=window.__e2eReservationStable;
       const since=previous?.signature===signature?previous.since:performance.now();
       window.__e2eReservationStable={signature,since};
       const state=window.__generalBattleTest.getState(),schedule=state.globalMovement;
       return performance.now()-since>=700&&Math.abs(rect.width-canvas.width/dpr)<1&&Math.abs(rect.height-canvas.height/dpr)<1&&
+        Math.abs(rect.width-logical.w)<1&&Math.abs(rect.height-logical.h)<1&&
         !state.movementPending&&!!schedule?.active&&schedule.status==='scheduled'&&schedule.routeIds.includes(routeId);
     },routeId,{timeout:15000});
 
@@ -211,7 +216,7 @@ async function main() {
           }
           target=best;
         }
-        return {route,rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},target};
+        return {route,rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},logicalSize:metrics,backingSize:{width:canvas.width,height:canvas.height},target};
       });
       const beforeRoute=routeBaseline.route,beforeRect=routeBaseline.rect;
       if (beforeRoute?.points?.length) {
@@ -234,13 +239,15 @@ async function main() {
             draft: window.__generalBattleTest.getRouteDraftInfo(),
             committed: window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route,
             rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},
+            logicalSize:api.getPointerHitForTest({clientX:rect.x,clientY:rect.y}).logicalSize,
+            backingSize:{width:document.querySelector('#field').width,height:document.querySelector('#field').height},
           };
         });
         // resize() intentionally scales committed route geometry when the responsive
         // Canvas changes size. Compare against the same route transformed into the
         // post-edit logical coordinate space; anchor is a local vector and is not scaled.
-        const sx=editAudit.rect.width/Math.max(1,beforeRect.width);
-        const sy=editAudit.rect.height/Math.max(1,beforeRect.height);
+        const sx=editAudit.logicalSize.w/Math.max(1,routeBaseline.logicalSize.w);
+        const sy=editAudit.logicalSize.h/Math.max(1,routeBaseline.logicalSize.h);
         const expectedRoute={
           ...beforeRoute,
           pivot:{x:beforeRoute.pivot.x*sx,y:beforeRoute.pivot.y*sy},
@@ -256,7 +263,7 @@ async function main() {
         addCheck(routeEditEntered, 'Existing-route pointerdown enters routeEdit before movement', JSON.stringify({ editX, editY, editTarget, editAudit }));
         addCheck(editDraft && draftBelongsToA && draftKeepsOrigin && committedUnchanged && draftGeometryChanged,
           'Existing route edit changes only its candidate geometry before confirmation',
-          JSON.stringify({ status: await page.locator('#status').innerText(), beforeRoute, beforeRect, expectedRoute, editAudit, draftBelongsToA, draftKeepsOrigin, committedUnchanged, draftGeometryChanged }));
+          JSON.stringify({ status: await page.locator('#status').innerText(), beforeRoute, beforeRect, beforeLogicalSize:routeBaseline.logicalSize, beforeBackingSize:routeBaseline.backingSize, expectedRoute, editAudit, draftBelongsToA, draftKeepsOrigin, committedUnchanged, draftGeometryChanged }));
         if (editDraft) {
           await page.locator('#commitRoute').click();
           let editCommitted = false;
@@ -323,7 +330,10 @@ async function main() {
       const routes = api.getRoutes();
       return {
         movementPending: state.movementPending,
+        pending: api.getGlobalMovePending(),
         schedule: api.getGlobalMoveSchedule(),
+        logicalSize: api.getPointerHitForTest({clientX:0,clientY:0}).logicalSize,
+        backingSize: {width:document.querySelector('#field').width,height:document.querySelector('#field').height},
         canvas: document.querySelector('#field').getBoundingClientRect().toJSON(),
         blueRoutes: routes.map(item => ({ id: item.id, hasRoute: !!item.route && item.route.points.length >= 2 })),
         supportCutAI: state.supportCutAI,
