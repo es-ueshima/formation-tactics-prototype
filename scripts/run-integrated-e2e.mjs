@@ -175,6 +175,11 @@ async function main() {
       addCheck(routeStatus.includes('移動予約完了') || routeStatus.startsWith('移動予約：'), 'Global movement Worker returns a usable route reservation', routeStatus);
 
       try { await waitForScheduledReservation('A'); } catch {}
+      // The reservation/status transition can trigger a final responsive Canvas resize.
+      // Capture the route baseline only after CSS and backing dimensions have settled,
+      // so later pointer edits are compared in the same logical coordinate space.
+      await waitForStableCanvas(1800);
+      try { await waitForScheduledReservation('A'); } catch {}
       const beforeRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route);
       if (beforeRoute?.points?.length) {
         const editTarget = await page.evaluate(route => {
