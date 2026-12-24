@@ -3613,7 +3613,7 @@ try {
   assert.equal(recoveredPaused407.completed.schedule.status,'complete');
   assert.ok(Number.isFinite(recoveredPaused407.completed.schedule.completedAt));
   assert.equal(recoveredPaused407.completed.c.route,null);
-  assert.equal(recoveredPaused407.completed.c.routed,false,JSON.stringify(recoveredPaused407.completed.c));
+  assert.equal(recoveredPaused407.completed.c.routed,false,'C was marked routed despite natural route completion: '+JSON.stringify(recoveredPaused407.completed.c));
   assert.ok(Number.isFinite(recoveredPaused407.completed.c.routeCompletedAt));
   assert.ok(recoveredPaused407.completed.c.routeCompletedAt>=recoveredPaused407.completed.schedule.startElapsed);
   assert.ok(recoveredPaused407.completed.c.x>recoveredPaused407.recovered.c.x,'C physically advances along the committed route');
