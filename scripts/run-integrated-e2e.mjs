@@ -340,6 +340,7 @@ async function main() {
       return {
         movementPending: state.movementPending,
         pending: api.getGlobalMovePending(),
+        movementTrace: api.getGlobalMoveTrace?.() ?? [],
         schedule: api.getGlobalMoveSchedule(),
         logicalSize: api.getPointerHitForTest({clientX:0,clientY:0}).logicalSize,
         backingSize: {width:document.querySelector('#field').width,height:document.querySelector('#field').height},
