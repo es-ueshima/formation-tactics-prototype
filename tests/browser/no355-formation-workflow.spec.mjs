@@ -3610,11 +3610,11 @@ try {
   assert.equal(recoveredPaused407.pausedStep.elapsed,recoveredPaused407.recovered.state.elapsed,'paused simulation time does not advance');
   assert.equal(recoveredPaused407.pausedStep.routeCompletedAt,null);
   assert.equal(recoveredPaused407.pausedStep.active,true);
+  console.log('NO407A_COMPLETION_AUDIT',JSON.stringify({schedule:recoveredPaused407.completed.schedule,state:recoveredPaused407.completed.state,c:recoveredPaused407.completed.c}));
   assert.equal(recoveredPaused407.completed.schedule.active,false);
   assert.equal(recoveredPaused407.completed.schedule.status,'complete');
   assert.ok(Number.isFinite(recoveredPaused407.completed.schedule.completedAt));
   assert.equal(recoveredPaused407.completed.c.route,null);
-  console.log('NO407A_COMPLETED_C',JSON.stringify(recoveredPaused407.completed.c));
   assert.equal(recoveredPaused407.completed.c.routed,false,'C was marked routed despite natural route completion: '+JSON.stringify(recoveredPaused407.completed.c));
   assert.ok(Number.isFinite(recoveredPaused407.completed.c.routeCompletedAt));
   assert.ok(recoveredPaused407.completed.c.routeCompletedAt>=recoveredPaused407.completed.schedule.startElapsed);
