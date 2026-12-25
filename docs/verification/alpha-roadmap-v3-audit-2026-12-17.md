@@ -204,3 +204,11 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - No.355 advances past the prior No.404A failure and now fails at line 3384 with `false !== true`. The failing assertion is `multiGenerationRout404.b.routed === true`. The No.404B scenario comment and assertions describe B routing during the survivor replan, but the fixture only removed B's route (`route:null`) and left `routed:false`. This is a fixture-contract mismatch, not evidence of a production movement defect.
 - Corrected only the No.404B setup to set `routed:true`, `routReason:'test-rout'`, and `route:null`, so it explicitly models the second rout. No.404A remains a manual-removal case with `routed:false`. No production code, assertions, timeouts, or acceptance criteria are changed.
 - This correction and the matching evidence are committed together to avoid a separate CI run per edit. Validate the new commit with CircleCI. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-25 follow-up: matching CircleCI log 6410bd8
+
+- The supplied log matches PR #2 head `6410bd847249c4ee6ffc9a896a25d3ad62b6330f` (generated 2026-12-25T06:07:25.920Z). Formation layout 2/2, route polyline 3/3, and integrated Chromium E2E 32/32 all pass.
+- No.355 fails in No.407A at line 3618. The paused C-only recovery fixture marks both A and B as routed, which triggers the normal 2-of-3 allied rout defeat condition and stops the simulation before C can naturally complete. The captured state confirms `running:false` and elapsed time remains at the first resumed tick; this is a fixture setup conflict, not a failure of C route completion.
+- Align No.407A with the adjacent No.407B scenario: A remains the single routed unit; B is manually removed from the route (`route:null`) while remaining unrouted. C stays the sole scheduled survivor, and the battle is not prematurely ended by the defeat threshold. No production logic, assertion, timeout, or acceptance criterion is changed.
+- Batch this fixture correction with this evidence in one commit to avoid an unnecessary extra CircleCI run. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.

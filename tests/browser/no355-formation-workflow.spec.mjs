@@ -3590,7 +3590,7 @@ try {
     api.requestGlobalMoveSchedule();
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
     api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
-    api.setUnit('B',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
+    api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();
     workers[2].fail();
     const blocked=api.getGlobalMoveSchedule();
     const accepted=api.requestGlobalMoveSchedule(),retry=workers[3];
