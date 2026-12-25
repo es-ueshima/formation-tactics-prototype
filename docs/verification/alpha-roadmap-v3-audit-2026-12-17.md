@@ -228,3 +228,11 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - No.355 advances through the previous No.408A correction and fails at line 4057 in No.411. The test expected `commitRouteDraft()` to return `true`, but the production function is side-effect-only: it prepares the candidate and calls `requestGlobalMoveSchedule(routeDraft,false)` without returning a value. The subsequent assertions already verify the actual contract: pending Worker owns the draft, movement is pending, and the blocked prior schedule is retained until the successful response.
 - Removed the invalid return-value expectation and unused captured return. The state-transition assertions remain unchanged, so the test continues to require successful reservation and route commit through observable state. No production code, gameplay behavior, timeout, or acceptance criterion is changed.
 - Batch this test correction with the roadmap evidence. Validate all suites on the resulting single commit. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-25 follow-up: matching CircleCI log `b52d440`
+
+- The shared log matches PR #2 head `b52d44004dd6bdb15b09d4126883bdf9ae76d032`, generated `2026-12-25T08:04:45.180Z`. Formation layout 2/2, route polyline 3/3, and integrated Chromium E2E pass; No.355 fails at line 4128 in No.412.
+- No.412 captured `commitRouteDraft()` and asserted its return was `true`. The implementation is side-effect-only and returns no value. No.411's equivalent false expectation has already been removed and that case now passes.
+- A source-wide audit of adjacent No.412–413 cases found the same invalid return-value assumptions in No.412, No.413A (initial and retry commits), and No.413B (revised commit). Remove only those captures, diagnostic fields, and return-value assertions; preserve accepted-draft, pending-state, Worker-generation, schedule, route, and natural-completion assertions. This batches the same API-contract correction to avoid serial CI reruns.
+- No production code, gameplay behavior, timeout, or acceptance criterion changes. Re-run the complete suite on this single commit. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.

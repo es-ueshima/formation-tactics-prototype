@@ -4104,7 +4104,7 @@ try {
     const afterFirstMovement={x:c.x,y:c.y,elapsed:api.getState().elapsed,route:c.route?{pivot:{...c.route.pivot},points:c.route.points.map(p=>({...p})),globalStartAt:c.route.globalStartAt}:null,schedule:api.getGlobalMoveSchedule()};
     const latestRoute=route(c,48,24),latestTarget={...latestRoute.points[0]};
     const accepted=api.setRouteDraftForTest('C',latestRoute);
-    const committed=api.commitRouteDraft();
+    api.commitRouteDraft();
     const replacementWorker=workers[1];
     const pending={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),state:api.getState(),route:api.getUnitRefForTest('C').route?{...api.getUnitRefForTest('C').route}:null,schedule:api.getGlobalMoveSchedule()};
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[2,1,0],delays:[0,0,0],durations:[0,0,99],end:99,minGap:1});
@@ -4116,7 +4116,7 @@ try {
     for(let i=0;i<240;i++)api.step(1/60);
     c=api.getUnitRefForTest('C');
     const completed={schedule:api.getGlobalMoveSchedule(),state:api.getState(),x:c.x,y:c.y,route:c.route,routeCompletedAt:c.routeCompletedAt,routed:c.routed};
-    return{workerCount:workers.length,initialPosition,firstTarget,latestTarget,accepted,committed,afterFirstMovement,pending,afterStale,scheduled,completed,oldWorkerTerminated:workers[0].terminated,replacementWorkerTerminated:replacementWorker.terminated};
+    return{workerCount:workers.length,initialPosition,firstTarget,latestTarget,accepted,afterFirstMovement,pending,afterStale,scheduled,completed,oldWorkerTerminated:workers[0].terminated,replacementWorkerTerminated:replacementWorker.terminated};
   });
   assert.equal(editMovingRoute412.workerCount,2);
   assert.ok(editMovingRoute412.afterFirstMovement.x>editMovingRoute412.initialPosition.x+5);
@@ -4125,7 +4125,6 @@ try {
   assert.deepEqual(editMovingRoute412.afterFirstMovement.schedule.routeIds,['C']);
   assert.ok(editMovingRoute412.afterFirstMovement.route);
   assert.equal(editMovingRoute412.accepted,true);
-  assert.equal(editMovingRoute412.committed,true);
   assert.equal(editMovingRoute412.pending.pending.hasDraft,true);
   assert.equal(editMovingRoute412.pending.draft.unitId,'C');
   assert.equal(editMovingRoute412.pending.state.movementPending,true);
@@ -4179,7 +4178,7 @@ try {
     const moved={x:c.x,y:c.y,elapsed:api.getState().elapsed};
     const accepted=api.setRouteDraftForTest('C',route(c,48,24));
     const latestTarget={...api.getRouteDraftInfo().points[0]};
-    const committed=api.commitRouteDraft(),failedWorker=workers[1];
+    api.commitRouteDraft();const failedWorker=workers[1];
     const pending={state:api.getState(),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule(),route:{...api.getUnitRefForTest('C').route}};
     failedWorker.fail();
     const failed={state:api.getState(),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule(),route:{...api.getUnitRefForTest('C').route}};
@@ -4190,19 +4189,18 @@ try {
     c=api.getUnitRefForTest('C');
     const retryAccepted=api.setRouteDraftForTest('C',route(c,36,18));
     const retryTarget={...api.getRouteDraftInfo().points[0]};
-    const retryCommitted=api.commitRouteDraft(),latestWorker=workers[3];
+    api.commitRouteDraft();const latestWorker=workers[3];
     success(latestWorker);
     const recovered={state:api.getState(),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule(),route:{pivot:{...api.getUnitRefForTest('C').route.pivot},points:api.getUnitRefForTest('C').route.points.map(p=>({...p})),globalStartAt:api.getUnitRefForTest('C').route.globalStartAt}};
     api.setRunning(true);for(let i=0;i<240;i++)api.step(1/60);
     c=api.getUnitRefForTest('C');
     const completed={schedule:api.getGlobalMoveSchedule(),x:c.x,y:c.y,route:c.route,routeCompletedAt:c.routeCompletedAt,routed:c.routed};
-    return{workerCount:workers.length,originalTarget,moved,accepted,latestTarget,committed,pending,failed,cancelled,restored,retryAccepted,retryTarget,retryCommitted,recovered,completed,failedWorkerTerminated:failedWorker.terminated,cancelRetryTerminated:cancelRetry.terminated,latestWorkerTerminated:latestWorker.terminated};
+    return{workerCount:workers.length,originalTarget,moved,accepted,latestTarget,pending,failed,cancelled,restored,retryAccepted,retryTarget,recovered,completed,failedWorkerTerminated:failedWorker.terminated,cancelRetryTerminated:cancelRetry.terminated,latestWorkerTerminated:latestWorker.terminated};
   });
   assert.equal(movingEditWorkerError413.workerCount,4);
   assert.ok(movingEditWorkerError413.moved.x>0);
   assert.ok(movingEditWorkerError413.moved.elapsed>0);
   assert.equal(movingEditWorkerError413.accepted,true);
-  assert.equal(movingEditWorkerError413.committed,true);
   assert.equal(movingEditWorkerError413.pending.state.running,false);
   assert.equal(movingEditWorkerError413.pending.state.movementPending,true);
   assert.equal(movingEditWorkerError413.pending.draft.unitId,'C');
@@ -4228,7 +4226,6 @@ try {
   assert.deepEqual(movingEditWorkerError413.restored.schedule.routeIds,['C']);
   assert.ok(Number.isFinite(movingEditWorkerError413.restored.route.globalStartAt));
   assert.equal(movingEditWorkerError413.retryAccepted,true);
-  assert.equal(movingEditWorkerError413.retryCommitted,true);
   assert.equal(movingEditWorkerError413.recovered.pending,null);
   assert.equal(movingEditWorkerError413.recovered.draft,null);
   assert.equal(movingEditWorkerError413.recovered.schedule.status,'scheduled');
@@ -4272,13 +4269,13 @@ try {
     const continued={x:c.x,y:c.y,elapsed:api.getState().elapsed,schedule:api.getGlobalMoveSchedule()};
     const revisedAccepted=api.setRouteDraftForTest('C',route(c,36,18));
     const revisedTarget={...api.getRouteDraftInfo().points[0]};
-    const revisedCommitted=api.commitRouteDraft(),retryWorker=workers[2];
+    api.commitRouteDraft();const retryWorker=workers[2];
     success(retryWorker);
     const recovered={state:api.getState(),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule(),route:{pivot:{...api.getUnitRefForTest('C').route.pivot},points:api.getUnitRefForTest('C').route.points.map(p=>({...p})),globalStartAt:api.getUnitRefForTest('C').route.globalStartAt}};
     api.setRunning(true);for(let i=0;i<240;i++)api.step(1/60);
     c=api.getUnitRefForTest('C');
     const completed={schedule:api.getGlobalMoveSchedule(),x:c.x,y:c.y,route:c.route,routeCompletedAt:c.routeCompletedAt,routed:c.routed};
-    return{workerCount:workers.length,originalTarget,moved,draftTarget,failed,continued,revisedAccepted,revisedTarget,revisedCommitted,recovered,completed,failedWorkerTerminated:failedWorker.terminated,retryWorkerTerminated:retryWorker.terminated};
+    return{workerCount:workers.length,originalTarget,moved,draftTarget,failed,continued,revisedAccepted,revisedTarget,recovered,completed,failedWorkerTerminated:failedWorker.terminated,retryWorkerTerminated:retryWorker.terminated};
   });
   assert.equal(movingEditNoSafeOrder413.workerCount,3);
   assert.ok(movingEditNoSafeOrder413.moved.x>0);
@@ -4295,7 +4292,6 @@ try {
   assert.ok(movingEditNoSafeOrder413.continued.elapsed>movingEditNoSafeOrder413.moved.elapsed);
   assert.equal(movingEditNoSafeOrder413.continued.schedule.status,'candidate-blocked');
   assert.equal(movingEditNoSafeOrder413.revisedAccepted,true);
-  assert.equal(movingEditNoSafeOrder413.revisedCommitted,true);
   assert.equal(movingEditNoSafeOrder413.recovered.pending,null);
   assert.equal(movingEditNoSafeOrder413.recovered.draft,null);
   assert.equal(movingEditNoSafeOrder413.recovered.schedule.status,'scheduled');
