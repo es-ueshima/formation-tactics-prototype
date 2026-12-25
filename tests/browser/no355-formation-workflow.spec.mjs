@@ -4029,7 +4029,7 @@ try {
     api.setRunning(true);
     for(let i=0;i<180;i++)api.step(1/60);
     const completed={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
-    return{workerCount:workers.length,first,failed,cancelled,newDraftAccepted,newDraft,committed,newPending,afterOldReply,recovered,completed,failedWorkerTerminated:failedWorker.terminated};
+    return{workerCount:workers.length,first,failed,cancelled,newDraftAccepted,newDraft,newPending,afterOldReply,recovered,completed,failedWorkerTerminated:failedWorker.terminated};
   });
   assert.equal(redrawAfterCancel411.workerCount,3);
   assert.equal(redrawAfterCancel411.first.schedule.status,'complete');
