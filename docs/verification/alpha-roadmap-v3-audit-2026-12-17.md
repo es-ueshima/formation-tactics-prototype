@@ -236,3 +236,10 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - No.412 captured `commitRouteDraft()` and asserted its return was `true`. The implementation is side-effect-only and returns no value. No.411's equivalent false expectation has already been removed and that case now passes.
 - A source-wide audit of adjacent No.412–413 cases found the same invalid return-value assumptions in No.412, No.413A (initial and retry commits), and No.413B (revised commit). Remove only those captures, diagnostic fields, and return-value assertions; preserve accepted-draft, pending-state, Worker-generation, schedule, route, and natural-completion assertions. This batches the same API-contract correction to avoid serial CI reruns.
 - No production code, gameplay behavior, timeout, or acceptance criterion changes. Re-run the complete suite on this single commit. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-25 follow-up: matching CircleCI log for `f8de75c`
+- The shared log now matches branch head `f8de75c452b613c150162083fc79a1f21c006020` (generated `2026-12-25T08:45:27.353Z`). Formation layout 2/2 PASS, route polyline 3/3 PASS, integrated Chromium E2E 32/32 PASS. No.355 has one failure at No.413A: actual schedule status `candidate-blocked`, while the test expected `blocked`.
+- Compared No.413A with the established candidate Worker-error regression (No.381) and adjacent No.413B. A failed replacement reservation must preserve the already-running committed route as `candidate-blocked`; the editable candidate draft remains available. The test's old `blocked`/empty-route expectations contradicted this existing contract.
+- Updated No.413A to assert the retained active C route, its original target/start, the `worker-error` lastError, and candidate-blocked state through cancellation/re-reservation. Updated the case description to match. Test-only change; no production behavior, timeout, or acceptance threshold changed.
+- Batch this with the roadmap update in one commit; await a matching CircleCI run. PR #2 remains Draft/Open/unmerged.

@@ -4204,9 +4204,12 @@ try {
   assert.equal(movingEditWorkerError413.pending.state.running,false);
   assert.equal(movingEditWorkerError413.pending.state.movementPending,true);
   assert.equal(movingEditWorkerError413.pending.draft.unitId,'C');
-  assert.equal(movingEditWorkerError413.failed.schedule.status,'blocked');
-  assert.equal(movingEditWorkerError413.failed.schedule.reason,'worker-error');
-  assert.deepEqual(movingEditWorkerError413.failed.schedule.routeIds,[]);
+  assert.equal(movingEditWorkerError413.failed.schedule.status,'candidate-blocked');
+  assert.equal(movingEditWorkerError413.failed.schedule.active,true);
+  assert.equal(movingEditWorkerError413.failed.schedule.lastError,'worker-error');
+  assert.deepEqual(movingEditWorkerError413.failed.schedule.routeIds,['C']);
+  assert.equal(movingEditWorkerError413.failed.route.globalStartAt,movingEditWorkerError413.failed.schedule.startElapsed);
+  assert.deepEqual(movingEditWorkerError413.failed.route.points,[movingEditWorkerError413.originalTarget]);
   assert.equal(movingEditWorkerError413.failed.pending,null);
   assert.equal(movingEditWorkerError413.failed.draft.unitId,'C');
   assert.equal(movingEditWorkerError413.failed.state.hasRouteDraft,true);
@@ -4216,8 +4219,11 @@ try {
   assert.equal(movingEditWorkerError413.failed.schedule.interruptedAt,undefined);
   assert.ok(movingEditWorkerError413.cancelled.pending.taskId);
   assert.equal(movingEditWorkerError413.cancelled.draft,null);
-  assert.equal(movingEditWorkerError413.cancelled.schedule.status,'blocked');
-  assert.equal(movingEditWorkerError413.cancelled.schedule.reason,'worker-error');
+  assert.equal(movingEditWorkerError413.cancelled.schedule.status,'candidate-blocked');
+  assert.equal(movingEditWorkerError413.cancelled.schedule.active,true);
+  assert.equal(movingEditWorkerError413.cancelled.schedule.lastError,'worker-error');
+  assert.deepEqual(movingEditWorkerError413.cancelled.schedule.routeIds,['C']);
+  assert.equal(movingEditWorkerError413.cancelled.route.globalStartAt,movingEditWorkerError413.cancelled.schedule.startElapsed);
   assert.equal(movingEditWorkerError413.cancelled.state.movementPending,true);
   assert.equal(movingEditWorkerError413.cancelled.route.globalStartAt,Infinity);
   assert.equal(movingEditWorkerError413.restored.pending,null);
@@ -4243,7 +4249,7 @@ try {
   assert.equal(movingEditWorkerError413.failedWorkerTerminated,true);
   assert.equal(movingEditWorkerError413.cancelRetryTerminated,true);
   assert.equal(movingEditWorkerError413.latestWorkerTerminated,true);
-  record('moving route Worker error blocks old route, preserves editable draft, and supports cancellation plus latest-route retry',async()=>{});
+  record('moving route Worker error preserves the active old route as candidate-blocked, then supports cancellation and retry',async()=>{});
 
   // No.413B: no-safe-order keeps the prior active route intact while the edited draft remains retryable.
   const movingEditNoSafeOrder413 = await page.evaluate(()=>{
