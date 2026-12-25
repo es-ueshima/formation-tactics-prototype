@@ -4019,7 +4019,7 @@ try {
     c=api.getUnitRefForTest('C');
     const newDraftAccepted=api.setRouteDraftForTest('C',route(c,48,0));
     const newDraft=api.getRouteDraftInfo();
-    const committed=api.commitRouteDraft();
+    api.commitRouteDraft();
     const newWorker=workers[2];
     const newPending={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),state:api.getState(),schedule:api.getGlobalMoveSchedule()};
     failedWorker.reply({taskId:failedWorker.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,90],end:90,minGap:24});
@@ -4054,7 +4054,6 @@ try {
   assert.equal(redrawAfterCancel411.newDraftAccepted,true);
   assert.equal(redrawAfterCancel411.newDraft.unitId,'C');
   assert.equal(redrawAfterCancel411.newDraft.points.length,1);
-  assert.equal(redrawAfterCancel411.committed,true);
   assert.equal(redrawAfterCancel411.newPending.pending.hasDraft,true);
   assert.equal(redrawAfterCancel411.newPending.draft.unitId,'C');
   assert.equal(redrawAfterCancel411.newPending.state.movementPending,true);

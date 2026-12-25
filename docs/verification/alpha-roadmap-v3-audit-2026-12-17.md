@@ -220,3 +220,11 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - No.355 advances to No.408A and fails at line 3720: the test expects C's committed `route` immediately after `commitRouteDraft()`, before the mocked Worker success response. The production contract intentionally holds the candidate in `globalMovePending.draft` during reservation and assigns `unit.route` only in the successful Worker response handler. Thus the assertion was checking the post-success state too early.
 - Correct the test to require `route === null` while the reservation is pending, then retain the existing assertion that the route exists after the Worker success response. This strengthens the atomic-commit contract and leaves production behavior, acceptance criteria, timeouts, and other assertions unchanged.
 - Batch this test correction with the roadmap evidence in one commit. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-25 follow-up: matching CircleCI log `8eb1bfc`
+
+- The supplied shared log matches PR #2 head `8eb1bfc9fb15503cf97661e77c979f545bab0d07`, generated `2026-12-25T06:42:04.369Z`. Formation layout 2/2, route polyline 3/3, and integrated Chromium E2E 32/32 pass.
+- No.355 advances through the previous No.408A correction and fails at line 4057 in No.411. The test expected `commitRouteDraft()` to return `true`, but the production function is side-effect-only: it prepares the candidate and calls `requestGlobalMoveSchedule(routeDraft,false)` without returning a value. The subsequent assertions already verify the actual contract: pending Worker owns the draft, movement is pending, and the blocked prior schedule is retained until the successful response.
+- Removed the invalid return-value expectation and unused captured return. The state-transition assertions remain unchanged, so the test continues to require successful reservation and route commit through observable state. No production code, gameplay behavior, timeout, or acceptance criterion is changed.
+- Batch this test correction with the roadmap evidence. Validate all suites on the resulting single commit. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
