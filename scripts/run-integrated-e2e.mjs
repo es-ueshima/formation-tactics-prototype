@@ -282,7 +282,7 @@ async function main() {
           } catch {}
           const afterRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route);
           const changed = !!afterRoute && JSON.stringify(afterRoute.points) !== JSON.stringify(beforeRoute.points);
-          addCheck(editCommitted && changed, 'Edited route is replaced after Worker reservation', await page.locator('#status').innerText());
+          addCheck(editCommitted && changed, 'Edited route is replaced after Worker reservation', JSON.stringify(await page.evaluate(() => ({status:document.querySelector('#status').innerText,state:window.__generalBattleTest.getState(),pending:window.__generalBattleTest.getGlobalMovePending(),draft:window.__generalBattleTest.getRouteDraftInfo(),schedule:window.__generalBattleTest.getGlobalMoveSchedule()}))));
         }
       }
     }
