@@ -2737,7 +2737,11 @@ try {
   assert.deepEqual(mixedReplanRace395.pendingBefore.movementSnapshot,{A:{routed:false,hasRoute:false},B:{routed:false,hasRoute:false},C:{routed:false,hasRoute:true}});
   assert.deepEqual(mixedReplanRace395.latestRouteIds,['B'],'latest Worker must receive only the newly added B route');
   assert.equal(mixedReplanRace395.afterStale.taskId,mixedReplanRace395.latestTask);
-  assert.deepEqual(mixedReplanRace395.afterStaleError.pending,mixedReplanRace395.afterStale,'stale Worker error must not replace latest pending');
+  const {ageMs:staleErrorPendingAgeMs,...staleErrorPendingState}=mixedReplanRace395.afterStaleError.pending;
+  const {ageMs:latestPendingAgeMs,...latestPendingState}=mixedReplanRace395.afterStale;
+  assert.deepEqual(staleErrorPendingState,latestPendingState,'stale Worker error must not replace latest pending state');
+  assert.ok(Number.isFinite(staleErrorPendingAgeMs)&&staleErrorPendingAgeMs>=0,'latest pending age remains a finite non-negative duration');
+  assert.ok(Number.isFinite(latestPendingAgeMs)&&latestPendingAgeMs>=0,'latest pending snapshot age remains a finite non-negative duration');
   assert.deepEqual(mixedReplanRace395.afterStaleError.schedule,mixedReplanRace395.afterStaleError.scheduleBefore,'stale Worker error must not alter schedule');
   assert.deepEqual(mixedReplanRace395.schedule.routeIds,['B']);
   assert.equal(mixedReplanRace395.schedule.status,'scheduled');

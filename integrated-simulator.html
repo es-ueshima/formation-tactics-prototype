@@ -34,7 +34,8 @@ function resize(){
  // ResizeObserver and UI-mode callbacks can fire repeatedly without a real size change.
  // A no-op resize must not cancel or replan an in-flight movement Worker.
  if(Math.abs(nextW-oldW)<.5&&Math.abs(nextH-oldH)<.5&&nextDpr===dpr)return;
- traceGlobalMove('resize',{from:{w:oldW,h:oldH,dpr},to:{w:nextW,h:nextH,dpr:nextDpr},pendingTaskId:globalMovePending?.taskId??null,hasRoutes:units.some(u=>u.side==='blue'&&u.route&&!u.routed)});
+ const header=document.querySelector('header'),main=document.querySelector('main');
+ traceGlobalMove('resize',{from:{w:oldW,h:oldH,dpr},to:{w:nextW,h:nextH,dpr:nextDpr},pendingTaskId:globalMovePending?.taskId??null,hasRoutes:units.some(u=>u.side==='blue'&&u.route&&!u.routed),layout:{viewport:{width:innerWidth,height:innerHeight},bodyClass:document.body.className,header:{height:header?.getBoundingClientRect().height??null,clientHeight:header?.clientHeight??null,scrollHeight:header?.scrollHeight??null},main:{height:main?.getBoundingClientRect().height??null},details:[...document.querySelectorAll('details')].map(el=>({id:el.id,open:el.open,height:el.getBoundingClientRect().height}))}});
  const sx=nextW/Math.max(1,oldW),sy=nextH/Math.max(1,oldH);
  const pendingWasRunning=!!(globalMovePending&&globalMovePending.wasRunning),pendingDraft=globalMovePending?.draft||null,hadRoutes=units.some(u=>u.side==='blue'&&u.route&&!u.routed),hadReform=!!(globalReform&&(globalReform.active||globalReform.pending));
  if(globalMoveWorker){traceGlobalMove('resize-cancel',{taskId:globalMovePending?.taskId??null,ageMs:globalMovePending?Math.round(performance.now()-globalMovePending.createdAt):null});cancelGlobalMoveWorker();globalMoveTaskId++;globalMovePending=null}
