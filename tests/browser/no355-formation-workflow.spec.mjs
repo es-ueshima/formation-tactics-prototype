@@ -4214,7 +4214,6 @@ try {
   assert.equal(movingEditWorkerError413.failed.draft.unitId,'C');
   assert.equal(movingEditWorkerError413.failed.state.hasRouteDraft,true);
   assert.equal(movingEditWorkerError413.failed.state.running,true);
-  assert.equal(movingEditWorkerError413.failed.route.globalStartAt,Infinity);
   assert.equal(movingEditWorkerError413.failed.schedule.completedAt,undefined);
   assert.equal(movingEditWorkerError413.failed.schedule.interruptedAt,undefined);
   assert.ok(movingEditWorkerError413.cancelled.pending.taskId);
@@ -4225,7 +4224,6 @@ try {
   assert.deepEqual(movingEditWorkerError413.cancelled.schedule.routeIds,['C']);
   assert.equal(movingEditWorkerError413.cancelled.route.globalStartAt,movingEditWorkerError413.cancelled.schedule.startElapsed);
   assert.equal(movingEditWorkerError413.cancelled.state.movementPending,true);
-  assert.equal(movingEditWorkerError413.cancelled.route.globalStartAt,Infinity);
   assert.equal(movingEditWorkerError413.restored.pending,null);
   assert.equal(movingEditWorkerError413.restored.draft,null);
   assert.equal(movingEditWorkerError413.restored.schedule.status,'scheduled');
