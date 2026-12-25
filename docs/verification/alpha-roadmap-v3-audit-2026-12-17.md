@@ -152,3 +152,13 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - No.407A remains separate. Its test-only fixture moves enemies away, but C is still unexpectedly marked routed after its route completes. The test now prints the completed C state immediately before the assertion so the next CircleCI log can identify whether `updateBreakthroughRisk` or `updateUnitRoutStates` set the routed flag. No combat threshold or expected result was changed.
 - The match-start reservation issue remains unresolved. The log shows a scheduled B-only route and `movementPending=true`; the downstream no-ticks / no-displacement results are consequences of the stopped match. Continue by tracing Canvas resize / UI mode changes and the Worker reservation lifecycle; do not change pass criteria or inflate waits.
 - This commit contains one production fix (route pivot alias) plus a regression assertion and No.407A diagnostic output. Await CircleCI validation. PR #2 remains Draft/Open/unmerged.
+
+
+## 2026-12-25 follow-up: log 0be4fcc (generated 2026-12-24T15:35Z)
+
+- The supplied CircleCI log matches PR #2 head `0be4fcc4590679bbfa69684c6ecc954d73a2510d`. Formation layout 2/2 and route polyline 3/3 PASS.
+- **The route-edit pivot fix is validated:** the integrated test reports `draftKeepsOrigin=true`, `committedUnchanged=true`, and `draftGeometryChanged=true`. The earlier resize/double-scale failure is resolved.
+- The integrated suite still has 4 failures: edited-route reservation does not complete; match start sees `movementPending=true`; 3v3 has zero ticks; B displacement is zero. The latter three are downstream of the match not starting. The edited-route reservation also remains pending, suggesting the unresolved shared area is Worker reservation completion, but the cause (slow computation, no response, stale generation, or an exception) is not yet established.
+- No.407A fails at the earlier assertion that the C-only schedule should become inactive/complete (`tests/browser/no355-formation-workflow.spec.mjs:3613`). It does **not** reach the later `C.routed===false` assertion, so the prior note about an unexpected routed flag was premature. Added a pre-assertion completion snapshot (schedule, simulation state, and C state) to the next run.
+- Added Worker-pending age to the test API and expanded the edited-route failure detail to include status, pending age/generation, draft, and schedule. This is diagnostic-only; no timeout, assertion, combat threshold, or pass criterion was relaxed.
+- Next: use the pending-age and completion snapshots to distinguish an expensive Worker plan from a lifecycle/state bug; then optimize/fix only after the evidence identifies the cause. PR #2 remains Draft/Open/unmerged.
