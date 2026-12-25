@@ -212,3 +212,11 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - No.355 fails in No.407A at line 3618. The paused C-only recovery fixture marks both A and B as routed, which triggers the normal 2-of-3 allied rout defeat condition and stops the simulation before C can naturally complete. The captured state confirms `running:false` and elapsed time remains at the first resumed tick; this is a fixture setup conflict, not a failure of C route completion.
 - Align No.407A with the adjacent No.407B scenario: A remains the single routed unit; B is manually removed from the route (`route:null`) while remaining unrouted. C stays the sole scheduled survivor, and the battle is not prematurely ended by the defeat threshold. No production logic, assertion, timeout, or acceptance criterion is changed.
 - Batch this fixture correction with this evidence in one commit to avoid an unnecessary extra CircleCI run. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-25 follow-up: matching CircleCI log `9e307c4`
+
+- The supplied log matches PR #2 head `9e307c485850712bb2269deda495f54b66cb7d1a`, generated `2026-12-25T06:35:58.961Z`. Formation layout 2/2, route polyline 3/3, and integrated Chromium E2E 32/32 pass. No.407A recovery now completes naturally with C as the sole survivor; the earlier fixture conflict is resolved.
+- No.355 advances to No.408A and fails at line 3720: the test expects C's committed `route` immediately after `commitRouteDraft()`, before the mocked Worker success response. The production contract intentionally holds the candidate in `globalMovePending.draft` during reservation and assigns `unit.route` only in the successful Worker response handler. Thus the assertion was checking the post-success state too early.
+- Correct the test to require `route === null` while the reservation is pending, then retain the existing assertion that the route exists after the Worker success response. This strengthens the atomic-commit contract and leaves production behavior, acceptance criteria, timeouts, and other assertions unchanged.
+- Batch this test correction with the roadmap evidence in one commit. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.

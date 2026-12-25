@@ -3717,7 +3717,7 @@ try {
   assert.equal(freshAfterComplete408.draftAccepted,true);
   assert.equal(freshAfterComplete408.pending.hasDraft,true);
   assert.equal(freshAfterComplete408.afterCommit.routeCompletedAt,null,'new route commit clears previous arrival marker');
-  assert.ok(freshAfterComplete408.afterCommit.route);
+  assert.equal(freshAfterComplete408.afterCommit.route,null,'candidate route is not committed before Worker reservation succeeds');
   assert.equal(freshAfterComplete408.afterCommit.state.movementPending,true);
   assert.equal(freshAfterComplete408.second.schedule.status,'scheduled');
   assert.equal(freshAfterComplete408.second.schedule.active,true);
