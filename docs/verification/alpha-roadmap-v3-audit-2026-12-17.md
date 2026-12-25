@@ -196,3 +196,11 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - No.355 fails at `tests/browser/no355-formation-workflow.spec.mjs:3347` with `true !== false`. The failing case is No.404A, whose comment and assertions specify that B's route is manually removed while C remains the sole survivor. The fixture accidentally set B to `routed:true` as though B had routed, contradicting the manual-removal scenario and its `B.routed === false` assertion.
 - Corrected only that fixture transition to `api.setUnit('B',{route:null})`, matching the already-passing No.403B manual-removal fixture. No product behavior, assertion, timeout, or pass criterion is changed. No.404B remains an explicit second-rout case.
 - This is a test-fixture correction based on the exact failing line and adjacent scenario contract. Validate all suites on the new commit. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-25 follow-up: matching CircleCI log aff096d (generated 05:58:09Z)
+
+- The supplied log matches PR #2 head `aff096d65ba09f53d072ca84926648a15292ca00`. Formation layout 2/2 and route polyline 3/3 pass. Integrated Chromium E2E is **32/32 PASS**, including the full 3v3 match, flank movement, Canvas resize, and no browser/Worker request errors.
+- No.355 advances past the prior No.404A failure and now fails at line 3384 with `false !== true`. The failing assertion is `multiGenerationRout404.b.routed === true`. The No.404B scenario comment and assertions describe B routing during the survivor replan, but the fixture only removed B's route (`route:null`) and left `routed:false`. This is a fixture-contract mismatch, not evidence of a production movement defect.
+- Corrected only the No.404B setup to set `routed:true`, `routReason:'test-rout'`, and `route:null`, so it explicitly models the second rout. No.404A remains a manual-removal case with `routed:false`. No production code, assertions, timeouts, or acceptance criteria are changed.
+- This correction and the matching evidence are committed together to avoid a separate CI run per edit. Validate the new commit with CircleCI. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
