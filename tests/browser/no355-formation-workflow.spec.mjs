@@ -3320,7 +3320,7 @@ try {
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
     api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     const generation2=api.getGlobalMovePending(),worker2=workers[1];
-    api.setUnit('B',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
+    api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();
     const generation3=api.getGlobalMovePending(),worker3=workers[2];
     const beforeStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule()};
     worker2.reply({taskId:worker2.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,7,7],end:7,minGap:23});
