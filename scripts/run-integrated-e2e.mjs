@@ -298,113 +298,97 @@ async function main() {
     addCheck(beforeClock !== afterClock, 'Fixed-tick match clock advances and can be paused', `${beforeClock} -> ${afterClock}`);
     await page.locator('#reset').click();
 
-    // Exercise a complete match with the established A-hold / B-flank / C-support
-    // player plan. The preset uses the production route-scheduling Worker; the
-    // actual match itself advances only through production update(FIXED_DT).
-    await page.locator('#uiModeToggle').click();
-    await page.locator('#preset').click();
-    let presetReady = false;
-    try {
-      await page.waitForFunction(() => {
-        const state = window.__generalBattleTest.getState();
-        return !state.movementPending;
-      }, null, { timeout: 20000 });
-      presetReady = true;
-    } catch {}
-    // Returning from developer UI changes Canvas height and replans routes.
-    // Wait for final layout, then require the B reservation to remain settled,
-    // avoiding a transient gap before ResizeObserver starts the replacement Worker.
-    await page.locator('#uiModeToggle').click();
-    let playModeReservationReady = false;
-    try {
-      await waitForStableCanvas();
-      await page.waitForFunction(() => {
-        const api = window.__generalBattleTest;
-        const state = api.getState();
-        const schedule = api.getGlobalMoveSchedule();
-        const rect = document.querySelector('#field').getBoundingClientRect();
-        const signature = [rect.x, rect.y, rect.width, rect.height, schedule?.status, ...(schedule?.routeIds || [])]
-          .map(value => String(value)).join(':');
-        const ready = !state.movementPending && schedule?.active && schedule.status === 'scheduled' && schedule.routeIds.includes('B');
-        const previous = window.__e2eReservationStable;
-        const since = ready && previous?.signature === signature ? previous.since : performance.now();
-        window.__e2eReservationStable = { signature, since };
-        return ready && performance.now() - since >= 1200;
-      }, null, { timeout: 40000 });
-      playModeReservationReady = true;
-    } catch {}
-    const orderState = await page.evaluate(() => {
-      const api = window.__generalBattleTest;
-      const state = api.getState();
-      const routes = api.getRoutes();
-      return {
-        movementPending: state.movementPending,
-        pending: api.getGlobalMovePending(),
-        movementTrace: api.getGlobalMoveTrace?.() ?? [],
-        schedule: api.getGlobalMoveSchedule(),
-        logicalSize: api.getPointerHitForTest({clientX:0,clientY:0}).logicalSize,
-        backingSize: {width:document.querySelector('#field').width,height:document.querySelector('#field').height},
-        canvas: document.querySelector('#field').getBoundingClientRect().toJSON(),
-        blueRoutes: routes.map(item => ({ id: item.id, hasRoute: !!item.route && item.route.points.length >= 2 })),
-        supportCutAI: state.supportCutAI,
-        startB: state.units.find(unit => unit.id === 'B'),
-      };
+    // Compare a no-order baseline with a player-issued B flank order.
+    // Both matches start from reset() with identical setup; only the second receives
+    // a route drawn through the production Canvas Pointer handlers.
+    await page.locator('#reset').click();
+    await waitForStableCanvas(1000);
+    const baselineSetup=await page.evaluate(()=>{
+      const api=window.__generalBattleTest,state=api.getState();
+      return {playerGeneral:state.playerGeneral,enemyGeneral:state.enemyGeneral,supportCutAI:state.supportCutAI,
+        enemyDifficulty:document.querySelector('#enemyDifficulty').value,
+        units:state.units.map(u=>({id:u.id,side:u.side,targetId:u.targetId,x:u.x,y:u.y}))};
     });
-    const bHasRoute = orderState.blueRoutes.some(item => item.id === 'B' && item.hasRoute);
-    addCheck(presetReady && playModeReservationReady && !orderState.movementPending && !!orderState.schedule?.active && bHasRoute && orderState.supportCutAI,
-      'A-hold / B-flank / C-support plan is reserved before match start',
-      JSON.stringify(orderState));
-    // Verify the reservation using the state captured before the start click.
-    // Once the match starts, B may immediately advance or complete its route.
-    const reservationReadyBeforeStart = playModeReservationReady && !orderState.movementPending &&
-      !!orderState.schedule?.active && orderState.schedule.status==='scheduled' &&
-      orderState.schedule.routeIds.includes('B');
-    addCheck(reservationReadyBeforeStart, 'A/B/C reservation remains settled immediately before match start');
     await page.locator('#play').click();
-    try {
-      await page.waitForFunction(() => window.__generalBattleTest.getState().running, null, { timeout: 5000 });
-    } catch {}
-    const startAudit = await page.evaluate(() => {
-      const api=window.__generalBattleTest, state=api.getState(), schedule=api.getGlobalMoveSchedule();
-      return {
-        running:state.running,
-        movementPending:state.movementPending,
-        schedule,
-        bRoute:api.getRoutes().find(route=>route.id==='B')?.route ?? null,
-      };
-    });
-    const matchRunning = startAudit.running;
-    addCheck(matchRunning, 'Match starts after the A/B/C reservation is confirmed', JSON.stringify(startAudit));
-    const fullMatch = reservationReadyBeforeStart && matchRunning ? await page.evaluate(() => {
+    try { await page.waitForFunction(()=>window.__generalBattleTest.getState().running,null,{timeout:5000}); } catch {}
+    const baselineMatch=await page.evaluate(()=>{
       const api=window.__generalBattleTest;
-      const result=api.advanceMatchForTest(36000);
-      return {
-        ...result,
-        diagnostic:{
-          state:api.getState(),
-          pending:api.getGlobalMovePending(),
-          schedule:api.getGlobalMoveSchedule(),
-          routes:api.getRoutes(),
-        },
-      };
-    }) : {ticks:0,elapsed:0,running:false,status:'移動予約または試合開始未完了のため進行を中止',clock:await page.locator('#matchClock').innerText(),units:[]};
-    const terminalText = /味方の勝利|敵軍の勝利|引き分け|10分経過/.test(fullMatch.status);
-    addCheck(fullMatch.ticks > 0 && fullMatch.elapsed > 0 && !fullMatch.running && terminalText,
-      'Ordered 3v3 match reaches a terminal result from the production initial setup',
-      JSON.stringify(fullMatch));
-    const finalB = fullMatch.units?.find(unit => unit.id === 'B');
-    const bDisplacement = finalB && orderState.startB
-      ? Math.hypot(finalB.x - orderState.startB.x, finalB.y - orderState.startB.y)
-      : 0;
-    addCheck(bDisplacement > 5,
-      'B executes its reserved flank movement during the match',
-      JSON.stringify({ start: orderState.startB, end: finalB, displacement: bDisplacement }));
-    const displayedSeconds = Math.min(600, Math.max(0, Math.floor(fullMatch.elapsed)));
-    const expectedClock = '試合時間 ' + Math.floor(displayedSeconds / 60) + ':' +
-      String(displayedSeconds % 60).padStart(2, '0') + ' / 10:00';
-    addCheck(fullMatch.elapsed <= 600.000001 && fullMatch.clock === expectedClock,
-      'Ordered full-match clock agrees with the terminal simulation time',
-      fullMatch.clock + ' / expected ' + expectedClock + ' / ' + fullMatch.status);
+      return api.getState().running?api.advanceMatchForTest(36000):{ticks:0,elapsed:0,running:false,status:'基準試合を開始できず',clock:document.querySelector('#matchClock').textContent};
+    });
+    const baselineTerminal=baselineMatch.ticks>0&&baselineMatch.elapsed>0&&!baselineMatch.running&&
+      /味方の勝利|敵軍の勝利|引き分け|10分経過/.test(baselineMatch.status);
+    addCheck(baselineTerminal,'No-order 3v3 baseline reaches a terminal result',JSON.stringify({setup:baselineSetup,result:baselineMatch}));
+
+    await page.locator('#reset').click();
+    await waitForStableCanvas(1200);
+    const flankStart=await page.evaluate(()=>{
+      const canvas=document.querySelector('#field'),rect=canvas.getBoundingClientRect(),api=window.__generalBattleTest;
+      const unit=api.getUnitRefForTest('B'),slots=api.getSoldierSlotsByUnitId('B');
+      const slot=slots.sort((a,b)=>Math.hypot(a.x-unit.x,a.y-unit.y)-Math.hypot(b.x-unit.x,b.y-unit.y))[0];
+      const logical=api.getPointerHitForTest({clientX:rect.x,clientY:rect.y}).logicalSize;
+      const client=p=>({x:rect.x+p.x/logical.w*rect.width,y:rect.y+p.y/logical.h*rect.height});
+      return {logical,rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},start:client(slot),
+        waypoints:[client({x:400*logical.w/900,y:430*logical.h/600}),client({x:500*logical.w/900,y:350*logical.h/600}),client({x:500*logical.w/900,y:250*logical.h/600})],
+        slot:{x:slot.x,y:slot.y,section:slot.section,row:slot.row}};
+    });
+    await page.mouse.move(flankStart.start.x,flankStart.start.y);
+    await page.mouse.down();
+    for(const [index,point] of flankStart.waypoints.entries()) await page.mouse.move(point.x,point.y,{steps:index===0?18:12});
+    await page.mouse.up();
+    let flankDraftReady=false;
+    try { await waitForRouteCommitReady(); flankDraftReady=true; } catch {}
+    const flankDraftAudit=await page.evaluate(()=>({draft:window.__generalBattleTest.getRouteDraftInfo(),
+      state:window.__generalBattleTest.getState(),status:document.querySelector('#status').textContent}));
+    const actualBDrag=flankDraftReady&&flankDraftAudit.draft?.unitId==='B'&&(flankDraftAudit.draft?.points?.length||0)>=2;
+    addCheck(actualBDrag,'Player Pointer drag creates a B flank route draft',JSON.stringify({input:flankStart,audit:flankDraftAudit}));
+    if(actualBDrag) await page.locator('#commitRoute').click();
+    let flankReservationReady=false;
+    if(actualBDrag) { try { await waitForScheduledReservation('B'); flankReservationReady=true; } catch {} }
+    const flankSetup=await page.evaluate(()=>{
+      const api=window.__generalBattleTest,state=api.getState();
+      return {movementPending:state.movementPending,schedule:api.getGlobalMoveSchedule(),
+        routes:api.getRoutes().map(item=>({id:item.id,hasRoute:!!item.route&&item.route.points.length>=2,points:item.route?.points||[]})),
+        supportCutAI:state.supportCutAI,playerGeneral:state.playerGeneral,enemyGeneral:state.enemyGeneral,
+        enemyDifficulty:document.querySelector('#enemyDifficulty').value,
+        units:state.units.map(u=>({id:u.id,side:u.side,targetId:u.targetId,x:u.x,y:u.y}))};
+    });
+    const bHasCommittedRoute=flankSetup.routes.some(item=>item.id==='B'&&item.hasRoute);
+    const sameConditions=flankSetup.supportCutAI===baselineSetup.supportCutAI&&
+      flankSetup.playerGeneral===baselineSetup.playerGeneral&&flankSetup.enemyGeneral===baselineSetup.enemyGeneral&&
+      flankSetup.enemyDifficulty===baselineSetup.enemyDifficulty&&
+      JSON.stringify(flankSetup.units.map(u=>[u.id,u.x,u.y]))===JSON.stringify(baselineSetup.units.map(u=>[u.id,u.x,u.y]))&&
+      JSON.stringify(flankSetup.units.filter(u=>u.side==='red').map(u=>[u.id,u.targetId]))===
+      JSON.stringify(baselineSetup.units.filter(u=>u.side==='red').map(u=>[u.id,u.targetId]));
+    const flankReady=flankReservationReady&&!flankSetup.movementPending&&flankSetup.schedule?.active&&
+      flankSetup.schedule.status==='scheduled'&&flankSetup.schedule.routeIds.includes('B')&&bHasCommittedRoute&&sameConditions;
+    addCheck(flankReady,'B flank route is reserved with baseline conditions unchanged',JSON.stringify({baselineSetup,flankSetup,sameConditions}));
+
+    await page.locator('#play').click();
+    try { await page.waitForFunction(()=>window.__generalBattleTest.getState().running,null,{timeout:5000}); } catch {}
+    const flankStartAudit=await page.evaluate(()=>{
+      const api=window.__generalBattleTest,state=api.getState();
+      return {running:state.running,movementPending:state.movementPending,schedule:api.getGlobalMoveSchedule(),bRoute:api.getRoutes().find(r=>r.id==='B')?.route??null};
+    });
+    const flankMatch=flankReady&&flankStartAudit.running?await page.evaluate(()=>{
+      const api=window.__generalBattleTest,result=api.advanceMatchForTest(36000);
+      return {...result,diagnostic:{state:api.getState(),schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes()}};
+    }):{ticks:0,elapsed:0,running:false,status:'Bの実操作またはWorker予約が未完了のため進行を中止',clock:await page.locator('#matchClock').innerText(),units:[]};
+    const flankTerminal=flankMatch.ticks>0&&flankMatch.elapsed>0&&!flankMatch.running&&
+      /味方の勝利|敵軍の勝利|引き分け|10分経過/.test(flankMatch.status);
+    addCheck(flankTerminal,'Player-ordered B flank match reaches a terminal result',JSON.stringify(flankMatch));
+    const finalB=flankMatch.units?.find(u=>u.id==='B'),startB=flankSetup.units?.find(u=>u.id==='B');
+    const bDisplacement=finalB&&startB?Math.hypot(finalB.x-startB.x,finalB.y-startB.y):0;
+    addCheck(bDisplacement>5,'B executes the player-drawn flank route during the match',JSON.stringify({start:startB,end:finalB,displacement:bDisplacement}));
+    const compareSummary={baseline:{status:baselineMatch.status,elapsed:baselineMatch.elapsed,blue:baselineMatch.blue,red:baselineMatch.red},
+      bFlank:{status:flankMatch.status,elapsed:flankMatch.elapsed,blue:flankMatch.blue,red:flankMatch.red},
+      note:'Outcomes are observed, not constrained to a preferred winner; one run per condition is not a balance or fun verdict.'};
+    addCheck(baselineTerminal&&flankTerminal,'No-order and player-issued flank outcomes are both captured for comparison',JSON.stringify(compareSummary));
+    for(const [label,result] of [['baseline',baselineMatch],['B flank',flankMatch]]) {
+      const seconds=Math.min(600,Math.max(0,Math.floor(result.elapsed||0)));
+      const expected='試合時間 '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+' / 10:00';
+      addCheck(result.elapsed<=600.000001&&result.clock===expected,label+' fixed-tick clock agrees with terminal simulation time',
+        result.clock+' / expected '+expected+' / '+result.status);
+    }
     await page.locator('#reset').click();
 
     await page.locator('#uiModeToggle').click();
