@@ -60,3 +60,186 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 ## 次の作業
 
 フェーズ0の残りとして、No.355ハーネスと統合E2Eランナーの実行条件・必要依存・起動方法を確定する。その後フェーズ1で、Chromiumのページ遷移制限を回避できる実行環境を使い、実際のブラウザ実行ログを取得する。
+
+
+---
+
+## 6. 2026-12-23 進捗・実行計画（E2E収束）
+
+### 現在地
+
+- 作業ブランチ：`ci/circleci-e2e-runner`
+- PR：[#2 Add external CircleCI Playwright E2E runner](https://github.com/es-ueshima/formation-tactics-prototype/pull/2)（draft、未マージ）
+- 最新コミット：`5ef74c7c366f963b14531cb1711401dce2d4d0c6`
+- 最新コミットのCircleCI：**FAILURE**。失敗ジョブは [CircleCI job](https://app.circleci.com/workflow/5b37243c-649c-4844-9a1f-090c011b16d2/job/458191bf-f861-4241-a123-ed87cb826fe6)。
+- 直前のログで確認できた範囲：Formation layout 2/2 PASS、Route polyline 3/3 PASS、統合Chromium E2E 29/29 PASS。No.355は多数のケースを通過した後、Canvasリサイズ時のY座標スケーリング検査で停止。
+- 上記29/29は独立した統合E2Eスイートの結果であり、No.355を含む全体PASSではない。
+- 最新コミットはCanvas親要素をResizeObserverで監視する修正。修正後のジョブはFAILUREだが、GitHub上のstatus APIだけでは失敗箇所・ログ本文を取得できていない。修正が原因と断定せず、CircleCIの失敗ログで切り分ける。
+
+### 作業の担当境界
+
+| 作業 | 実施場所 | 理由 |
+|---|---|---|
+| ソースコード・テスト・設定の修正 | GitHubブランチ／PR | 差分を追跡し、レビュー可能な形で残す |
+| ロードマップ・調査記録・PR説明の更新 | GitHub | 作業履歴と判断をリポジトリに集約する |
+| コミット状態・PR状態・差分確認 | GitHub | API／Webで確認できる |
+| 実Chromium、Canvas、Pointer、Workerを使うE2E | CircleCI | 実ブラウザを動かす実行基盤が必要 |
+| CircleCI失敗ログの取得・実行結果確認 | CircleCI | GitHubのstatusは成否とジョブURLまで。詳細ログはCircleCI側 |
+| GitHub Actions | **使用しない** | 本プロジェクトの実行方針外 |
+
+### 残作業チェックリスト（順番を固定）
+
+1. [ ] CircleCI最新失敗ログを取得し、最初の失敗テスト・assertion・実測値を特定する。
+2. [ ] 失敗を「製品コードの不具合」「テストfixture／入力の誤り」「非同期タイミング・待機条件」のいずれかに分類する。根拠なしに許容誤差を広げない。
+3. [ ] 原因に対応する最小修正をGitHubブランチへコミットする。必要なら失敗再現の診断情報もテストに追加する。
+4. [ ] CircleCIを再実行し、Formation layout 2/2、Route polyline 3/3、統合Chromium E2E 29/29、No.355全ケースを確認する。
+5. [ ] 全スイートが同一コミットでPASSしたら、PR説明と本ロードマップに最終結果・SHAを記録する。
+6. [ ] PRはレビュー可能な状態に整える。ただし、**マージはユーザーの明示許可があるまで行わない**。
+
+### 完了条件・作業の打ち切り条件
+
+- 完了条件は「No.355単体の全ケースPASS」だけではなく、同じコミットで3つの実行群すべてがPASSし、CircleCIの成功ステータスが確認できること。
+- 失敗が続く場合は、1回の失敗につき原因を1つに絞って修正する。別の問題を先回りで大量追加しない。
+- 新しいNo.番号を増やさない。既存No.355ハーネスの回帰ケースを整理して使う。
+- このE2E収束作業の目的は、移動予約・経路編集・Canvas入力・Worker非同期処理の実行時信頼性を確認すること。これをゲーム全体の完成や面白さの証明とは扱わない。
+
+
+## 7. 2026-12-23 追加調査：UI切替後のCanvas寸法同期
+
+- `6263f587`（ドキュメント更新のみ）のCircleCIもFAILURE。CircleCIジョブ詳細はGitHub statusにURLしか返らず、ログ本文はこの接続から取得できない。したがって、失敗行が前回と同じかどうかは未確認。
+- No.376の既存失敗値ではX方向の倍率は期待値と一致する一方、Y方向が一致しなかった。テストはページ起動直後に `setUIMode('dev')` を呼び、開発UIの詳細パネルを展開する。この操作でCanvas親要素の高さが変わるが、従来はResizeObserverの通知を待つだけだった。
+- ソースを確認したところ、`setUIMode` はDOMクラスとdetailsのopen状態を同期的に変更するが、その直後にCanvas寸法を再測定していなかった。Observer通知とのタイミング競合があり得るため、UI切替後の次フレームで `resize()` を実行するよう変更した。
+- 同時にNo.376の失敗診断へ、変更前のCanvas表示矩形・backing store寸法・DPRと変更後のbacking store寸法を記録するよう追加した。倍率許容値は変更していない。
+- 製品コード修正：`3d114943b119710daf196cad209e6fc7fbea28d0`。
+- 診断テスト追加：`ac6a5aa3ed1b9694123a71b4b84e7c43d5f591c5`。
+- このコミットのCircleCIは現在 **PENDING**。結果が出るまで修正の有効性は未確認。
+- 次の確認対象：[CircleCI job](https://app.circleci.com/workflow/36195d33-824b-4f3e-bef6-8c4fba2ccea6/job/e6992c7c-9c68-4160-a326-afd1019dfa64)。
+
+
+
+## 2026-12-24 follow-up: log `d956e172`
+- Supplied CircleCI log matches PR head `d956e17245b7765147527833e86d97dc839284a5`. Formation layout 2/2 and route polyline 3/3 passed. No.355 reached No.407A, where C's route completed but C was unexpectedly marked routed; the failure was `routed: true` versus the expected `false`, not a nullish route mismatch.
+- Integrated Chromium E2E was 25/31. The existing-route-edit isolation check observed the committed route pivot move from Y=159.7206 to Y=153.1254, exactly the 534/557 scale ratio. In the A/B/C setup, the CSS Canvas rect was 1280×534 while logical and backing dimensions were 1280×557. Reservation metadata itself was scheduled, but the dimension mismatch prevented the runner's stable-canvas gate; the post-click pending state and skipped match checks were downstream effects.
+- Product-side resize observation now watches the actual Canvas element rather than only its parent, so resize synchronization follows the rendered box used by pointer coordinates.
+- No.407A/407B route-lifecycle fixtures now move enemy formations out of contact range, isolating route completion/retry from unrelated combat and breakthrough outcomes. The No.407A assertion also records rout reason, breakthrough source/risk, and HP if it still fails.
+- These are a product resize-observation correction and test-fixture isolation/diagnostics. No gameplay combat rules, pass criteria, or timeouts were relaxed.
+- Await CircleCI validation on the new head. PR remains Draft/Open/unmerged.
+
+
+## 2026-12-24 follow-up: log `d51d341d` (generated 09:09:15Z)
+
+- Supplied CircleCI log commit `d51d341de813e733c1e1b5b99ab1365d5c335c41` matches the then-current PR head.
+- Formation layout 2/2 and route polyline 3/3 passed. No.355 reached No.407A and failed at line 3612: C's route had naturally completed, but `routed` was `true` instead of `false`. Moving enemy formations out of contact range did not isolate the cause. The earlier diagnostics were attached to the pre-completion snapshot, not the failing completed snapshot, so the completed snapshot now also captures `routReason`, breakthrough risk/source, section HP, pressure, and disorder. Test-only diagnostic commit: `388f2266c12d7813b1c3fbc474c5b6955e49d6b9`.
+- Integrated Chromium E2E was 29 PASS / 2 FAIL. Canvas CSS/backing/logical dimensions now agree (1280×534 at the route-edit stage; 1280×377 in the initial viewport), so the previous resize mismatch is not present in this run.
+- Existing-route editing did enter `routeEdit`; the candidate geometry changed, its origin remained fixed, and the committed route remained unchanged. The composite check nevertheless failed because the helper waited for another full Canvas-stability interval after pointerup. Since layout stability and the baseline coordinate space were already established before pointerdown, the post-pointerup wait now checks only the actual draft-commit contract (`routeDraft`, no pending Worker, enabled commit button). The diagnostic also records the `editDraft` result explicitly. Test-runner commit: `fa71f349bb96e4230d561054dd2032c6980dd738`.
+- The ordered 3v3 test successfully reserved B's route and started the match, but the first animation-frame update returned to a pending reservation state before simulation ticks advanced (`ticks=0`, `elapsed=0.016666...`, status `A/B/Cの移動経路を時間予約中…`). The runner now records the movement pending snapshot, current schedule, and route objects alongside the terminal simulation result. This is diagnostic only; no assertion, timeout, combat rule, or pass threshold was relaxed.
+- No.355's exact rout cause and the full-match reservation transition remain unresolved pending the next matching CircleCI log. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-24 follow-up: log `746978b0` (generated 09:38:37Z)
+
+- Supplied CircleCI log matches PR head `746978b0eb7bb1427c9e314dcce706976e297ee1`. Formation layout 2/2 and route polyline 3/3 passed.
+- No.355 failed at `tests/browser/no355-formation-workflow.spec.mjs:3612`: No.407A's C route reached natural completion but `routed` was `true`. The test already captured rout reason, breakthrough source/risk, HP, section pressure, and disorder in the completed snapshot, but Node's equality assertion emitted only `true !== false`; its failure message now includes the complete C snapshot. Diagnostic-only test commit: `f711ae350ec77cb2f34cbbc5e685b2819bd79296`. The actual rout cause remains unresolved until the next run exposes those values.
+- Integrated Chromium E2E: 15 PASS / 1 FAIL. The route-edit candidate was correctly created and remained separate from the committed route, but the subsequent `#commitRoute` click timed out because the button was disabled. Source inspection found that `requestGlobalMoveSchedule` disables route-draft controls while a Worker reservation is pending, while the success callback restored those controls only when that Worker request itself carried a draft. A background replan without a draft could therefore finish while a separate editable `routeDraft` still existed, leaving its commit button disabled. The success callback now always restores the controls from the current `routeDraft` state after resolving the Worker result. Product fix: `5fc2e8a6a6202f6a5e2044d35c62fcea1af15aa5`.
+- The next CircleCI run must verify both the control-restoration fix and the No.407A diagnostic. No assertions, timeouts, combat rules, or pass thresholds were weakened. PR #2 remains Draft/Open/unmerged.
+
+
+## 2026-12-25 follow-up: log d0e16645 (generated 2026-12-24T10:56Z)
+
+- Supplied CircleCI log commit `d0e1664503215953dab3151fff7674305aa155e1` matches PR #2 head. Formation layout 2/2 and route polyline 3/3 remain PASS. No.355 fails at No.407A; integrated Chromium E2E is 28 PASS / 4 FAIL.
+- The four integrated failures are: (1) existing route edit changes the committed pivot; (2) match start is blocked while `movementPending=true`; (3) terminal 3v3 result is not reached; and (4) B flank displacement remains zero. Failures (2)–(4) form one dependency chain: no match start means no simulation ticks, terminal result, or B movement. They are not three independent gameplay defects.
+- **Confirmed root cause for (1):** the route-edit pointerup handler created `routeDraft.route` with a shallow spread of the committed route, leaving `routeDraft.route.pivot` aliased to `unit.route.pivot`. During Canvas resize, `resize()` scales both the committed route pivot and the draft route pivot, thereby scaling the same object twice. The observed Y values (159.7206 → 166.6 → 173.7757) match one then two applications of the 557/534 scale ratio. The route-edit draft now receives its own pivot object; a regression assertion checks that it does not share the committed pivot.
+- No.407A remains separate. Its test-only fixture moves enemies away, but C is still unexpectedly marked routed after its route completes. The test now prints the completed C state immediately before the assertion so the next CircleCI log can identify whether `updateBreakthroughRisk` or `updateUnitRoutStates` set the routed flag. No combat threshold or expected result was changed.
+- The match-start reservation issue remains unresolved. The log shows a scheduled B-only route and `movementPending=true`; the downstream no-ticks / no-displacement results are consequences of the stopped match. Continue by tracing Canvas resize / UI mode changes and the Worker reservation lifecycle; do not change pass criteria or inflate waits.
+- This commit contains one production fix (route pivot alias) plus a regression assertion and No.407A diagnostic output. Await CircleCI validation. PR #2 remains Draft/Open/unmerged.
+
+
+## 2026-12-25 follow-up: log 0be4fcc (generated 2026-12-24T15:35Z)
+
+- The supplied CircleCI log matches PR #2 head `0be4fcc4590679bbfa69684c6ecc954d73a2510d`. Formation layout 2/2 and route polyline 3/3 PASS.
+- **The route-edit pivot fix is validated:** the integrated test reports `draftKeepsOrigin=true`, `committedUnchanged=true`, and `draftGeometryChanged=true`. The earlier resize/double-scale failure is resolved.
+- The integrated suite still has 4 failures: edited-route reservation does not complete; match start sees `movementPending=true`; 3v3 has zero ticks; B displacement is zero. The latter three are downstream of the match not starting. The edited-route reservation also remains pending, suggesting the unresolved shared area is Worker reservation completion, but the cause (slow computation, no response, stale generation, or an exception) is not yet established.
+- No.407A fails at the earlier assertion that the C-only schedule should become inactive/complete (`tests/browser/no355-formation-workflow.spec.mjs:3613`). It does **not** reach the later `C.routed===false` assertion, so the prior note about an unexpected routed flag was premature. Added a pre-assertion completion snapshot (schedule, simulation state, and C state) to the next run.
+- Added Worker-pending age to the test API and expanded the edited-route failure detail to include status, pending age/generation, draft, and schedule. This is diagnostic-only; no timeout, assertion, combat threshold, or pass criterion was relaxed.
+- Next: use the pending-age and completion snapshots to distinguish an expensive Worker plan from a lifecycle/state bug; then optimize/fix only after the evidence identifies the cause. PR #2 remains Draft/Open/unmerged.
+
+
+## 2026-12-25 follow-up: matching CircleCI log `53594085`
+
+- The supplied log matches PR head `53594085463bbe2b935b729b52a0164836f03f59`. Formation layout 2/2 and route polyline 3/3 passed. The route-edit candidate/committed-route isolation check now passes, validating the pivot-clone fix.
+- No.355 fails in No.407A at the assertion that the recovered C-only schedule should complete. The diagnostic shows the test fixture had routed both A and B, which triggers the normal 2/3-unit defeat condition and prevents the paused simulation from resuming. This is a fixture defect, not evidence of a product route-completion defect. The fixture now keeps B unrouted while removing B's route, preserving the intended C-only recovery without ending the match.
+- Integrated E2E reports 5 failures in one chain: the A/B/C preset reservation is still pending at the pre-start gate, then the reservation-settled, match-start, 3v3 terminal-result, and B-flank checks fail downstream. The final snapshot shows a new pending task (age about 32 ms), with an older scheduled B route still present. That age alone does not prove a slow Worker or a lifecycle bug.
+- Added a bounded movement-Worker trace covering resize/replan, request/post, response/error, and stale-state rejection. The integrated runner now includes this trace in the failed pre-start reservation snapshot so the next matching log can identify whether Canvas resize repeatedly cancels/restarts planning, Worker replies are stale, or a Worker is not responding.
+- Commits after the log: `2920f5f` (correct No.407A fixture), `b50528b` (Worker lifecycle trace), `85359ba` (include trace in integrated failure output).
+- No production movement behavior, combat rules, pass criteria, or timeouts were changed. Await CircleCI validation on the new head. PR #2 remains Draft/Open/unmerged; do not merge without explicit approval.
+
+## 2026-12-25 follow-up: matching CircleCI log `6e150f8`
+
+- The supplied `ci_log` matches PR head `6e150f83445c8bd9cfeb791e53969cf48748697d`; CircleCI reports failure. Formation layout 2/2 and route polyline 3/3 pass. The No.407A fixture correction is no longer the active failure.
+- No.355 now reaches a late stale-Worker race check. The failure is only the volatile `ageMs` field (`0.1` versus `0`) inside a deep equality assertion. The pending identity and state remain the meaningful contract; the test now compares those fields exactly and separately checks that both age values are finite and non-negative. No reservation-state assertion was relaxed.
+- Integrated E2E has five dependent failures rooted in the A/B/C pre-start reservation. The movement trace shows the Canvas alternating between heights 557 and 534 while B-only reservations are repeatedly cancelled on resize and recreated; Worker responses do arrive. This is direct evidence of repeated layout resize/replan, not a slow Worker diagnosis. The downstream match-start, terminal-result, and flank checks are consequences of the reservation never remaining settled.
+- The resize trace now records viewport dimensions, body UI mode, header dimensions/scroll height, main height, and details disclosure state at each actual resize. This is diagnostic-only and will identify which layout element is oscillating. No production resize semantics, gameplay behavior, timeouts, or integrated E2E acceptance criteria have been changed.
+- CI batching policy: collect related findings, make the stable test correction and the next diagnostic addition together, update this roadmap in the same tree, and move the branch once. Do not create a separate CI run for each file or small edit. Keep PR #2 Draft/Open/unmerged.
+
+
+## 2026-12-25 follow-up: matching CircleCI log `099e313`
+
+- The current `ci_log` matches PR #2 head `099e313585ab88fb4ee66e00f8a1bdc5b214bca3` (generated 2026-12-25T01:09:57Z). Formation layout 2/2 and route polyline 3/3 pass. No.355 reaches line 3384 and fails because the No.404B scenario is named and asserted as a second rout, but its fixture only clears B's route; it never sets `routed:true`. The fixture is corrected to model the intended second rout explicitly, retaining the C-only survivor schedule assertion.
+- Integrated Chromium E2E is 29 PASS / 3 FAIL. The three failures are one dependency chain: the B reservation is present, but a resize-triggered replan is pending at the start click; therefore the match does not start, no simulation ticks run, and B does not move. Worker responses are successful. The trace repeatedly alternates Canvas height 534↔557 while the page remains in play mode and the header/details dimensions remain unchanged. This points to a changing flex sibling height rather than Worker latency or a gameplay defect; the footer's dynamic status text is the remaining content whose line wrapping can change the available main height.
+- Batched mitigation: keep the footer status region at a stable two-line height and expose its complete current text through the title attribute. Extend resize diagnostics with footer/status dimensions so the next run can verify whether the oscillation is eliminated. This does not change movement scheduling, combat, timeouts, or acceptance criteria.
+- No.355 fixture correction, footer layout stabilization, and roadmap evidence are committed together to minimize CircleCI runs. Await validation on the new commit. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-25 follow-up: matching CircleCI log e4c49b1 (generated 05:15:20Z)
+
+- The supplied log matches PR #2 head `e4c49b157e7c518bef513325acea1e90da3c2fc3`. Formation layout 2/2 and route polyline 3/3 pass. Integrated Chromium E2E is **32/32 PASS**, including route editing, B flank movement, full-match terminal result, Canvas resize, and no browser/Worker request errors. The previous resize-triggered reservation failure is not present in this run.
+- No.355 fails at `tests/browser/no355-formation-workflow.spec.mjs:3347` with `true !== false`. The failing case is No.404A, whose comment and assertions specify that B's route is manually removed while C remains the sole survivor. The fixture accidentally set B to `routed:true` as though B had routed, contradicting the manual-removal scenario and its `B.routed === false` assertion.
+- Corrected only that fixture transition to `api.setUnit('B',{route:null})`, matching the already-passing No.403B manual-removal fixture. No product behavior, assertion, timeout, or pass criterion is changed. No.404B remains an explicit second-rout case.
+- This is a test-fixture correction based on the exact failing line and adjacent scenario contract. Validate all suites on the new commit. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-25 follow-up: matching CircleCI log aff096d (generated 05:58:09Z)
+
+- The supplied log matches PR #2 head `aff096d65ba09f53d072ca84926648a15292ca00`. Formation layout 2/2 and route polyline 3/3 pass. Integrated Chromium E2E is **32/32 PASS**, including the full 3v3 match, flank movement, Canvas resize, and no browser/Worker request errors.
+- No.355 advances past the prior No.404A failure and now fails at line 3384 with `false !== true`. The failing assertion is `multiGenerationRout404.b.routed === true`. The No.404B scenario comment and assertions describe B routing during the survivor replan, but the fixture only removed B's route (`route:null`) and left `routed:false`. This is a fixture-contract mismatch, not evidence of a production movement defect.
+- Corrected only the No.404B setup to set `routed:true`, `routReason:'test-rout'`, and `route:null`, so it explicitly models the second rout. No.404A remains a manual-removal case with `routed:false`. No production code, assertions, timeouts, or acceptance criteria are changed.
+- This correction and the matching evidence are committed together to avoid a separate CI run per edit. Validate the new commit with CircleCI. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-25 follow-up: matching CircleCI log 6410bd8
+
+- The supplied log matches PR #2 head `6410bd847249c4ee6ffc9a896a25d3ad62b6330f` (generated 2026-12-25T06:07:25.920Z). Formation layout 2/2, route polyline 3/3, and integrated Chromium E2E 32/32 all pass.
+- No.355 fails in No.407A at line 3618. The paused C-only recovery fixture marks both A and B as routed, which triggers the normal 2-of-3 allied rout defeat condition and stops the simulation before C can naturally complete. The captured state confirms `running:false` and elapsed time remains at the first resumed tick; this is a fixture setup conflict, not a failure of C route completion.
+- Align No.407A with the adjacent No.407B scenario: A remains the single routed unit; B is manually removed from the route (`route:null`) while remaining unrouted. C stays the sole scheduled survivor, and the battle is not prematurely ended by the defeat threshold. No production logic, assertion, timeout, or acceptance criterion is changed.
+- Batch this fixture correction with this evidence in one commit to avoid an unnecessary extra CircleCI run. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-25 follow-up: matching CircleCI log `9e307c4`
+
+- The supplied log matches PR #2 head `9e307c485850712bb2269deda495f54b66cb7d1a`, generated `2026-12-25T06:35:58.961Z`. Formation layout 2/2, route polyline 3/3, and integrated Chromium E2E 32/32 pass. No.407A recovery now completes naturally with C as the sole survivor; the earlier fixture conflict is resolved.
+- No.355 advances to No.408A and fails at line 3720: the test expects C's committed `route` immediately after `commitRouteDraft()`, before the mocked Worker success response. The production contract intentionally holds the candidate in `globalMovePending.draft` during reservation and assigns `unit.route` only in the successful Worker response handler. Thus the assertion was checking the post-success state too early.
+- Correct the test to require `route === null` while the reservation is pending, then retain the existing assertion that the route exists after the Worker success response. This strengthens the atomic-commit contract and leaves production behavior, acceptance criteria, timeouts, and other assertions unchanged.
+- Batch this test correction with the roadmap evidence in one commit. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-25 follow-up: matching CircleCI log `8eb1bfc`
+
+- The supplied shared log matches PR #2 head `8eb1bfc9fb15503cf97661e77c979f545bab0d07`, generated `2026-12-25T06:42:04.369Z`. Formation layout 2/2, route polyline 3/3, and integrated Chromium E2E 32/32 pass.
+- No.355 advances through the previous No.408A correction and fails at line 4057 in No.411. The test expected `commitRouteDraft()` to return `true`, but the production function is side-effect-only: it prepares the candidate and calls `requestGlobalMoveSchedule(routeDraft,false)` without returning a value. The subsequent assertions already verify the actual contract: pending Worker owns the draft, movement is pending, and the blocked prior schedule is retained until the successful response.
+- Removed the invalid return-value expectation and unused captured return. The state-transition assertions remain unchanged, so the test continues to require successful reservation and route commit through observable state. No production code, gameplay behavior, timeout, or acceptance criterion is changed.
+- Batch this test correction with the roadmap evidence. Validate all suites on the resulting single commit. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-25 follow-up: matching CircleCI log `b52d440`
+
+- The shared log matches PR #2 head `b52d44004dd6bdb15b09d4126883bdf9ae76d032`, generated `2026-12-25T08:04:45.180Z`. Formation layout 2/2, route polyline 3/3, and integrated Chromium E2E pass; No.355 fails at line 4128 in No.412.
+- No.412 captured `commitRouteDraft()` and asserted its return was `true`. The implementation is side-effect-only and returns no value. No.411's equivalent false expectation has already been removed and that case now passes.
+- A source-wide audit of adjacent No.412–413 cases found the same invalid return-value assumptions in No.412, No.413A (initial and retry commits), and No.413B (revised commit). Remove only those captures, diagnostic fields, and return-value assertions; preserve accepted-draft, pending-state, Worker-generation, schedule, route, and natural-completion assertions. This batches the same API-contract correction to avoid serial CI reruns.
+- No production code, gameplay behavior, timeout, or acceptance criterion changes. Re-run the complete suite on this single commit. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-25 follow-up: matching CircleCI log for `f8de75c`
+- The shared log now matches branch head `f8de75c452b613c150162083fc79a1f21c006020` (generated `2026-12-25T08:45:27.353Z`). Formation layout 2/2 PASS, route polyline 3/3 PASS, integrated Chromium E2E 32/32 PASS. No.355 has one failure at No.413A: actual schedule status `candidate-blocked`, while the test expected `blocked`.
+- Compared No.413A with the established candidate Worker-error regression (No.381) and adjacent No.413B. A failed replacement reservation must preserve the already-running committed route as `candidate-blocked`; the editable candidate draft remains available. The test's old `blocked`/empty-route expectations contradicted this existing contract.
+- Updated No.413A to assert the retained active C route, its original target/start, the `worker-error` lastError, and candidate-blocked state through cancellation/re-reservation. Updated the case description to match. Test-only change; no production behavior, timeout, or acceptance threshold changed.
+- Batch this with the roadmap update in one commit; await a matching CircleCI run. PR #2 remains Draft/Open/unmerged.
