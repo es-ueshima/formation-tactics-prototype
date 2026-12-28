@@ -480,7 +480,7 @@ function runTacticalOutcomeComparisonTests(){
  };
  try{
   results.hold=simulate('front-hold');
-  results.flank=simulate('B-flank');
+  results.flank=simulate('B-flank',{flank:true});
   results.flankSupport=simulate('B-flank+C-support-reallocation',{flank:true,reallocateSupport:true});
   check('比較の基準配置ではCがAを支援し、Bは支援されない',results.hold.initialSupport.A==='C'&&results.hold.initialSupport.B===null,JSON.stringify(results.hold.initialSupport));
   check('迂回案はBの移動経路を完了する',Number.isFinite(results.flank.b.routeCompletedAt),JSON.stringify(results.flank.b));
