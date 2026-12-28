@@ -90,7 +90,7 @@ async function main() {
       ['runEnemyBreachUpdateLoopTests', 4, 'Actual update(dt) enemy breach movement regression'],
       ['runEnemyBreachTests', 9, 'Integrated enemy breach AI regression'],
       ['runIntegratedBattleFlowTests', 6, 'Integrated contact-to-rout battle flow regression'],
-      ['runGapExpandSafetyTests', 8, 'B gap expansion bounds and legacy scenario migration regression'],
+      ['runGapExpandSafetyTests', 9, 'B gap expansion bounds and legacy scenario migration regression'],
     ];
     for (const [method, expected, label] of embeddedTests) {
       const result = await page.evaluate(method => window.__generalBattleTest[method](), method);
