@@ -91,7 +91,7 @@ async function main() {
       ['runEnemyBreachTests', 9, 'Integrated enemy breach AI regression'],
       ['runIntegratedBattleFlowTests', 6, 'Integrated contact-to-rout battle flow regression'],
       ['runGapExpandSafetyTests', 11, 'B gap expansion bounds and legacy scenario migration regression'],
-      ['runTacticalOutcomeComparisonTests', 15, 'Full-match formation tactics outcome comparison regression'],
+      ['runTacticalOutcomeComparisonTests', 16, 'Full-match formation tactics outcome comparison regression'],
     ];
     for (const [method, expected, label] of embeddedTests) {
       const result = await page.evaluate(method => window.__generalBattleTest[method](), method);

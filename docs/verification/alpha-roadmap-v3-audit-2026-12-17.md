@@ -275,3 +275,13 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - Randomness audit: no explicit `Math.random`, seeded-random, or random-seed calls were found in `integrated-simulator.html` or its three integrated Worker files. The existing `scenarioSeed` is included in scenario save/restore, but is not currently an active battle-randomness control in the inspected simulation path. This matrix therefore varies starting geometry and enemy target assignment rather than claiming repeated random-seed coverage.
 - This remains a diagnostic regression, not a combat-balance target. Interpret score differences alongside positioning, route completion, support timing, HP, gaps, and routs; do not tune damage or victory thresholds to force a preferred result. The per-soldier “わらわら” movement-feel item remains deferred.
 - Validate the consolidated code and runner change with one CircleCI run. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval.
+
+
+## 2026-12-29 follow-up: section-level tactical outcome diagnostics
+
+- Extended each of the nine tactical comparison runs (three plans × three enemy layouts) with an initial and final snapshot for all six units and all five frontline sections.
+- Each section snapshot records HP, incoming pressure, disorder, facing angle, contact-pair count, and the circular mean contact angle. Each run also records deltas for HP, pressure, disorder, contact count, and facing; angular deltas are normalized to the shortest signed turn.
+- The diagnostic captures state immediately before the fixed-tick simulation and after it stops. It does not change movement, combat, AI, damage, rout thresholds, or victory rules.
+- Added one regression assertion requiring all nine runs to contain six units × five sections with finite numeric deltas (270 section records per snapshot set). The embedded comparison count therefore increases from 15 to 16; the CircleCI runner expectation is updated in the same batch.
+- Interpretation guard: a section's contact-angle mean is null when no contact pair exists; it is descriptive geometry, not proof of a successful flank. Compare section HP/disorder/pressure changes alongside B's displacement and support timing. This remains a single-run diagnostic matrix, not repeated-seed statistical evidence.
+- Validate the simulator, runner, and this roadmap update together in one CircleCI run. PR #2 remains Draft/Open/unmerged; do not merge without explicit user approval. GitHub Actions remains unused.

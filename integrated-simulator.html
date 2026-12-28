@@ -456,6 +456,36 @@ function runTacticalOutcomeComparisonTests(){
   running=false;elapsed=0;aiClock=0;accumulator=0;blueCollapseTimer=0;redCollapseTimer=0;supportCutAI=false;selected='A';globalMoveSchedule=null;globalMovePending=null;globalReform=null;routeDraft=null;routeEdit=null;stateRevision++;
   $('playerGeneral').value='aggressive';$('enemyGeneral').value='aggressive';$('enemyDifficulty').value='normal';$('moveSpeed').value='70';$('turnSpeed').value='1.25';$('gapExpand').value='20';gapExpand=20;
  };
+ const captureSectionMetrics=()=>{
+  return units.map(unit=>{
+   const foes=units.filter(other=>other.side!==unit.side&&!other.routed);
+   return{id:unit.id,side:unit.side,routed:!!unit.routed,sections:Array.from({length:5},(_,section)=>{
+    const angles=foes.flatMap(foe=>contactAngles(unit,foe)[section]);
+    const sin=angles.reduce((sum,value)=>sum+Math.sin(value),0),cos=angles.reduce((sum,value)=>sum+Math.cos(value),0);
+    return{section,hp:unit.hp[section]??0,pressure:unit.sectionPressure?.[section]??0,
+     disorder:unit.sectionDisorder?.[section]??0,facing:unit.sectionAngles?.[section]??unit.angle??0,
+     contactCount:angles.length,meanContactAngle:angles.length?Math.atan2(sin,cos):null};
+   })};
+  });
+ };
+ const compareSectionMetrics=(initial,final)=>{
+  const angleDelta=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
+  return final.map(after=>{
+   const before=initial.find(item=>item.id===after.id);
+   return{id:after.id,side:after.side,sections:after.sections.map(section=>{
+    const prior=before?.sections.find(item=>item.section===section.section)||{};
+    return{section:section.section,hpDelta:section.hp-(prior.hp??section.hp),
+     pressureDelta:section.pressure-(prior.pressure??section.pressure),
+     disorderDelta:section.disorder-(prior.disorder??section.disorder),
+     contactCountDelta:section.contactCount-(prior.contactCount??section.contactCount),
+     facingDelta:angleDelta(prior.facing??section.facing,section.facing),
+     initial:{hp:prior.hp??section.hp,pressure:prior.pressure??0,disorder:prior.disorder??0,
+      contactCount:prior.contactCount??0,meanContactAngle:prior.meanContactAngle??null},
+     final:{hp:section.hp,pressure:section.pressure,disorder:section.disorder,
+      contactCount:section.contactCount,meanContactAngle:section.meanContactAngle}};
+   })};
+  });
+ };
  const simulate=(name,{flank=false,reallocateSupport=false,layout='standard'}={})=>{
   freshBattle(layout);
   const a=units.find(u=>u.id==='A'&&u.side==='blue'),b=units.find(u=>u.id==='B'&&u.side==='blue'),c=units.find(u=>u.id==='C'&&u.side==='blue');
@@ -466,6 +496,7 @@ function runTacticalOutcomeComparisonTests(){
    b.route={anchor,anchorSection:2,pivot,points,index:0,finalAngle:Math.atan2(last.y-prev.y,last.x-prev.x)-Math.atan2(anchor.y,anchor.x),settling:false};
   }
   const initialSupport={A:supportUnitFor(a,2)?.id||null,B:supportUnitFor(b,2)?.id||null};
+  const initialSectionMetrics=captureSectionMetrics();
   let supportRouteIssued=false,supportAtCompletion=null;
   running=true;
   for(let tick=0;tick<3600&&running;tick++){
@@ -479,9 +510,11 @@ function runTacticalOutcomeComparisonTests(){
     supportAtCompletion={A:supportUnitFor(a,2)?.id||null,B:supportUnitFor(b,2)?.id||null,factorA:supportPressureFactor(a,2),factorB:supportPressureFactor(b,2),elapsed};
    }
   }
+  const finalSectionMetrics=captureSectionMetrics();
+  const sectionMetrics={initial:initialSectionMetrics,final:finalSectionMetrics,delta:compareSectionMetrics(initialSectionMetrics,finalSectionMetrics)};
   const hp=side=>units.filter(u=>u.side===side).reduce((n,u)=>n+(u.routed?0:u.hp.reduce((sum,v)=>sum+v,0)),0);
   const gaps=side=>units.filter(u=>u.side===side).reduce((n,u)=>n+frontlineGaps(u).length,0);
-  return{name,layout,elapsed,running,status:$('status').textContent,initialSupport,supportRouteIssued,supportAtCompletion,blueHp:hp('blue'),redHp:hp('red'),blueScore:battleScore('blue'),redScore:battleScore('red'),scoreDiff:battleScore('blue')-battleScore('red'),blueGaps:gaps('blue'),redGaps:gaps('red'),blueRouted:units.filter(u=>u.side==='blue'&&u.routed).map(u=>u.id),redRouted:units.filter(u=>u.side==='red'&&u.routed).map(u=>u.id),b:{x:b.x,y:b.y,dx:dist(startB,b),routeCompletedAt:b.routeCompletedAt??null},c:{x:c.x,y:c.y,routeCompletedAt:c.routeCompletedAt??null}};
+  return{name,layout,elapsed,running,status:$('status').textContent,initialSupport,supportRouteIssued,supportAtCompletion,sectionMetrics,blueHp:hp('blue'),redHp:hp('red'),blueScore:battleScore('blue'),redScore:battleScore('red'),scoreDiff:battleScore('blue')-battleScore('red'),blueGaps:gaps('blue'),redGaps:gaps('red'),blueRouted:units.filter(u=>u.side==='blue'&&u.routed).map(u=>u.id),redRouted:units.filter(u=>u.side==='red'&&u.routed).map(u=>u.id),b:{x:b.x,y:b.y,dx:dist(startB,b),routeCompletedAt:b.routeCompletedAt??null},c:{x:c.x,y:c.y,routeCompletedAt:c.routeCompletedAt??null}};
  };
  try{
   results.hold=simulate('front-hold');
@@ -515,6 +548,8 @@ function runTacticalOutcomeComparisonTests(){
   check('Cの再配置でAへの支援が切れ、Bへの支援へ切り替わる',results.flankSupport.supportAtCompletion?.A===null&&results.flankSupport.supportAtCompletion?.B==='C',JSON.stringify(results.flankSupport.supportAtCompletion));
   check('支援再配分で被圧力係数がA=1.00／B=0.55へ変化',results.flankSupport.supportAtCompletion?.factorA===1&&results.flankSupport.supportAtCompletion?.factorB===.55,JSON.stringify(results.flankSupport.supportAtCompletion));
   check('3案すべてで戦闘結果指標を有限値として取得',Object.values(results).every(v=>Number.isFinite(v.blueScore)&&Number.isFinite(v.redScore)&&Number.isFinite(v.scoreDiff)),Object.values(results).map(v=>v.name+': '+v.scoreDiff.toFixed(2)).join(' / '));
+  const allMetricRuns=[...Object.values(results),...matrixResults.flatMap(v=>[v.hold,v.flank,v.flankSupport])];
+  check('9戦術ケースすべてで6部隊×5区画の初期・終了・差分指標を記録',allMetricRuns.length===9&&allMetricRuns.every(v=>v.sectionMetrics?.initial?.length===6&&v.sectionMetrics?.final?.length===6&&v.sectionMetrics?.delta?.length===6&&v.sectionMetrics.delta.every(unit=>unit.sections.length===5&&unit.sections.every(section=>[section.hpDelta,section.pressureDelta,section.disorderDelta,section.contactCountDelta,section.facingDelta].every(Number.isFinite)))),JSON.stringify(allMetricRuns.map(v=>({name:v.name,units:v.sectionMetrics?.delta?.length,sections:v.sectionMetrics?.delta?.reduce((n,u)=>n+u.sections.length,0)}))));
  }finally{
   units=saved.units;running=saved.running;elapsed=saved.elapsed;aiClock=saved.aiClock;blueCollapseTimer=saved.blueCollapseTimer;redCollapseTimer=saved.redCollapseTimer;supportCutAI=saved.supportCutAI;selected=saved.selected;globalMoveSchedule=saved.globalMoveSchedule;globalMovePending=saved.globalMovePending;globalReform=saved.globalReform;routeDraft=saved.routeDraft;routeEdit=saved.routeEdit;accumulator=saved.accumulator;stateRevision=saved.stateRevision;scenarioSeed=saved.scenarioSeed;firstCommandMetrics=saved.firstCommandMetrics;playInputActions=saved.playInputActions;
   $('playerGeneral').value=saved.playerGeneral;$('enemyGeneral').value=saved.enemyGeneral;$('enemyDifficulty').value=saved.enemyDifficulty;$('moveSpeed').value=saved.moveSpeed;$('turnSpeed').value=saved.turnSpeed;$('gapExpand').value=saved.gapExpand;gapExpand=normalizeGapExpand(saved.gapExpand);draw();$('status').textContent=saved.status;$('status').title=saved.statusTitle;
