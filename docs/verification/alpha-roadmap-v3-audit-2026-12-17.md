@@ -243,3 +243,12 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - Compared No.413A with the established candidate Worker-error regression (No.381) and adjacent No.413B. A failed replacement reservation must preserve the already-running committed route as `candidate-blocked`; the editable candidate draft remains available. The test's old `blocked`/empty-route expectations contradicted this existing contract.
 - Updated No.413A to assert the retained active C route, its original target/start, the `worker-error` lastError, and candidate-blocked state through cancellation/re-reservation. Updated the case description to match. Test-only change; no production behavior, timeout, or acceptance threshold changed.
 - Batch this with the roadmap update in one commit; await a matching CircleCI run. PR #2 remains Draft/Open/unmerged.
+
+
+## 2026-12-28 follow-up: tactical outcome comparison
+
+- CircleCI validated the legacy `gapExpand` compatibility migration on branch head `6361fdc`; the 11 embedded migration assertions passed.
+- The next gameplay verification is no longer limited to the existing one-tick damage matrix. Add a deterministic 3v3, 60-second comparison for: (1) front-line hold with C supporting A, (2) B flank while C continues supporting A, and (3) B flank followed by C moving to support B. Record remaining HP, battle score, frontline gaps, routs, route completion, and support assignment. The comparison must not assume that a flank or support redeployment is always superior; it should verify the intended positional/support tradeoff and preserve all raw outcome metrics for review.
+- This tactical comparison is a diagnostic regression, not a balance target. Do not tune damage or victory thresholds merely to make one approach win. Use observed outcomes to identify whether a strategy is meaningful, too weak, or dominant before changing combat rules.
+- Deferred movement-feel item from player observation: units currently appear to move as one rigid body during turns. Later, replace/augment rigid formation transforms with per-soldier movement, local steering, follow delay, and regrouping while preserving formation intent. This is a separate movement/animation work item and is intentionally not part of this tactical comparison.
+- Keep PR #2 Draft/Open/unmerged and continue batching related implementation, regression, and roadmap edits into one branch update before CircleCI.
