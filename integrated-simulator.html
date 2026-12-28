@@ -439,9 +439,14 @@ function runTacticalOutcomeComparisonTests(){
  const saved={units,running,elapsed,aiClock,blueCollapseTimer,redCollapseTimer,supportCutAI,selected,globalMoveSchedule,globalMovePending,globalReform,routeDraft,routeEdit,accumulator,stateRevision,scenarioSeed,firstCommandMetrics,playInputActions,playerGeneral:$('playerGeneral').value,enemyGeneral:$('enemyGeneral').value,enemyDifficulty:$('enemyDifficulty').value,moveSpeed:$('moveSpeed').value,turnSpeed:$('turnSpeed').value,gapExpand:$('gapExpand').value,status:$('status').textContent,statusTitle:$('status').title};
  const cases=[],results={};
  const check=(name,ok,detail='')=>cases.push({name,ok:!!ok,detail});
- const freshBattle=()=>{
+ const freshBattle=(layout='standard')=>{
   units=[...make(blueDefs,'blue'),...make(redDefs,'red')];
-  units.filter(u=>u.side==='red').forEach((e,i)=>{e.targetId=['A','B','C'][i];e.baseTargetId=e.targetId;e.strategicTargetId=e.targetId;e.interceptTargetId=null});
+  const layoutConfig=layout==='wide'
+   ?{offsets:[[0,-42],[0,0],[0,42]],targets:['A','B','C']}
+   :layout==='priority'
+    ?{offsets:[[-24,-24],[0,0],[-24,24]],targets:['B','A','C']}
+    :{offsets:[[0,0],[0,0],[0,0]],targets:['A','B','C']};
+  units.filter(u=>u.side==='red').forEach((e,i)=>{e.x+=layoutConfig.offsets[i][0];e.y+=layoutConfig.offsets[i][1];e.targetId=layoutConfig.targets[i];e.baseTargetId=e.targetId;e.strategicTargetId=e.targetId;e.interceptTargetId=null});
   for(const u of units){ensureFormationSlots(u);u.initialSoldierCount=u.formationSlots.length;u.formationLines=[{pts:Array.from({length:5},(_,i)=>({...formationSectionAnchor(u,i)}))}]}
   const initialA=units.find(u=>u.id==='A'&&u.side==='blue'),initialB=units.find(u=>u.id==='B'&&u.side==='blue'),initialC=units.find(u=>u.id==='C'&&u.side==='blue');
   const translateUnit=(unit,dx,dy)=>{unit.x+=dx;unit.y+=dy;for(const slot of unit.formationSlots){slot.x+=dx;slot.y+=dy}for(const line of unit.formationLines)for(const p of line.pts){p.x+=dx;p.y+=dy}updateSectionGeometry(unit)};
@@ -451,8 +456,8 @@ function runTacticalOutcomeComparisonTests(){
   running=false;elapsed=0;aiClock=0;accumulator=0;blueCollapseTimer=0;redCollapseTimer=0;supportCutAI=false;selected='A';globalMoveSchedule=null;globalMovePending=null;globalReform=null;routeDraft=null;routeEdit=null;stateRevision++;
   $('playerGeneral').value='aggressive';$('enemyGeneral').value='aggressive';$('enemyDifficulty').value='normal';$('moveSpeed').value='70';$('turnSpeed').value='1.25';$('gapExpand').value='20';gapExpand=20;
  };
- const simulate=(name,{flank=false,reallocateSupport=false}={})=>{
-  freshBattle();
+ const simulate=(name,{flank=false,reallocateSupport=false,layout='standard'}={})=>{
+  freshBattle(layout);
   const a=units.find(u=>u.id==='A'&&u.side==='blue'),b=units.find(u=>u.id==='B'&&u.side==='blue'),c=units.find(u=>u.id==='C'&&u.side==='blue');
   const startB={x:b.x,y:b.y};
   if(flank){
@@ -476,12 +481,32 @@ function runTacticalOutcomeComparisonTests(){
   }
   const hp=side=>units.filter(u=>u.side===side).reduce((n,u)=>n+(u.routed?0:u.hp.reduce((sum,v)=>sum+v,0)),0);
   const gaps=side=>units.filter(u=>u.side===side).reduce((n,u)=>n+frontlineGaps(u).length,0);
-  return{name,elapsed,running,status:$('status').textContent,initialSupport,supportRouteIssued,supportAtCompletion,blueHp:hp('blue'),redHp:hp('red'),blueScore:battleScore('blue'),redScore:battleScore('red'),scoreDiff:battleScore('blue')-battleScore('red'),blueGaps:gaps('blue'),redGaps:gaps('red'),blueRouted:units.filter(u=>u.side==='blue'&&u.routed).map(u=>u.id),redRouted:units.filter(u=>u.side==='red'&&u.routed).map(u=>u.id),b:{x:b.x,y:b.y,dx:dist(startB,b),routeCompletedAt:b.routeCompletedAt??null},c:{x:c.x,y:c.y,routeCompletedAt:c.routeCompletedAt??null}};
+  return{name,layout,elapsed,running,status:$('status').textContent,initialSupport,supportRouteIssued,supportAtCompletion,blueHp:hp('blue'),redHp:hp('red'),blueScore:battleScore('blue'),redScore:battleScore('red'),scoreDiff:battleScore('blue')-battleScore('red'),blueGaps:gaps('blue'),redGaps:gaps('red'),blueRouted:units.filter(u=>u.side==='blue'&&u.routed).map(u=>u.id),redRouted:units.filter(u=>u.side==='red'&&u.routed).map(u=>u.id),b:{x:b.x,y:b.y,dx:dist(startB,b),routeCompletedAt:b.routeCompletedAt??null},c:{x:c.x,y:c.y,routeCompletedAt:c.routeCompletedAt??null}};
  };
  try{
   results.hold=simulate('front-hold');
   results.flank=simulate('B-flank',{flank:true});
   results.flankSupport=simulate('B-flank+C-support-reallocation',{flank:true,reallocateSupport:true});
+  const matrixResults=[];
+  for(const layout of ['wide','priority']){
+   const hold=simulate(layout+':front-hold',{layout});
+   const flank=simulate(layout+':B-flank',{layout,flank:true});
+   const flankSupport=simulate(layout+':B-flank+C-support-reallocation',{layout,flank:true,reallocateSupport:true});
+   matrixResults.push({layout,hold,flank,flankSupport});
+   check(layout+'配置でも3戦術の結果指標を有限値で取得',
+    [hold,flank,flankSupport].every(v=>Number.isFinite(v.blueScore)&&Number.isFinite(v.redScore)&&Number.isFinite(v.scoreDiff)),
+    [hold,flank,flankSupport].map(v=>v.name+'='+v.scoreDiff.toFixed(2)).join(' / '));
+   check(layout+'配置のB迂回移動距離・完了時刻を記録',
+    Number.isFinite(flank.b.dx)&&(flank.b.routeCompletedAt===null||Number.isFinite(flank.b.routeCompletedAt)),
+    JSON.stringify({routeCompletedAt:flank.b.routeCompletedAt,dx:flank.b.dx}));
+   check(layout+'配置の支援再配分状態を記録',
+    typeof flankSupport.supportRouteIssued==='boolean'&&
+    (flankSupport.supportAtCompletion===null||typeof flankSupport.supportAtCompletion==='object'),
+    JSON.stringify({issued:flankSupport.supportRouteIssued,completion:flankSupport.supportAtCompletion}));
+  }
+  check('初期配置2種×3戦術の比較データをすべて記録',
+   matrixResults.length===2&&matrixResults.every(v=>v.hold&&v.flank&&v.flankSupport),
+   JSON.stringify(matrixResults.map(v=>({layout:v.layout,scores:[v.hold.scoreDiff,v.flank.scoreDiff,v.flankSupport.scoreDiff]}))));
   check('比較の基準配置ではCがAを支援し、Bは支援されない',results.hold.initialSupport.A==='C'&&results.hold.initialSupport.B===null,JSON.stringify(results.hold.initialSupport));
   check('迂回案はBの移動経路を完了する',Number.isFinite(results.flank.b.routeCompletedAt),JSON.stringify(results.flank.b));
   check('迂回案でBの位置が初期位置から十分に変化する',results.flank.b.dx>120,'移動距離 '+results.flank.b.dx.toFixed(1)+'px');
@@ -494,7 +519,7 @@ function runTacticalOutcomeComparisonTests(){
   units=saved.units;running=saved.running;elapsed=saved.elapsed;aiClock=saved.aiClock;blueCollapseTimer=saved.blueCollapseTimer;redCollapseTimer=saved.redCollapseTimer;supportCutAI=saved.supportCutAI;selected=saved.selected;globalMoveSchedule=saved.globalMoveSchedule;globalMovePending=saved.globalMovePending;globalReform=saved.globalReform;routeDraft=saved.routeDraft;routeEdit=saved.routeEdit;accumulator=saved.accumulator;stateRevision=saved.stateRevision;scenarioSeed=saved.scenarioSeed;firstCommandMetrics=saved.firstCommandMetrics;playInputActions=saved.playInputActions;
   $('playerGeneral').value=saved.playerGeneral;$('enemyGeneral').value=saved.enemyGeneral;$('enemyDifficulty').value=saved.enemyDifficulty;$('moveSpeed').value=saved.moveSpeed;$('turnSpeed').value=saved.turnSpeed;$('gapExpand').value=saved.gapExpand;gapExpand=normalizeGapExpand(saved.gapExpand);draw();$('status').textContent=saved.status;$('status').title=saved.statusTitle;
  }
- const passed=cases.filter(v=>v.ok).length;say('戦術結果比較 '+passed+'/'+cases.length+'：'+cases.map(v=>v.name+(v.ok?'○':'×')).join('／'));return{passed,total:cases.length,cases,results};
+ const passed=cases.filter(v=>v.ok).length;say('戦術結果比較 '+passed+'/'+cases.length+'：'+cases.map(v=>v.name+(v.ok?'○':'×')).join('／'));return{passed,total:cases.length,cases,results,matrixResults};
 }
 
 function moveBlue(u,dt){u.isTurning=false;const m=u.route;if(!m)return;if(m.globalStartAt!==undefined&&elapsed<=m.globalStartAt+1e-9)return;const general=generalMods('blue'),troop=troopMods(u),moveMod=general.move*troop.speed,turnMod=general.turn*troop.turn,localAngle=Math.atan2(m.anchor.y,m.anchor.x);if(m.settling){const oldAngle=u.angle;u.angle=turnAngle(u.angle,m.finalAngle,+$('turnSpeed').value*turnMod*dt);u.isTurning=Math.abs(Math.atan2(Math.sin(u.angle-oldAngle),Math.cos(u.angle-oldAngle)))>.025;if(m.anchorSection!==undefined)u.sectionAngles[m.anchorSection]=u.angle;const off=rotate(m.anchor,u.angle);u.x=m.pivot.x-off.x;u.y=m.pivot.y-off.y;if(Math.abs(Math.atan2(Math.sin(m.finalAngle-u.angle),Math.cos(m.finalAngle-u.angle)))<.025){u.routeCompletedAt=elapsed;u.route=null;}return}if(m.index>=m.points.length){m.settling=true;return}const target=m.points[m.index],dx=target.x-m.pivot.x,dy=target.y-m.pivot.y,d=Math.hypot(dx,dy);if(d<4){m.index++;if(m.index>=m.points.length)m.settling=true;return}const desired=Math.atan2(dy,dx)-localAngle,turnDiff=Math.abs(Math.atan2(Math.sin(desired-u.angle),Math.cos(desired-u.angle)));if(+$('moveSpeed').value>90&&turnDiff>.55)say('⚠ 高速旋回中。陣形の区間が向き直るまで一時的に変形します。');const oldAngle=u.angle;u.angle=turnAngle(u.angle,desired,+$('turnSpeed').value*turnMod*dt);u.isTurning=Math.abs(Math.atan2(Math.sin(u.angle-oldAngle),Math.cos(u.angle-oldAngle)))>.025;if(m.anchorSection!==undefined)u.sectionAngles[m.anchorSection]=u.angle;const step=Math.min(d,+$('moveSpeed').value*moveMod*dt),r=step/d;m.pivot.x+=dx*r;m.pivot.y+=dy*r;const off=rotate(m.anchor,u.angle);u.x=m.pivot.x-off.x;u.y=m.pivot.y-off.y}
