@@ -443,7 +443,11 @@ function runTacticalOutcomeComparisonTests(){
   units=[...make(blueDefs,'blue'),...make(redDefs,'red')];
   units.filter(u=>u.side==='red').forEach((e,i)=>{e.targetId=['A','B','C'][i];e.baseTargetId=e.targetId;e.strategicTargetId=e.targetId;e.interceptTargetId=null});
   for(const u of units){ensureFormationSlots(u);u.initialSoldierCount=u.formationSlots.length;u.formationLines=[{pts:Array.from({length:5},(_,i)=>({...formationSectionAnchor(u,i)}))}]}
-  const initialA=units.find(u=>u.id==='A'&&u.side==='blue'),initialC=units.find(u=>u.id==='C'&&u.side==='blue'),supportShiftX=initialA.x-70-initialC.x;initialC.x+=supportShiftX;for(const slot of initialC.formationSlots)slot.x+=supportShiftX;for(const line of initialC.formationLines)for(const p of line.pts)p.x+=supportShiftX;updateSectionGeometry(initialC);
+  const initialA=units.find(u=>u.id==='A'&&u.side==='blue'),initialB=units.find(u=>u.id==='B'&&u.side==='blue'),initialC=units.find(u=>u.id==='C'&&u.side==='blue');
+  const translateUnit=(unit,dx,dy)=>{unit.x+=dx;unit.y+=dy;for(const slot of unit.formationSlots){slot.x+=dx;slot.y+=dy}for(const line of unit.formationLines)for(const p of line.pts){p.x+=dx;p.y+=dy}updateSectionGeometry(unit)};
+  const aCenter=sectionCenter(initialA,2),aFacing=initialA.sectionAngles[2];
+  translateUnit(initialC,aCenter.x-Math.cos(aFacing)*70-initialC.x,aCenter.y-Math.sin(aFacing)*70-initialC.y);
+  translateUnit(initialB,0,150);
   running=false;elapsed=0;aiClock=0;accumulator=0;blueCollapseTimer=0;redCollapseTimer=0;supportCutAI=false;selected='A';globalMoveSchedule=null;globalMovePending=null;globalReform=null;routeDraft=null;routeEdit=null;stateRevision++;
   $('playerGeneral').value='aggressive';$('enemyGeneral').value='aggressive';$('enemyDifficulty').value='normal';$('moveSpeed').value='70';$('turnSpeed').value='1.25';$('gapExpand').value='20';gapExpand=20;
  };
