@@ -443,6 +443,7 @@ function runTacticalOutcomeComparisonTests(){
   units=[...make(blueDefs,'blue'),...make(redDefs,'red')];
   units.filter(u=>u.side==='red').forEach((e,i)=>{e.targetId=['A','B','C'][i];e.baseTargetId=e.targetId;e.strategicTargetId=e.targetId;e.interceptTargetId=null});
   for(const u of units){ensureFormationSlots(u);u.initialSoldierCount=u.formationSlots.length;u.formationLines=[{pts:Array.from({length:5},(_,i)=>({...formationSectionAnchor(u,i)}))}]}
+  const initialA=units.find(u=>u.id==='A'&&u.side==='blue'),initialC=units.find(u=>u.id==='C'&&u.side==='blue'),supportShiftX=initialA.x-70-initialC.x;initialC.x+=supportShiftX;for(const slot of initialC.formationSlots)slot.x+=supportShiftX;for(const line of initialC.formationLines)for(const p of line.pts)p.x+=supportShiftX;updateSectionGeometry(initialC);
   running=false;elapsed=0;aiClock=0;accumulator=0;blueCollapseTimer=0;redCollapseTimer=0;supportCutAI=false;selected='A';globalMoveSchedule=null;globalMovePending=null;globalReform=null;routeDraft=null;routeEdit=null;stateRevision++;
   $('playerGeneral').value='aggressive';$('enemyGeneral').value='aggressive';$('enemyDifficulty').value='normal';$('moveSpeed').value='70';$('turnSpeed').value='1.25';$('gapExpand').value='20';gapExpand=20;
  };
@@ -460,7 +461,7 @@ function runTacticalOutcomeComparisonTests(){
   running=true;
   for(let tick=0;tick<3600&&running;tick++){
    if(reallocateSupport&&!supportRouteIssued&&!b.route&&Number.isFinite(b.routeCompletedAt)&&!c.routed){
-    const target={x:b.x-Math.cos(b.angle)*90,y:b.y-Math.sin(b.angle)*90},pivot={x:c.x,y:c.y};
+    const center=sectionCenter(b,2),facing=b.sectionAngles[2],target={x:center.x-Math.cos(facing)*85,y:center.y-Math.sin(facing)*85},pivot={x:c.x,y:c.y};
     c.route={anchor:{x:0,y:0},pivot,points:[target],index:0,finalAngle:Math.atan2(target.y-pivot.y,target.x-pivot.x),settling:false};
     supportRouteIssued=true;
    }
