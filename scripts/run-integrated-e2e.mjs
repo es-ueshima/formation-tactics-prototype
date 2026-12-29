@@ -98,6 +98,7 @@ async function main() {
       api.step(0);
     });
     await page.locator('[data-unit="B"]').click();
+    await page.waitForFunction(() => document.querySelector('#selectedSupportStatus')?.textContent === '味方B：Cから支援あり', null, { timeout: 5000 });
     const supportBeforeReset = await page.evaluate(() => ({
       selected: window.__generalBattleTest.getSelected(),
       status: document.querySelector('#selectedSupportStatus').textContent,
