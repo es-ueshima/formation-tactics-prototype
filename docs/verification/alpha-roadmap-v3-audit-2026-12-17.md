@@ -365,3 +365,14 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - Corrected the browser fixture in commit `879caa9b9d3695c55fbe56485c5b70f0ff399fc5`: move B 90px farther down before placing C 50px behind B, so C is within B's support range but outside every A section's support range. Reset now asserts the real default state: A selected, A reports no support, and the derived support-link list is empty.
 - This is a browser-test fixture/assertion correction only. No production support logic, combat values, or default formation positions were changed.
 - Next: run the full CircleCI pipeline once for `879caa9`. If it passes, perform the planned normal-zoom visual audit of support arrows/labels and then validate the Sergeant tutorial sequence. PR #2 remains Draft/Open/unmerged; no merge without explicit authorization; CircleCI only, no GitHub Actions.
+
+
+## 2026-12-29 follow-up: selected-target support labels after visual review
+
+- Reviewed all four normal-zoom screenshots from CircleCI. The support status beside the route controls correctly identifies the selected unit's supporter, and the mint links/arrows are visually distinct from yellow movement routes.
+- The main readability defect is repeated midpoint labels: when C supports both A and B, or when B→A and C→B form a chain, labels sit among soldier marks and can visually collide. The screenshot confirms this is not a support-calculation defect.
+- Simplified the battlefield annotation: keep every derived mint support line and arrow visible, but draw a text label only for links whose **supported target is currently selected**. The selected-unit status remains the authoritative textual summary; selecting B reveals C→B, selecting A reveals B→A. This reduces label density without hiding the tactical connections or adding a permanent panel.
+- Added a compact dark backing behind the selected-target label to separate it from the grid and soldier marks. Label text remains `supporter→target 支援`; movement routes remain yellow.
+- The four existing screenshot states now serve as a useful acceptance set: A selected shows only A's incoming support label; disconnected shows no support label; B selected shows C→B; the two-link chain keeps both mint links/arrows but labels only the selected A connection. The other link remains visible as a line and can be inspected by selecting B.
+- This is a rendering-only change. Do not change `supportUnitFor`, support range/angle, combat pressure, default positions, or add a support command. Re-run the full CircleCI suite and inspect the refreshed four images before marking support readability complete.
+- PR #2 remains Draft/Open/unmerged. CircleCI only; no GitHub Actions; no merge without explicit authorization.
