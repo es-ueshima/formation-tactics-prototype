@@ -326,3 +326,13 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - This is an implementation candidate pending the full CircleCI run. The remaining human check is whether the line, arrow, label, and selected-unit status are legible in the actual play view at normal zoom, including when multiple support links overlap. If cluttered, simplify the line labels before adding more UI.
 - Next gate after CI: visually inspect A-supported → unsupported → B-supported transitions, then test supporter rout/reset cleanup and run the Sergeant tutorial comprehension check. Do not tune combat values or force a victory condition.
 - PR #2 remains Draft/Open/unmerged. No merge without explicit user approval; CircleCI only, no GitHub Actions.
+
+
+## 2026-12-29 follow-up: support lifecycle regression coverage
+
+- The first support-readability implementation passed the full CircleCI pipeline at commit ff759c4093110c797fe4077ee7eb2585e1db2217.
+- Added two more embedded assertions: a routed supporter no longer appears as a source, and a routed selected unit reports no active support status.
+- Registered the support regression in the integrated Chromium E2E runner with an expected 12/12 assertions. Previously, the helper existed in the HTML but was not part of the integrated runner's embedded test list; this change makes it an enforced CI gate.
+- Reset cleanup remains a separate lifecycle check. The reset path rebuilds the unit state and returns selection to A; because the UI status is derived from the current unit positions on draw, no independent support cache should survive reset. Confirm this through the browser-level scenario after the current CI run.
+- Next: inspect the 12/12 support test and all existing E2E suites, then add a browser-level assertion that reset removes prior support links and restores the default selection/status. After that, verify the tutorial sequence visually before adding tutorial-specific UI.
+- PR #2 remains Draft/Open/unmerged. No merge without explicit user approval; CircleCI only, no GitHub Actions.
