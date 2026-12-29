@@ -354,3 +354,14 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - Corrected the setup so C is placed 50 logical pixels behind B (negative X relative to B's east-facing formation), while A is no longer within C's support position. The test waits for the visible B support status before clicking Reset.
 - This is a test-fixture correction only; no combat or support calculation changed.
 - New CircleCI result is pending for commit `918f19e0961690b134ffe427aa01494d308930dc`. If it fails again, inspect the job's Artifacts (`summary.txt`, `no355.log`, `integrated-e2e.log`) before further edits; do not infer a cause from status alone.
+
+
+## 2026-12-29 follow-up: reset E2E fixture corrected from actual CircleCI artifact
+
+- The CircleCI artifact for commit `f1488acd0c251c182621381c1be131ad89895be9` reports **37 passed / 1 failed** in Integrated Chromium E2E. Formation layout, route polyline, No.355, all 13 support assertions, tactical comparison (16), other integrated suites, browser error checks, and Worker/network checks passed.
+- The only failure was `Browser reset clears reassigned B support and restores default C-to-A support`. The artifact showed that before reset, C supported **both A and B**; after reset, A was selected but had no support link.
+- Source inspection explains the mismatch: the normal reset layout places C at x=.12w and A at x=.22w, a 128px center gap at the 1280px test viewport. The support radius is <105px, so the actual reset baseline is **no support**, not C→A. The previous test's expected C→A restoration was incorrect; do not move the production default formation just to satisfy this test.
+- The previous test fixture also moved C behind B while B remained only 98px below A. Because support is calculated per section (not only from unit centers), C's support radius overlapped an A section as well as B. This explains the unexpected A←C and B←C links in the artifact.
+- Corrected the browser fixture in commit `879caa9b9d3695c55fbe56485c5b70f0ff399fc5`: move B 90px farther down before placing C 50px behind B, so C is within B's support range but outside every A section's support range. Reset now asserts the real default state: A selected, A reports no support, and the derived support-link list is empty.
+- This is a browser-test fixture/assertion correction only. No production support logic, combat values, or default formation positions were changed.
+- Next: run the full CircleCI pipeline once for `879caa9`. If it passes, perform the planned normal-zoom visual audit of support arrows/labels and then validate the Sergeant tutorial sequence. PR #2 remains Draft/Open/unmerged; no merge without explicit authorization; CircleCI only, no GitHub Actions.
