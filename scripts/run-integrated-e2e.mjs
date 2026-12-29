@@ -152,7 +152,7 @@ async function main() {
       api.reset();
       const b = api.getUnitRefForTest('B');
       const c = api.getUnitRefForTest('C');
-      const dx = (b.x + 10) - c.x;
+      const dx = (b.x - 50) - c.x;
       const dy = b.y - c.y;
       c.x += dx; c.y += dy;
       for (const slot of c.formationSlots || []) { slot.x += dx; slot.y += dy; }
