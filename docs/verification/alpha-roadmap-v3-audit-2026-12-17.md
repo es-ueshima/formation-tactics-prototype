@@ -394,3 +394,13 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - The E2E runner previously paused as soon as displacement exceeded 12px. At the default movement speed, that distance could be reached before the lesson's 0.2-second elapsed-time condition, freezing the clock and leaving the lesson on step 3. This is a concrete race in the test's wait condition.
 - Hardened the browser wait to require the tutorial to be on step 3, have captured its start pose, exceed its own elapsed-time threshold by 0.25 seconds, and show more than 12px of actual displacement before pausing. This synchronizes the test with the lesson's actual acceptance condition; it changes no production simulation or tutorial logic.
 - Validate this correction with CircleCI before treating the first lesson's browser flow as passing. PR #2 remains Draft/Open/unmerged; no GitHub Actions; no merge without explicit authorization.
+
+
+## 2026-12-30 follow-up: first Sergeant lesson browser flow passes CircleCI
+
+- Commit `1592fac656a1ee1672bb371ca44dd44c764ff557` passed the CircleCI job `ci/circleci: formation-tactics-e2e` (job: https://app.circleci.com/workflow/b0746b23-5515-4d3e-a618-ae5b60ffad6c/job/6e59807a-41cc-4e84-8343-f6877bf3912d).
+- The browser workflow now exercises the first lesson through real Canvas pointer input: create A's route draft, confirm the route and Worker reservation, start the simulation and observe actual unit displacement, pause, then edit and confirm the route again.
+- The E2E wait now synchronizes with the lesson's own elapsed-time and displacement conditions before pausing. The previous commit's race-hardening change is therefore validated by the matching successful CircleCI run.
+- This is automated browser validation of the first lesson's mechanics and state transitions. It is not yet a human first-time-player usability test, nor evidence that the tutorial is engaging or understandable without guidance.
+- Keep lesson 2+ deferred until the first lesson receives a human play-through. Next work should review the rendered tutorial panel and copy/flow at normal desktop and narrow/mobile viewport sizes, then arrange a short first-time-player play-through and record friction points before expanding the course.
+- PR #2 remains Draft/Open/unmerged. CircleCI only; no GitHub Actions; no merge without explicit authorization.
