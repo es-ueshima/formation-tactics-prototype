@@ -175,6 +175,12 @@ async function main() {
     await page.locator('[data-unit="B"]').click();
     await page.waitForFunction(() => document.querySelector('#selectedSupportStatus')?.textContent === '味方B：Cから支援あり', null, { timeout: 5000 });
     await page.screenshot({ path: path.join(ARTIFACTS, 'support-visual-03-c-to-b.png'), fullPage: true });
+    const supportBeforeReset = await page.evaluate(() => ({
+      selected: window.__generalBattleTest.getSelected(),
+      status: document.querySelector('#selectedSupportStatus').textContent,
+      links: window.__generalBattleTest.getSupportLinksForTest(),
+      canvasHeight: document.querySelector('#field').getBoundingClientRect().height,
+    }));
 
     // Deliberately form a two-link support chain to inspect label/line overlap at normal zoom.
     const a1 = await unitCenter('A');
