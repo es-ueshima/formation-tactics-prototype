@@ -88,7 +88,10 @@ async function main() {
     await page.locator('#tutorialStart').click();
     const tutorialStarted = await page.evaluate(() => window.__generalBattleTest.getSergeantTutorialState().active && window.__generalBattleTest.getSergeantTutorialState().step === 0);
     await page.locator('#tutorialClose').click();
-    addCheck(tutorialPanelOpened && tutorialStarted, 'Sergeant tutorial panel opens and starts without changing battle state');
+    await page.locator('#tutorialToggle').click();
+    const tutorialCanRestart = await page.locator('#tutorialStart').isVisible();
+    await page.locator('#tutorialClose').click();
+    addCheck(tutorialPanelOpened && tutorialStarted && tutorialCanRestart, 'Sergeant tutorial panel opens, starts, and can be restarted after closing');
 
     const embeddedTests = [
       ['runSergeantTutorialTests', 7, 'Sergeant tutorial foundation step state-transition regression'],
