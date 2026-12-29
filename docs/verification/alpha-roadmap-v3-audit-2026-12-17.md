@@ -404,3 +404,14 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - This is automated browser validation of the first lesson's mechanics and state transitions. It is not yet a human first-time-player usability test, nor evidence that the tutorial is engaging or understandable without guidance.
 - Keep lesson 2+ deferred until the first lesson receives a human play-through. Next work should review the rendered tutorial panel and copy/flow at normal desktop and narrow/mobile viewport sizes, then arrange a short first-time-player play-through and record friction points before expanding the course.
 - PR #2 remains Draft/Open/unmerged. CircleCI only; no GitHub Actions; no merge without explicit authorization.
+
+## 17. 軍曹チュートリアルのモバイル表示E2E（2026-12-30）
+
+- コミット：`1dee37a937a482be76936a0863b25bf6f1a7cf06`
+- CircleCI：成功（`ci/circleci: formation-tactics-e2e`）
+- ブラウザE2Eで軍曹チュートリアルを表示し、390px幅・844px高のビューポートで全幅、パネル、開始／閉じるボタン、説明文の表示を検査。
+- 横スクロールおよびパネル・操作ボタンの画面外はみ出しがないことを自動検証。
+- デスクトップ／モバイルの全ページスクリーンショットをArtifactsへ保存するよう追加：
+  - `artifacts/browser-e2e/tutorial-visual-01-desktop.png`
+  - `artifacts/browser-e2e/tutorial-visual-02-mobile.png`
+- この検査はレイアウト寸法と表示領域の確認であり、実機での文字可読性、操作感、初見プレイヤーへの説明の自然さを保証しない。画像の目視確認と初見プレイ確認は未完了。
