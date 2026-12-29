@@ -346,3 +346,11 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - Added a read-only test API exposing current derived support links. It does not persist support state or change the authoritative `supportUnitFor` calculation.
 - This combined change is pending its next CircleCI run. If it passes, proceed to normal-zoom visual inspection of the support arrows/labels and the Sergeant tutorial's A→unsupported→B support teaching sequence. Do not add tutorial-specific UI until that visual check.
 - PR #2 remains Draft/Open/unmerged. No merge without explicit user approval; CircleCI only, no GitHub Actions.
+
+
+## 2026-12-29 follow-up: correct support-test geometry
+
+- The first browser reset regression attempt failed after the test-count mismatch was corrected. Source inspection identified a geometry error in the test setup: it placed C to the **front** of B, while the support rule requires the supporter to be behind the target.
+- Corrected the setup so C is placed 50 logical pixels behind B (negative X relative to B's east-facing formation), while A is no longer within C's support position. The test waits for the visible B support status before clicking Reset.
+- This is a test-fixture correction only; no combat or support calculation changed.
+- New CircleCI result is pending for commit `918f19e0961690b134ffe427aa01494d308930dc`. If it fails again, inspect the job's Artifacts (`summary.txt`, `no355.log`, `integrated-e2e.log`) before further edits; do not infer a cause from status alone.
