@@ -83,8 +83,48 @@ async function main() {
     const restoredPlayMode = await page.locator('body').evaluate(el => el.classList.contains('play-mode'));
     addCheck(initialPlayMode && devMode && restoredPlayMode && await canvas.count() === 1, 'play/developer UI mode round trip');
 
+    // Move C from A's rear to B's rear, verify the live relationship, then reset.
+    // Reset should discard the temporary B link and reconstruct the default C -> A link.
+    await page.evaluate(() => {
+      const api = window.__generalBattleTest;
+      api.reset();
+      const b = api.getUnitRefForTest('B');
+      const c = api.getUnitRefForTest('C');
+      const dx = (b.x + 18 - 50) - c.x;
+      const dy = b.y - c.y;
+      c.x += dx; c.y += dy;
+      for (const slot of c.formationSlots || []) { slot.x += dx; slot.y += dy; }
+      for (const line of c.formationLines || []) for (const point of line.pts || []) { point.x += dx; point.y += dy; }
+      api.step(0);
+    });
+    await page.locator('[data-unit="B"]').click();
+    const supportBeforeReset = await page.evaluate(() => ({
+      selected: window.__generalBattleTest.getSelected(),
+      status: document.querySelector('#selectedSupportStatus').textContent,
+      links: window.__generalBattleTest.getSupportLinksForTest(),
+    }));
+    await page.locator('#reset').click();
+    const supportAfterReset = await page.evaluate(() => ({
+      selected: window.__generalBattleTest.getSelected(),
+      status: document.querySelector('#selectedSupportStatus').textContent,
+      links: window.__generalBattleTest.getSupportLinksForTest(),
+    }));
+    const has = (links, targetId, supporterId) => links.some(link => link.targetId === targetId && link.supporterId === supporterId);
+    addCheck(
+      supportBeforeReset.selected === 'B' &&
+      supportBeforeReset.status === '味方B：Cから支援あり' &&
+      has(supportBeforeReset.links, 'B', 'C') &&
+      !has(supportBeforeReset.links, 'A', 'C') &&
+      supportAfterReset.selected === 'A' &&
+      supportAfterReset.status === '味方A：Cから支援あり' &&
+      has(supportAfterReset.links, 'A', 'C') &&
+      !has(supportAfterReset.links, 'B', 'C'),
+      'Browser reset clears reassigned B support and restores default C-to-A support',
+      JSON.stringify({ before: supportBeforeReset, after: supportAfterReset })
+    );
+
     const embeddedTests = [
-      ['runSupportTests', 12, 'Integrated positional support and player-facing status regression'],
+      ['runSupportTests', 13, 'Integrated positional support and player-facing status regression'],
       ['runFriendlyFireSlotTests', 21, 'Integrated friendly-fire slot regression'],
       ['runBreakthroughCorridorTests', 10, 'Integrated breakthrough corridor regression'],
       ['runEnemyBreachTraversalTests', 5, 'Integrated enemy breach traversal regression'],
