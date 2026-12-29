@@ -279,16 +279,31 @@ async function main() {
       const tutorialAfterReservation = await page.evaluate(() => window.__generalBattleTest.getSergeantTutorialState());
       addCheck(tutorialAfterReservation.step === 2, 'Sergeant lesson recognizes the completed Worker reservation', JSON.stringify({tutorial:tutorialAfterReservation,status:routeStatus}));
 
-      const movementOrigin = await page.evaluate(() => { const u=window.__generalBattleTest.getUnitRefForTest('A'); return {x:u.x,y:u.y}; });
+      const movementOrigin = await page.evaluate(() => {
+        const u=window.__generalBattleTest.getUnitRefForTest('A');
+        return {x:u.x,y:u.y};
+      });
       await page.locator('#play').click();
       let actualMovementSeen = false;
       try {
-        await page.waitForFunction(({x,y}) => { const u=window.__generalBattleTest.getUnitRefForTest('A'); return window.__generalBattleTest.getState().running && Math.hypot(u.x-x,u.y-y)>12; }, movementOrigin, {timeout:15000});
+        // The lesson requires both elapsed movement time (>0.2s) and displacement
+        // before pausing. Waiting only for a 12px displacement can race that timer:
+        // at the default speed the distance threshold may be crossed first.
+        await page.waitForFunction(({x,y}) => {
+          const api=window.__generalBattleTest, state=api.getState(), tutorial=api.getSergeantTutorialState();
+          const u=api.getUnitRefForTest('A');
+          return state.running && tutorial.step===3 && tutorial.startPose &&
+            state.elapsed>tutorial.startElapsed+.25 &&
+            Math.hypot(u.x-x,u.y-y)>12;
+        }, movementOrigin, {timeout:15000});
         actualMovementSeen = true;
       } catch {}
       if (actualMovementSeen) {
         await page.locator('#play').click();
-        try { await page.waitForFunction(() => !window.__generalBattleTest.getState().running && window.__generalBattleTest.getSergeantTutorialState().step===4, null, {timeout:8000}); } catch {}
+        try {
+          await page.waitForFunction(() => !window.__generalBattleTest.getState().running &&
+            window.__generalBattleTest.getSergeantTutorialState().step===4, null, {timeout:8000});
+        } catch {}
       }
       const tutorialAfterPause = await page.evaluate(() => ({tutorial:window.__generalBattleTest.getSergeantTutorialState(),running:window.__generalBattleTest.getState().running}));
       addCheck(actualMovementSeen && !tutorialAfterPause.running && tutorialAfterPause.tutorial.step===4,

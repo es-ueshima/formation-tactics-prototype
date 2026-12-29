@@ -385,3 +385,12 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - The lesson is opened explicitly from the play UI, does not lock normal controls, and does not require combat victory. Reset returns an active lesson to its first step.
 - Added seven embedded state-transition assertions plus a browser check for opening/starting/closing the tutorial panel. The checks verify state conditions rather than only button clicks.
 - This commit is awaiting CircleCI. Do not add lessons 2+ until the first lesson passes CI and receives a human play-through. PR #2 remains Draft/Open/unmerged; CircleCI only; no GitHub Actions; no merge without explicit authorization.
+
+
+## 2026-12-30 follow-up: tutorial movement-wait race hardening
+
+- CircleCI reported failure for commit `d3f3953085bb47a4c967da90970a036b1675fd3d`. The CircleCI job page is not accessible through the available GitHub/web connection, so the exact failing assertion has not been confirmed from its artifact; do not treat the source audit below as a proven root cause.
+- Audited the new browser interaction sequence against the tutorial state machine. The lesson advances from movement observation to the pause step only after both (a) more than 0.2 seconds have elapsed and (b) the unit has displaced more than 3px from the pose captured when movement began.
+- The E2E runner previously paused as soon as displacement exceeded 12px. At the default movement speed, that distance could be reached before the lesson's 0.2-second elapsed-time condition, freezing the clock and leaving the lesson on step 3. This is a concrete race in the test's wait condition.
+- Hardened the browser wait to require the tutorial to be on step 3, have captured its start pose, exceed its own elapsed-time threshold by 0.25 seconds, and show more than 12px of actual displacement before pausing. This synchronizes the test with the lesson's actual acceptance condition; it changes no production simulation or tutorial logic.
+- Validate this correction with CircleCI before treating the first lesson's browser flow as passing. PR #2 remains Draft/Open/unmerged; no GitHub Actions; no merge without explicit authorization.
