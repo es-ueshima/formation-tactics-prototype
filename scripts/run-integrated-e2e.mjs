@@ -233,6 +233,10 @@ async function main() {
       JSON.stringify({ before: supportBeforeReset, after: supportAfterReset })
     );
 
+    await page.locator('#tutorialToggle').click();
+    await page.locator('#tutorialStart').click();
+    addCheck(await page.evaluate(() => window.__generalBattleTest.getSergeantTutorialState().active), 'Sergeant lesson is active for real Canvas interaction');
+
     const pointerStart = await page.evaluate(() => {
       const canvas = document.querySelector('#field');
       const rect = canvas.getBoundingClientRect();
@@ -262,6 +266,8 @@ async function main() {
     } catch {}
     const pointerAudit = await page.evaluate(({x,y}) => ({ draft: window.__generalBattleTest.getRouteDraftInfo(), hit: window.__generalBattleTest.getPointerHitForTest({clientX:x,clientY:y}) }), start);
     addCheck(draftOk, 'Canvas Pointer drag creates a confirmable route draft', JSON.stringify({status: await page.locator('#status').innerText(), startSlot, startHit, pointerAudit}));
+    const tutorialAfterDraft = await page.evaluate(() => window.__generalBattleTest.getSergeantTutorialState());
+    addCheck(tutorialAfterDraft.step === 1 && tutorialAfterDraft.unitId === 'A', 'Sergeant lesson recognizes the real route draft');
 
     if (draftOk) {
       await page.locator('#commitRoute').click();
@@ -270,6 +276,23 @@ async function main() {
       addCheck(movementWorkerSeen, 'Global movement Worker was created', workerUrls.join('; '));
       const routeStatus = await page.locator('#status').innerText();
       addCheck(routeStatus.includes('移動予約完了') || routeStatus.startsWith('移動予約：'), 'Global movement Worker returns a usable route reservation', routeStatus);
+      const tutorialAfterReservation = await page.evaluate(() => window.__generalBattleTest.getSergeantTutorialState());
+      addCheck(tutorialAfterReservation.step === 2, 'Sergeant lesson recognizes the completed Worker reservation', JSON.stringify({tutorial:tutorialAfterReservation,status:routeStatus}));
+
+      const movementOrigin = await page.evaluate(() => { const u=window.__generalBattleTest.getUnitRefForTest('A'); return {x:u.x,y:u.y}; });
+      await page.locator('#play').click();
+      let actualMovementSeen = false;
+      try {
+        await page.waitForFunction(({x,y}) => { const u=window.__generalBattleTest.getUnitRefForTest('A'); return window.__generalBattleTest.getState().running && Math.hypot(u.x-x,u.y-y)>12; }, movementOrigin, {timeout:15000});
+        actualMovementSeen = true;
+      } catch {}
+      if (actualMovementSeen) {
+        await page.locator('#play').click();
+        try { await page.waitForFunction(() => !window.__generalBattleTest.getState().running && window.__generalBattleTest.getSergeantTutorialState().step===4, null, {timeout:8000}); } catch {}
+      }
+      const tutorialAfterPause = await page.evaluate(() => ({tutorial:window.__generalBattleTest.getSergeantTutorialState(),running:window.__generalBattleTest.getState().running}));
+      addCheck(actualMovementSeen && !tutorialAfterPause.running && tutorialAfterPause.tutorial.step===4,
+        'Sergeant lesson recognizes actual displacement followed by pause', JSON.stringify({movementOrigin,tutorialAfterPause}));
 
       try { await waitForScheduledReservation('A'); } catch {}
       // The reservation/status transition can trigger a final responsive Canvas resize.
@@ -362,6 +385,8 @@ async function main() {
         const draftGeometryChanged = !!editAudit.draft?.points?.length &&
           JSON.stringify(editAudit.draft.points) !== JSON.stringify(expectedRoute.points);
         addCheck(routeEditEntered, 'Existing-route pointerdown enters routeEdit before movement', JSON.stringify({ editX, editY, editTarget, editAudit }));
+        const tutorialAfterEdit = await page.evaluate(() => window.__generalBattleTest.getSergeantTutorialState());
+        addCheck(editDraft && tutorialAfterEdit.step===5, 'Sergeant lesson recognizes the actual edited-route draft', JSON.stringify({editDraft,tutorial:tutorialAfterEdit}));
         addCheck(editDraft && draftBelongsToA && draftKeepsOrigin && committedUnchanged && draftGeometryChanged,
           'Existing route edit changes only its candidate geometry before confirmation',
           JSON.stringify({ editDraft, status: await page.locator('#status').innerText(), beforeRoute, beforeRect, beforeLogicalSize:routeBaseline.logicalSize, beforeBackingSize:routeBaseline.backingSize, expectedRoute, editAudit, draftBelongsToA, draftKeepsOrigin, committedUnchanged, draftGeometryChanged }));
@@ -375,6 +400,8 @@ async function main() {
           const afterRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(route => route.id === 'A')?.route);
           const changed = !!afterRoute && JSON.stringify(afterRoute.points) !== JSON.stringify(beforeRoute.points);
           addCheck(editCommitted && changed, 'Edited route is replaced after Worker reservation', JSON.stringify(await page.evaluate(() => ({status:document.querySelector('#status').innerText,state:window.__generalBattleTest.getState(),pending:window.__generalBattleTest.getGlobalMovePending(),draft:window.__generalBattleTest.getRouteDraftInfo(),schedule:window.__generalBattleTest.getGlobalMoveSchedule()}))));
+          const tutorialAfterEditCommit = await page.evaluate(() => window.__generalBattleTest.getSergeantTutorialState());
+          addCheck(editCommitted && tutorialAfterEditCommit.step===6, 'Sergeant lesson completes only after edited route reservation', JSON.stringify(tutorialAfterEditCommit));
         }
       }
     }
