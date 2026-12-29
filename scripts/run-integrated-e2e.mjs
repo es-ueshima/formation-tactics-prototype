@@ -83,7 +83,15 @@ async function main() {
     const restoredPlayMode = await page.locator('body').evaluate(el => el.classList.contains('play-mode'));
     addCheck(initialPlayMode && devMode && restoredPlayMode && await canvas.count() === 1, 'play/developer UI mode round trip');
 
+    await page.locator('#tutorialToggle').click();
+    const tutorialPanelOpened = await page.locator('#sergeantTutorial').isVisible();
+    await page.locator('#tutorialStart').click();
+    const tutorialStarted = await page.evaluate(() => window.__generalBattleTest.getSergeantTutorialState().active && window.__generalBattleTest.getSergeantTutorialState().step === 0);
+    await page.locator('#tutorialClose').click();
+    addCheck(tutorialPanelOpened && tutorialStarted, 'Sergeant tutorial panel opens and starts without changing battle state');
+
     const embeddedTests = [
+      ['runSergeantTutorialTests', 7, 'Sergeant tutorial foundation step state-transition regression'],
       ['runSupportTests', 13, 'Integrated positional support and player-facing status regression'],
       ['runFriendlyFireSlotTests', 21, 'Integrated friendly-fire slot regression'],
       ['runBreakthroughCorridorTests', 10, 'Integrated breakthrough corridor regression'],

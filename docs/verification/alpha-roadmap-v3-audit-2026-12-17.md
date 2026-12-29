@@ -376,3 +376,12 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - The four existing screenshot states now serve as a useful acceptance set: A selected shows only A's incoming support label; disconnected shows no support label; B selected shows C→B; the two-link chain keeps both mint links/arrows but labels only the selected A connection. The other link remains visible as a line and can be inspected by selecting B.
 - This is a rendering-only change. Do not change `supportUnitFor`, support range/angle, combat pressure, default positions, or add a support command. Re-run the full CircleCI suite and inspect the refreshed four images before marking support readability complete.
 - PR #2 remains Draft/Open/unmerged. CircleCI only; no GitHub Actions; no merge without explicit authorization.
+
+
+## 2026-12-29 follow-up: Sergeant tutorial foundation step 1
+
+- The four support screenshots were reviewed by a human at normal desktop zoom; the selected-target labels and mint support links/arrows are accepted as readable.
+- Implemented only the first Sergeant lesson, “部隊を動かせ”, as a six-stage state machine: create a route draft, confirm Worker reservation, start movement, pause after actual displacement, edit the existing route, and confirm the edited route reservation.
+- The lesson is opened explicitly from the play UI, does not lock normal controls, and does not require combat victory. Reset returns an active lesson to its first step.
+- Added seven embedded state-transition assertions plus a browser check for opening/starting/closing the tutorial panel. The checks verify state conditions rather than only button clicks.
+- This commit is awaiting CircleCI. Do not add lessons 2+ until the first lesson passes CI and receives a human play-through. PR #2 remains Draft/Open/unmerged; CircleCI only; no GitHub Actions; no merge without explicit authorization.
