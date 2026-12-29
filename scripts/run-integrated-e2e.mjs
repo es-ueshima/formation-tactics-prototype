@@ -145,33 +145,57 @@ async function main() {
     await page.setViewportSize({ width: 1280, height: 900 });
     await waitForStableCanvas(1800);
 
-    // Move C from A's rear to B's rear, verify the live relationship, then reset.
-    // Reset should discard the temporary B link and restore the actual default no-support layout.
-    await page.evaluate(() => {
-      const api = window.__generalBattleTest;
-      api.reset();
-      const b = api.getUnitRefForTest('B');
-      const c = api.getUnitRefForTest('C');
-      // Separate B vertically from A so C's support radius cannot overlap both formations.
-      const bDy = 90;
-      b.y += bDy;
-      for (const slot of b.formationSlots || []) slot.y += bDy;
-      for (const line of b.formationLines || []) for (const point of line.pts || []) point.y += bDy;
-      const dx = (b.x - 50) - c.x;
-      const dy = b.y - c.y;
-      c.x += dx; c.y += dy;
-      for (const slot of c.formationSlots || []) { slot.x += dx; slot.y += dy; }
-      for (const line of c.formationLines || []) for (const point of line.pts || []) { point.x += dx; point.y += dy; }
+    // Capture normal-scale support-link states as reviewable CircleCI artifacts.
+    // The default formation intentionally has no support link; these are explicit inspection setups.
+    const moveUnit = async (id, x, y) => page.evaluate(({id,x,y}) => {
+      const api = window.__generalBattleTest, unit = api.getUnitRefForTest(id);
+      const dx=x-unit.x, dy=y-unit.y;
+      unit.x=x; unit.y=y;
+      for (const slot of unit.formationSlots || []) { slot.x+=dx; slot.y+=dy; }
+      for (const line of unit.formationLines || []) for (const point of line.pts || []) { point.x+=dx; point.y+=dy; }
       api.step(0);
-    });
+    }, {id,x,y});
+    const unitCenter = async id => page.evaluate(id => {
+      const u=window.__generalBattleTest.getUnitRefForTest(id); return {x:u.x,y:u.y};
+    }, id);
+    await page.evaluate(() => window.__generalBattleTest.reset());
+    const a0 = await unitCenter('A'), b0 = await unitCenter('B');
+    await moveUnit('C', a0.x-50, a0.y);
+    await page.locator('[data-unit="A"]').click();
+    await page.waitForFunction(() => document.querySelector('#selectedSupportStatus')?.textContent === '味方A：Cから支援あり', null, { timeout: 5000 });
+    await page.screenshot({ path: path.join(ARTIFACTS, 'support-visual-01-c-to-a.png'), fullPage: true });
+    await moveUnit('C', a0.x+160, a0.y+20);
+    await page.waitForFunction(() => document.querySelector('#selectedSupportStatus')?.textContent === '味方A：支援なし', null, { timeout: 5000 });
+    await page.screenshot({ path: path.join(ARTIFACTS, 'support-visual-02-support-disconnected.png'), fullPage: true });
+
+    // Move B away from A, then place C behind B to show a clean reassignment.
+    await moveUnit('B', b0.x, b0.y+90);
+    const b1 = await unitCenter('B');
+    await moveUnit('C', b1.x-50, b1.y);
     await page.locator('[data-unit="B"]').click();
     await page.waitForFunction(() => document.querySelector('#selectedSupportStatus')?.textContent === '味方B：Cから支援あり', null, { timeout: 5000 });
-    const supportBeforeReset = await page.evaluate(() => ({
-      selected: window.__generalBattleTest.getSelected(),
+    await page.screenshot({ path: path.join(ARTIFACTS, 'support-visual-03-c-to-b.png'), fullPage: true });
+
+    // Deliberately form a two-link support chain to inspect label/line overlap at normal zoom.
+    const a1 = await unitCenter('A');
+    await moveUnit('B', a1.x-50, a1.y);
+    await moveUnit('C', a1.x-100, a1.y);
+    await page.locator('[data-unit="A"]').click();
+    await page.screenshot({ path: path.join(ARTIFACTS, 'support-visual-04-two-link-chain.png'), fullPage: true });
+    const supportVisualAudit = await page.evaluate(() => ({
       status: document.querySelector('#selectedSupportStatus').textContent,
       links: window.__generalBattleTest.getSupportLinksForTest(),
       canvasHeight: document.querySelector('#field').getBoundingClientRect().height,
     }));
+    addCheck(
+      supportVisualAudit.links.some(link=>link.targetId==='A'&&link.supporterId==='B') &&
+      supportVisualAudit.links.some(link=>link.targetId==='B'&&link.supporterId==='C') &&
+      supportVisualAudit.canvasHeight>460,
+      'Support visual audit captures a two-link chain at normal desktop scale',
+      JSON.stringify(supportVisualAudit)
+    );
+
+    // Reset should discard temporary support links and restore the actual default no-support layout.
     await page.locator('#reset').click();
     const supportAfterReset = await page.evaluate(() => ({
       selected: window.__generalBattleTest.getSelected(),
