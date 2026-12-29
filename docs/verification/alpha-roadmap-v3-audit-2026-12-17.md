@@ -314,3 +314,15 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - Keep visual state derived from the authoritative support relationship so route edits, routing, and reset cannot leave stale support lines. Prefer a small contextual support status over a new command mode or permanent debug panel.
 - The next gameplay gate is human observation: can a first-time player identify who supports whom, notice that A loses support when C moves to B, and explain the tradeoff without being told the answer? Automated tests can verify state/UI consistency but cannot establish fun or comprehension.
 - Keep the per-soldier delayed “わらわら” movement-feel work separate. PR #2 remains Draft/Open/unmerged; no merge without explicit authorization; CircleCI only, no GitHub Actions.
+
+
+## 2026-12-29 follow-up: player-facing support readability implementation
+
+- Source audit confirmed that support is already rendered as a yellow dashed line with a small 「支援」 label near the supporting unit. This is ambiguous because movement routes also use yellow dashed strokes, and the label does not identify the supported unit.
+- The simulation already derives support from the authoritative positional relationship (supportUnitFor); do not add a new support command or duplicate support state.
+- Implemented a first readability pass: support links now use a distinct mint dashed line, an arrow toward the supported unit, and a midpoint label identifying both units (for example, C→A 支援). Movement routes remain yellow.
+- Added a compact live status beside the route controls for the selected friendly unit: 味方A：Cから支援あり or 味方A：支援なし. The status is recalculated from current support relationships during drawing; it is not persisted independently.
+- Extended the support regression with assertions for the selected-unit status when a supporter is present and when that connection is removed.
+- This is an implementation candidate pending the full CircleCI run. The remaining human check is whether the line, arrow, label, and selected-unit status are legible in the actual play view at normal zoom, including when multiple support links overlap. If cluttered, simplify the line labels before adding more UI.
+- Next gate after CI: visually inspect A-supported → unsupported → B-supported transitions, then test supporter rout/reset cleanup and run the Sergeant tutorial comprehension check. Do not tune combat values or force a victory condition.
+- PR #2 remains Draft/Open/unmerged. No merge without explicit user approval; CircleCI only, no GitHub Actions.
