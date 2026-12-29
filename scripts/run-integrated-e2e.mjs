@@ -85,6 +85,34 @@ async function main() {
 
     await page.locator('#tutorialToggle').click();
     const tutorialPanelOpened = await page.locator('#sergeantTutorial').isVisible();
+    await page.screenshot({ path: path.join(ARTIFACTS, 'tutorial-visual-01-desktop.png'), fullPage: true });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: path.join(ARTIFACTS, 'tutorial-visual-02-mobile.png'), fullPage: true });
+    const mobileTutorialLayout = await page.evaluate(() => {
+      const panel = document.querySelector('#sergeantTutorial');
+      const start = document.querySelector('#tutorialStart');
+      const close = document.querySelector('#tutorialClose');
+      const rects = [panel, start, close].map(el => {
+        const r = el.getBoundingClientRect();
+        return { left:r.left, right:r.right, top:r.top, bottom:r.bottom, width:r.width, height:r.height };
+      });
+      return {
+        viewport: { width:innerWidth, height:innerHeight },
+        document: { width:document.documentElement.scrollWidth, height:document.documentElement.scrollHeight },
+        panel: rects[0], start: rects[1], close: rects[2],
+        panelVisible: getComputedStyle(panel).display !== 'none' && panel.getBoundingClientRect().height > 0,
+        messageVisible: document.querySelector('#tutorialMessage').getBoundingClientRect().height > 0,
+      };
+    });
+    const mobileTutorialFits = mobileTutorialLayout.panelVisible && mobileTutorialLayout.messageVisible &&
+      mobileTutorialLayout.document.width <= mobileTutorialLayout.viewport.width &&
+      mobileTutorialLayout.panel.left >= -1 && mobileTutorialLayout.panel.right <= mobileTutorialLayout.viewport.width + 1 &&
+      mobileTutorialLayout.start.left >= -1 && mobileTutorialLayout.start.right <= mobileTutorialLayout.viewport.width + 1 &&
+      mobileTutorialLayout.close.left >= -1 && mobileTutorialLayout.close.right <= mobileTutorialLayout.viewport.width + 1;
+    addCheck(mobileTutorialFits, 'Sergeant tutorial panel and controls fit a narrow mobile viewport without horizontal overflow', JSON.stringify(mobileTutorialLayout));
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.waitForTimeout(250);
     await page.locator('#tutorialStart').click();
     const tutorialStarted = await page.evaluate(() => window.__generalBattleTest.getSergeantTutorialState().active && window.__generalBattleTest.getSergeantTutorialState().step === 0);
     await page.locator('#tutorialClose').click();
