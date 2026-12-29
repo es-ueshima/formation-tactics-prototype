@@ -336,3 +336,13 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
 - Reset cleanup remains a separate lifecycle check. The reset path rebuilds the unit state and returns selection to A; because the UI status is derived from the current unit positions on draw, no independent support cache should survive reset. Confirm this through the browser-level scenario after the current CI run.
 - Next: inspect the 12/12 support test and all existing E2E suites, then add a browser-level assertion that reset removes prior support links and restores the default selection/status. After that, verify the tutorial sequence visually before adding tutorial-specific UI.
 - PR #2 remains Draft/Open/unmerged. No merge without explicit user approval; CircleCI only, no GitHub Actions.
+
+
+## 2026-12-29 follow-up: support test count correction and reset lifecycle E2E
+
+- CircleCI status review: the support-readability commit `3d0fa1de9e6812b507d205b3168795baa1e6e464` passed. The later runner-registration commit `1768c742708f6c22f1ae0cb5a504d6f3f36590a0` and documentation-only successor `5ce6377451570f0ca87e0f8fa446ddf7c100eee1` both reported failure because the successor contains the same runner code.
+- Source-level diagnosis: `runSupportTests()` contains **13** assertions (including the two routed-unit cases), but the integrated runner expected 12. The runner therefore treated a passing 13/13 helper result as a failure. Corrected the expected count to 13; no simulation behavior was changed.
+- Added a browser-level reset lifecycle regression to the integrated Chromium runner. It moves C from supporting A to supporting B, selects B, verifies the visible `味方B：Cから支援あり` state and derived B←C link, then invokes the actual Reset button. After reset it verifies selection returns to A, the default A←C support connection is restored, and the temporary B←C connection is absent.
+- Added a read-only test API exposing current derived support links. It does not persist support state or change the authoritative `supportUnitFor` calculation.
+- This combined change is pending its next CircleCI run. If it passes, proceed to normal-zoom visual inspection of the support arrows/labels and the Sergeant tutorial's A→unsupported→B support teaching sequence. Do not add tutorial-specific UI until that visual check.
+- PR #2 remains Draft/Open/unmerged. No merge without explicit user approval; CircleCI only, no GitHub Actions.
