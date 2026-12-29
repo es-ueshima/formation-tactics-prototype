@@ -146,12 +146,17 @@ async function main() {
     await waitForStableCanvas(1800);
 
     // Move C from A's rear to B's rear, verify the live relationship, then reset.
-    // Reset should discard the temporary B link and reconstruct the default C -> A link.
+    // Reset should discard the temporary B link and restore the actual default no-support layout.
     await page.evaluate(() => {
       const api = window.__generalBattleTest;
       api.reset();
       const b = api.getUnitRefForTest('B');
       const c = api.getUnitRefForTest('C');
+      // Separate B vertically from A so C's support radius cannot overlap both formations.
+      const bDy = 90;
+      b.y += bDy;
+      for (const slot of b.formationSlots || []) slot.y += bDy;
+      for (const line of b.formationLines || []) for (const point of line.pts || []) point.y += bDy;
       const dx = (b.x - 50) - c.x;
       const dy = b.y - c.y;
       c.x += dx; c.y += dy;
@@ -181,10 +186,9 @@ async function main() {
       !has(supportBeforeReset.links, 'A', 'C') &&
       supportBeforeReset.canvasHeight > 460 &&
       supportAfterReset.selected === 'A' &&
-      supportAfterReset.status === '味方A：Cから支援あり' &&
-      has(supportAfterReset.links, 'A', 'C') &&
-      !has(supportAfterReset.links, 'B', 'C'),
-      'Browser reset clears reassigned B support and restores default C-to-A support',
+      supportAfterReset.status === '味方A：支援なし' &&
+      supportAfterReset.links.length === 0,
+      'Browser reset clears reassigned B support and restores the default no-support layout',
       JSON.stringify({ before: supportBeforeReset, after: supportAfterReset })
     );
 
