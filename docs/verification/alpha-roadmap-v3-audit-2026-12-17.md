@@ -415,3 +415,12 @@ No.412は43 assertion、No.413は81 assertion、No.414は49 assertionをPlaywrig
   - `artifacts/browser-e2e/tutorial-visual-01-desktop.png`
   - `artifacts/browser-e2e/tutorial-visual-02-mobile.png`
 - この検査はレイアウト寸法と表示領域の確認であり、実機での文字可読性、操作感、初見プレイヤーへの説明の自然さを保証しない。画像の目視確認と初見プレイ確認は未完了。
+## 18. 2026-12-30 モバイル表示検査のCircleCI通過と次の受け入れゲート
+
+- コミット：`068c2c338f378cf03b576f5bcca5edbd23703f7e`
+- CircleCI：`ci/circleci: formation-tactics-e2e` 成功。ジョブ：https://app.circleci.com/workflow/d2f28df7-66f8-4ddf-b4e4-97b58472c4f6/job/0daa37b0-2254-4578-a1ba-77fcffd67fd8
+- モバイル検査を含む最新ブランチ先端で統合E2Eが成功した。デスクトップ／390px幅のスクリーンショットはCircleCI Artifactsの `e2e-artifacts/browser-e2e/` 以下に保存される設定であることをソースとCircleCI設定の両方で確認。
+- 自動検査で確認したのは横幅・パネル・開始／閉じるボタン・説明文の表示領域。スクリーンショット自体の文字可読性、折返しの自然さ、実機操作感、初見プレイヤーの理解度は未確認のまま。
+- この環境からCircleCIジョブ／Artifacts画像を直接開くことはできなかった。画像を目視したと記録しない。
+- 次のゲートは基礎1のデスクトップ／モバイル画像の目視確認と、未経験者による短い初見プレイ。そこで得た具体的な摩擦だけを修正する。基礎2以降はまだ実装しない。
+- PR #2はDraft/Open/未マージを維持。CircleCIのみを使用し、GitHub Actionsは追加しない。
