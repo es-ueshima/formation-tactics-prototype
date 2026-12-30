@@ -343,6 +343,8 @@ async function main() {
         actualMovementSeen = true;
       } catch {}
       if (actualMovementSeen) {
+        addCheck(await tutorialUiMatches(3,'課題 4/6','少し動いたな。'),
+          'Sergeant lesson displays the observe-and-pause task while the unit is actually moving');
         await page.locator('#play').click();
         try {
           await page.waitForFunction(() => !window.__generalBattleTest.getState().running &&
