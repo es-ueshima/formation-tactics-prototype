@@ -268,7 +268,14 @@ async function main() {
 
     await page.locator('#tutorialToggle').click();
     await page.locator('#tutorialStart').click();
-    addCheck(await page.evaluate(() => window.__generalBattleTest.getSergeantTutorialState().active), 'Sergeant lesson is active for real Canvas interaction');
+    const tutorialUiMatches = async (step, progress, messagePrefix) => page.evaluate(({step,progress,messagePrefix}) => {
+      const state=window.__generalBattleTest.getSergeantTutorialState();
+      return state.active && state.step===step &&
+        document.querySelector('#tutorialProgress').textContent===progress &&
+        document.querySelector('#tutorialMessage').textContent.startsWith(messagePrefix);
+    }, {step,progress,messagePrefix});
+    addCheck(await tutorialUiMatches(0,'課題 1/6','まず一部隊を動かせ。'),
+      'Sergeant lesson displays the first task and instruction when started');
 
     const pointerStart = await page.evaluate(() => {
       const canvas = document.querySelector('#field');
@@ -300,7 +307,9 @@ async function main() {
     const pointerAudit = await page.evaluate(({x,y}) => ({ draft: window.__generalBattleTest.getRouteDraftInfo(), hit: window.__generalBattleTest.getPointerHitForTest({clientX:x,clientY:y}) }), start);
     addCheck(draftOk, 'Canvas Pointer drag creates a confirmable route draft', JSON.stringify({status: await page.locator('#status').innerText(), startSlot, startHit, pointerAudit}));
     const tutorialAfterDraft = await page.evaluate(() => window.__generalBattleTest.getSergeantTutorialState());
-    addCheck(tutorialAfterDraft.step === 1 && tutorialAfterDraft.unitId === 'A', 'Sergeant lesson recognizes the real route draft');
+    addCheck(tutorialAfterDraft.step === 1 && tutorialAfterDraft.unitId === 'A' &&
+      await tutorialUiMatches(1,'課題 2/6','よし、経路ができた。'),
+      'Sergeant lesson displays the route-confirmation task after the real route draft');
 
     if (draftOk) {
       await page.locator('#commitRoute').click();
@@ -310,7 +319,9 @@ async function main() {
       const routeStatus = await page.locator('#status').innerText();
       addCheck(routeStatus.includes('移動予約完了') || routeStatus.startsWith('移動予約：'), 'Global movement Worker returns a usable route reservation', routeStatus);
       const tutorialAfterReservation = await page.evaluate(() => window.__generalBattleTest.getSergeantTutorialState());
-      addCheck(tutorialAfterReservation.step === 2, 'Sergeant lesson recognizes the completed Worker reservation', JSON.stringify({tutorial:tutorialAfterReservation,status:routeStatus}));
+      addCheck(tutorialAfterReservation.step === 2 &&
+        await tutorialUiMatches(2,'課題 3/6','命令は登録された。'),
+        'Sergeant lesson displays the start-and-observe task after Worker reservation', JSON.stringify({tutorial:tutorialAfterReservation,status:routeStatus}));
 
       const movementOrigin = await page.evaluate(() => {
         const u=window.__generalBattleTest.getUnitRefForTest('A');
@@ -339,8 +350,9 @@ async function main() {
         } catch {}
       }
       const tutorialAfterPause = await page.evaluate(() => ({tutorial:window.__generalBattleTest.getSergeantTutorialState(),running:window.__generalBattleTest.getState().running}));
-      addCheck(actualMovementSeen && !tutorialAfterPause.running && tutorialAfterPause.tutorial.step===4,
-        'Sergeant lesson recognizes actual displacement followed by pause', JSON.stringify({movementOrigin,tutorialAfterPause}));
+      addCheck(actualMovementSeen && !tutorialAfterPause.running && tutorialAfterPause.tutorial.step===4 &&
+        await tutorialUiMatches(4,'課題 5/6','止めたら経路をつかみ直せ。'),
+        'Sergeant lesson displays the route-edit task after actual movement and pause', JSON.stringify({movementOrigin,tutorialAfterPause}));
 
       try { await waitForScheduledReservation('A'); } catch {}
       // The reservation/status transition can trigger a final responsive Canvas resize.
@@ -434,7 +446,9 @@ async function main() {
           JSON.stringify(editAudit.draft.points) !== JSON.stringify(expectedRoute.points);
         addCheck(routeEditEntered, 'Existing-route pointerdown enters routeEdit before movement', JSON.stringify({ editX, editY, editTarget, editAudit }));
         const tutorialAfterEdit = await page.evaluate(() => window.__generalBattleTest.getSergeantTutorialState());
-        addCheck(editDraft && tutorialAfterEdit.step===5, 'Sergeant lesson recognizes the actual edited-route draft', JSON.stringify({editDraft,tutorial:tutorialAfterEdit}));
+        addCheck(editDraft && tutorialAfterEdit.step===5 &&
+          await tutorialUiMatches(5,'課題 6/6','経路の修正案ができた。'),
+          'Sergeant lesson displays the final confirmation task after the real route edit', JSON.stringify({editDraft,tutorial:tutorialAfterEdit}));
         addCheck(editDraft && draftBelongsToA && draftKeepsOrigin && committedUnchanged && draftGeometryChanged,
           'Existing route edit changes only its candidate geometry before confirmation',
           JSON.stringify({ editDraft, status: await page.locator('#status').innerText(), beforeRoute, beforeRect, beforeLogicalSize:routeBaseline.logicalSize, beforeBackingSize:routeBaseline.backingSize, expectedRoute, editAudit, draftBelongsToA, draftKeepsOrigin, committedUnchanged, draftGeometryChanged }));
@@ -449,7 +463,9 @@ async function main() {
           const changed = !!afterRoute && JSON.stringify(afterRoute.points) !== JSON.stringify(beforeRoute.points);
           addCheck(editCommitted && changed, 'Edited route is replaced after Worker reservation', JSON.stringify(await page.evaluate(() => ({status:document.querySelector('#status').innerText,state:window.__generalBattleTest.getState(),pending:window.__generalBattleTest.getGlobalMovePending(),draft:window.__generalBattleTest.getRouteDraftInfo(),schedule:window.__generalBattleTest.getGlobalMoveSchedule()}))));
           const tutorialAfterEditCommit = await page.evaluate(() => window.__generalBattleTest.getSergeantTutorialState());
-          addCheck(editCommitted && tutorialAfterEditCommit.step===6, 'Sergeant lesson completes only after edited route reservation', JSON.stringify(tutorialAfterEditCommit));
+          addCheck(editCommitted && tutorialAfterEditCommit.step===6 &&
+            await tutorialUiMatches(6,'修了','よし。命令を出し、動きを見て、必要なら経路を直せた。'),
+            'Sergeant lesson displays its completion message only after edited route reservation', JSON.stringify(tutorialAfterEditCommit));
         }
       }
     }
