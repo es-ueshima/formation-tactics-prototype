@@ -111,6 +111,11 @@ async function main() {
       mobileTutorialLayout.start.left >= -1 && mobileTutorialLayout.start.right <= mobileTutorialLayout.viewport.width + 1 &&
       mobileTutorialLayout.close.left >= -1 && mobileTutorialLayout.close.right <= mobileTutorialLayout.viewport.width + 1;
     addCheck(mobileTutorialFits, 'Sergeant tutorial panel and controls fit a narrow mobile viewport without horizontal overflow', JSON.stringify(mobileTutorialLayout));
+    const mobileTutorialTouchTargets = await page.evaluate(() => ['#tutorialStart','#tutorialClose'].every(selector => {
+      const r = document.querySelector(selector).getBoundingClientRect();
+      return r.height >= 44 && r.width >= 44;
+    }));
+    addCheck(mobileTutorialTouchTargets, 'Sergeant tutorial mobile buttons meet 44px minimum touch-target dimensions');
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.waitForTimeout(250);
     await page.locator('#tutorialStart').click();
