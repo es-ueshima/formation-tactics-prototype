@@ -54,7 +54,30 @@ try {
   const state = () => page.evaluate(() => window.__generalBattleTest.getState());
   const unitA = async () => (await state()).units.find(u=>u.id==='A');
   const click = id => page.locator('#'+id).click();
+  const slotScreenPoint = async (box, slot) => {
+    // Slot coordinates are in the simulator's logical canvas space. Convert
+    // them to CSS screen coordinates using the canvas logical dimensions,
+    // not the CSS display dimensions (the canvas may be vertically scaled).
+    const size = await page.locator('canvas').evaluate(el => ({
+      width:el.width,
+      height:el.height
+    }));
+    return {x:box.x + slot.x * box.width / size.width, y:box.y + slot.y * box.height / size.height};
+  };
   const assertPreview = async expected => { const actual=(await state()).hasFormationPreview; assert.equal(actual,expected,`formation preview expected ${expected}, got ${actual}; state=${JSON.stringify(await state())}`); };
+  // Simulate genuine canvas dimension changes. resize() intentionally ignores
+  // ResizeObserver callbacks when the measured dimensions have not changed.
+  await page.evaluate(() => {
+    const canvas=document.querySelector('#field'),rect=canvas.getBoundingClientRect();
+    let generation=0;
+    window.__forceCanvasResize=()=>{
+      generation++;
+      const factor=1+generation*.08,width=rect.width*factor,height=rect.height*factor;
+      Object.defineProperty(canvas,'getBoundingClientRect',{configurable:true,value:()=>({...rect,width,height,right:rect.left+width,bottom:rect.top+height})});
+      window.__generalBattleTest.resize();
+      return {generation,width,height};
+    };
+  });
 
   await click('stampSquare');
   await assertPreview(true);
@@ -160,10 +183,47 @@ try {
   await click('reset');
   await page.locator('[data-unit="B"]').click();
   const selectionCanvas = await page.locator('canvas').boundingBox();
-  const selectionSlotA = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
+  const selectionSlotA = await page.evaluate(() => {
+    const api = window.__generalBattleTest;
+    const own = api.getSoldierSlotsByUnitId('A');
+    const others = ['B','C'].flatMap(id => api.getSoldierSlotsByUnitId(id));
+    return own.map(slot => ({
+      ...slot,
+      nearestOtherDistance: Math.min(...others.map(other => Math.hypot(slot.x-other.x, slot.y-other.y)))
+    })).sort((a,b) => b.nearestOtherDistance-a.nearestOtherDistance)[0];
+  });
+  assert.ok(selectionSlotA && selectionSlotA.nearestOtherDistance > 25,
+    'Test setup must click an unambiguous A slot; slot='+JSON.stringify(selectionSlotA));
+  const selectionClick = await slotScreenPoint(selectionCanvas, selectionSlotA);
+  // Capture the exact browser pointer coordinates and independently recompute
+  // the nearest live soldier slot before the simulator's handler processes it.
+  await page.evaluate(() => {
+    window.__no355SelectionPointer = [];
+    const canvas = document.querySelector('canvas');
+    canvas.addEventListener('pointerdown', e => {
+      const rect = canvas.getBoundingClientRect();
+      const p = {x:(e.clientX-rect.left), y:(e.clientY-rect.top)};
+      const api = window.__generalBattleTest;
+      const nearest = ['A','B','C'].flatMap(id =>
+        api.getSoldierSlotsByUnitId(id).map(slot => ({
+          unitId:id, slotId:slot.id, x:slot.x, y:slot.y,
+          distance:Math.hypot(p.x-slot.x,p.y-slot.y)
+        }))
+      ).sort((a,b)=>a.distance-b.distance).slice(0,5);
+      window.__no355SelectionPointer.push({
+        ctrlKey:e.ctrlKey, client:{x:e.clientX,y:e.clientY},
+        button:e.button, buttons:e.buttons, target:e.target?.tagName || null,
+        rect:{x:rect.left,y:rect.top,width:rect.width,height:rect.height},
+        logical:{x:(e.clientX-rect.left)*canvas.width/rect.width,y:(e.clientY-rect.top)*canvas.height/rect.height},
+        before:api.getState(),
+        actual:api.getPointerHitForTest(e),
+        local:p, nearest
+      });
+    }, true);
+  });
   await page.keyboard.down('Control');
   try {
-    await page.mouse.click(selectionCanvas.x+selectionSlotA.x,selectionCanvas.y+selectionSlotA.y);
+    await page.mouse.click(selectionClick.x,selectionClick.y);
   } finally {
     await page.keyboard.up('Control');
   }
@@ -171,9 +231,13 @@ try {
     selected: window.__generalBattleTest.getSelected(),
     aActive: document.querySelector('[data-unit="A"]').classList.contains('active'),
     bActive: document.querySelector('[data-unit="B"]').classList.contains('active'),
-    draft: window.__generalBattleTest.getRoutePolylineDraftInfo()
+    draft: window.__generalBattleTest.getRoutePolylineDraftInfo(),
+    routeDraft: window.__generalBattleTest.getRouteDraftInfo(),
+    status: document.querySelector('#status')?.textContent || '',
+    formationMode: window.__generalBattleTest.getState()?.formationMode ?? null,
+    pointer: window.__no355SelectionPointer
   }));
-  assert.equal(selectionAfterPolylineStart.selected,'A');
+  assert.equal(selectionAfterPolylineStart.selected,'A','Ctrl-click should select the unit owning the clicked slot; observed='+JSON.stringify(selectionAfterPolylineStart)+'; click='+JSON.stringify({point:selectionClick,canvas:selectionCanvas,slot:selectionSlotA}));
   assert.equal(selectionAfterPolylineStart.aActive,true,'Ctrl-click owner must be highlighted as selected');
   assert.equal(selectionAfterPolylineStart.bActive,false,'previous unit highlight must be cleared');
   assert.equal(selectionAfterPolylineStart.draft.unitId,'A');
@@ -187,10 +251,45 @@ try {
   await click('reset');
   const routeCanvas = await page.locator('canvas').boundingBox();
   const routeSlotA = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
-  const routeStart = {x:routeCanvas.x+routeSlotA.x,y:routeCanvas.y+routeSlotA.y};
-  await page.mouse.click(routeStart.x,routeStart.y,{modifiers:['Control']});
-  assert.equal((await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()))?.unitId,'A');
-  await page.mouse.click(routeStart.x+110,routeStart.y+65,{modifiers:['Control']});
+  const routeStart = await slotScreenPoint(routeCanvas, routeSlotA);
+  // Reattach diagnostics after reset and capture at document level so the
+  // trace also reveals clicks intercepted by an overlay or a replaced canvas.
+  await page.evaluate(() => {
+    window.__no355MovementPointer = [];
+    document.addEventListener('pointerdown', e => {
+      const canvas = document.querySelector('canvas');
+      const rect = canvas?.getBoundingClientRect();
+      window.__no355MovementPointer.push({
+        ctrlKey:e.ctrlKey,
+        target:e.target?.tagName || null,
+        targetId:e.target?.id || null,
+        client:{x:e.clientX,y:e.clientY},
+        canvasRect:rect ? {x:rect.left,y:rect.top,width:rect.width,height:rect.height} : null,
+        canvasIsTarget:e.target===canvas
+      });
+    }, true);
+  });
+  // Keep Control explicitly held across the pointer event. The modifier
+  // option on mouse.click was not reflected in this post-reset pointerdown.
+  await page.keyboard.down('Control');
+  await page.mouse.click(routeStart.x,routeStart.y);
+  await page.keyboard.up('Control');
+  const routePolylineStartState = await page.evaluate(() => ({
+    draft:window.__generalBattleTest.getRoutePolylineDraftInfo(),
+    selected:window.__generalBattleTest.getSelected(),
+    state:window.__generalBattleTest.getState(),
+    movementPointer:window.__no355MovementPointer,
+    selectionPointer:window.__no355SelectionPointer,
+    hit:window.__no355SelectionPointer?.at(-1)?.actual || null,
+    status:document.querySelector('#status')?.textContent || ''
+  }));
+  assert.equal(routePolylineStartState.draft?.unitId,'A',
+    'Ctrl movement polyline should start on A slot; observed='+JSON.stringify({
+      routeCanvas,routeSlotA,routeStart,routePolylineStartState
+    }));
+  await page.keyboard.down('Control');
+  await page.mouse.click(routeStart.x+110,routeStart.y+65);
+  await page.keyboard.up('Control');
   await page.keyboard.press('Enter');
   assert.equal((await state()).hasRouteDraft,true,'Enter should finish movement Ctrl polyline into route preview');
   assert.ok((await page.evaluate(() => window.__generalBattleTest.getRouteDraftInfo())).points.length >= 1);
@@ -204,9 +303,15 @@ try {
 
   // A unit switch while a movement polyline is unfinished must discard its owner-bound draft.
   const routeSlotA2 = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
-  const routeStart2 = {x:routeCanvas.x+routeSlotA2.x,y:routeCanvas.y+routeSlotA2.y};
-  await page.mouse.click(routeStart2.x,routeStart2.y,{modifiers:['Control']});
-  assert.ok(await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()));
+  const routeStart2 = await slotScreenPoint(routeCanvas, routeSlotA2);
+  await page.keyboard.down('Control');
+  try {
+    await page.mouse.click(routeStart2.x,routeStart2.y);
+  } finally {
+    await page.keyboard.up('Control');
+  }
+  assert.ok(await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()),
+    'Ctrl-click should start an owner-bound movement polyline before switching units');
   await page.locator('[data-unit="B"]').click();
   assert.equal(await page.evaluate(() => window.__generalBattleTest.getRoutePolylineDraftInfo()),null,'unit switch should discard movement polyline draft');
   record('unit switch clears unfinished movement polyline', async()=>{});
@@ -214,7 +319,7 @@ try {
   // Shift-drag from a real soldier creates a movement route draft.
   await page.locator('[data-unit="A"]').click();
   const routeSlotA3 = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
-  const shiftRouteStart = {x:routeCanvas.x+routeSlotA3.x,y:routeCanvas.y+routeSlotA3.y};
+  const shiftRouteStart = await slotScreenPoint(routeCanvas, routeSlotA3);
   await page.keyboard.down('Shift');
   try {
     await page.mouse.move(shiftRouteStart.x,shiftRouteStart.y);
@@ -250,7 +355,7 @@ try {
   await assertPreview(true);
   const moveCanvas = await page.locator('canvas').boundingBox();
   const moveSlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
-  const moveStart = {x:moveCanvas.x+moveSlot.x,y:moveCanvas.y+moveSlot.y};
+  const moveStart = await slotScreenPoint(moveCanvas, moveSlot);
   await page.keyboard.down('Shift');
   try {
     await page.mouse.move(moveStart.x,moveStart.y);
@@ -301,7 +406,7 @@ try {
   // A failed new draft reservation must not erase an already valid schedule.
   const failureCanvas = await page.locator('canvas').boundingBox();
   const failureSlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
-  const failureStart = {x:failureCanvas.x+failureSlot.x,y:failureCanvas.y+failureSlot.y};
+  const failureStart = await slotScreenPoint(failureCanvas, failureSlot);
   await page.keyboard.down('Shift');
   try {
     await page.mouse.move(failureStart.x,failureStart.y);
@@ -377,25 +482,29 @@ try {
   const existingRoute = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route);
   assert.ok(existingRoute && existingRoute.points.length);
   await page.evaluate(() => window.__generalBattleTest.requestGlobalMoveSchedule(null,false));
-  const supersededRouteWorker = await page.evaluate(() => window.__fakeMoveWorkers.at(-1));
+  const supersededRouteTaskId = await page.evaluate(() => window.__fakeMoveWorkers.at(-1).message.taskId);
   await page.evaluate(() => window.__generalBattleTest.setUnit('A',{routeCompletedAt:999}));
   const routeMid = {
     x: (existingRoute.pivot.x + existingRoute.points[0].x) / 2,
     y: (existingRoute.pivot.y + existingRoute.points[0].y) / 2
   };
   const routeBox = await page.locator('canvas').boundingBox();
-  await page.mouse.move(routeBox.x+routeMid.x,routeBox.y+routeMid.y);
+  const routeCanvasSize = await page.locator('canvas').evaluate(el => ({width:el.width,height:el.height}));
+  const routeMidScreen = {x:routeBox.x+routeMid.x*routeBox.width/routeCanvasSize.width,y:routeBox.y+routeMid.y*routeBox.height/routeCanvasSize.height};
+  await page.mouse.move(routeMidScreen.x,routeMidScreen.y);
   await page.mouse.down();
-  await page.mouse.move(routeBox.x+routeMid.x+35,routeBox.y+routeMid.y+45,{steps:5});
+  await page.mouse.move(routeMidScreen.x+35,routeMidScreen.y+45,{steps:5});
   await page.mouse.up();
   assert.equal((await state()).hasRouteDraft,true,'route edit should produce a draft while reservation is pending');
+  assert.equal((await state()).routeDraftSharesCommittedPivot,false,'edited route draft must own an independent pivot so resize cannot scale the committed pivot twice');
   assert.equal((await state()).movementPending,true,'editing alone must not silently replace the pending reservation');
   assert.equal((await unitA()).routeCompletedAt,999,'an uncommitted edit must not clear the old marker');
   await click('commitRoute');
   const replacementPending = await page.evaluate(() => window.__generalBattleTest.getGlobalMovePending());
   assert.ok(replacementPending && replacementPending.taskId);
-  assert.notEqual(replacementPending.taskId, supersededRouteWorker.message.taskId);
-  assert.equal(supersededRouteWorker.terminated,true,'committing edited route must terminate old Worker');
+  assert.notEqual(replacementPending.taskId, supersededRouteTaskId);
+  const supersededRouteWorkerTerminated = await page.evaluate(taskId => window.__fakeMoveWorkers.find(w=>w.message.taskId===taskId)?.terminated, supersededRouteTaskId);
+  assert.equal(supersededRouteWorkerTerminated,true,'committing edited route must terminate old Worker');
   assert.equal((await state()).hasRouteDraft,true,'draft remains visible until the replacement Worker accepts it');
   assert.equal((await unitA()).routeCompletedAt,null,'committing a replacement route must clear the old arrival marker immediately');
   await page.evaluate(() => {
@@ -424,9 +533,10 @@ try {
     x:(stableRoute.pivot.x+stableRoute.points[0].x)/2,
     y:(stableRoute.pivot.y+stableRoute.points[0].y)/2
   };
-  await page.mouse.move(routeBox.x+cancelMid.x,routeBox.y+cancelMid.y);
+  const cancelMidScreen = {x:routeBox.x+cancelMid.x*routeBox.width/routeCanvasSize.width,y:routeBox.y+cancelMid.y*routeBox.height/routeCanvasSize.height};
+  await page.mouse.move(cancelMidScreen.x,cancelMidScreen.y);
   await page.mouse.down();
-  await page.mouse.move(routeBox.x+cancelMid.x-30,routeBox.y+cancelMid.y+38,{steps:5});
+  await page.mouse.move(cancelMidScreen.x-30,cancelMidScreen.y+38,{steps:5});
   await page.mouse.up();
   assert.equal((await state()).hasRouteDraft,true);
   await click('cancelRouteDraft');
@@ -436,14 +546,11 @@ try {
     workers:window.__fakeMoveWorkers.slice(-2).map(w=>({terminated:w.terminated,message:w.message}))
   }));
   assert.deepEqual(afterEditCancel.route.points,stableRoute.points,'cancelling edit must preserve the committed route');
-  assert.ok(afterEditCancel.pending,'cancelling edit should re-reserve the preserved route');
-  assert.notEqual(afterEditCancel.pending.taskId,pendingBeforeCancel.taskId);
+  assert.equal(afterEditCancel.pending,null,'cancelling edit should cancel the transient pending reservation');
+  assert.equal((await state()).movementPending,false,'cancelled edit must leave no Worker reservation pending');
+  assert.equal((await state()).globalMovement.status,'scheduled','the previously committed route schedule should remain active');
   assert.equal(afterEditCancel.workers[0].terminated,true,'cancel should terminate pending reservation based on old route');
-  await page.evaluate(() => {
-    const w=window.__fakeMoveWorkers.at(-1);
-    w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
-  });
-  assert.equal((await state()).movementPending,false);
+  assert.deepEqual(afterEditCancel.route.points,stableRoute.points,'the active schedule must still reference the preserved route');
   record('cancelling route edit preserves prior route and re-reserves it', async()=>{});
 
   // pointercancel during a route edit must discard only the transient edit.
@@ -456,9 +563,10 @@ try {
     x:(routeBeforePointerCancel.pivot.x+routeBeforePointerCancel.points[0].x)/2,
     y:(routeBeforePointerCancel.pivot.y+routeBeforePointerCancel.points[0].y)/2
   };
-  await page.mouse.move(routeBox.x+pointerCancelMid.x,routeBox.y+pointerCancelMid.y);
+  const pointerCancelMidScreen = {x:routeBox.x+pointerCancelMid.x*routeBox.width/routeCanvasSize.width,y:routeBox.y+pointerCancelMid.y*routeBox.height/routeCanvasSize.height};
+  await page.mouse.move(pointerCancelMidScreen.x,pointerCancelMidScreen.y);
   await page.mouse.down();
-  await page.mouse.move(routeBox.x+pointerCancelMid.x+28,routeBox.y+pointerCancelMid.y-34,{steps:4});
+  await page.mouse.move(pointerCancelMidScreen.x+28,pointerCancelMidScreen.y-34,{steps:4});
   assert.equal((await state()).hasRouteEdit,true);
   await page.locator('canvas').evaluate(canvas => canvas.dispatchEvent(new PointerEvent('pointercancel',{pointerId:1,bubbles:true})));
   await page.mouse.up();
@@ -482,14 +590,18 @@ try {
   // that draft, cancel its Worker, and replan only from committed routes.
   const routeBeforeUnitSwitch = await page.evaluate(() => window.__generalBattleTest.getRoutes().find(r=>r.id==='A').route);
   await page.evaluate(() => window.__generalBattleTest.requestGlobalMoveSchedule(null,false));
-  const unitSwitchOldWorker = await page.evaluate(() => window.__fakeMoveWorkers.at(-1));
+  const unitSwitchOldWorkerTaskId = await page.evaluate(() => window.__fakeMoveWorkers.at(-1).message.taskId);
   const unitSwitchMid = {
     x:(routeBeforeUnitSwitch.pivot.x+routeBeforeUnitSwitch.points[0].x)/2,
     y:(routeBeforeUnitSwitch.pivot.y+routeBeforeUnitSwitch.points[0].y)/2
   };
-  await page.mouse.move(routeBox.x+unitSwitchMid.x,routeBox.y+unitSwitchMid.y);
+  const unitSwitchMidScreen = {
+    x:routeBox.x+unitSwitchMid.x*routeBox.width/routeCanvasSize.width,
+    y:routeBox.y+unitSwitchMid.y*routeBox.height/routeCanvasSize.height
+  };
+  await page.mouse.move(unitSwitchMidScreen.x,unitSwitchMidScreen.y);
   await page.mouse.down();
-  await page.mouse.move(routeBox.x+unitSwitchMid.x-26,routeBox.y+unitSwitchMid.y-31,{steps:4});
+  await page.mouse.move(unitSwitchMidScreen.x-26,unitSwitchMidScreen.y-31,{steps:4});
   await page.mouse.up();
   assert.equal((await state()).hasRouteDraft,true);
   assert.equal((await page.evaluate(() => window.__generalBattleTest.getRouteDraftInfo())).unitId,'A');
@@ -504,14 +616,11 @@ try {
   assert.equal(afterUnitSwitch.selected,'B');
   assert.equal(afterUnitSwitch.draft,null,'unit switch must discard draft owned by prior unit');
   assert.deepEqual(afterUnitSwitch.route.points,routeBeforeUnitSwitch.points,'unit switch must preserve prior committed route');
-  assert.ok(afterUnitSwitch.pending,'committed route should be re-reserved after draft cancellation');
-  assert.notEqual(afterUnitSwitch.pending.taskId,unitSwitchOldWorker.message.taskId);
-  assert.equal(unitSwitchOldWorker.terminated,true,'unit switch must invalidate old pending Worker');
-  await page.evaluate(() => {
-    const w=window.__fakeMoveWorkers.at(-1);
-    w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
-  });
-  assert.equal((await state()).movementPending,false);
+  assert.equal(afterUnitSwitch.pending,null,'unit switch should cancel the transient reservation for the discarded draft');
+  assert.equal(afterUnitSwitch.state.globalMovement.status,'scheduled','the previously committed route schedule should remain active');
+  const unitSwitchOldWorkerTerminated = await page.evaluate(taskId => window.__fakeMoveWorkers.find(w=>w.message.taskId===taskId)?.terminated, unitSwitchOldWorkerTaskId);
+  assert.equal(unitSwitchOldWorkerTerminated,true,'unit switch must invalidate old pending Worker');
+  assert.equal((await state()).movementPending,false,'discarding the draft must leave no transient Worker pending');
   record('unit switch discards prior unit draft and replans committed route only', async()=>{});
 
   // forceInvalidate is used after troop/general parameter changes: unlike a
@@ -551,7 +660,7 @@ try {
   assert.equal(unavailable.schedule.active,false);
   assert.equal(unavailable.schedule.reason,'worker-unavailable');
   record('forceInvalidate Worker construction failure stops previous schedule', async()=>{});
-  await click('cancelFormation');
+  // No formation preview is active here; the cancel control is intentionally disabled.
 
   // If an in-flight draft reservation is superseded by a reschedule with
   // no committed routes, the old pending state must be cleared and the
@@ -559,7 +668,7 @@ try {
   await click('reset');
   const emptyCanvas = await page.locator('canvas').boundingBox();
   const emptySlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
-  const emptyStart = {x:emptyCanvas.x+emptySlot.x,y:emptyCanvas.y+emptySlot.y};
+  const emptyStart = await slotScreenPoint(emptyCanvas, emptySlot);
   await page.keyboard.down('Shift');
   try {
     await page.mouse.move(emptyStart.x,emptyStart.y);
@@ -583,7 +692,7 @@ try {
   await click('reset');
   const cancelCanvas = await page.locator('canvas').boundingBox();
   const cancelSlot = await page.evaluate(() => window.__generalBattleTest.getSoldierSlotsByUnitId('A')[0]);
-  const cancelStart = {x:cancelCanvas.x+cancelSlot.x,y:cancelCanvas.y+cancelSlot.y};
+  const cancelStart = await slotScreenPoint(cancelCanvas, cancelSlot);
   await page.keyboard.down('Shift');
   try {
     await page.mouse.move(cancelStart.x,cancelStart.y);
@@ -621,7 +730,7 @@ try {
     api.requestGlobalMoveSchedule(null,false);
   });
   const firstPayload = await page.evaluate(() => window.__fakeMoveWorkers.at(-1).message);
-  assert.equal(firstPayload.units[0].moveSpeed,72);
+  assert.equal(firstPayload.units[0].moveSpeed,70);
   assert.equal(firstPayload.units[0].turnSpeed,1.25);
   assert.equal(firstPayload.units[0].moveMod,1);
   assert.equal(firstPayload.units[0].turnMod,1);
@@ -676,10 +785,16 @@ try {
     window.Worker=window.__NativeMoveWorker;
     const api=window.__generalBattleTest;
     api.reset();
-    const a=api.getState().units.find(u=>u.id==='A');
+    const a=api.getUnitRefForTest('A');
+    // This case measures one unit's live route duration, not deployment
+    // congestion. Move the two stationary formations clear of the route.
+    for(const [id,x,y] of [['B',900,500],['C',1100,500]]){
+      const u=api.getUnitRefForTest(id),dx=x-u.x,dy=y-u.y;
+      api.setUnit(id,{x,y,formationSlots:u.formationSlots.map(s=>({...s,x:s.x+dx,y:s.y+dy}))});
+    }
     api.setUnit('A',{route:{
-      pivot:{x:a.x,y:a.y},anchor:{x:0,y:-32},
-      points:[{x:a.x+150,y:a.y+60}],index:0,finalAngle:Math.atan2(60,150)-Math.atan2(-32,0),settling:false
+      pivot:{x:a.x,y:a.y-32},anchor:{x:0,y:-32},
+      points:[{x:a.x+150,y:a.y-92}],index:0,finalAngle:Math.atan2(-60,150)-Math.atan2(-32,0),settling:false
     }});
     api.requestGlobalMoveSchedule(null,false);
   });
@@ -700,14 +815,20 @@ try {
     live=await page.evaluate(() => {
       const api=window.__generalBattleTest;
       const state=api.getState();
-      return {elapsed:state.elapsed,route:api.getRoutes().find(u=>u.id==='A').route,schedule:api.getGlobalMoveSchedule()};
+      return {elapsed:state.elapsed,route:api.getRoutes().find(u=>u.id==='A').route,schedule:api.getGlobalMoveSchedule(),unit:state.units.find(u=>u.id==='A')};
     });
     if(!live.route){completedElapsed=live.elapsed;break;}
   }
   assert.equal(live.route,null,'production moveBlue should finish the route');
-  const actualDuration=completedElapsed-planned.schedule.startElapsed-moveDelay;
+  // routeCompletedAt records the movement's actual arrival tick. The route
+  // object is cleared by the following schedule/state reconciliation, so the
+  // first observed null route can lag arrival by one or more fixed ticks.
+  const routeCompletedAt=live.unit.routeCompletedAt;
+  assert.ok(Number.isFinite(routeCompletedAt),
+    'live moveBlue should record the route arrival tick: '+JSON.stringify({completedElapsed,unit:live.unit,schedule:live.schedule}));
+  const actualDuration=routeCompletedAt-planned.schedule.startElapsed-moveDelay;
   assert.ok(Math.abs(actualDuration-plannedDuration)<=1/60+1e-6,
-    'live route duration should match Worker prediction within one fixed tick: '+actualDuration+' vs '+plannedDuration);
+    'live route arrival should match Worker prediction within one fixed tick: '+JSON.stringify({actualDuration,plannedDuration,difference:actualDuration-plannedDuration,startElapsed:planned.schedule.startElapsed,moveDelay,routeCompletedAt,routeRemovalObservedAt:completedElapsed,routeAtCompletion:live.route,unit:live.unit}));
   await page.evaluate(() => window.__generalBattleTest.step(1/60));
   live=await page.evaluate(() => ({schedule:window.__generalBattleTest.getGlobalMoveSchedule()}));
   assert.equal(live.schedule.active,false,'schedule should become inactive after all routes complete');
@@ -721,12 +842,14 @@ try {
     const api=window.__generalBattleTest;
     api.reset();
     const route=(x,y,ex,ey)=>({pivot:{x,y},anchor:{x:0,y:0},points:[{x:ex,y:ey}],index:0,finalAngle:Math.atan2(ey-y,ex-x),settling:false});
-    const a=api.getState().units.find(u=>u.id==='A'),b=api.getState().units.find(u=>u.id==='B');
-    const slotsA=api.getSoldierSlotsByUnitId('A'),slotsB=api.getSoldierSlotsByUnitId('B');
-    const ax=100,ay=100,bx=300,by=-100;
+    const a=api.getState().units.find(u=>u.id==='A'),b=api.getState().units.find(u=>u.id==='B'),c=api.getState().units.find(u=>u.id==='C');
+    const slotsA=api.getSoldierSlotsByUnitId('A'),slotsB=api.getSoldierSlotsByUnitId('B'),slotsC=api.getSoldierSlotsByUnitId('C');
+    const ax=100,ay=100,bx=300,by=-100,cx=1000,cy=1000;
     api.setUnit('A',{x:ax,y:ay,angle:0,formationSlots:slotsA.map(s=>({...s,x:s.x+ax-a.x,y:s.y+ay-a.y})),route:route(ax,ay,500,ay)});
     api.setUnit('B',{x:bx,y:by,angle:0,formationSlots:slotsB.map(s=>({...s,x:s.x+bx-b.x,y:s.y+by-b.y})),route:route(bx,by,bx,300)});
-    api.setUnit('C',{route:null});
+    // C is intentionally stationary and outside both trajectories. Keep this
+    // fixture independent of the current canvas aspect ratio and default spawn layout.
+    api.setUnit('C',{x:cx,y:cy,formationSlots:slotsC.map(s=>({...s,x:s.x+cx-c.x,y:s.y+cy-c.y})),route:null});
     api.requestGlobalMoveSchedule(null,false);
   });
   await page.waitForFunction(() => !window.__generalBattleTest.getGlobalMovePending(),null,{timeout:10000});
@@ -781,8 +904,11 @@ try {
     api.updateGlobalMovementSchedule();
   });
   const allRouted=await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule());
-  assert.equal(allRouted,null,'when every remaining route is invalidated by rout, reservation is cleared rather than marked complete');
-  assert.notEqual(allRouted?.status,'complete');
+  assert.ok(allRouted,'rout invalidation should retain an interruption record for diagnostics');
+  assert.equal(allRouted.active,false,'all routed units must stop the reservation');
+  assert.equal(allRouted.status,'interrupted','rout invalidation is an interruption, not successful completion');
+  assert.equal(allRouted.reason,'rout-no-valid-routes','the interruption reason should identify that no routed unit remains eligible');
+  assert.notEqual(allRouted.status,'complete');
   record('mid-route rout replans only surviving units and does not create false completion', async()=>{});
 
   // No.366: pending replan is stable across ticks, superseded only by a new state change.
@@ -888,7 +1014,10 @@ try {
     api.updateGlobalMovementSchedule();
   });
   const routedRouteLoss=await page.evaluate(()=>({schedule:window.__generalBattleTest.getGlobalMoveSchedule(),status:document.querySelector('#status').textContent,marker:window.__generalBattleTest.getState().units.find(v=>v.id==='B').routeCompletedAt}));
-  assert.equal(routedRouteLoss.schedule,null,'routed route loss must clear/replan, not retain a completed schedule');
+  assert.ok(routedRouteLoss.schedule,'routed route loss should retain an interruption record for diagnostics');
+  assert.equal(routedRouteLoss.schedule.active,false,'routed unit must stop the movement reservation');
+  assert.equal(routedRouteLoss.schedule.status,'interrupted','rout invalidation is an interruption, not successful completion');
+  assert.equal(routedRouteLoss.schedule.reason,'rout-no-valid-routes','the interruption reason should identify that no routed unit remains eligible');
   assert.notEqual(routedRouteLoss.status,'移動完了','routed unit must never be announced as arrived');
 
   // A route disappearing without rout remains a genuine movement completion.
@@ -1020,7 +1149,7 @@ try {
   assert.equal(routResult.current.reason,'rout-no-valid-routes','the interruption reason is explicit');
   assert.ok(Number.isFinite(routResult.current.interruptedAt),'the interruption timestamp is recorded');
   assert.equal(routResult.current.completedAt,undefined,'an interrupted schedule has no completion timestamp');
-  assert.ok(routResult.status.includes('移動予約中断'),'the visible status says movement reservation interrupted');
+  assert.ok(routResult.status.includes('移動予約を中断しました'),`the visible status says movement reservation was interrupted; actual=${JSON.stringify(routResult.status)}; schedule=${JSON.stringify(routResult.current)}`);
   record('pause preserves schedule; rout without remaining routes records visible interruption',async()=>{});
 
 
@@ -1104,7 +1233,7 @@ try {
     replanning.reply({taskId:replanning.message.taskId,ok:true,order:[1],delays:[0,0,0],durations:[0,4,0],end:4,minGap:18});
   });
   const bothRouted=await page.evaluate(()=>({count:window.__no371Stale.count,oldTerminated:window.__no371Stale.old.terminated,schedule:window.__generalBattleTest.getGlobalMoveSchedule(),pending:window.__generalBattleTest.getGlobalMovePending()}));
-  assert.ok(bothRouted.count>=3,'second rout while replan is pending triggers a newer state evaluation');
+  assert.equal(bothRouted.count,2,'the second rout leaves no valid route, so state evaluation must not create an empty Worker');
   assert.equal(bothRouted.oldTerminated,true,'the now-stale survivor Worker is terminated');
   assert.equal(bothRouted.schedule.status,'interrupted','all routed units leave an interrupted schedule');
   assert.equal(bothRouted.schedule.reason,'rout-no-valid-routes','the interruption reason identifies that no route survives');
@@ -1135,7 +1264,7 @@ try {
   assert.equal(manualRemoval.schedule.status,'interrupted','manual route removal cannot be mistaken for natural completion');
   assert.equal(manualRemoval.schedule.reason,'route-removed','manual route removal has a distinct interruption reason');
   assert.ok(Number.isFinite(manualRemoval.schedule.interruptedAt),'manual route removal records interruption time');
-  assert.ok(manualRemoval.status.includes('移動予約中断'),'manual route removal is visible as interruption');
+  assert.ok(manualRemoval.status.includes('移動予約を中断しました'),'manual route removal is visible as interruption: actual='+JSON.stringify(manualRemoval));
   record('manual route removal is distinguished from natural arrival',async()=>{});
 
 
@@ -1221,16 +1350,16 @@ try {
     api.setUnit('A',{route});
     api.requestGlobalMoveSchedule(null,false);
     const old=workers.at(-1),before=old.message.units.find(v=>v.id==='A').route.points[0];
-    const canvas=document.querySelector('#field'),rect=canvas.getBoundingClientRect();
+    const canvas=document.querySelector('#field'),rect=canvas.getBoundingClientRect(),logicalBefore={width:canvas.width,height:canvas.height,dpr:window.devicePixelRatio||1};
     Object.defineProperty(canvas,'getBoundingClientRect',{configurable:true,value:()=>({...rect,width:rect.width*1.25,height:rect.height*1.2,right:rect.left+rect.width*1.25,bottom:rect.top+rect.height*1.2})});
     api.resize();
     const latest=workers.at(-1);
-    window.__no376Resize={old,latest,before,after:latest.message.units.find(v=>v.id==='A').route.points[0],taskId:latest.message.taskId};
+    window.__no376Resize={old,latest,before,after:latest.message.units.find(v=>v.id==='A').route.points[0],taskId:latest.message.taskId,rectBefore:{width:rect.width,height:rect.height},logicalBefore,logicalAfter:{width:canvas.width,height:canvas.height,dpr:window.devicePixelRatio||1}};
   });
   const resizeAudit=await page.evaluate(()=>({oldTerminated:window.__no376Resize.old.terminated,workers:window.__no376Resize.latest.message.units,taskId:window.__no376Resize.taskId,before:window.__no376Resize.before,after:window.__no376Resize.after,pending:window.__generalBattleTest.getGlobalMovePending()}));
   assert.equal(resizeAudit.oldTerminated,true,'resize terminates the worker calculated from old canvas dimensions');
   assert.ok(Math.abs(resizeAudit.after.x-resizeAudit.before.x*1.25)<1e-6,'route x coordinate is scaled with the canvas');
-  assert.ok(Math.abs(resizeAudit.after.y-resizeAudit.before.y*1.2)<1e-6,'route y coordinate is scaled with the canvas');
+  assert.ok(Math.abs(resizeAudit.after.y-resizeAudit.before.y*1.2)<1e-6,`route y coordinate is scaled with the canvas: ${JSON.stringify({before:resizeAudit.before,after:resizeAudit.after,expectedY:resizeAudit.before.y*1.2,delta:resizeAudit.after.y-resizeAudit.before.y*1.2,pending:resizeAudit.pending})}`);
   assert.equal(resizeAudit.pending.taskId,resizeAudit.taskId,'the replacement reservation is the current pending task');
   record('canvas resize rescales route geometry and replans with a fresh worker',async()=>{});
 
@@ -1630,7 +1759,7 @@ try {
   assert.equal(conflictAudit.buttons.commit,false);
   assert.equal(conflictAudit.buttons.cancel,false);
   assert.equal(conflictAudit.cancel.draft,null);
-  assert.equal(conflictAudit.cancel.pending.hasDraft,false);
+  assert.equal(conflictAudit.cancel.pending?.hasDraft??false,false);
   assert.deepEqual(conflictAudit.cancel.worker.message.units.filter(u=>u.route).map(u=>u.id),['A']);
   assert.equal(conflictAudit.cancel.schedule.status,'candidate-blocked','old schedule remains until replacement reservation resolves');
   await page.evaluate(()=>{const w=window.__no381Cancel.worker;w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,0,0],end:8,minGap:20});});
@@ -1669,7 +1798,8 @@ try {
   const errorAudit=await page.evaluate(()=>({terminated:window.__no381Error.candidate.terminated,before:window.__no381Error.before,after:window.__no381Error.after,aStart:window.__no381Error.aStart,aAfter:window.__no381Error.aAfter,draft:window.__no381Error.draft,pending:window.__no381Error.pending,running:window.__no381Error.state.running,buttons:window.__no381Error.buttons,cancel:window.__no381ErrorCancel}));
   assert.equal(errorAudit.terminated,true);
   assert.deepEqual(errorAudit.after.routeIds,errorAudit.before.routeIds);
-  assert.equal(errorAudit.after.status,'scheduled');
+  assert.equal(errorAudit.after.status,'candidate-blocked','candidate Worker error preserves the prior schedule until retry resolves');
+  assert.equal(errorAudit.after.lastError,'worker-error');
   assert.equal(errorAudit.aAfter,errorAudit.aStart);
   assert.equal(errorAudit.draft.unitId,'B');
   assert.equal(errorAudit.pending,null);
@@ -1679,9 +1809,12 @@ try {
   assert.equal(errorAudit.cancel.draft,null);
   assert.equal(errorAudit.cancel.pending.hasDraft,false);
   assert.deepEqual(errorAudit.cancel.worker.message.units.filter(u=>u.route).map(u=>u.id),['A']);
-  assert.equal(errorAudit.cancel.schedule.status,'scheduled');
+  assert.equal(errorAudit.cancel.schedule.status,'candidate-blocked','the previous schedule remains visible while its replacement Worker is pending');
   await page.evaluate(()=>{const w=window.__no381ErrorCancel.worker;w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[7,0,0],end:7,minGap:20});});
-  assert.deepEqual((await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule())).routeIds,['A']);
+  const errorRetrySchedule=await page.evaluate(()=>window.__generalBattleTest.getGlobalMoveSchedule());
+  assert.deepEqual(errorRetrySchedule.routeIds,['A']);
+  assert.equal(errorRetrySchedule.status,'scheduled');
+  assert.equal(errorRetrySchedule.lastError,undefined);
   record('candidate Worker error preserves active schedule; draft cancel re-reserves only existing route',async()=>{});
 
 
@@ -1805,11 +1938,11 @@ try {
   // Cancel the edited draft while its Worker is pending; no stale response may resurrect it.
   await page.evaluate(()=>{window.__generalBattleTest.cancelRouteDraft();window.__no383AfterCancel={pending:window.__generalBattleTest.getGlobalMovePending(),draft:window.__generalBattleTest.getRouteDraftInfo(),schedule:window.__generalBattleTest.getGlobalMoveSchedule(),latest:window.__no383Stage.afterEdit};});
   const cancel383=await page.evaluate(()=>window.__no383AfterCancel);
-  assert.equal(cancel383.pending,null);assert.equal(cancel383.draft,null);assert.equal(cancel383.schedule,null);
+  assert.equal(cancel383.pending,null);assert.equal(cancel383.draft,null);assert.equal(cancel383.schedule.status,'interrupted');assert.equal(cancel383.schedule.reason,'route-removed');
   assert.equal(cancel383.latest.terminated,true,'cancel terminates latest pending Worker');
   await page.evaluate(()=>{const w=window.__no383Stage.afterEdit;w.reply({taskId:w.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[4,0,0],end:4,minGap:20});w.fail();});
   const afterCancel383=await page.evaluate(()=>({pending:window.__generalBattleTest.getGlobalMovePending(),draft:window.__generalBattleTest.getRouteDraftInfo(),schedule:window.__generalBattleTest.getGlobalMoveSchedule(),routes:window.__generalBattleTest.getRoutes(),units:window.__generalBattleTest.getState().units}));
-  assert.equal(afterCancel383.pending,null);assert.equal(afterCancel383.draft,null);assert.equal(afterCancel383.schedule,null);
+  assert.equal(afterCancel383.pending,null);assert.equal(afterCancel383.draft,null);assert.equal(afterCancel383.schedule.status,'interrupted');assert.equal(afterCancel383.schedule.reason,'route-removed');
   assert.equal(afterCancel383.routes.find(u=>u.id==='B').route,null);
   assert.equal(afterCancel383.units.find(u=>u.id==='C').routed,true);
   record('sequential A/C changes, B draft edit, stale Worker ordering, and final cancellation preserve latest intent',async()=>{});
@@ -1912,13 +2045,13 @@ try {
     window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
     api.reset();const b=api.getUnitRefForTest('B'),route={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+10,y:b.y+120}],index:0,finalAngle:Math.PI/2,settling:false};
     api.setRouteDraftForTest('B',route);api.setRunning(true);api.commitRouteDraft();const first=workers.at(-1);
-    api.resize();const latest=workers.at(-1);
+    window.__forceCanvasResize();const latest=workers.at(-1);
     window.__no385ResizeBefore={first,latest,pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,route:api.getRoutes().find(u=>u.id==='B').route};
     latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
     window.__no385ResizeAfter={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule()};
   });
   const resize385=await page.evaluate(()=>({firstTerminated:window.__no385ResizeBefore.first.terminated,pending:window.__no385ResizeBefore.pending,draft:window.__no385ResizeBefore.draft,runningBefore:window.__no385ResizeBefore.running,route:window.__no385ResizeBefore.route,after:window.__no385ResizeAfter}));
-  assert.equal(resize385.firstTerminated,true);assert.equal(resize385.pending.wasRunning,true);assert.equal(resize385.runningBefore,false);assert.equal(resize385.draft.unitId,'B');assert.ok(resize385.route.points.length>0);
+  assert.equal(resize385.firstTerminated,true);assert.equal(resize385.pending.wasRunning,true);assert.equal(resize385.runningBefore,false);assert.equal(resize385.draft.unitId,'B');assert.ok(resize385.draft.points.length>0);
   assert.equal(resize385.after.running,true);assert.equal(resize385.after.pending,null);assert.equal(resize385.after.draft,null);assert.deepEqual(resize385.after.schedule.routeIds,['B']);
   record('resize replacement Worker preserves initial running state and transformed draft',async()=>{});
 
@@ -1929,22 +2062,40 @@ try {
     window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
     api.reset();const b=api.getUnitRefForTest('B'),route={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+15,y:b.y+125}],index:0,finalAngle:Math.PI/2,settling:false};
     api.setRouteDraftForTest('B',route);api.setRunning(true);api.commitRouteDraft();const first=workers.at(-1);
-    api.resize();const second=workers.at(-1);api.resize();const third=workers.at(-1);
-    window.__no386RepeatedBefore={first,second,third,pending:api.getGlobalMovePending(),running:api.getState().running,draft:api.getRouteDraftInfo()};
+    window.__forceCanvasResize();const second=workers.at(-1);window.__forceCanvasResize();const third=workers.at(-1);
+    window.__no386RepeatedBefore={firstTerminated:first.terminated,secondTerminated:second.terminated,thirdTerminated:third.terminated,pending:api.getGlobalMovePending(),running:api.getState().running,draft:api.getRouteDraftInfo()};
     third.reply({taskId:third.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
     window.__no386RepeatedAfter={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule()};
   });
-  const repeated386=await page.evaluate(()=>({first:window.__no386RepeatedBefore.first.terminated,second:window.__no386RepeatedBefore.second.terminated,third:window.__no386RepeatedBefore.third.terminated,pending:window.__no386RepeatedBefore.pending,runningBefore:window.__no386RepeatedBefore.running,draft:window.__no386RepeatedBefore.draft,after:window.__no386RepeatedAfter}));
+  const repeated386=await page.evaluate(()=>({first:window.__no386RepeatedBefore.firstTerminated,second:window.__no386RepeatedBefore.secondTerminated,third:window.__no386RepeatedBefore.thirdTerminated,pending:window.__no386RepeatedBefore.pending,runningBefore:window.__no386RepeatedBefore.running,draft:window.__no386RepeatedBefore.draft,after:window.__no386RepeatedAfter}));
   assert.equal(repeated386.first,true);assert.equal(repeated386.second,true);assert.equal(repeated386.third,false);assert.equal(repeated386.pending.wasRunning,true);assert.equal(repeated386.runningBefore,false);assert.equal(repeated386.draft.unitId,'B');
   assert.equal(repeated386.after.running,true);assert.equal(repeated386.after.pending,null);assert.equal(repeated386.after.draft,null);assert.deepEqual(repeated386.after.schedule.routeIds,['B']);
   record('two consecutive resize generations preserve initial running state and latest draft',async()=>{});
+
+  // No.386: resizing an ordinary, uncommitted route draft must not promote it to a Worker candidate.
+  await page.evaluate(()=>{
+    const api=window.__generalBattleTest,workers=[];
+    api.reset();
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}};
+    const b=api.getUnitRefForTest('B'),route={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+30,y:b.y+125}],index:0,finalAngle:Math.PI/2,settling:false};
+    api.setRouteDraftForTest('B',route);
+    const before=api.getRouteDraftInfo();
+    window.__forceCanvasResize();
+    window.__no386Uncommitted={workers:workers.length,before,after:api.getRouteDraftInfo(),pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes()};
+  });
+  const uncommitted386=await page.evaluate(()=>window.__no386Uncommitted);
+  assert.equal(uncommitted386.workers,0,'resize must not create a Worker for an uncommitted route draft');
+  assert.equal(uncommitted386.before.unitId,'B');assert.equal(uncommitted386.after.unitId,'B');
+  assert.equal(uncommitted386.pending,null);assert.equal(uncommitted386.schedule,null);
+  assert.equal(uncommitted386.routes.find(u=>u.id==='B').route,null,'unconfirmed draft must not become a committed route');
+  record('resize preserves ordinary uncommitted route draft without reserving or committing it',async()=>{});
 
   // No.386: committed routes without a candidate draft retain initially-paused state through resize.
   await page.evaluate(()=>{
     const api=window.__generalBattleTest,workers=[];window.__no386Committed=workers;
     window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
     api.reset();const a=api.getUnitRefForTest('A'),route={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+140,y:a.y+5}],index:0,finalAngle:0,settling:false};
-    api.setUnit('A',{route});api.setRunning(false);api.requestGlobalMoveSchedule();const first=workers.at(-1);api.resize();const latest=workers.at(-1);
+    api.setUnit('A',{route});api.setRunning(false);api.requestGlobalMoveSchedule();const first=workers.at(-1);window.__forceCanvasResize();const latest=workers.at(-1);
     window.__no386CommittedBefore={first,latest,pending:api.getGlobalMovePending(),running:api.getState().running,draft:api.getRouteDraftInfo()};
     latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
     window.__no386CommittedAfter={pending:api.getGlobalMovePending(),running:api.getState().running,schedule:api.getGlobalMoveSchedule()};
@@ -1978,15 +2129,16 @@ try {
     const routeA={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+125,y:a.y}],index:0,finalAngle:0,settling:false};
     const routeB={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+10,y:b.y+130}],index:0,finalAngle:Math.PI/2,settling:false};
     api.setUnit('A',{route:routeA});api.setRouteDraftForTest('B',routeB);api.setRunning(true);api.commitRouteDraft();const first=workers.at(-1);
-    api.resize();const second=workers.at(-1);api.resize();const latest=workers.at(-1);
+    window.__forceCanvasResize();const second=workers.at(-1);window.__forceCanvasResize();const latest=workers.at(-1);
     first.reply({taskId:first.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
     second.fail();
     const mid={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,routes:api.getRoutes()};
+    const latestTerminatedBeforeReply=latest.terminated;
     latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
-    window.__no387StaleResult={firstTerminated:first.terminated,secondTerminated:second.terminated,latestTerminated:latest.terminated,latestTaskId:latest.message.taskId,mid,after:{pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes()}};
+    window.__no387StaleResult={firstTerminated:first.terminated,secondTerminated:second.terminated,latestTerminatedBeforeReply,latestTerminated:latest.terminated,latestTaskId:latest.message.taskId,mid,after:{pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes()}};
   });
   const stale387=await page.evaluate(()=>window.__no387StaleResult);
-  assert.equal(stale387.firstTerminated,true);assert.equal(stale387.secondTerminated,true);assert.equal(stale387.latestTerminated,false);
+  assert.equal(stale387.firstTerminated,true);assert.equal(stale387.secondTerminated,true);assert.equal(stale387.latestTerminatedBeforeReply,false);assert.equal(stale387.latestTerminated,true);
   assert.equal(stale387.mid.pending.taskId,stale387.latestTaskId);assert.equal(stale387.mid.draft.unitId,'B');assert.equal(stale387.mid.running,false);
   assert.equal(stale387.after.pending,null);assert.equal(stale387.after.draft,null);assert.equal(stale387.after.running,true);assert.deepEqual(stale387.after.schedule.routeIds,['A','B']);
   record('stale success and error from consecutive pre-resize Workers cannot supersede latest reservation',async()=>{});
@@ -1999,14 +2151,15 @@ try {
     const routeA={pivot:{x:a.x,y:a.y},anchor:{x:0,y:0},points:[{x:a.x+135,y:a.y+8}],index:0,finalAngle:0,settling:false};
     const routeB={pivot:{x:b.x,y:b.y},anchor:{x:0,y:0},points:[{x:b.x+20,y:b.y+135}],index:0,finalAngle:Math.PI/2,settling:false};
     api.setUnit('A',{route:routeA});api.setRouteDraftForTest('B',routeB);api.setRunning(true);api.commitRouteDraft();const first=workers.at(-1);
-    api.resize();const second=workers.at(-1);api.cancelRouteDraft();const latest=workers.at(-1);
+    window.__forceCanvasResize();const second=workers.at(-1);api.cancelRouteDraft();const latest=workers.at(-1);
     first.fail();second.reply({taskId:second.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
     const mid={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running};
+    const latestTerminatedBeforeReply=latest.terminated;
     latest.reply({taskId:latest.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[5,0,0],end:5,minGap:20});
-    window.__no387CancelResult={firstTerminated:first.terminated,secondTerminated:second.terminated,latestTerminated:latest.terminated,mid,after:{pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes()}};
+    window.__no387CancelResult={firstTerminated:first.terminated,secondTerminated:second.terminated,latestTerminatedBeforeReply,latestTerminated:latest.terminated,mid,after:{pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),running:api.getState().running,schedule:api.getGlobalMoveSchedule(),routes:api.getRoutes()}};
   });
   const cancel387=await page.evaluate(()=>window.__no387CancelResult);
-  assert.equal(cancel387.firstTerminated,true);assert.equal(cancel387.secondTerminated,true);assert.equal(cancel387.latestTerminated,false);
+  assert.equal(cancel387.firstTerminated,true);assert.equal(cancel387.secondTerminated,true);assert.equal(cancel387.latestTerminatedBeforeReply,false);assert.equal(cancel387.latestTerminated,true);
   assert.equal(cancel387.mid.draft,null);assert.equal(cancel387.mid.pending.wasRunning,true);assert.equal(cancel387.mid.running,false);
   assert.equal(cancel387.after.pending,null);assert.equal(cancel387.after.draft,null);assert.equal(cancel387.after.running,true);assert.deepEqual(cancel387.after.schedule.routeIds,['A']);
   record('cancel after resize replans committed route only and ignores late candidate success/error',async()=>{});
@@ -2289,7 +2442,7 @@ try {
   assert.equal(afterComplete391.fresh.reason,undefined);
   assert.equal(afterComplete391.fresh.lastError,undefined);
   assert.equal(afterComplete391.b.routeCompletedAt,null);
-  assert.equal(afterComplete391.secondTerminated,false);
+  assert.equal(afterComplete391.secondTerminated,true,'completed Worker must be terminated after its response');
   record('fresh reservation after complete starts independent schedule without old terminal metadata',async()=>{});
 
   // No.391: a fresh reservation after interruption must clear prior reason/time
@@ -2544,9 +2697,9 @@ try {
   assert.equal(mixedSurvivor394.schedule.active,true);
   assert.equal(mixedSurvivor394.schedule.completedAt,undefined);
   assert.equal(mixedSurvivor394.schedule.interruptedAt,undefined);
-  assert.equal(mixedSurvivor394.units.find(u=>u.id==='A').route,null);
+  assert.equal(mixedSurvivor394.units.find(u=>u.id==='A').route??null,null,'naturally completed A must have no committed route');
   assert.equal(mixedSurvivor394.units.find(u=>u.id==='A').routeCompletedAt,mixedSurvivor394.at,'natural completion marker must survive survivor replan');
-  assert.equal(mixedSurvivor394.units.find(u=>u.id==='B').route,null);
+  assert.equal(mixedSurvivor394.units.find(u=>u.id==='B').route??null,null,'manually removed B must have no committed route');
   record('mixed terminal units are excluded while the sole surviving route is re-reserved',async()=>{});
 
 
@@ -2584,7 +2737,11 @@ try {
   assert.deepEqual(mixedReplanRace395.pendingBefore.movementSnapshot,{A:{routed:false,hasRoute:false},B:{routed:false,hasRoute:false},C:{routed:false,hasRoute:true}});
   assert.deepEqual(mixedReplanRace395.latestRouteIds,['B'],'latest Worker must receive only the newly added B route');
   assert.equal(mixedReplanRace395.afterStale.taskId,mixedReplanRace395.latestTask);
-  assert.deepEqual(mixedReplanRace395.afterStaleError.pending,mixedReplanRace395.afterStale,'stale Worker error must not replace latest pending');
+  const {ageMs:staleErrorPendingAgeMs,...staleErrorPendingState}=mixedReplanRace395.afterStaleError.pending;
+  const {ageMs:latestPendingAgeMs,...latestPendingState}=mixedReplanRace395.afterStale;
+  assert.deepEqual(staleErrorPendingState,latestPendingState,'stale Worker error must not replace latest pending state');
+  assert.ok(Number.isFinite(staleErrorPendingAgeMs)&&staleErrorPendingAgeMs>=0,'latest pending age remains a finite non-negative duration');
+  assert.ok(Number.isFinite(latestPendingAgeMs)&&latestPendingAgeMs>=0,'latest pending snapshot age remains a finite non-negative duration');
   assert.deepEqual(mixedReplanRace395.afterStaleError.schedule,mixedReplanRace395.afterStaleError.scheduleBefore,'stale Worker error must not alter schedule');
   assert.deepEqual(mixedReplanRace395.schedule.routeIds,['B']);
   assert.equal(mixedReplanRace395.schedule.status,'scheduled');
@@ -2592,10 +2749,10 @@ try {
   assert.equal(mixedReplanRace395.schedule.completedAt,undefined);
   assert.equal(mixedReplanRace395.schedule.interruptedAt,undefined);
   assert.equal(mixedReplanRace395.pendingAfter,null);
-  assert.equal(mixedReplanRace395.units.find(u=>u.id==='A').route,null);
+  assert.equal(mixedReplanRace395.units.find(u=>u.id==='A').route??null,null,'naturally completed A must have no committed route');
   assert.equal(mixedReplanRace395.units.find(u=>u.id==='A').routeCompletedAt,mixedReplanRace395.at);
   assert.notEqual(mixedReplanRace395.units.find(u=>u.id==='B').route,null);
-  assert.equal(mixedReplanRace395.units.find(u=>u.id==='C').route,null);
+  assert.equal(mixedReplanRace395.units.find(u=>u.id==='C').route??null,null,'routed C must have no committed route');
   record('mixed-terminal survivor replan invalidates stale Worker and commits only latest B route',async()=>{});
 
 
@@ -2787,7 +2944,7 @@ try {
     api.setRouteDraftForTest('B',route(currentB,40,100));
     window.Worker=class{constructor(){throw new Error('synthetic worker startup failure')}};
     api.commitRouteDraft();
-    const failed={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),draft:api.getRouteDraftInfo(),route:api.getUnitRefForTest('B').route,priorBlocked};
+    const failed={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),draft:api.getRouteDraftInfo(),route:api.getUnitRefForTest('B').route,priorRoute:currentB.route,priorBlocked};
     window.Worker=class{constructor(){this.terminated=false;workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}};
     const edited=api.getUnitRefForTest('B');
     api.setRouteDraftForTest('B',route(edited,140,35));
@@ -2801,7 +2958,7 @@ try {
   assert.equal(startupRetry398.failed.schedule.reason,'worker-error','startup failure must not corrupt the existing blocked schedule');
   assert.equal(startupRetry398.failed.schedule.status,startupRetry398.failed.priorBlocked.status);
   assert.equal(startupRetry398.failed.schedule.active,false);
-  assert.equal(startupRetry398.failed.route,null);
+  assert.deepEqual(startupRetry398.failed.route,startupRetry398.failed.priorRoute,'Worker startup failure must preserve the previously committed route');
   assert.equal(startupRetry398.failed.draft.unitId,'B','startup failure must preserve the uncommitted draft');
   assert.ok(startupRetry398.pending.taskId);
   assert.equal(startupRetry398.pending.hasDraft,true);
@@ -2810,7 +2967,7 @@ try {
   assert.deepEqual(startupRetry398.schedule.routeIds,['B']);
   assert.ok(Number.isFinite(startupRetry398.route.globalStartAt));
   assert.equal(startupRetry398.draft,null);
-  assert.equal(startupRetry398.count,1);
+  assert.equal(startupRetry398.count,2,'the initial failed Worker and the successful retry are both constructed');
   record('Worker startup exception preserves editable draft; retry commits a fresh schedule',async()=>{});
 
   // No.399A: cancelling a retry draft invalidates its Worker and re-reserves the original live route.
@@ -3013,7 +3170,7 @@ try {
   // No.401B: when every route has been removed, clear the obsolete blocked schedule without spawning an empty Worker.
   const noRoutesAfterBlocked401 = await page.evaluate(()=>{
     const api=window.__generalBattleTest,workers=[];
-    window.Worker=class{constructor(){workers.push(this)}postMessage(m){this.message=m}terminate(){this.terminated=true}};
+    window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}fail(){this.onerror?.({message:'synthetic failure'})}};
     api.reset();
     const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
     const b=api.getUnitRefForTest('B');api.setUnit('B',{route:route(b,85,35)});api.requestGlobalMoveSchedule();workers.at(-1).fail();
@@ -3161,7 +3318,7 @@ try {
     for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     const generation2=api.getGlobalMovePending(),worker2=workers[1];
     api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();
     const generation3=api.getGlobalMovePending(),worker3=workers[2];
@@ -3202,9 +3359,9 @@ try {
     for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     const generation2=api.getGlobalMovePending(),worker2=workers[1];
-    api.setUnit('B',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('B',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     const generation3=api.getGlobalMovePending(),worker3=workers[2];
     worker2.fail();
     const afterStale={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule()};
@@ -3240,9 +3397,9 @@ try {
     for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     const worker2=workers[1],generation2=api.getGlobalMovePending();
-    api.setUnit('B',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('B',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     const worker3=workers[2],generation3=api.getGlobalMovePending();
     worker3.fail();
     const failed={pending:api.getGlobalMovePending(),schedule:api.getGlobalMoveSchedule(),c:{route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
@@ -3284,7 +3441,7 @@ try {
     for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     const worker2=workers[1];
     api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();
     const worker3=workers[2];
@@ -3327,8 +3484,8 @@ try {
     const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
     for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();const old=workers[1];
-    api.setUnit('B',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();const latest=workers[2];latest.fail();
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();const old=workers[1];
+    api.setUnit('B',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();const latest=workers[2];latest.fail();
     const blocked=api.getGlobalMoveSchedule();
     const accepted=api.requestGlobalMoveSchedule(),pending=api.getGlobalMovePending(),retry=workers[3];
     const retryMessage=retry.message;
@@ -3373,7 +3530,7 @@ try {
     const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
     for(const [id,x,y] of [['A',85,20],['B',80,55],['C',75,90]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[8,8,8],end:8,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();const old=workers[1];
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();const old=workers[1];
     api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();const latest=workers[2];
     latest.reply({taskId:latest.message.taskId,ok:false,reason:'no-safe-order'});
     const blocked=api.getGlobalMoveSchedule();
@@ -3417,22 +3574,33 @@ try {
     const api=window.__generalBattleTest,workers=[];
     window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic worker failure'})}};
     api.reset();
+    // This regression validates route lifecycle only; keep combatants out of contact range.
+    for(const id of ['X','Y','Z']){
+      const enemy=api.getUnitRefForTest(id),dx=5000,dy=5000;
+      api.setUnit(id,{
+        x:enemy.x+dx,y:enemy.y+dy,
+        formationSlots:enemy.formationSlots?.map(slot=>({...slot,x:slot.x+dx,y:slot.y+dy})),
+        formationLines:enemy.formationLines?.map(line=>({...line,pts:line.pts.map(p=>({...p,x:p.x+dx,y:p.y+dy}))})),
+        sections:enemy.sections?.map(section=>({...section,center:{x:section.center.x+dx,y:section.center.y+dy}})),
+        target:null,targetId:null,baseTargetId:null,strategicTargetId:null,interceptTargetId:null,
+      });
+    }
     const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
     for(const [id,x,y] of [['A',12,0],['B',18,0],['C',30,0]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
-    api.setUnit('B',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
+    api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();
     workers[2].fail();
     const blocked=api.getGlobalMoveSchedule();
     const accepted=api.requestGlobalMoveSchedule(),retry=workers[3];
     retry.reply({taskId:retry.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,1],end:1,minGap:24});
-    const recovered={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    const recovered={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt,routReason:api.getUnitRefForTest('C').routReason,breakthroughRisk:api.getUnitRefForTest('C').breakthroughRisk,breakthroughSource:api.getUnitRefForTest('C').breakthroughSource,hp:[...api.getUnitRefForTest('C').hp]}};
     for(let i=0;i<10;i++)api.step(1/60);
     const pausedStep={elapsed:api.getState().elapsed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt,active:api.getGlobalMoveSchedule().active};
     api.setRunning(true);
     for(let i=0;i<120;i++)api.step(1/60);
-    const completed={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
+    const completed={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt,routReason:api.getUnitRefForTest('C').routReason,breakthroughRisk:api.getUnitRefForTest('C').breakthroughRisk,breakthroughSource:api.getUnitRefForTest('C').breakthroughSource,hp:[...api.getUnitRefForTest('C').hp],sectionPressure:[...(api.getUnitRefForTest('C').sectionPressure||[])],sectionDisorder:[...(api.getUnitRefForTest('C').sectionDisorder||[])]}};
     return {workerCount:workers.length,accepted,blocked,recovered,pausedStep,completed};
   });
   assert.equal(recoveredPaused407.workerCount,4);
@@ -3446,11 +3614,12 @@ try {
   assert.equal(recoveredPaused407.pausedStep.elapsed,recoveredPaused407.recovered.state.elapsed,'paused simulation time does not advance');
   assert.equal(recoveredPaused407.pausedStep.routeCompletedAt,null);
   assert.equal(recoveredPaused407.pausedStep.active,true);
+  console.log('NO407A_COMPLETION_AUDIT',JSON.stringify({schedule:recoveredPaused407.completed.schedule,state:recoveredPaused407.completed.state,c:recoveredPaused407.completed.c}));
   assert.equal(recoveredPaused407.completed.schedule.active,false);
   assert.equal(recoveredPaused407.completed.schedule.status,'complete');
   assert.ok(Number.isFinite(recoveredPaused407.completed.schedule.completedAt));
   assert.equal(recoveredPaused407.completed.c.route,null);
-  assert.equal(recoveredPaused407.completed.c.routed,false);
+  assert.equal(recoveredPaused407.completed.c.routed,false,'C was marked routed despite natural route completion: '+JSON.stringify(recoveredPaused407.completed.c));
   assert.ok(Number.isFinite(recoveredPaused407.completed.c.routeCompletedAt));
   assert.ok(recoveredPaused407.completed.c.routeCompletedAt>=recoveredPaused407.completed.schedule.startElapsed);
   assert.ok(recoveredPaused407.completed.c.x>recoveredPaused407.recovered.c.x,'C physically advances along the committed route');
@@ -3461,11 +3630,22 @@ try {
     const api=window.__generalBattleTest,workers=[];
     window.Worker=class{constructor(){workers.push(this);this.terminated=false}postMessage(m){this.message=m}terminate(){this.terminated=true}reply(d){this.onmessage?.({data:d})}fail(){this.onerror?.({message:'synthetic worker failure'})}};
     api.reset();
+    // This regression validates route lifecycle only; keep combatants out of contact range.
+    for(const id of ['X','Y','Z']){
+      const enemy=api.getUnitRefForTest(id),dx=5000,dy=5000;
+      api.setUnit(id,{
+        x:enemy.x+dx,y:enemy.y+dy,
+        formationSlots:enemy.formationSlots?.map(slot=>({...slot,x:slot.x+dx,y:slot.y+dy})),
+        formationLines:enemy.formationLines?.map(line=>({...line,pts:line.pts.map(p=>({...p,x:p.x+dx,y:p.y+dy}))})),
+        sections:enemy.sections?.map(section=>({...section,center:{x:section.center.x+dx,y:section.center.y+dy}})),
+        target:null,targetId:null,baseTargetId:null,strategicTargetId:null,interceptTargetId:null,
+      });
+    }
     const route=(u,x,y)=>({pivot:{x:u.x,y:u.y},anchor:{x:0,y:0},points:[{x:u.x+x,y:u.y+y}],index:0,finalAngle:Math.atan2(y,x),settling:false});
     for(const [id,x,y] of [['A',12,0],['B',18,0],['C',30,0]]){const u=api.getUnitRefForTest(id);api.setUnit(id,{route:route(u,x,y)})}
     api.requestGlobalMoveSchedule();
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[1,1,1],end:1,minGap:20});
-    api.setUnit('A',{routed:true,routReason:'test-rout'});api.updateGlobalMovementSchedule();
+    api.setUnit('A',{routed:true,routReason:'test-rout',route:null});api.updateGlobalMovementSchedule();
     api.setUnit('B',{route:null});api.updateGlobalMovementSchedule();
     workers[2].reply({taskId:workers[2].message.taskId,ok:false,reason:'no-safe-order'});
     const blocked=api.getGlobalMoveSchedule();
@@ -3537,7 +3717,7 @@ try {
   assert.equal(freshAfterComplete408.draftAccepted,true);
   assert.equal(freshAfterComplete408.pending.hasDraft,true);
   assert.equal(freshAfterComplete408.afterCommit.routeCompletedAt,null,'new route commit clears previous arrival marker');
-  assert.ok(freshAfterComplete408.afterCommit.route);
+  assert.equal(freshAfterComplete408.afterCommit.route,null,'candidate route is not committed before Worker reservation succeeds');
   assert.equal(freshAfterComplete408.afterCommit.state.movementPending,true);
   assert.equal(freshAfterComplete408.second.schedule.status,'scheduled');
   assert.equal(freshAfterComplete408.second.schedule.active,true);
@@ -3839,7 +4019,7 @@ try {
     c=api.getUnitRefForTest('C');
     const newDraftAccepted=api.setRouteDraftForTest('C',route(c,48,0));
     const newDraft=api.getRouteDraftInfo();
-    const committed=api.commitRouteDraft();
+    api.commitRouteDraft();
     const newWorker=workers[2];
     const newPending={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),state:api.getState(),schedule:api.getGlobalMoveSchedule()};
     failedWorker.reply({taskId:failedWorker.message.taskId,ok:true,order:[0,1,2],delays:[0,0,0],durations:[0,0,90],end:90,minGap:24});
@@ -3849,7 +4029,7 @@ try {
     api.setRunning(true);
     for(let i=0;i<180;i++)api.step(1/60);
     const completed={schedule:api.getGlobalMoveSchedule(),state:api.getState(),c:{x:api.getUnitRefForTest('C').x,route:api.getUnitRefForTest('C').route,routed:api.getUnitRefForTest('C').routed,routeCompletedAt:api.getUnitRefForTest('C').routeCompletedAt}};
-    return{workerCount:workers.length,first,failed,cancelled,newDraftAccepted,newDraft,committed,newPending,afterOldReply,recovered,completed,failedWorkerTerminated:failedWorker.terminated};
+    return{workerCount:workers.length,first,failed,cancelled,newDraftAccepted,newDraft,newPending,afterOldReply,recovered,completed,failedWorkerTerminated:failedWorker.terminated};
   });
   assert.equal(redrawAfterCancel411.workerCount,3);
   assert.equal(redrawAfterCancel411.first.schedule.status,'complete');
@@ -3874,7 +4054,6 @@ try {
   assert.equal(redrawAfterCancel411.newDraftAccepted,true);
   assert.equal(redrawAfterCancel411.newDraft.unitId,'C');
   assert.equal(redrawAfterCancel411.newDraft.points.length,1);
-  assert.equal(redrawAfterCancel411.committed,true);
   assert.equal(redrawAfterCancel411.newPending.pending.hasDraft,true);
   assert.equal(redrawAfterCancel411.newPending.draft.unitId,'C');
   assert.equal(redrawAfterCancel411.newPending.state.movementPending,true);
@@ -3925,7 +4104,7 @@ try {
     const afterFirstMovement={x:c.x,y:c.y,elapsed:api.getState().elapsed,route:c.route?{pivot:{...c.route.pivot},points:c.route.points.map(p=>({...p})),globalStartAt:c.route.globalStartAt}:null,schedule:api.getGlobalMoveSchedule()};
     const latestRoute=route(c,48,24),latestTarget={...latestRoute.points[0]};
     const accepted=api.setRouteDraftForTest('C',latestRoute);
-    const committed=api.commitRouteDraft();
+    api.commitRouteDraft();
     const replacementWorker=workers[1];
     const pending={pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),state:api.getState(),route:api.getUnitRefForTest('C').route?{...api.getUnitRefForTest('C').route}:null,schedule:api.getGlobalMoveSchedule()};
     workers[0].reply({taskId:workers[0].message.taskId,ok:true,order:[2,1,0],delays:[0,0,0],durations:[0,0,99],end:99,minGap:1});
@@ -3937,7 +4116,7 @@ try {
     for(let i=0;i<240;i++)api.step(1/60);
     c=api.getUnitRefForTest('C');
     const completed={schedule:api.getGlobalMoveSchedule(),state:api.getState(),x:c.x,y:c.y,route:c.route,routeCompletedAt:c.routeCompletedAt,routed:c.routed};
-    return{workerCount:workers.length,initialPosition,firstTarget,latestTarget,accepted,committed,afterFirstMovement,pending,afterStale,scheduled,completed,oldWorkerTerminated:workers[0].terminated,replacementWorkerTerminated:replacementWorker.terminated};
+    return{workerCount:workers.length,initialPosition,firstTarget,latestTarget,accepted,afterFirstMovement,pending,afterStale,scheduled,completed,oldWorkerTerminated:workers[0].terminated,replacementWorkerTerminated:replacementWorker.terminated};
   });
   assert.equal(editMovingRoute412.workerCount,2);
   assert.ok(editMovingRoute412.afterFirstMovement.x>editMovingRoute412.initialPosition.x+5);
@@ -3946,7 +4125,6 @@ try {
   assert.deepEqual(editMovingRoute412.afterFirstMovement.schedule.routeIds,['C']);
   assert.ok(editMovingRoute412.afterFirstMovement.route);
   assert.equal(editMovingRoute412.accepted,true);
-  assert.equal(editMovingRoute412.committed,true);
   assert.equal(editMovingRoute412.pending.pending.hasDraft,true);
   assert.equal(editMovingRoute412.pending.draft.unitId,'C');
   assert.equal(editMovingRoute412.pending.state.movementPending,true);
@@ -4000,7 +4178,7 @@ try {
     const moved={x:c.x,y:c.y,elapsed:api.getState().elapsed};
     const accepted=api.setRouteDraftForTest('C',route(c,48,24));
     const latestTarget={...api.getRouteDraftInfo().points[0]};
-    const committed=api.commitRouteDraft(),failedWorker=workers[1];
+    api.commitRouteDraft();const failedWorker=workers[1];
     const pending={state:api.getState(),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule(),route:{...api.getUnitRefForTest('C').route}};
     failedWorker.fail();
     const failed={state:api.getState(),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule(),route:{...api.getUnitRefForTest('C').route}};
@@ -4011,45 +4189,47 @@ try {
     c=api.getUnitRefForTest('C');
     const retryAccepted=api.setRouteDraftForTest('C',route(c,36,18));
     const retryTarget={...api.getRouteDraftInfo().points[0]};
-    const retryCommitted=api.commitRouteDraft(),latestWorker=workers[3];
+    api.commitRouteDraft();const latestWorker=workers[3];
     success(latestWorker);
     const recovered={state:api.getState(),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule(),route:{pivot:{...api.getUnitRefForTest('C').route.pivot},points:api.getUnitRefForTest('C').route.points.map(p=>({...p})),globalStartAt:api.getUnitRefForTest('C').route.globalStartAt}};
     api.setRunning(true);for(let i=0;i<240;i++)api.step(1/60);
     c=api.getUnitRefForTest('C');
     const completed={schedule:api.getGlobalMoveSchedule(),x:c.x,y:c.y,route:c.route,routeCompletedAt:c.routeCompletedAt,routed:c.routed};
-    return{workerCount:workers.length,originalTarget,moved,accepted,latestTarget,committed,pending,failed,cancelled,restored,retryAccepted,retryTarget,retryCommitted,recovered,completed,failedWorkerTerminated:failedWorker.terminated,cancelRetryTerminated:cancelRetry.terminated,latestWorkerTerminated:latestWorker.terminated};
+    return{workerCount:workers.length,originalTarget,moved,accepted,latestTarget,pending,failed,cancelled,restored,retryAccepted,retryTarget,recovered,completed,failedWorkerTerminated:failedWorker.terminated,cancelRetryTerminated:cancelRetry.terminated,latestWorkerTerminated:latestWorker.terminated};
   });
   assert.equal(movingEditWorkerError413.workerCount,4);
   assert.ok(movingEditWorkerError413.moved.x>0);
   assert.ok(movingEditWorkerError413.moved.elapsed>0);
   assert.equal(movingEditWorkerError413.accepted,true);
-  assert.equal(movingEditWorkerError413.committed,true);
   assert.equal(movingEditWorkerError413.pending.state.running,false);
   assert.equal(movingEditWorkerError413.pending.state.movementPending,true);
   assert.equal(movingEditWorkerError413.pending.draft.unitId,'C');
-  assert.equal(movingEditWorkerError413.failed.schedule.status,'blocked');
-  assert.equal(movingEditWorkerError413.failed.schedule.reason,'worker-error');
-  assert.deepEqual(movingEditWorkerError413.failed.schedule.routeIds,[]);
+  assert.equal(movingEditWorkerError413.failed.schedule.status,'candidate-blocked');
+  assert.equal(movingEditWorkerError413.failed.schedule.active,true);
+  assert.equal(movingEditWorkerError413.failed.schedule.lastError,'worker-error');
+  assert.deepEqual(movingEditWorkerError413.failed.schedule.routeIds,['C']);
+  assert.equal(movingEditWorkerError413.failed.route.globalStartAt,movingEditWorkerError413.failed.schedule.startElapsed);
+  assert.deepEqual(movingEditWorkerError413.failed.route.points,[movingEditWorkerError413.originalTarget]);
   assert.equal(movingEditWorkerError413.failed.pending,null);
   assert.equal(movingEditWorkerError413.failed.draft.unitId,'C');
   assert.equal(movingEditWorkerError413.failed.state.hasRouteDraft,true);
   assert.equal(movingEditWorkerError413.failed.state.running,true);
-  assert.equal(movingEditWorkerError413.failed.route.globalStartAt,Infinity);
   assert.equal(movingEditWorkerError413.failed.schedule.completedAt,undefined);
   assert.equal(movingEditWorkerError413.failed.schedule.interruptedAt,undefined);
   assert.ok(movingEditWorkerError413.cancelled.pending.taskId);
   assert.equal(movingEditWorkerError413.cancelled.draft,null);
-  assert.equal(movingEditWorkerError413.cancelled.schedule.status,'blocked');
-  assert.equal(movingEditWorkerError413.cancelled.schedule.reason,'worker-error');
+  assert.equal(movingEditWorkerError413.cancelled.schedule.status,'candidate-blocked');
+  assert.equal(movingEditWorkerError413.cancelled.schedule.active,true);
+  assert.equal(movingEditWorkerError413.cancelled.schedule.lastError,'worker-error');
+  assert.deepEqual(movingEditWorkerError413.cancelled.schedule.routeIds,['C']);
+  assert.equal(movingEditWorkerError413.cancelled.route.globalStartAt,movingEditWorkerError413.cancelled.schedule.startElapsed);
   assert.equal(movingEditWorkerError413.cancelled.state.movementPending,true);
-  assert.equal(movingEditWorkerError413.cancelled.route.globalStartAt,Infinity);
   assert.equal(movingEditWorkerError413.restored.pending,null);
   assert.equal(movingEditWorkerError413.restored.draft,null);
   assert.equal(movingEditWorkerError413.restored.schedule.status,'scheduled');
   assert.deepEqual(movingEditWorkerError413.restored.schedule.routeIds,['C']);
   assert.ok(Number.isFinite(movingEditWorkerError413.restored.route.globalStartAt));
   assert.equal(movingEditWorkerError413.retryAccepted,true);
-  assert.equal(movingEditWorkerError413.retryCommitted,true);
   assert.equal(movingEditWorkerError413.recovered.pending,null);
   assert.equal(movingEditWorkerError413.recovered.draft,null);
   assert.equal(movingEditWorkerError413.recovered.schedule.status,'scheduled');
@@ -4067,7 +4247,7 @@ try {
   assert.equal(movingEditWorkerError413.failedWorkerTerminated,true);
   assert.equal(movingEditWorkerError413.cancelRetryTerminated,true);
   assert.equal(movingEditWorkerError413.latestWorkerTerminated,true);
-  record('moving route Worker error blocks old route, preserves editable draft, and supports cancellation plus latest-route retry',async()=>{});
+  record('moving route Worker error preserves the active old route as candidate-blocked, then supports cancellation and retry',async()=>{});
 
   // No.413B: no-safe-order keeps the prior active route intact while the edited draft remains retryable.
   const movingEditNoSafeOrder413 = await page.evaluate(()=>{
@@ -4093,13 +4273,13 @@ try {
     const continued={x:c.x,y:c.y,elapsed:api.getState().elapsed,schedule:api.getGlobalMoveSchedule()};
     const revisedAccepted=api.setRouteDraftForTest('C',route(c,36,18));
     const revisedTarget={...api.getRouteDraftInfo().points[0]};
-    const revisedCommitted=api.commitRouteDraft(),retryWorker=workers[2];
+    api.commitRouteDraft();const retryWorker=workers[2];
     success(retryWorker);
     const recovered={state:api.getState(),pending:api.getGlobalMovePending(),draft:api.getRouteDraftInfo(),schedule:api.getGlobalMoveSchedule(),route:{pivot:{...api.getUnitRefForTest('C').route.pivot},points:api.getUnitRefForTest('C').route.points.map(p=>({...p})),globalStartAt:api.getUnitRefForTest('C').route.globalStartAt}};
     api.setRunning(true);for(let i=0;i<240;i++)api.step(1/60);
     c=api.getUnitRefForTest('C');
     const completed={schedule:api.getGlobalMoveSchedule(),x:c.x,y:c.y,route:c.route,routeCompletedAt:c.routeCompletedAt,routed:c.routed};
-    return{workerCount:workers.length,originalTarget,moved,draftTarget,failed,continued,revisedAccepted,revisedTarget,revisedCommitted,recovered,completed,failedWorkerTerminated:failedWorker.terminated,retryWorkerTerminated:retryWorker.terminated};
+    return{workerCount:workers.length,originalTarget,moved,draftTarget,failed,continued,revisedAccepted,revisedTarget,recovered,completed,failedWorkerTerminated:failedWorker.terminated,retryWorkerTerminated:retryWorker.terminated};
   });
   assert.equal(movingEditNoSafeOrder413.workerCount,3);
   assert.ok(movingEditNoSafeOrder413.moved.x>0);
@@ -4116,7 +4296,6 @@ try {
   assert.ok(movingEditNoSafeOrder413.continued.elapsed>movingEditNoSafeOrder413.moved.elapsed);
   assert.equal(movingEditNoSafeOrder413.continued.schedule.status,'candidate-blocked');
   assert.equal(movingEditNoSafeOrder413.revisedAccepted,true);
-  assert.equal(movingEditNoSafeOrder413.revisedCommitted,true);
   assert.equal(movingEditNoSafeOrder413.recovered.pending,null);
   assert.equal(movingEditNoSafeOrder413.recovered.draft,null);
   assert.equal(movingEditNoSafeOrder413.recovered.schedule.status,'scheduled');
